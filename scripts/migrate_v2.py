@@ -109,6 +109,8 @@ def convert_segments(src_segs, report, title):
         if 'os' in g:
             flush()
             seg = {'orig': list(g['os']), 'trans': list(g['ts']), 'notes': []}
+            if g.get('head'):
+                seg['head'] = g['head']  # 编内类目小标题（嘉言录：论理事 / 论心性 …）
             if g.get('src'):
                 seg['src'] = g['src']  # 条目出处（嘉言录：所引文钞篇目）
             out.append(seg)

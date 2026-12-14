@@ -847,6 +847,8 @@ async function renderArticle(id) {
 
   let body = '';
   for (const seg of art.segments) {
+    // 编内类目小标题（嘉言录「论理事」「论心性」…）：各种阅读模式都显示
+    if (seg.head) body += `<h3 class="seg-head">${esc(seg.head)}</h3>`;
     const paired = !art.plain && seg.trans.length === seg.orig.length && seg.orig.length > 0;
     if (art.plain) {
       body += seg.orig.map((p) => `<p class="p-orig" style="text-indent:0">${esc(p)}</p>`).join('');

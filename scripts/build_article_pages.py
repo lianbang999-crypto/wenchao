@@ -87,6 +87,9 @@ def body_for(art: dict) -> str:
     orig = seg.get("orig", [])
     trans = seg.get("trans", [])
     paired = not art.get("plain") and orig and len(orig) == len(trans)
+    if seg.get("head"):
+      # 编内类目小标题（嘉言录「论理事」「论心性」…），与 app.js 同口径
+      chunks.append(f'<h3 class="seg-head">{h(seg["head"])}</h3>')
     if art.get("plain"):
       chunks.extend(f'<p class="p-orig" style="text-indent:0">{h(p)}</p>' for p in orig)
     elif paired:

@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
@@ -19,6 +21,10 @@ ARTICLE_DIR = SITE / "data" / "articles"
 OUT_DIR = SITE / "a"
 VOL_DIR = SITE / "v"
 TOPIC_DIR = SITE / "t"
+# 每篇文章数据的内容指纹与最后实改日期（随仓库提交，不进 site/ 不对外发布）
+LASTMOD_FILE = ROOT / "scripts" / "article_lastmod.json"
+# 专题页导言（草稿）：reviewed 为 true 的才渲染进页面
+TOPIC_INTROS_FILE = ROOT / "scripts" / "topic_intros.json"
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://wenchao.foyue.org").rstrip("/")
 SITE_NAME = "印光法师文钞"
 AUTHOR = "印光法师"
@@ -603,6 +609,53 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 </head>"""
 
 
+def load_topic_intros() -> dict:
+  """读取专题导言。只收 reviewed 为 true 的条目；引文必须逐字见于所注文章的原文，
+  否则构建直接报错 —— 导言里的每句祖师语都要能点进原文核对。"""
+  try:
+    data = json.loads(TOPIC_INTROS_FILE.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    return {}
+  out = {}
+  for slug, intro in data.get("topics", {}).items():
+    for q in intro.get("quotes", []):
+      art = json.loads((ARTICLE_DIR / f'{q["id"]}.json').read_text(encoding="utf-8"))
+      orig = "".join(t for seg in art.get("segments", []) for t in seg.get("orig", []))
+      if q["text"] not in orig:
+        raise SystemExit(f"topic_intros.json: {slug} 引文不见于 {q['id']} 原文：{q['text']}")
+      q["title"] = art.get("title", "")
+    if intro.get("reviewed"):
+      out[slug] = intro
+  return out
+
+
+TOPIC_INTROS: dict = {}
+
+
+def topic_intro_html(slug: str) -> str:
+  intro = TOPIC_INTROS.get(slug)
+  if not intro:
+    return ""
+  parts = [f'<p class="topic-lead">{h(intro["lead"])}</p>']
+  for q in intro.get("quotes", []):
+    parts.append(
+      f'<blockquote class="topic-quote"><p>{h(q["text"])}</p>'
+      f'<cite><a href="{article_path(q["id"])}">{h(nav_title(q["title"]))}</a></cite></blockquote>'
+    )
+  if intro.get("tail"):
+    parts.append(f'<p class="topic-lead">{h(intro["tail"])}</p>')
+  # 样式随段内联：只有专题页用得到，也免得为它升 app.css 的版本号
+  style = (
+    "<style>.topic-intro{margin:0 0 1.6em}"
+    ".topic-lead{margin:0 0 .8em;line-height:1.9;color:var(--ink-2)}"
+    ".topic-quote{margin:0 0 .9em;padding:.4em 0 .4em 1em;border-left:2px solid var(--line);"
+    "font-family:var(--kai);line-height:1.9}"
+    ".topic-quote p{margin:0}.topic-quote cite{display:block;font-style:normal;"
+    "font-size:.85em;color:var(--ink-2);margin-top:.2em}</style>"
+  )
+  return "\n    " + style + '<section class="topic-intro">' + "".join(parts) + "</section>"
+
+
 def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
   """单个主题的纯静态聚合页：按分册分组列出该主题相关篇目。"""
   slug = topic["slug"]
@@ -661,7 +714,7 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
       <h1 class="art-title">{h(name)}</h1>
       <p class="art-summary">{h(blurb)}</p>
       <div class="rule"></div>
-    </header>
+    </header>{topic_intro_html(slug)}
     <div class="vol-index">
       {index_body}
     </div>
@@ -732,7 +785,7 @@ def topic_index_html(meta: dict, css_link: str) -> str:
 """
 
 
-def write_topic_pages(topic_hits: dict, css_link: str) -> dict:
+def write_topic_pages(topic_hits: dict, css_link: str, art_dates: dict) -> dict:
   """写出全部 /t/{slug}/ 专题页与 /t/ 总览页，返回 {slug: (name, count, lastmod)}。"""
   if TOPIC_DIR.exists():
     shutil.rmtree(TOPIC_DIR)
@@ -741,13 +794,7 @@ def write_topic_pages(topic_hits: dict, css_link: str) -> dict:
   for t in TOPICS:
     hits = sorted(topic_hits[t["slug"]], key=lambda x: -x[0])[:TOPIC_CAP]
     rows_items = [{"id": aid, "title": title, "volumeName": vn} for (_s, aid, title, vn) in hits]
-    dates: list[str] = []
-    for it in rows_items:
-      p = ARTICLE_DIR / f'{it["id"]}.json'
-      try:
-        dates.append(dt.date.fromtimestamp(p.stat().st_mtime).isoformat())
-      except OSError:
-        pass
+    dates = [art_dates[it["id"]] for it in rows_items if it["id"] in art_dates]
     lm = max(dates) if dates else dt.date.today().isoformat()
     out = TOPIC_DIR / t["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -757,18 +804,58 @@ def write_topic_pages(topic_hits: dict, css_link: str) -> dict:
   return meta
 
 
-def write_sitemap(items: list[dict], volumes: list[str], topics: dict | None = None) -> None:
+def article_dates(items: list[dict]) -> dict[str, str]:
+  """每篇文章「内容真正改动」的日期。
+
+  以前取数据文件的 mtime，但 git clone、migrate 重写数据都会把 mtime 刷成当天，
+  于是每次构建整份 sitemap 的 lastmod 都成了构建日，爬虫便不再信这个字段。
+  现在按内容指纹判断：指纹与上次相同 → 沿用旧日期；变了 → 记为今天；
+  首次见到的文章 → 取 git 里该文件最后一次提交的日期（拿不到再用今天）。
+  记录存在 scripts/article_lastmod.json，随仓库提交。"""
   today = dt.date.today().isoformat()
-  # lastmod 取文章数据文件的真实 mtime（内容没变则日期不动），
-  # 避免每次构建都把整站刷成当天、误导爬虫以为天天全量更新。
-  art_dates: dict[str, str] = {}
+  try:
+    old = json.loads(LASTMOD_FILE.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    old = {}
+  new: dict[str, list] = {}
+  out: dict[str, str] = {}
   for item in items:
     aid = item["id"]
     p = ARTICLE_DIR / f"{aid}.json"
     try:
-      art_dates[aid] = dt.date.fromtimestamp(p.stat().st_mtime).isoformat()
+      digest = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
     except OSError:
-      art_dates[aid] = today
+      continue
+    prev = old.get(aid)
+    if prev and prev[0] == digest:
+      day = prev[1]
+    elif prev:
+      day = today
+    else:
+      day = git_date(p) or today
+    new[aid] = [digest, day]
+    out[aid] = day
+  if new != old:
+    # 一篇一行，diff 里一眼看出哪几篇改了日期
+    lines = [f'"{k}": {json.dumps(v)}' for k, v in sorted(new.items())]
+    LASTMOD_FILE.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+  return out
+
+
+def git_date(path: Path) -> str | None:
+  """文件在 git 中最后一次提交的日期（YYYY-MM-DD）；不在仓库或浅克隆缺历史时返回 None。"""
+  try:
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)],
+                       cwd=ROOT, capture_output=True, text=True, timeout=30)
+  except (OSError, subprocess.SubprocessError):
+    return None
+  d = r.stdout.strip()
+  return d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else None
+
+
+def write_sitemap(items: list[dict], volumes: list[str], topics: dict | None,
+                  art_dates: dict[str, str]) -> None:
+  today = dt.date.today().isoformat()
   # 分册页取该册文章的最新 mtime；首页/影像页取全站最新。
   vol_dates: dict[str, str] = {}
   for aid, d in art_dates.items():
@@ -886,6 +973,7 @@ def prerender_home(index_html: str, books: list) -> str:
 def main() -> None:
   books = json.loads((SITE / "data" / "books.json").read_text(encoding="utf-8"))
   items = flatten_books(books)
+  TOPIC_INTROS.update(load_topic_intros())
   index_html = (SITE / "index.html").read_text(encoding="utf-8")
   # 剥掉上次构建注入的首页预渲染内容，恢复空壳占位符（幂等；文章页模板始终从空壳出发）
   index_html = re.sub(r'(<main class="reader" id="reader">).*?(</main>)',
@@ -913,8 +1001,9 @@ def main() -> None:
     for slug, score in classify_topics(art).items():
       if score >= TOPIC_INCLUDE:
         topic_hits[slug].append((score, aid, art.get("title", ""), vn))
-  topics_meta = write_topic_pages(topic_hits, css_link)
-  write_sitemap(items, volumes, topics_meta)
+  art_dates = article_dates(items)
+  topics_meta = write_topic_pages(topic_hits, css_link, art_dates)
+  write_sitemap(items, volumes, topics_meta, art_dates)
   (SITE / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n",
     encoding="utf-8",

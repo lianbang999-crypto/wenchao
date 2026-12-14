@@ -32,3 +32,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: "false"
         run: npx wrangler@4 pages deploy site --project-name=wenchao --branch=main
+
+      # 部署完成后，把这次推送新增或 lastmod 变新的网址报给 IndexNow（Bing 等）。
+      # 失败不影响部署结果。详见 scripts/indexnow.py
+      - name: Notify IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --depth=1 origin "$BEFORE" || exit 0
+          python3 scripts/indexnow.py "$BEFORE"

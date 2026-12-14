@@ -30,8 +30,16 @@ BIAN = ['一、赞净土超胜', '二、诫信愿真切', '三、示修持方法
         '五、勉居心诚敬', '六、告注重因果', '七、分禅净界限', '八、释普通疑惑',
         '九、谕在家善信', '十、标应读典籍']
 RE_SUB = re.compile(r'^[甲乙丙丁戊己庚辛]、.{2,12}$')      # 子节
-# 条目出处行：卷三·序·重刻阿弥陀经序（全书 434 条，结构化为 src）
-RE_SRC = re.compile(r'^卷[一二三四]·[^·]{1,6}·.{2,24}$')
+# 条目出处行：卷三·序·重刻阿弥陀经序（结构化为 src）。
+# 底本另有「三编·卷三·复同影居士书」「三编补·复李圆净书」「卷四•杂著•…」（分隔点为•）、
+# 「卷一·复尤弘如居士书」（缺类名）等写法，旧式只认首种，余者 21 条被并进了原文末尾。
+RE_SRC = re.compile(r'^(?:卷[一二三四]|三编(?:补|[·•]卷[一二三四]))[·•][^。，；：？！]{2,30}$')
+# 编内类目小标题：八、释普通疑惑 的「论理事 / 论心性 / …」（共 22 类），以及
+# 九、谕在家善信 中的「临终舟楫（附录）」篇题。旧版把它们并进了上一条的末尾，
+# 现挂到其后第一条的 head 上，前端渲染为小标题（文字不改）。
+# 出处与原文印在同一行（「…恐被业力所夺。 卷一·书一·复永嘉周群铮居士书」）：行尾拆出
+RE_SRC_TAIL = re.compile(r'(?<=[。！？”」』）])\s*((?:卷[一二三四]|三编(?:补|[·•]卷[一二三四]))[·•][^。，；：？！\s]{2,30})$')
+RE_HEAD = re.compile(r'^(?:论[一-鿿]{1,5}|临终舟楫（附录）)$')
 # 书尾锚点标题 → 所属分部
 ANCHORS = {'修订说明': '附录', '东林佛号曲谱': '附录', '念佛的心态与音声': '附录', '回向偈': '附录'}
 RE_JUNK = [
@@ -179,6 +187,7 @@ def main():
     entry = None           # 当前条目 {'os':[], 'ts':[], src?}; side: 'o'|'t'
     side = 'o'
     stream = []            # 全局流水：按消费顺序记录每一行（对账用）
+    head = None            # 待挂到下一条目的类目小标题
     skip_next = set()      # 拆行装饰头的后续行索引
 
     def flush_entry():
@@ -271,14 +280,27 @@ def main():
         # 条目出处行（位于原文与译文之间）→ 结构化挂到当前条目，不冲洗
         if RE_SRC.match(t):
             if entry is not None:
-                entry['src'] = t
+                entry['src'] = t.replace('•', '·')   # 分隔点统一，出处文字不改
             elif cur is not None:
                 cur['plain'].append(t)
+            continue
+        # 编内类目小标题 → 结束上一条，挂到下一条（已入对账流水）
+        if RE_HEAD.match(t) and st == 'Normal' and part in BIAN:
+            flush_entry()
+            head = t
             continue
         # 条目标记
         if t.startswith('【原文】'):
             flush_entry()
-            entry = {'os': [t[4:].strip()] if t[4:].strip() else [], 'ts': []}
+            body = t[4:].strip()
+            tail = RE_SRC_TAIL.search(body)
+            if tail:
+                body = body[:tail.start()]
+            entry = {'os': [body] if body else [], 'ts': []}
+            if tail:
+                entry['src'] = tail.group(1).replace('•', '·')
+            if head:
+                entry['head'], head = head, None
             side = 'o'
             continue
         if t.startswith('【译文】'):
@@ -363,6 +385,8 @@ def main():
             o = ''.join(e['os']).strip()
             t2 = ''.join(e['ts']).strip()
             seg = {'os': [o] if o else [], 'ts': [t2] if t2 else []}
+            if e.get('head'):
+                seg['head'] = e['head']
             if e.get('src'):
                 seg['src'] = e['src']
             segs.append(seg)

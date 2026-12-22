@@ -27,6 +27,10 @@ const ALLOW_ORIGINS = [
   // 但 isFirstParty 本就是 Origin/Referer 级别的弱防护（两者都可伪造），
   // 真正的额度控制在 authenticate 与 KV 限流那一层，故加入它不改变安全模型。
   'https://appassets.androidplatform.net',
+  // 佛乐（foyue.org）2026-12 改版：文库并入印光大师文钞，「莲宝」可选「依印光法师文钞作答」，
+  // 由 foyue.org 页面直接请求本问答服务。额度仍由 authenticate 与 KV 限流把关，安全模型不变。
+  'https://foyue.org',
+  'https://www.foyue.org',
   'http://localhost:4188',
   'http://127.0.0.1:4188',
 ];

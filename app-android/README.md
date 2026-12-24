@@ -38,11 +38,8 @@ python3 scripts/build_app_assets.py
 cd app-android
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 
-# 3. 签名（会在终端里问密码，不要把密码写进命令，命令会留在历史记录里）
-export PATH="$PATH:$ANDROID_HOME/build-tools/36.0.0"
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
-  --out wenchao-<版本>.apk aligned.apk
+# 3. 签名（密码在终端里输入；会核对证书与旧版是否同一把）
+bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。

@@ -136,8 +136,15 @@ if (what === 'release') {
   const ks = path.join(out, 'throwaway.keystore');      // 当场造一把，用完即弃，与真密钥无关
   execFileSync('keytool', ['-genkeypair', '-keystore', ks, '-storepass', 'android', '-alias', 't',
     '-keyalg', 'RSA', '-keysize', '2048', '-dname', 'CN=smoke test']);
-  execFileSync('zipalign', ['-f', '4', src, tmp]);
-  execFileSync('apksigner', ['sign', '--ks', ks, '--ks-pass', 'pass:android', tmp]);
+  const cert = execFileSync('keytool', ['-list', '-v', '-keystore', ks, '-storepass', 'android']).toString()
+    .match(/SHA256: ([0-9A-F:]+)/)[1].replace(/:/g, '').toLowerCase();
+  // 顺带把 正式的签名脚本走一遍
+  const sign = path.join(path.dirname(fileURLToPath(import.meta.url)), '../sign.sh');
+  const env = { ...process.env, KEYSTORE: ks, KEY_ALIAS: 't', CERT: cert, OUT: tmp, SIGN_ARGS: '--ks-pass pass:android' };
+  execFileSync('bash', [sign, src], { env });
+  let refused = false;
+  try { execFileSync('bash', [sign, src], { env: { ...env, CERT: 'dead', OUT: tmp + '.x' }, stdio: 'pipe' }); } catch { refused = true; }
+  check('签名脚本会拒绝不是同一把的密钥', refused);
   adb('install', tmp);
   adb('logcat', '-c');
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);

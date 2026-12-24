@@ -837,6 +837,27 @@ function segSrcHtml(seg) {
     : `<div class="seg-src">${esc(seg.src)}</div>`;
 }
 
+/* 分享本篇：取开篇一段入卡，约一百五十字、收在句末；二维码直达全篇。
+   有原文取原文，只有白话的篇目取白话，层次由 share.js 标明。 */
+function shareArticle(art) {
+  if (!(window.WenchaoShare && window.WenchaoShare.card)) { copyText(location.href); toast('已复制本篇链接'); return; }
+  const layer = art.segments.some((s) => s.orig.length) ? 'orig' : 'trans';
+  const paras = art.segments.reduce((a, s) => a.concat(s[layer]), []);
+  let text = '';
+  for (const p of paras) {
+    for (const sent of p.replace(/\[\d{1,3}\]/g, '').trim().match(/[^。！？]*[。！？]?[”’」』）]*/g) || []) {
+      if (text && (text + sent).length > 150) break;
+      text += sent;
+    }
+    if (text.length >= 60) break;
+    text += '\n';
+  }
+  const meta = window.__wcShare || {};
+  const show = (s) => (tradOn() ? window.WenchaoTrad.conv(s) : s);
+  window.WenchaoShare.card({ parts: [{ kind: layer, text: show(text.trim()) }], title: meta.title || art.title, book: meta.book || '' },
+    (CFG.shareBase || location.origin).replace(/\/+$/, '') + articleHref(art.id));
+}
+
 async function renderArticle(id) {
   const reader = $('#reader');
   // 直接进入 /a/{id}/ 时正文已由 build_article_pages.py 预渲染在 HTML 里，首屏早就画好了。
@@ -992,6 +1013,7 @@ async function renderArticle(id) {
       ${notesHtml}
       ${backHtml}
       ${srcLine}
+      <p class="art-share"><button type="button">分享本篇</button></p>
       ${navHtml}
     </div>`;
 
@@ -1001,6 +1023,8 @@ async function renderArticle(id) {
     book: ((_bk.group || art.volumeName || '').split(/\s*·\s*/)[0] || '').trim(),
     title: art.title || '',
   };
+
+  reader.querySelector('.art-share button').onclick = () => shareArticle(art);
 
   // 模式切换（无白话篇：分层条恒显但仅「原文」可用，点灰键轻提示）
   reader.querySelectorAll('.mode-bar .seg').forEach((b) => {
@@ -2065,7 +2089,7 @@ function renderBot(rec) {
   wireCites(div, rec.p);
   aiLog.appendChild(div);
   appendVerify(div, rec.v);
-  aiFeedback(div, rec.q, rec.c, rec.p);
+  aiFeedback(div, rec.q, rec.c, rec.p, rec.v);
   return div;
 }
 // 启动：有留存会话则恢复（含上下文与可点出处），否则显示欢迎语
@@ -2170,7 +2194,7 @@ async function aiAsk(q) {
   aiHistory.push({ role: 'assistant', content: full });
   if (full !== '（无回复）') {
     appendVerify(ensureDiv(), verify);
-    aiFeedback(ensureDiv(), q, full, passages);
+    aiFeedback(ensureDiv(), q, full, passages, verify);
     aiSession.push({ r: 'u', c: q });
     aiSession.push({ r: 'b', c: full, p: passages || [], q, v: verify });
     saveSession();
@@ -2178,20 +2202,16 @@ async function aiAsk(q) {
 }
 // appendVerify（核验徽标落地）、copyText/execCopy（复制）、FB_ICON（图标集）已移至共享内核 ai-core.js。
 // 把一问一答制成可转发的图（复用 share.js 的卡片/二维码/系统分享）
-function aiShare(question, reply, passages) {
+function aiShare(question, reply, passages, verify) {
   if (!(window.WenchaoShare && window.WenchaoShare.aiCard)) { copyText(reply); return; }
-  // 仅去引用角标与加粗符；保留小标题/序号/要点，供分享卡按结构排版
-  const body = (reply || '')
-    .replace(/\[\d{1,2}\]/g, '').replace(/\*\*/g, '')
-    .replace(/\n{3,}/g, '\n\n').trim();
   // 二维码直达独立 AI 页 /ask/；AI 问答卡见 share.js 的 drawAICard
   const base = (CFG.shareBase || location.origin).replace(/\/$/, '');
-  window.WenchaoShare.aiCard(question, body, base + '/ask/');
+  window.WenchaoShare.aiCard(question, reply, base + '/ask/', passages, verify);
 }
 // 朗读用纯文本 + 佛门读音替换（PRON/speakable）已并入共享内核 ai-core.js 的 localPron，阅读器与 AI 降级共用一张表。
 // AI 回答朗读：高清(服务端 CosyVoice2) 优先、失败自动降级本机；逻辑集中在共享内核 aiSpeakToggle。
 const aiSpeak = (reply, btn) => aiSpeakToggle(CFG.aiEndpoint || '/api/ai', reply, btn, { speak: FB_ICON.speak, stop: FB_ICON.stop });
-function aiFeedback(el, question, reply, passages) {
+function aiFeedback(el, question, reply, passages, verify) {
   const bar = document.createElement('div');
   bar.className = 'ai-fb';
   bar.innerHTML =
@@ -2203,7 +2223,7 @@ function aiFeedback(el, question, reply, passages) {
     '<button class="ai-fb-btn" data-v="down" type="button" title="需更正" aria-label="需更正">' + FB_ICON.down + '</button>';
   el.appendChild(bar);
   bar.querySelector('.ai-speak').onclick = function () { aiSpeak(reply, this); };
-  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages); };
+  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages, verify); };
   const cp = bar.querySelector('.ai-copy');
   cp.onclick = () => {
     copyText(reply);

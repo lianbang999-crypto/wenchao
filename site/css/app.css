@@ -720,7 +720,14 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
 .art-source a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
 .art-source a:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 /* 与其后的篇间导航相邻时，只留一条分隔线 */
-.art-source + .art-nav { margin-top: 1.4em; padding-top: 0; border-top: 0; }
+.art-source + .art-nav, .art-source + .art-share + .art-nav { margin-top: 1.4em; padding-top: 0; border-top: 0; }
+/* 篇末「分享本篇」 */
+.art-share { margin: 1.2em 0 0; text-align: center; }
+.art-share button {
+  min-height: 44px; padding: 0 22px; border: 1px solid var(--line); border-radius: 22px;
+  background: transparent; color: var(--ink-2); font: inherit; font-size: 15px; letter-spacing: .06em; cursor: pointer;
+}
+.art-share button:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
 
 /* 篇间导航 */
 .art-nav {

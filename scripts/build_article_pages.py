@@ -702,22 +702,27 @@ def load_topic_picks() -> dict:
 VOL_ORDER = ["zg1", "zg2", "xb1", "xb2", "sb1", "sb2", "sbu", "jy", "q600", "jx"]
 
 
-def dedupe_key(art: dict) -> tuple[str, int]:
+def dedupe_key(art: dict) -> str:
   text = "".join(p for seg in art.get("segments", []) for p in seg.get("orig", []))
-  text = re.sub(r"[^\u3400-\u9fff]", "", text)
-  return text[:30], len(text)
+  return re.sub(r"[^\u3400-\u9fff]", "", text)
 
 
 def dedupe_topic(hits: list[tuple], keys: dict) -> list[tuple]:
-  """开头三十字相同、篇幅相差不过两成的算同一篇；节选（篇幅差得多）不算。"""
+  """开头三十字相同、且全文大半重合的算同一篇。只看开头不够：
+  《因果实证序》与《道德丛书序》起句一字不差，却是两篇；节选（篇幅差得多）也不算。"""
   rank = lambda aid: VOL_ORDER.index(aid.rsplit("-", 1)[0]) if aid.rsplit("-", 1)[0] in VOL_ORDER else 99
+  grams = lambda t: {t[i:i + 8] for i in range(0, max(1, len(t) - 7))}
   kept: dict[str, list] = {}
   out = []
   for hit in sorted(hits, key=lambda x: rank(x[1])):
-    head, n = keys[hit[1]]
-    if len(head) == 30 and any(min(n, m) >= 0.8 * max(n, m) for m in kept.get(head, [])):
-      continue
-    kept.setdefault(head, []).append(n)
+    text = keys[hit[1]]
+    head = text[:30]
+    if len(head) == 30 and head in kept:
+      g = grams(text)
+      if any(len(g & k) >= 0.7 * max(len(g), len(k)) for k in kept[head]):
+        continue
+    if len(head) == 30:
+      kept.setdefault(head, []).append(grams(text))
     out.append(hit)
   return out
 

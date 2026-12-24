@@ -151,8 +151,12 @@ if (what === 'release') {
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
   await sleep(9000);
   shot('release-首页');
-  adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-  check('正式包打开后显示首页', /增广文钞|嘉言录/.test(adb('shell', 'cat /sdcard/ui.xml || true')));
+  // 页面文字要等无障碍树建好才读得到，头一次常常是空的，多看几次
+  const seen = await until(() => {
+    adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+    return /增广文钞|嘉言录/.test(adb('shell', 'cat /sdcard/ui.xml || true'));
+  }, '首页文字', 60000).catch(() => false);
+  check('正式包打开后显示首页', seen);
   check('正式包没有崩溃', !/FATAL EXCEPTION/.test(adb('logcat', '-d')));
   execFileSync('rm', ['-f', tmp, tmp + '.idsig', ks]);
 }

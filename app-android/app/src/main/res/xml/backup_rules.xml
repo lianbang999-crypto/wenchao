@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 及以下的云备份：收藏、划线、阅读进度跟着走；增量下载的经文不备份，
+     它们随时可以重下，备份了反而会在换机后盖住新安装包里的内容 -->
+<full-backup-content>
+    <exclude domain="file" path="content" />
+    <exclude domain="file" path="content-staging" />
+    <exclude domain="file" path="content-generations" />
+    <exclude domain="file" path="content-state.json" />
+    <exclude domain="file" path="content-app-version" />
+</full-backup-content>

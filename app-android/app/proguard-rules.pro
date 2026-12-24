@@ -6,7 +6,7 @@
 
 # WebView 的 JS 接口：由 JS 侧按方法名反射调用，Java 这边一个调用点都没有。
 # 被裁掉或改名的话，页面上的检查更新、装新包会静默失效——而且只在 release 包里发作。
--keepclassmembers class org.foyue.wenchao.NativeBridge {
+-keepclassmembers class org.foyue.wenchao.** {
     @android.webkit.JavascriptInterface <methods>;
 }
 -keepattributes *Annotation*

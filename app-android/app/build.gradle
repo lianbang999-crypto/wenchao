@@ -20,8 +20,8 @@ android {
         // 由 MainActivity 检出后给一页说明，而不是让人对着白屏猜。
         minSdk 21
         targetSdk 36
-        versionCode 11
-        versionName "1.1.5"
+        versionCode 12
+        versionName "1.2.0"
 
         resValue "string", "appName", "印光法师文钞"
         resValue "string", "launcherName", "印祖文钞"
@@ -32,6 +32,15 @@ android {
         // AGP 8 起默认不生成 BuildConfig；MainActivity/NativeBridge 要读
         // BuildConfig.VERSION_NAME 拼启动地址与版本比对，必须打开。
         buildConfig true
+    }
+
+    // 两个渠道，包名与版本号相同，差别只在「怎么更新自己」：
+    //   play —— Google Play 版。不含下载安装包的代码，也不申请安装权限
+    //   web  —— 官网下载版。可在应用内下载新版安装包
+    flavorDimensions = ['channel']
+    productFlavors {
+        play { dimension 'channel' }
+        web  { dimension 'channel' }
     }
 
     buildTypes {
@@ -60,5 +69,8 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'   // WebViewAssetLoader / WebViewCompat
-    implementation 'androidx.core:core:1.13.1'       // FileProvider
+    implementation 'androidx.core:core:1.13.1'       // FileProvider / 状态栏与安全区
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'      // 电脑上跑单测用；手机上由系统提供
 }

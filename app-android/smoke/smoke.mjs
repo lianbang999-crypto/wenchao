@@ -126,6 +126,13 @@ if (what === 'debug') {
   await js(`localStorage.removeItem('wc.aiSession')`);
 
   await launch();
+  check('没有更新时不打扰', (await js('__wcOfferUpdate({ok:true,count:0,appVersion:__wcNative.appVersion(),appUrl:"x"})')) === false);
+  check('有更正时会提示', (await js('__wcOfferUpdate({ok:true,count:3})')) && /3 处更新/.test(await js(`document.querySelector('#wc-update').textContent`)));
+  await sleep(500); shot('9-更新提示');
+  await click('#wc-update .wu-go'); await sleep(1500);
+  check('点「去更新」带到我的页', await has('#mine-privacy'));
+
+  await launch();
   adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500);
   check('在首页按返回会离开应用', !front());
   await offline(false);

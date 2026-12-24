@@ -25,10 +25,10 @@
   · assets/content-version.json  —— 随 APK 出厂，记录「这个包里的内容是哪一版」
   · site/app/content-manifest-v2.json —— 发到线上，1.2.0 起的 APP 拿它比对，只下变动的篇目
 
-另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP。经文格式在 12 月多了
-「小标题」一栏（嘉言录），那时的阅读器认不得，更新了反而会丢标题，故其中的篇目摘要停在
-2026-08-31 不动，只同步 app 一栏，用来提示他们换新版安装包。
-以后经文格式若再有旧版认不得的改动，照此办理：另起 v3，v2 的篇目停住。
+另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP，同样在部署时更新，但有两处不同：
+  · 用了新格式的篇目不列新摘要。12 月起嘉言录的段落多了「小标题」（head）一栏，
+    那时的阅读器认不得，更新了反而会丢标题。这几篇等用户换新版安装包时一起换。
+  · 其中的 assets（js/css）停在 2026-08-31 不动：旧版会照着它下新脚本，却下不到新的 index.html。
 
 用法：
   python3 scripts/build_app_assets.py              # 打包，不碰 site/
@@ -161,6 +161,27 @@ def build_manifest():
     }
 
 
+# 1.1.5 及之前的阅读器认得的段落栏目
+OLD_SEGMENT_KEYS = {"orig", "trans", "notes", "src", "srcId"}
+
+
+def manifest_for_old_apps(manifest):
+    """给 1.1.5 及之前的 APP 用的清单，规则见文件开头。"""
+    old = json.load(io.open(MANIFEST_V1, encoding="utf-8"))
+    held = 0
+    for art_id, digest in manifest["articles"].items():
+        path = os.path.join(SITE, "data", "articles", art_id + ".json")
+        segments = json.load(io.open(path, encoding="utf-8")).get("segments", [])
+        if any(set(seg) - OLD_SEGMENT_KEYS for seg in segments):
+            held += 1
+        else:
+            old["articles"][art_id] = digest
+    for key in ("version", "generated", "count", "books", "app"):
+        old[key] = manifest[key]
+    print("旧版清单：%d 篇格式较新，不下发" % held)
+    return old
+
+
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with io.open(path, "w", encoding="utf-8") as f:
@@ -196,9 +217,7 @@ def main():
 
     if "--manifest" in sys.argv:
         write_json(MANIFEST_OUT, manifest)
-        old = json.load(io.open(MANIFEST_V1, encoding="utf-8"))
-        old["app"] = manifest["app"]
-        write_json(MANIFEST_V1, old)
+        write_json(MANIFEST_V1, manifest_for_old_apps(manifest))
         print("线上比对清单：%s" % os.path.relpath(MANIFEST_OUT, ROOT))
         return
 

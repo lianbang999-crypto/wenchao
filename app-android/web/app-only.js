@@ -80,6 +80,51 @@
     bar.appendChild(b);
   }
 
+  /* 每三天自己查一次更新。只在「我的」页手动查的话，多数人不会去点，
+     改掉的错处就一直留在手机里。这里只提示，下不下载由读者决定。 */
+  var CHECK_KEY = 'wc.appCheckedAt', EVERY = 3 * 864e5;
+  function older(a, b) {
+    var x = String(a).split('.'), y = String(b).split('.');
+    for (var i = 0; i < 3; i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d < 0; }
+    return false;
+  }
+  function offerUpdate(r) {
+    var shell = r.appVersion && r.appUrl && older(N.appVersion(), r.appVersion);
+    if (!r.count && !shell) return false;
+    if (document.getElementById('wc-update')) return false;
+    var bar = document.createElement('div');
+    bar.id = 'wc-update';
+    bar.className = 'wc-update on';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>' + (shell ? '应用有新版本' : '经文有 ' + (+r.count) + ' 处更新') + '</span>' +
+      '<button type="button" class="wu-go">去更新</button>' +
+      '<button type="button" class="wu-x" aria-label="稍后">✕</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('.wu-x').onclick = function () { bar.parentNode.removeChild(bar); };
+    bar.querySelector('.wu-go').onclick = function () {
+      bar.parentNode.removeChild(bar);
+      document.getElementById('btn-mine').click();        // 更新的界面在「我的」页，直接带过去
+      setTimeout(function () {
+        var b = document.getElementById('chk-update');
+        if (b) b.click();
+      }, 400);
+    };
+    return true;
+  }
+  window.__wcOfferUpdate = offerUpdate;                   // 试跑脚本要用
+  function autoCheck() {
+    try {
+      if (!document.getElementById('btn-mine') || !window.__wcCall || !N.isOnline()) return;
+      if (Date.now() - (+localStorage.getItem(CHECK_KEY) || 0) < EVERY) return;
+    } catch (e) { return; }
+    window.__wcCall('checkUpdate').then(function (r) {
+      if (!r || !r.ok) return;                            // 没查成就不记时间，下次打开再查
+      try { localStorage.setItem(CHECK_KEY, String(Date.now())); } catch (e) {}
+      offerUpdate(r);
+    });
+  }
+  setTimeout(autoCheck, 5000);                            // 等人先看到正文
+
   function patch() { patchMine(); patchAnswers(); }
   patch();
   var queued = false;

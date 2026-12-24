@@ -77,8 +77,8 @@ bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
 清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
 以前要人记得生成，2026-08-31 之后就没跟上。
 
-`content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP：它们的阅读器认不得经文里新增的
-「小标题」一栏，更新了会丢标题，所以篇目停在 2026-08-31，只用来提示换新版。
+`content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP。它们的阅读器认不得经文里新增的
+「小标题」一栏，更新了会丢标题，所以嘉言录那几篇不下发，其余勘误照发，也用来提示换新版。
 
 **外壳线（换包）**
 阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后

@@ -203,7 +203,9 @@ def main():
                 else:
                     it.pop('aid', None)
                     xd_miss += 1
-        for si, seg in enumerate(art['segments']):
+        # 编者提醒插在篇首、也占用 src 栏，不是出处；跳过它，MANUAL_FIX 的下标才不会错位
+        body = [g for g in art['segments'] if g.get('kind') != 'caution']
+        for si, seg in enumerate(body):
             src = seg.get('src')
             if not src:
                 continue

@@ -5,7 +5,7 @@
      文字勘误下次打开即见（stale-while-revalidate）。
    - HTML / books.json：网络优先、写穿缓存，离线回退——目录与页面壳始终最新。
    - config.js：恒取网络（no-store），离线才回缓存。 */
-const VER = 'wc-v77';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
+const VER = 'wc-v78';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
 // 用户主动"下载整册"的离线缓存：与外壳版本解耦，升版时不清除（见 activate）。
 // 取数失败时 caches.match 会自动跨 cache 命中这里。
 const DL = 'wc-dl';
@@ -21,7 +21,9 @@ const SHELL = ['./', 'index.html', 'css/app.css?v=20261214-jyhead', 'js/app.js?v
    此时若去取下一篇，可能拿到新旧混着的文件甚至取空。改为等页面提示、用户点了
    「刷新」再切（见 app.js 的更新条）；用户不理会也无妨，下次冷启动自然是新版。 */
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VER).then((c) => c.addAll(SHELL)));
+  e.waitUntil(caches.open(VER).then((c) => c.addAll(
+    // 绕开浏览器的长缓存取件：版本串没换、内容却改了的 css/js，老读者也能拿到新的
+    SHELL.map((u) => new Request(u, { cache: 'reload' })))));
 });
 self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
@@ -78,7 +80,14 @@ async function cacheFirst(req) {
 async function staleWhileRevalidate(req) {
   const hit = await caches.match(req);
   const refresh = fetchTimeout(req, T_JSON).then(async (res) => {
-    if (res.ok) (await caches.open(VER)).put(req, res.clone());
+    if (res.ok) {
+      (await caches.open(VER)).put(req, res.clone());
+      // 下载过整册的，那一份也要跟着换新，否则往后每次都先命中旧文
+      if (await caches.has(DL)) {
+        const dl = await caches.open(DL);
+        if (await dl.match(req)) dl.put(req, res.clone());
+      }
+    }
     return res;
   });
   if (hit) { refresh.catch(() => {}); return hit; }

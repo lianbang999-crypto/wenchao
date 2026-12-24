@@ -102,7 +102,8 @@ if (what === 'debug') {
   await sleep(1000); shot(`4-对照`);
 
   await js(`localStorage.setItem('wc.theme','"night"')`);
-  await launch(); shot(`5-夜间`);
+  await launch(); await sleep(5000); shot(`5-夜间`);
+  check('夜间模式底色', (await js(`document.querySelector('meta[name=theme-color]').content`)) === '#171310');
   await js(`localStorage.removeItem('wc.theme')`);
 
   await launch(); await click('#btn-mine'); await until(() => has('#mine-privacy'), '隐私政策入口');

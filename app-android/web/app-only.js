@@ -59,7 +59,7 @@
     b.className = 'ai-fb-btn ai-report';
     b.textContent = '举报';
     b.title = '举报不当内容';
-    b.style.cssText = 'width:auto;padding:0 10px;font-size:12.5px';
+    b.style.cssText = 'width:auto;padding:0 10px;font-size:12.5px;white-space:nowrap;border-radius:999px';
     b.onclick = function () {
       var r = reportOf(bar);
       if (!r) return;
@@ -74,7 +74,7 @@
         b.textContent = '已举报';
       }).catch(function () {
         b.disabled = false;
-        b.textContent = '举报未送出，再试一次';
+        b.textContent = '未送出，重试';
       });
     };
     bar.appendChild(b);

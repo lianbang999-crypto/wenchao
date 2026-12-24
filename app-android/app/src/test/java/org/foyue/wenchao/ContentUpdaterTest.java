@@ -5,8 +5,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import com.sun.net.httpserver.HttpServer;
-
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
@@ -14,12 +12,16 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.InetAddress;
-import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,26 +33,41 @@ public class ContentUpdaterTest {
 
     @Rule public final TemporaryFolder tmp = new TemporaryFolder();
 
-    private HttpServer server;
+    private ServerSocket server;
     private String site;
     private final Map<String, String> files = new HashMap<>();
     private File root;
 
     @Before public void start() throws Exception {
         root = tmp.newFolder("files");
-        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
-        server.createContext("/", ex -> {
-            String body = files.get(ex.getRequestURI().getPath());
-            byte[] b = body == null ? new byte[0] : body.getBytes("UTF-8");
-            ex.sendResponseHeaders(body == null ? 404 : 200, b.length == 0 ? -1 : b.length);
-            ex.getResponseBody().write(b);
-            ex.close();
+        // Android 的编译环境里没有 com.sun.net.httpserver，够用就好，自己写一个
+        server = new ServerSocket(0, 50, InetAddress.getLoopbackAddress());
+        Thread t = new Thread(new Runnable() {
+            @Override public void run() {
+                while (!server.isClosed()) {
+                    try (Socket s = server.accept()) { answer(s); } catch (IOException ignored) { }
+                }
+            }
         });
-        server.start();
-        site = "http://127.0.0.1:" + server.getAddress().getPort();
+        t.setDaemon(true);
+        t.start();
+        site = "http://127.0.0.1:" + server.getLocalPort();
     }
 
-    @After public void stop() { server.stop(0); }
+    private void answer(Socket s) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), "UTF-8"));
+        String path = in.readLine().split(" ")[1];
+        for (String line = in.readLine(); line != null && !line.isEmpty(); ) line = in.readLine();
+        String body = files.get(path);
+        byte[] b = body == null ? new byte[0] : body.getBytes("UTF-8");
+        OutputStream out = s.getOutputStream();
+        out.write(("HTTP/1.1 " + (body == null ? "404 Not Found" : "200 OK") + "\r\nContent-Length: "
+                + b.length + "\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
+        out.write(b);
+        out.flush();
+    }
+
+    @After public void stop() throws IOException { server.close(); }
 
     private static JSONObject manifest(String generated, String books, String... idAndText) throws Exception {
         JSONObject arts = new JSONObject();

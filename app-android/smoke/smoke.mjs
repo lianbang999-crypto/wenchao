@@ -1,11 +1,12 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs play|web|release <截图目录>
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const out = process.argv[2] || 'shots';
+const what = process.argv[2] || 'play';
+const out = process.argv[3] || 'shots';
 mkdirSync(out, { recursive: true });
 const PKG = 'org.foyue.wenchao';
 const APKS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../app/build/outputs/apk');
@@ -67,7 +68,7 @@ async function offline(on) {
   await sleep(3000);
 }
 
-for (const ch of ['play', 'web']) {
+for (const ch of ['play', 'web'].filter((c) => c === what)) {
   console.log(`\n=== ${ch} 版 ===`);
   adb('install', '-r', `${APKS}/${ch}/debug/app-${ch}-debug.apk`);
   adb('shell', 'pm', 'clear', PKG);
@@ -131,20 +132,24 @@ for (const ch of ['play', 'web']) {
 }
 
 // 正式包经过 R8 裁剪，调试口也关了，只能看它开不开得起来
-console.log('\n=== Play 正式包（临时用测试签名装上，只为试开） ===');
-const src = `${APKS}/play/release/app-play-release-unsigned.apk`, tmp = path.join(out, 'release-test.apk');
-const ks = path.join(process.env.HOME, '.android/debug.keystore');
-execFileSync('zipalign', ['-f', '4', src, tmp]);
-execFileSync('apksigner', ['sign', '--ks', ks, '--ks-pass', 'pass:android', tmp]);
-adb('install', tmp);
-adb('logcat', '-c');
-adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
-await sleep(9000);
-shot('release-首页');
-adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-check('正式包打开后显示首页', /增广文钞|嘉言录/.test(adb('shell', 'cat /sdcard/ui.xml || true')));
-check('正式包没有崩溃', !/FATAL EXCEPTION/.test(adb('logcat', '-d')));
-execFileSync('rm', ['-f', tmp, tmp + '.idsig']);
+if (what === 'release') {
+  console.log('\n=== Play 正式包（临时用测试签名装上，只为试开） ===');
+  const src = `${APKS}/play/release/app-play-release-unsigned.apk`, tmp = path.join(out, 'release-test.apk');
+  const ks = path.join(out, 'throwaway.keystore');      // 当场造一把，用完即弃，与真密钥无关
+  execFileSync('keytool', ['-genkeypair', '-keystore', ks, '-storepass', 'android', '-alias', 't',
+    '-keyalg', 'RSA', '-keysize', '2048', '-dname', 'CN=smoke test']);
+  execFileSync('zipalign', ['-f', '4', src, tmp]);
+  execFileSync('apksigner', ['sign', '--ks', ks, '--ks-pass', 'pass:android', tmp]);
+  adb('install', tmp);
+  adb('logcat', '-c');
+  adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
+  await sleep(9000);
+  shot('release-首页');
+  adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+  check('正式包打开后显示首页', /增广文钞|嘉言录/.test(adb('shell', 'cat /sdcard/ui.xml || true')));
+  check('正式包没有崩溃', !/FATAL EXCEPTION/.test(adb('logcat', '-d')));
+  execFileSync('rm', ['-f', tmp, tmp + '.idsig', ks]);
+}
 
 console.log(failed ? `\n${failed} 项没通过` : '\n全部通过');
 process.exit(failed ? 1 : 0);

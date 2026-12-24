@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"422、何为自利利人与己立立人？做功德以何种方式为好？ · 印光法师文钞","description":"世出世间，无一事不以身为本者。若能以身率物，宏扬佛化，即为自利利人与己立立人也。 做功德当以开人智识为最。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-422/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-422/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"422、何为自利利人与己立立人？做功德以何种方式为好？","item":"https://wenchao.foyue.org/a/q600-422/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"422、何为自利利人与己立立人？做功德以何种方式为好？","acceptedAnswer":{"@type":"Answer","text":"世出世间，无一事不以身为本者。若能以身率物，宏扬佛化，即为自利利人与己立立人也。 做功德当以开人智识为最。 即以身率物，宏扬佛化，唯以自利利他，己立立人为志事。于虚名浮利，略不萦心，于伦理清规，决不违犯，俾凡见者闻者，悉生景仰之心。所谓以言教者讼，以身教者从，世出世间，无一事不以身为本者。本若不立，纵有作为，悉是场面上事。既非真修，必招外侮，反令邪见人据此以谤佛法，自他二利既失，生死大事何了。 你以教师的身份兼弘佛法，应该随分随力。怎么能强求各界人士的信仰。以自身的行为，为大众作表率榜样，这是根本。如果在自身行为上或有做得不好的地方，他人就不会生起信心了。 外面的学问即使再高，若无真实的行持，你想要兼通世间法、出世间法，也是徒劳的。因为用言语说教，大家就会争吵不休，无所适从；以自身的行为来教导，大家就会听从。这是自利利人，自己成就、成就他人的铁定章程。 你母亲发愿，寄钱交给我，随意作功德，以及助印《文钞》。依我之见，做功德应当以开启大众的智识为最重要。所以打算将钱款助印《观世音菩萨本迹感应颂》，在远近各地赠送，使一切人都知道观音大士是法界众生的依怙。菩萨随类现身，寻声救苦，兼又辅佐阿弥陀佛，接引众生。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -140,10 +160,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

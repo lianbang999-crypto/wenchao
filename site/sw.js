@@ -5,7 +5,7 @@
      文字勘误下次打开即见（stale-while-revalidate）。
    - HTML / books.json：网络优先、写穿缓存，离线回退——目录与页面壳始终最新。
    - config.js：恒取网络（no-store），离线才回缓存。 */
-const VER = 'wc-v77';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
+const VER = 'wc-v78';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
 // 用户主动"下载整册"的离线缓存：与外壳版本解耦，升版时不清除（见 activate）。
 // 取数失败时 caches.match 会自动跨 cache 命中这里。
 const DL = 'wc-dl';
@@ -14,7 +14,9 @@ const DL = 'wc-dl';
 const RECALL = ['/data/articles/zg2-223.json'];
 // 注：opencc.js(1.1MB)/qrcode.js(55KB) 是懒加载件，不进首装清单——运行时缓存优先会在首次使用后自动离线可用；
 // 塞进 SHELL 会让每个新访客装 SW 时白下 1.2MB，且 addAll 原子安装在弱网下更易整体失败。
-const SHELL = ['./', 'index.html', 'css/app.css?v=20261214-jyhead', 'js/app.js?v=20261214-jyhead', 'js/ai-core.js', 'js/share.js?v=20261214-jyhead', 'js/pwa.js?v=20261214-jyhead', 'js/offline.js?v=20261214-jyhead', 'config.js?v=20261214-jyhead', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json'];
+const SHELL = ['./', 'index.html', 'css/app.css?v=20261224-skins', 'js/app.js?v=20261224-skins', 'js/ai-core.js', 'js/share.js?v=20261224-skins', 'js/pwa.js?v=20261224-skins', 'js/offline.js?v=20261224-skins', 'config.js?v=20261224-skins', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json',
+  // 缺省主题（磁青·纸色）的手机封面、篇首花与题字：首装即可离线看全。其余主题与底色用到时才取，取过就留。
+  'img/skin/ci-m-day.webp', 'img/skin/ci-orn-day.webp', 'img/skin/tizi.svg'];
 
 /* 装好即等待，不抢先接管。
    原先 install 就 skipWaiting：用户正读着，新版本一到便强行换人并清掉旧缓存，

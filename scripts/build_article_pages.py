@@ -28,6 +28,9 @@ TOPIC_INTROS_FILE = ROOT / "scripts" / "topic_intros.json"
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://wenchao.foyue.org").rstrip("/")
 SITE_NAME = "印光法师文钞"
 AUTHOR = "印光法师"
+# 首帧主题脚本：唯一出处是 site/index.html 里 THEME-INIT 那一段，main() 读出后带进各静态页
+THEME_INIT = ""
+THEME_INIT_RE = re.compile(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n", re.S)
 QNUM_RE = re.compile(r'^\d+[、.]')   # q600 题号正则，与 build_faq_schema.py 同口径
 
 
@@ -447,8 +450,8 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{h(name)} · 印光法师文钞">
 <meta name="twitter:description" content="{h(desc)}">
-<meta name="theme-color" content="#f6f1e6">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f8f6ef">
+{THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -592,8 +595,8 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{h(title_full)}">
 <meta name="twitter:description" content="{h(desc)}">
-<meta name="theme-color" content="#f6f1e6">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f8f6ef">
+{THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -914,7 +917,7 @@ def sync_page_versions(css_link: str) -> list:
     return []
   ver = m.group(1)
   synced = []
-  for rel in ("ying/index.html", "ask/index.html"):
+  for rel in ("ying/index.html", "ask/index.html", "404.html", "privacy.html", "geo/index.html", "geo/questions.html"):
     fp = SITE / rel
     if not fp.exists():
       continue
@@ -925,6 +928,7 @@ def sync_page_versions(css_link: str) -> list:
       r"((?:css/app\.css|css/fonts\.css|js/app\.js|js/share\.js|js/ask\.js"
       r"|js/pwa\.js|js/offline\.js|config\.js)\?v=)[\w.-]+",
       lambda mm: mm.group(1) + ver, doc)
+    out = THEME_INIT_RE.sub(lambda _m: THEME_INIT, out)
     if out != doc:
       fp.write_text(out, encoding="utf-8")
       synced.append(rel)
@@ -954,7 +958,7 @@ def prerender_home(index_html: str, books: list) -> str:
     total += count
     tag = f'<span class="vol-tag">{starter[vol["id"]]}</span>' if vol["id"] in starter else ""
     cards.append(
-      f'<a class="vol-card" href="/v/{h(vol["id"])}/">'
+      f'<a class="vol-card" data-vol="{h(vol["id"])}" href="/v/{h(vol["id"])}/">'
       f'<span class="vol-name">{h(vol["name"])}</span>{tag}'
       f'<span class="vol-group">{h(vol.get("group", ""))}</span>'
       f'<span class="vol-count">{count} 篇</span></a>'
@@ -971,10 +975,15 @@ def prerender_home(index_html: str, books: list) -> str:
 
 
 def main() -> None:
+  global THEME_INIT
   books = json.loads((SITE / "data" / "books.json").read_text(encoding="utf-8"))
   items = flatten_books(books)
   TOPIC_INTROS.update(load_topic_intros())
   index_html = (SITE / "index.html").read_text(encoding="utf-8")
+  m = THEME_INIT_RE.search(index_html)
+  if not m:
+    raise RuntimeError("site/index.html 缺 THEME-INIT 段")
+  THEME_INIT = m.group(0)
   # 剥掉上次构建注入的首页预渲染内容，恢复空壳占位符（幂等；文章页模板始终从空壳出发）
   index_html = re.sub(r'(<main class="reader" id="reader">).*?(</main>)',
                       r"\1\2", index_html, count=1, flags=re.S)

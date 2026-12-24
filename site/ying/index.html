@@ -20,17 +20,37 @@
 <meta name="twitter:image" content="https://wenchao.foyue.org/img/fx/13.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"印祖法相 · 传印长老题词","description":"印光大师历史法相与影迹，及传印长老为《印光法师文钞》所题敬辞。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/ying/","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"},"about":{"@type":"Person","name":"印光法师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印祖法相","item":"https://wenchao.foyue.org/ying/"}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
 <style>
 /* —— 影像陈列页 /ying/ 专用样式：全部走主题变量，随纸色/素白/墨夜切换 —— */
 .gallery { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .gallery .gal-intro {
   max-width: var(--reader-w); margin: 4px auto 0; padding: 0 4px;
-  font-family: var(--kai); font-size: 13px; line-height: 1.9; color: var(--ink-3); text-align: center;
+  font-family: var(--kai); font-size: 17px; line-height: 1.8; color: var(--ink-2); text-align: center;
 }
 /* 题词：居中装裱卡片 */
 .tici { max-width: 30rem; margin: 30px auto 8px; text-align: center; }
@@ -44,18 +64,18 @@
 .tici .tici-frame img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 2px; }
 .tici figcaption { margin-top: 16px; }
 .tici .tici-words {
-  font-family: var(--kai); font-size: 15.5px; line-height: 1.95; color: var(--ink);
+  font-family: var(--kai); font-size: 20px; line-height: 1.85; color: var(--ink);
   max-width: 26rem; margin: 0 auto;
 }
-.tici .tici-sign { margin-top: 8px; font-size: 13px; color: var(--ink-2); letter-spacing: .12em; }
+.tici .tici-sign { margin-top: 8px; font-size: 17px; color: var(--ink-2); letter-spacing: .12em; }
 /* 分节标题 */
 .fx-sec { max-width: 60rem; margin: 0 auto; }
 .fx-sec > h2 {
-  text-align: center; font-weight: 600; font-size: 16px; color: var(--ink);
+  text-align: center; font-weight: 600; font-size: 22px; color: var(--brand);
   letter-spacing: .3em; margin: 40px 0 4px; padding-left: .3em;
 }
 .fx-sec > .sec-rule {
-  width: 36px; height: 2px; background: var(--cinnabar); opacity: .8;
+  width: 44px; height: 3px; background: var(--gold);
   margin: 0 auto 20px; border-radius: 2px;
 }
 /* 瀑布流网格（CSS 多列，自适应不同长宽比，无布局抖动） */
@@ -69,7 +89,7 @@
 .fx-open:hover { box-shadow: 0 6px 18px rgba(0,0,0,.14); transform: translateY(-2px); }
 .fx-open img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .fx-item figcaption {
-  font-family: var(--kai); font-size: 12.5px; line-height: 1.7; color: var(--ink-2);
+  font-family: var(--kai); font-size: 16px; line-height: 1.6; color: var(--ink-2);
   margin: 8px 4px 0; text-align: center;
 }
 /* 灯箱 */
@@ -81,7 +101,7 @@
 .lightbox[hidden] { display: none; }
 .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 3px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
 .lightbox .lb-cap {
-  color: #ece4d3; font-family: var(--kai); font-size: 14px; line-height: 1.7;
+  color: #ece4d3; font-family: var(--kai); font-size: 18px; line-height: 1.7;
   text-align: center; max-width: 40rem;
 }
 @media (min-width: 720px) { .fx-grid { column-width: 240px; } }
@@ -254,9 +274,9 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 <script>
 /* 影像灯箱：点击题词/法相放大查看，点任意处或 Esc 关闭 */
 (function () {

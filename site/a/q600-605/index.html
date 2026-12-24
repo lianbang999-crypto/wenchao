@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"605、如何亲近师长、善知识？ · 印光法师文钞","description":"居心则若贤若愚，通皆恭敬，不生傲慢。行事则亲贤远愚，取优去劣。如是则可免相染之弊，及挂误之愆。天下事，有一定之理，无一定之法。若不以情事而为定夺，如执死方子医变症，则生者少而死者多矣。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-605/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-605/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"605、如何亲近师长、善知识？","item":"https://wenchao.foyue.org/a/q600-605/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"605、如何亲近师长、善知识？","acceptedAnswer":{"@type":"Answer","text":"居心则若贤若愚，通皆恭敬，不生傲慢。行事则亲贤远愚，取优去劣。如是则可免相染之弊，及挂误之愆。天下事，有一定之理，无一定之法。若不以情事而为定夺，如执死方子医变症，则生者少而死者多矣。 来信说明为何要普敬僧尼，于理于事，都阐释得很妥当。然而教导晚辈，则必须反复地给他们讲。如果只说一次，恐怕他们会不知如何取舍，分不清哪些该亲近，哪些该疏远，这样也许就会受到损害。 譬如有的出家人，诗词文章写得很好，对于宗门和教下，都有高超的见解。但他的品行卑劣，不足以做他人的榜样。如果不加以分别，一概去亲近，亲近的人的行为会随着他转变。而且这种人会随自己的主观臆见，胡乱地说一些高深的道理，没有真知见的人，或许会被他所迷惑。 必须要：从心念上来说，无论是贤良或者愚昧的出家人，全都应当恭敬，不生傲慢心；而就实际行事来说，则亲贤远愚，取优去劣。这样，就可以免除相互染污的弊端，以及因他人过失而受牵连的伤害。 天下的事都有一定的道理，然而实际操作起来却不是一成不变的。如果不根据实际情况而作定夺，就如同拿着固定的药方去医治变化的病症，那么医活的人少，而医死的人就多了。务必要使实情与道理相符合，法与事相契，才算是通达了。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -138,10 +158,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

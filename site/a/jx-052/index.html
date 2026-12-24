@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"52、诫吾乡初发心学佛者书 · 印光法师文钞","description":"吾常曰，欲得佛法实益，须向恭敬中求。有一分恭敬，即消一分罪业，增一分福慧。有十分恭敬，即消十分罪业，增十分福慧。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/jx-052/","mainEntityOfPage":"https://wenchao.foyue.org/a/jx-052/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"白话精选读本","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"},"translator":{"@type":"Person","name":"如诚法师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"52、诫吾乡初发心学佛者书","item":"https://wenchao.foyue.org/a/jx-052/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"52、诫吾乡初发心学佛者书","acceptedAnswer":{"@type":"Answer","text":"我常常说：想要得到佛法的真实利益，必须向恭敬中去求。有一分恭敬，就消一分罪业，增一分福慧。有十分恭敬，就消十分罪业，增十分福慧。 如果丝毫没有恭敬心，虽然诵经念佛，也不是没有丝毫的利益。然而亵渎的罪过，应当先受，堕落三途恶道，经若干劫，亵渎的罪受完后，也会因这诵经念佛的善因，又再来闻法修道，吃素念佛，求生西方，了生脱死。 如果现生竭诚尽敬，那么现生就可以依仗佛的慈悲愿力，带业往生西方。一得往生，就超凡入圣，了生脱死，永离众苦，但受诸乐啊！ ●一个人修福造业，总不超出六根、三业。 六根：就是眼、耳、鼻、舌、身、意。前五根属于身业，后意根属于心，就是意业。 六根，就是眼、耳、鼻、舌、身、意。前五根属于身业，后意根属于心，就是意业。 三业：一、身业，有三个方面，就是杀生、偷盗、邪淫。这三种事，罪业极重。学佛的人，应当吃素，爱惜生命。凡是动物，都知道疼痛，都贪生怕死，不可以杀害。如果杀了来吃，那么就结下一杀业，来生后世，必受它杀。 二、偷盗，凡是他人的物品，不可以未经主人允许就取走。偷价值低的东西，就丧失自己的人格；偷价值高的东西，则损害他人的身命。偷盗他人的物品，看似得了便宜，而实际上折损了自己的福报寿命，失去自己命中所应得的东西，比所偷的要多出许多倍。 如果用计谋取得，用势力胁迫取得，或为他人管理从中作弊取得，都名为偷盗。偷盗的人，必定生出浪荡的子女；廉洁的人，必定生出贤善的子女，这是天理一定的因果啊！ 三、邪淫，只要不是自己的妻妾，无论对方良贱，都不可与她行淫。行邪淫，就是坏乱人伦，就是以人身行畜生的事。现生已经成为畜生，来生便会做畜生了。 世间人认为女子偷人很羞耻，不知道男子邪淫，也与女子一样。邪淫的人，必定生出不贞洁的儿女。谁愿意自己的儿女不贞洁？自己既然将这些事，做在前面，儿女禀承自己的气分，决定很难正而不邪。 不但外色不可淫，即使是夫妻正淫，也应当有所节制。否则，不是"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -194,10 +214,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

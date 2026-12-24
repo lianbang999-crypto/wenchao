@@ -1849,7 +1849,7 @@ function nativeIsOnline() {
 /* ---------- 偏好控件 ---------- */
 // 调字号/换字体后正文重排、总高变化 → 刷新高度缓存与进度条（续读落点不动，仅让进度条即时准确）
 const afterFontChange = () => { applyPrefs(); measureMax(); paintProgress(); };
-const incFont = () => { prefs.fs = Math.min(24, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
+const incFont = () => { prefs.fs = Math.min(30, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
 const decFont = () => { prefs.fs = Math.max(14, prefs.fs - 1); store.set('fs', prefs.fs); afterFontChange(); };
 
 /* ---------- 阅读设置（唯一一套）：字号 · 字体 · 底色 · 文字 ----------

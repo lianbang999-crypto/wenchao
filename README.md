@@ -81,6 +81,10 @@ npx wrangler d1 create wenchao-kb-fts
 
 部署 Worker：
 
+> **先别从本仓库部署。** 线上 `wenchao-ai`（2026-12-22 手动部署）比仓库多：分层全文检索（`search_fts`）、
+> `/api/ai/baolian` 助手接口。仓库代码里没有这些，直接 `wrangler deploy` 会把它们盖掉。
+> 只是重建索引用不着部署，跑 `INDEX_SECRET=*** bash scripts/reindex.sh` 即可。
+
 ```bash
 npx wrangler deploy --config workers/ai-proxy/wrangler.toml
 ```

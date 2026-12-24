@@ -567,6 +567,29 @@ function wireMineItems(root, delRerender) {
   });
 }
 
+/* 首页的找文入口：搜索、专题、问文钞。此前三样都收在左右抽屉里，头一回来的人看不见。
+   与 build_article_pages.py 的 HOME_FIND 是同一份标记，改一处要改两处。 */
+const HOME_TOPICS = [['nianfo', '念佛法门'], ['xinyuan', '信愿往生'], ['linzhong', '临终助念'], ['yinguo', '因果报应'],
+  ['jiesha', '戒杀护生'], ['dunlun', '家庭教育'], ['chengjing', '持戒诚敬'], ['guanyin', '观音感应']];
+const homeFindHtml = () =>
+  `<form class="home-search" role="search"><input type="search" aria-label="搜索文钞" placeholder="搜篇名或正文" autocomplete="off"><button type="submit">搜索</button></form>
+      <nav class="home-topics" aria-label="专题"><span>专题</span>${HOME_TOPICS.map(([s, n]) => `<a href="/t/${s}/">${n}</a>`).join('')}<a href="/t/">全部</a></nav>
+      <a class="home-ask" href="/ask/"><strong>问文钞</strong><span>AI 助读</span></a>`;
+function wireHomeFind() {
+  const f = $('#reader .home-search');
+  if (!f) return;
+  const box = f.querySelector('input');
+  box.addEventListener('focus', loadT2S, { once: true });
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const kw = box.value.trim();
+    if (!kw) { box.focus(); return; }
+    openDrawer('L');                  // 结果列在目录栏里，与那边的搜索是同一处
+    $('#nav-search').value = kw;
+    fullSearch(kw);
+  };
+}
+
 function renderHome() {
   current = null;
   document.body.classList.remove('nav-hidden');   // 回首页顶栏必现
@@ -591,6 +614,7 @@ function renderHome() {
         <h1 class="v-title" style="margin:0">印光法师文钞</h1>
         <span class="seal" aria-hidden="true">文钞</span>
       </div>
+      ${homeFindHtml()}
       ${resumeCardHtml()}
       <h2>${books.length} 部 · 共 ${total} 篇</h2>
       ${vols}
@@ -602,6 +626,7 @@ function renderHome() {
     </div>`;
   paintProgress();
   { const rc = $('#reader .resume-card'); if (rc) rc.onclick = () => goArticle(rc.dataset.id); }
+  wireHomeFind();
   document.querySelectorAll('.vol-card').forEach((b) => {
     b.onclick = () => {
       openDrawer('L');

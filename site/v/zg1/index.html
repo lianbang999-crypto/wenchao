@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/v/zg1/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="增广文钞 · 上册 · 印光法师文钞">
 <meta name="twitter:description" content="增广文钞 · 上册全部篇目共 205 篇，文白对照阅读。增广印光法师文钞">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,6 +32,19 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
 <link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"}]}</script>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -51,214 +69,214 @@
     <div class="vol-index">
       <h2 class="vi-juan">卷首</h2>
       <a class="vi-link" href="/a/zg1-001/">前言</a>
-      <a class="vi-link" href="/a/zg1-002/">缘起</a>
-      <a class="vi-link" href="/a/zg1-003/">印光法师文钞题词并序</a>
+      <a class="vi-link" href="/a/zg1-002/">缘起<span class="vi-line">印光大师文钞白话简短摘录</span></a>
+      <a class="vi-link" href="/a/zg1-003/">印光法师文钞题词并序<span class="vi-line">是阿伽陀，以疗群疚。</span></a>
       <h2 class="vi-juan">卷一 · 书一</h2>
-      <a class="vi-link" href="/a/zg1-004/">与大兴善寺体安和尚书</a>
-      <a class="vi-link" href="/a/zg1-005/">与友人论校经纲要书</a>
-      <a class="vi-link" href="/a/zg1-006/">与融明大师书</a>
-      <a class="vi-link" href="/a/zg1-007/">与悟开师书</a>
-      <a class="vi-link" href="/a/zg1-008/">复海曙师书</a>
-      <a class="vi-link" href="/a/zg1-009/">与四明观宗寺根祺师书</a>
-      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）</a>
-      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书</a>
-      <a class="vi-link" href="/a/zg1-012/">复泰顺谢融脱居士书一</a>
-      <a class="vi-link" href="/a/zg1-013/">复泰顺谢融脱居士书二</a>
-      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/zg1-015/">复邓伯诚居士书二</a>
-      <a class="vi-link" href="/a/zg1-016/">复邓新安居士书</a>
-      <a class="vi-link" href="/a/zg1-017/">与福建刘廷诚居士书</a>
-      <a class="vi-link" href="/a/zg1-018/">复高邵麟居士书一</a>
-      <a class="vi-link" href="/a/zg1-019/">复高邵麟居士书二</a>
-      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/zg1-021/">复高邵麟居士书四</a>
-      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书</a>
-      <a class="vi-link" href="/a/zg1-023/">与心愿居士书（代友人作）</a>
-      <a class="vi-link" href="/a/zg1-024/">与卫锦洲居士书</a>
-      <a class="vi-link" href="/a/zg1-025/">复泰顺林介生居士书一</a>
-      <a class="vi-link" href="/a/zg1-026/">复泰顺林介生居士书二</a>
-      <a class="vi-link" href="/a/zg1-027/">与泰顺林枝芬居士书一</a>
-      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/zg1-029/">复永嘉某居士昆季书</a>
-      <a class="vi-link" href="/a/zg1-030/">复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/zg1-031/">复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/zg1-032/">复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/zg1-033/">复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/zg1-035/">复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书</a>
-      <a class="vi-link" href="/a/zg1-037/">与康泽师书</a>
-      <a class="vi-link" href="/a/zg1-038/">与谛闲法师书</a>
-      <a class="vi-link" href="/a/zg1-039/">与玉柱师书</a>
-      <a class="vi-link" href="/a/zg1-040/">与广东许豁然居士书（代康泽师作）</a>
-      <a class="vi-link" href="/a/zg1-041/">复丁福保居士论臂香书</a>
-      <a class="vi-link" href="/a/zg1-042/">与广东萧永华孝廉书（代康泽师作）</a>
-      <a class="vi-link" href="/a/zg1-043/">与某居士书（代了余师作）</a>
-      <a class="vi-link" href="/a/zg1-044/">与海盐某夫人书（代悟开师作）</a>
-      <a class="vi-link" href="/a/zg1-045/">与海盐顾母徐夫人书（代悟开师作）</a>
-      <a class="vi-link" href="/a/zg1-046/">复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/zg1-047/">复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/zg1-048/">复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/zg1-049/">复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/zg1-050/">复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/zg1-051/">复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/zg1-052/">复永嘉某居士书七</a>
-      <a class="vi-link" href="/a/zg1-053/">复永嘉某居士书八</a>
-      <a class="vi-link" href="/a/zg1-054/">复永嘉某居士书九</a>
-      <a class="vi-link" href="/a/zg1-055/">复永嘉周群铮居士书</a>
-      <a class="vi-link" href="/a/zg1-056/">复弘一法师书</a>
-      <a class="vi-link" href="/a/zg1-057/">复无锡尤惜阴居士书</a>
-      <a class="vi-link" href="/a/zg1-058/">拟答某居士书（附某居士原书）</a>
-      <a class="vi-link" href="/a/zg1-059/">与高鹤年居士书</a>
-      <a class="vi-link" href="/a/zg1-060/">致谛闲法师问疾书</a>
-      <a class="vi-link" href="/a/zg1-061/">复弘一师书一</a>
-      <a class="vi-link" href="/a/zg1-062/">复弘一师书二</a>
-      <a class="vi-link" href="/a/zg1-063/">复汪梦松居士书</a>
-      <a class="vi-link" href="/a/zg1-064/">复陈慧超居士书</a>
-      <a class="vi-link" href="/a/zg1-065/">复郦隐叟书</a>
-      <a class="vi-link" href="/a/zg1-066/">复尤弘如居士书</a>
-      <a class="vi-link" href="/a/zg1-067/">复戚智周居士书一</a>
-      <a class="vi-link" href="/a/zg1-068/">复戚智周居士书二</a>
-      <a class="vi-link" href="/a/zg1-069/">复戚智周居士书三</a>
-      <a class="vi-link" href="/a/zg1-070/">复范古农居士书一</a>
-      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二</a>
-      <a class="vi-link" href="/a/zg1-072/">复吴希真居士书一</a>
-      <a class="vi-link" href="/a/zg1-073/">复吴希真居士书二</a>
-      <a class="vi-link" href="/a/zg1-074/">复吴希真居士书三</a>
-      <a class="vi-link" href="/a/zg1-075/">与陆稼轩居士书</a>
-      <a class="vi-link" href="/a/zg1-076/">复刘智空居士书</a>
-      <a class="vi-link" href="/a/zg1-077/">复周智茂居士书</a>
-      <a class="vi-link" href="/a/zg1-078/">复某居士书</a>
-      <a class="vi-link" href="/a/zg1-079/">复黄智海居士书</a>
-      <a class="vi-link" href="/a/zg1-080/">复潘对凫居士书</a>
-      <a class="vi-link" href="/a/zg1-081/">与聂云台居士书</a>
-      <a class="vi-link" href="/a/zg1-082/">复乔智如居士书</a>
-      <a class="vi-link" href="/a/zg1-083/">复江易园居士书</a>
-      <a class="vi-link" href="/a/zg1-084/">复唐大圆居士书</a>
-      <a class="vi-link" href="/a/zg1-085/">复汪雨木居士书（附来书）</a>
-      <a class="vi-link" href="/a/zg1-086/">复盛机师书</a>
-      <a class="vi-link" href="/a/zg1-087/">与方远凡居士书</a>
-      <a class="vi-link" href="/a/zg1-088/">复慧朗居士书</a>
-      <a class="vi-link" href="/a/zg1-089/">复庞契贞书</a>
-      <a class="vi-link" href="/a/zg1-090/">复袁闻纯居士书</a>
-      <a class="vi-link" href="/a/zg1-091/">复袁福球居士书</a>
-      <a class="vi-link" href="/a/zg1-092/">与周法利童子书</a>
-      <a class="vi-link" href="/a/zg1-093/">与马契西书</a>
+      <a class="vi-link" href="/a/zg1-004/">与大兴善寺体安和尚书<span class="vi-line">（戊戌年稿。教行理三，唯约教论。</span></a>
+      <a class="vi-link" href="/a/zg1-005/">与友人论校经纲要书<span class="vi-line">佛经义理无穷，随人所见，各自著述。</span></a>
+      <a class="vi-link" href="/a/zg1-006/">与融明大师书<span class="vi-line">古人云，人身难得，中国难生，佛法难闻，生死难了。</span></a>
+      <a class="vi-link" href="/a/zg1-007/">与悟开师书<span class="vi-line">窃闻净土者，乃究竟畅佛本怀之法也。</span></a>
+      <a class="vi-link" href="/a/zg1-008/">复海曙师书<span class="vi-line">友人以时事新报征文启见寄。</span></a>
+      <a class="vi-link" href="/a/zg1-009/">与四明观宗寺根祺师书<span class="vi-line">接手书，并显感利冥录，不胜欢喜。</span></a>
+      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）<span class="vi-line">大觉世尊，于无量劫，剥皮为纸，析骨为笔，刺血为墨，以髓为水，流通常住法宝，普度一切众生。</span></a>
+      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书<span class="vi-line">遥捧云章，实深惭愧。</span></a>
+      <a class="vi-link" href="/a/zg1-012/">复泰顺谢融脱居士书一<span class="vi-line">吾有知乎哉，无知也，有鄙夫问于我，空空如也，我叩其两端而竭焉。</span></a>
+      <a class="vi-link" href="/a/zg1-013/">复泰顺谢融脱居士书二<span class="vi-line">得手札。知阁下尚未圆具，及贵宅贵乡佛法流通之象，喜不自胜。</span></a>
+      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一<span class="vi-line">相晤已来，忽满六年。</span></a>
+      <a class="vi-link" href="/a/zg1-015/">复邓伯诚居士书二<span class="vi-line">接手书，读之令人心神畅悦。</span></a>
+      <a class="vi-link" href="/a/zg1-016/">复邓新安居士书<span class="vi-line">今春令兄来书，观其词意，恳挚真切，光因不揣固陋，略为启发。</span></a>
+      <a class="vi-link" href="/a/zg1-017/">与福建刘廷诚居士书<span class="vi-line">原夫诸佛为一大事因缘故，出现于世。</span></a>
+      <a class="vi-link" href="/a/zg1-018/">复高邵麟居士书一<span class="vi-line">谢恩光来山，持阁下书，展读之下，见其慕道心切，而愿力宏大，誓期深入，而不肯得少为足，欣慰无量。</span></a>
+      <a class="vi-link" href="/a/zg1-019/">复高邵麟居士书二<span class="vi-line">来书言礼法华经，摄心念佛，及欲寡其过而未能，拟欲依功过格日常检点。</span></a>
+      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三<span class="vi-line">书中语语真实，欲得佛法实益。</span></a>
+      <a class="vi-link" href="/a/zg1-021/">复高邵麟居士书四<span class="vi-line">接手书。知居士近来修持亲切，自讼寡过，希圣希贤。</span></a>
+      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书<span class="vi-line">如来出世，说法度生，原欲一切众生，直下了生脱死，亲证无上觉道而已。</span></a>
+      <a class="vi-link" href="/a/zg1-023/">与心愿居士书（代友人作）<span class="vi-line">心者，一身之主，万法之宗。</span></a>
+      <a class="vi-link" href="/a/zg1-024/">与卫锦洲居士书<span class="vi-line">（因邻火延烧，物屋一空，其妻惊骇病故，遂心神迷闷，如醉如狂。</span></a>
+      <a class="vi-link" href="/a/zg1-025/">复泰顺林介生居士书一<span class="vi-line">不慧为儒未能，学佛不就。</span></a>
+      <a class="vi-link" href="/a/zg1-026/">复泰顺林介生居士书二<span class="vi-line">数载未晤，时常忆念。</span></a>
+      <a class="vi-link" href="/a/zg1-027/">与泰顺林枝芬居士书一<span class="vi-line">李纲是一通方作家。</span></a>
+      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二<span class="vi-line">佛法至今，衰残实甚。</span></a>
+      <a class="vi-link" href="/a/zg1-029/">复永嘉某居士昆季书<span class="vi-line">仲春一别，忽值夏令，光阴迅速，殊堪惊人。</span></a>
+      <a class="vi-link" href="/a/zg1-030/">复永嘉某居士书一<span class="vi-line">综观二十年间决择问学，备历艰险。</span></a>
+      <a class="vi-link" href="/a/zg1-031/">复永嘉某居士书二<span class="vi-line">弥陀衷论，若经若论，皆有功于净业行人。</span></a>
+      <a class="vi-link" href="/a/zg1-032/">复永嘉某居士书三<span class="vi-line">弥陀经当依蕅益要解。</span></a>
+      <a class="vi-link" href="/a/zg1-033/">复永嘉某居士书四<span class="vi-line">云栖大师立法教人，皆从平实处著手。</span></a>
+      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五<span class="vi-line">自去腊至三月下旬，所接四书，及师㲀所持二位与徐君问答，并布匹食物等，足见为法心切，爱我情深。</span></a>
+      <a class="vi-link" href="/a/zg1-035/">复永嘉某居士书六<span class="vi-line">光既无学问，又无色力。</span></a>
+      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书<span class="vi-line">余寄食普陀二十余年，在家二众，概无交涉。</span></a>
+      <a class="vi-link" href="/a/zg1-037/">与康泽师书<span class="vi-line">光宿业深重，现行劣弱。</span></a>
+      <a class="vi-link" href="/a/zg1-038/">与谛闲法师书<span class="vi-line">光自出家以来，即信净土一法。</span></a>
+      <a class="vi-link" href="/a/zg1-039/">与玉柱师书<span class="vi-line">窃闻如来为一大事因缘故出现于世，随机逗教，说种种法，无非欲令众生开示悟入佛之知见而已。</span></a>
+      <a class="vi-link" href="/a/zg1-040/">与广东许豁然居士书（代康泽师作）<span class="vi-line">居士身居善堂，力行善事，终日宣讲，劝人为善。</span></a>
+      <a class="vi-link" href="/a/zg1-041/">复丁福保居士论臂香书<span class="vi-line">臂香者，于臂上然香也。</span></a>
+      <a class="vi-link" href="/a/zg1-042/">与广东萧永华孝廉书（代康泽师作）<span class="vi-line">五灯会元，各经房仿单俱无，无从购请。</span></a>
+      <a class="vi-link" href="/a/zg1-043/">与某居士书（代了余师作）<span class="vi-line">仲春来山，瞬息半载。</span></a>
+      <a class="vi-link" href="/a/zg1-044/">与海盐某夫人书（代悟开师作）<span class="vi-line">身乃招苦之本，厌乃得乐之基。</span></a>
+      <a class="vi-link" href="/a/zg1-045/">与海盐顾母徐夫人书（代悟开师作）<span class="vi-line">某某来山，问及起居。</span></a>
+      <a class="vi-link" href="/a/zg1-046/">复永嘉某居士书一<span class="vi-line">念佛之人，亦非不可持咒。</span></a>
+      <a class="vi-link" href="/a/zg1-047/">复永嘉某居士书二<span class="vi-line">法幢和尚，宿具灵根。</span></a>
+      <a class="vi-link" href="/a/zg1-048/">复永嘉某居士书三<span class="vi-line">普陀已来过几次，当在家息心念佛，不可常来。</span></a>
+      <a class="vi-link" href="/a/zg1-049/">复永嘉某居士书四<span class="vi-line">兹知欲居通州之意。</span></a>
+      <a class="vi-link" href="/a/zg1-050/">复永嘉某居士书五<span class="vi-line">蔚如所说，颇有道理。</span></a>
+      <a class="vi-link" href="/a/zg1-051/">复永嘉某居士书六<span class="vi-line">嘉梦奇特，必有嗣书香而绳祖武，出类拔萃之嘉男，赐自佛天也。</span></a>
+      <a class="vi-link" href="/a/zg1-052/">复永嘉某居士书七<span class="vi-line">一行居集，其刻字迹过细，少刷数千部。</span></a>
+      <a class="vi-link" href="/a/zg1-053/">复永嘉某居士书八<span class="vi-line">接手书，知由病中蒙三宝力，化险为夷。</span></a>
+      <a class="vi-link" href="/a/zg1-054/">复永嘉某居士书九<span class="vi-line">来书颇合善导专修之说，又契吾人庸劣之机，喜甚。</span></a>
+      <a class="vi-link" href="/a/zg1-055/">复永嘉周群铮居士书<span class="vi-line">汝所说颇有道理，慰甚。</span></a>
+      <a class="vi-link" href="/a/zg1-056/">复弘一法师书<span class="vi-line">接手书，知发大菩提心，誓证念佛三昧。</span></a>
+      <a class="vi-link" href="/a/zg1-057/">复无锡尤惜阴居士书<span class="vi-line">居士无我，乐受磋磨。</span></a>
+      <a class="vi-link" href="/a/zg1-058/">拟答某居士书（附某居士原书）<span class="vi-line">（来信：）</span></a>
+      <a class="vi-link" href="/a/zg1-059/">与高鹤年居士书<span class="vi-line">南五台山，乃千三百年前，观世音菩萨，现比丘身，降伏毒龙，所开之古道场也。</span></a>
+      <a class="vi-link" href="/a/zg1-060/">致谛闲法师问疾书<span class="vi-line">二月下旬，闻公自温归来，身婴笃疾，手足不便运动。</span></a>
+      <a class="vi-link" href="/a/zg1-061/">复弘一师书一<span class="vi-line">座下勇猛精进，为人所难能。</span></a>
+      <a class="vi-link" href="/a/zg1-062/">复弘一师书二<span class="vi-line">接手书。见其字体工整，可依此书经。</span></a>
+      <a class="vi-link" href="/a/zg1-063/">复汪梦松居士书<span class="vi-line">昨接手书。备悉介怀。</span></a>
+      <a class="vi-link" href="/a/zg1-064/">复陈慧超居士书<span class="vi-line">接手书。知居士慕道之心，极其恳切，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/zg1-065/">复郦隐叟书<span class="vi-line">昨由嘉兴海尸道人处，转来阁下手书。</span></a>
+      <a class="vi-link" href="/a/zg1-066/">复尤弘如居士书<span class="vi-line">阁下宿根深厚，慕道心切。</span></a>
+      <a class="vi-link" href="/a/zg1-067/">复戚智周居士书一<span class="vi-line">既在杭州，便可息心办道。</span></a>
+      <a class="vi-link" href="/a/zg1-068/">复戚智周居士书二<span class="vi-line">光顺师至，持汝手书。</span></a>
+      <a class="vi-link" href="/a/zg1-069/">复戚智周居士书三<span class="vi-line">光意欲令阁下，安居己家，即俗修真。</span></a>
+      <a class="vi-link" href="/a/zg1-070/">复范古农居士书一<span class="vi-line">净土一法，以信愿行三法为宗。</span></a>
+      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二<span class="vi-line">中阴者，即识神也。</span></a>
+      <a class="vi-link" href="/a/zg1-072/">复吴希真居士书一<span class="vi-line">念佛一法，约有四种。</span></a>
+      <a class="vi-link" href="/a/zg1-073/">复吴希真居士书二<span class="vi-line">得预楞严法会，何胜庆幸。</span></a>
+      <a class="vi-link" href="/a/zg1-074/">复吴希真居士书三<span class="vi-line">佛视众生皆是佛，众生视佛皆是众生。</span></a>
+      <a class="vi-link" href="/a/zg1-075/">与陆稼轩居士书<span class="vi-line">昨晚鹤年居士，持来庄居士所书法华经。</span></a>
+      <a class="vi-link" href="/a/zg1-076/">复刘智空居士书<span class="vi-line">昨接手书，知久病始愈，不胜欣幸。</span></a>
+      <a class="vi-link" href="/a/zg1-077/">复周智茂居士书<span class="vi-line">周木居士鉴，接手书，知生净信心，欲皈依佛法。</span></a>
+      <a class="vi-link" href="/a/zg1-078/">复某居士书<span class="vi-line">易本圣人观象立法，示人以明明德亲民之道，非徒只为卜吉凶已也。</span></a>
+      <a class="vi-link" href="/a/zg1-079/">复黄智海居士书<span class="vi-line">接手书，知修持严密，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/zg1-080/">复潘对凫居士书<span class="vi-line">前者大梦未醒，致有冲突，不胜惭愧。</span></a>
+      <a class="vi-link" href="/a/zg1-081/">与聂云台居士书<span class="vi-line">接贵家语，不胜钦佩。</span></a>
+      <a class="vi-link" href="/a/zg1-082/">复乔智如居士书<span class="vi-line">凡人做事，当认真做，不可潦草塞责。</span></a>
+      <a class="vi-link" href="/a/zg1-083/">复江易园居士书<span class="vi-line">接手书，知贵地净土法门，由阁下提倡，得以大行，慰甚。</span></a>
+      <a class="vi-link" href="/a/zg1-084/">复唐大圆居士书<span class="vi-line">观汝书言学生话，不禁令人好笑。</span></a>
+      <a class="vi-link" href="/a/zg1-085/">复汪雨木居士书（附来书）<span class="vi-line">（汪雨木来信：）</span></a>
+      <a class="vi-link" href="/a/zg1-086/">复盛机师书<span class="vi-line">昨接汝书，不胜慨叹。</span></a>
+      <a class="vi-link" href="/a/zg1-087/">与方远凡居士书<span class="vi-line">世间人之病，多多都是自己造者。</span></a>
+      <a class="vi-link" href="/a/zg1-088/">复慧朗居士书<span class="vi-line">接手书，不胜感愧，光粥饭庸僧耳，何可与诸君论外典事。</span></a>
+      <a class="vi-link" href="/a/zg1-089/">复庞契贞书<span class="vi-line">道济禅师，乃大神通圣人，欲令一切人生正信心，故常显不思议事。</span></a>
+      <a class="vi-link" href="/a/zg1-090/">复袁闻纯居士书<span class="vi-line">接大圆书，谓居士与夫人，并令郎，皆欲皈依于光。</span></a>
+      <a class="vi-link" href="/a/zg1-091/">复袁福球居士书<span class="vi-line">所言由佛学撮要，顿生正信，一以宿有善根，一以令严慈之熏陶使然。</span></a>
+      <a class="vi-link" href="/a/zg1-092/">与周法利童子书<span class="vi-line">人之一生成败，皆在年幼时栽培与因循所致，汝已成童，宜知好歹，万不可学时派。</span></a>
+      <a class="vi-link" href="/a/zg1-093/">与马契西书<span class="vi-line">人生世间，须安本分，越分作为，及与赞誉，皆为招祸取辱之本。</span></a>
       <h2 class="vi-juan">卷二 · 书二</h2>
-      <a class="vi-link" href="/a/zg1-094/">复包右武居士书一</a>
-      <a class="vi-link" href="/a/zg1-095/">复包右武居士书二</a>
-      <a class="vi-link" href="/a/zg1-096/">复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/zg1-097/">复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/zg1-098/">复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/zg1-099/">复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/zg1-100/">复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/zg1-101/">复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/zg1-102/">复永嘉某居士书七</a>
-      <a class="vi-link" href="/a/zg1-103/">复永嘉某居士书八</a>
-      <a class="vi-link" href="/a/zg1-104/">复永嘉某居士书九</a>
-      <a class="vi-link" href="/a/zg1-105/">复何槐生居士书</a>
-      <a class="vi-link" href="/a/zg1-106/">复周群铮居士书一</a>
-      <a class="vi-link" href="/a/zg1-107/">复周群铮居士书二</a>
-      <a class="vi-link" href="/a/zg1-108/">复周群铮居士书三</a>
-      <a class="vi-link" href="/a/zg1-109/">复周群铮居士书四</a>
-      <a class="vi-link" href="/a/zg1-110/">复周群铮居士书五</a>
-      <a class="vi-link" href="/a/zg1-111/">复周群铮居士书六</a>
-      <a class="vi-link" href="/a/zg1-112/">复周群铮居士书七</a>
-      <a class="vi-link" href="/a/zg1-113/">复洪观乐居士书</a>
-      <a class="vi-link" href="/a/zg1-114/">复汪谷人居士书</a>
-      <a class="vi-link" href="/a/zg1-115/">复徐蔚如居士书一</a>
-      <a class="vi-link" href="/a/zg1-116/">与徐蔚如居士书二</a>
-      <a class="vi-link" href="/a/zg1-117/">与徐蔚如居士书三</a>
-      <a class="vi-link" href="/a/zg1-118/">与徐蔚如居士书四</a>
-      <a class="vi-link" href="/a/zg1-119/">与徐蔚如居士书五</a>
-      <a class="vi-link" href="/a/zg1-120/">与徐蔚如居士书六</a>
-      <a class="vi-link" href="/a/zg1-121/">与徐蔚如居士书七</a>
-      <a class="vi-link" href="/a/zg1-122/">与丁福保居士书</a>
-      <a class="vi-link" href="/a/zg1-123/">复宁波某居士书</a>
-      <a class="vi-link" href="/a/zg1-124/">与友人书</a>
-      <a class="vi-link" href="/a/zg1-125/">复岳仙峤居士书</a>
-      <a class="vi-link" href="/a/zg1-126/">与扬州万寿寺寂山和尚书</a>
-      <a class="vi-link" href="/a/zg1-127/">复江西端甫黎居士书</a>
-      <a class="vi-link" href="/a/zg1-128/">与张连胜总戎书（代友人）</a>
-      <a class="vi-link" href="/a/zg1-129/">复张云雷居士书一</a>
-      <a class="vi-link" href="/a/zg1-130/">复张云雷居士书二</a>
-      <a class="vi-link" href="/a/zg1-131/">复张伯岩居士书</a>
-      <a class="vi-link" href="/a/zg1-132/">与谢融脱居士书</a>
-      <a class="vi-link" href="/a/zg1-133/">复顾显微居士书</a>
-      <a class="vi-link" href="/a/zg1-134/">复四川谢诚明居士书</a>
-      <a class="vi-link" href="/a/zg1-135/">与吴璧华居士书</a>
-      <a class="vi-link" href="/a/zg1-136/">复马契西居士书一</a>
-      <a class="vi-link" href="/a/zg1-137/">复马契西居士书二</a>
-      <a class="vi-link" href="/a/zg1-138/">复马契西居士书三</a>
-      <a class="vi-link" href="/a/zg1-139/">复马契西居士书四</a>
-      <a class="vi-link" href="/a/zg1-140/">复马契西居士书五</a>
-      <a class="vi-link" href="/a/zg1-141/">复马契西居士书六</a>
-      <a class="vi-link" href="/a/zg1-142/">复马契西居士书七</a>
-      <a class="vi-link" href="/a/zg1-143/">复马契西居士书八</a>
-      <a class="vi-link" href="/a/zg1-144/">复马契西居士书九</a>
-      <a class="vi-link" href="/a/zg1-145/">复马契西居士书十</a>
-      <a class="vi-link" href="/a/zg1-146/">与马契西居士书十一</a>
-      <a class="vi-link" href="/a/zg1-147/">与马契西居士书十二（戒磕头布上打印）</a>
-      <a class="vi-link" href="/a/zg1-148/">致陕西陈柏生督军书</a>
-      <a class="vi-link" href="/a/zg1-149/">复甬江某居士书</a>
-      <a class="vi-link" href="/a/zg1-150/">复徐蔚如居士书</a>
-      <a class="vi-link" href="/a/zg1-151/">复徐（彦如，轶如）二居士书</a>
-      <a class="vi-link" href="/a/zg1-152/">致包师贤居士书</a>
-      <a class="vi-link" href="/a/zg1-153/">与弘一上人书</a>
-      <a class="vi-link" href="/a/zg1-154/">复法海大师书</a>
-      <a class="vi-link" href="/a/zg1-155/">复王与楫居士书</a>
-      <a class="vi-link" href="/a/zg1-156/">与永嘉某居士书</a>
-      <a class="vi-link" href="/a/zg1-157/">复黄涵之居士书一</a>
-      <a class="vi-link" href="/a/zg1-158/">复黄涵之居士书二</a>
-      <a class="vi-link" href="/a/zg1-159/">复黄涵之居士书三</a>
-      <a class="vi-link" href="/a/zg1-160/">复黄涵之居士书四</a>
-      <a class="vi-link" href="/a/zg1-161/">复崇明黄玉如书</a>
-      <a class="vi-link" href="/a/zg1-162/">复何慧昭居士书</a>
-      <a class="vi-link" href="/a/zg1-163/">复汤昌宏居士书</a>
-      <a class="vi-link" href="/a/zg1-164/">与泉州大同放生会书</a>
-      <a class="vi-link" href="/a/zg1-165/">复安徽万安校长书</a>
-      <a class="vi-link" href="/a/zg1-166/">复郁智朗居士书</a>
-      <a class="vi-link" href="/a/zg1-167/">复某居士书</a>
-      <a class="vi-link" href="/a/zg1-168/">复张季直先生书</a>
-      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书</a>
-      <a class="vi-link" href="/a/zg1-170/">复河南第五军副司令部杨明斋书</a>
-      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书</a>
-      <a class="vi-link" href="/a/zg1-172/">复冯不疚居士书</a>
-      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书</a>
-      <a class="vi-link" href="/a/zg1-174/">复裘佩卿居士书一</a>
-      <a class="vi-link" href="/a/zg1-175/">复裘佩卿居士书二</a>
-      <a class="vi-link" href="/a/zg1-176/">与方圣胤居士书</a>
+      <a class="vi-link" href="/a/zg1-094/">复包右武居士书一<span class="vi-line">适接手书，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/zg1-095/">复包右武居士书二<span class="vi-line">生死大海，非念佛无由得度。</span></a>
+      <a class="vi-link" href="/a/zg1-096/">复永嘉某居士书一<span class="vi-line">昨接来书，言及教女为齐家治国之本，可谓见理透彻。</span></a>
+      <a class="vi-link" href="/a/zg1-097/">复永嘉某居士书二<span class="vi-line">昨接汝书，知师寿已心有回转，不决定即欲出家。</span></a>
+      <a class="vi-link" href="/a/zg1-098/">复永嘉某居士书三<span class="vi-line">昨接手书，知又得麟儿。</span></a>
+      <a class="vi-link" href="/a/zg1-099/">复永嘉某居士书四<span class="vi-line">汝家属甚多。倘诸弟妇令妹令女等，学堂归来，宜以因果报应，及念佛利益，与之谈论。</span></a>
+      <a class="vi-link" href="/a/zg1-100/">复永嘉某居士书五<span class="vi-line">教子女当于根本上著手。</span></a>
+      <a class="vi-link" href="/a/zg1-101/">复永嘉某居士书六<span class="vi-line">娑婆世界，是一大冶洪炉。</span></a>
+      <a class="vi-link" href="/a/zg1-102/">复永嘉某居士书七<span class="vi-line">灵峰老人，乃末法绝无而仅有者。</span></a>
+      <a class="vi-link" href="/a/zg1-103/">复永嘉某居士书八<span class="vi-line">来书发明普敬僧尼，此理此事，实为至当。</span></a>
+      <a class="vi-link" href="/a/zg1-104/">复永嘉某居士书九<span class="vi-line">来书所说，皆从自己身心习气上究竟，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/zg1-105/">复何槐生居士书<span class="vi-line">接手书，知居士有向上志。</span></a>
+      <a class="vi-link" href="/a/zg1-106/">复周群铮居士书一<span class="vi-line">蕅益生于明末，没于清初。</span></a>
+      <a class="vi-link" href="/a/zg1-107/">复周群铮居士书二<span class="vi-line">昨接师导信，言汝上月病势甚险。</span></a>
+      <a class="vi-link" href="/a/zg1-108/">复周群铮居士书三<span class="vi-line">学佛必须专以自了为事，然亦须随分随力以作功德。</span></a>
+      <a class="vi-link" href="/a/zg1-109/">复周群铮居士书四<span class="vi-line">前月十五，接到汝书。</span></a>
+      <a class="vi-link" href="/a/zg1-110/">复周群铮居士书五<span class="vi-line">天下事皆有因缘。其事之成与否，皆其因缘所使。</span></a>
+      <a class="vi-link" href="/a/zg1-111/">复周群铮居士书六<span class="vi-line">因果一法，为佛教入门之初步，亦为诚意，正心，修身，齐家，治国，平天下之要图。</span></a>
+      <a class="vi-link" href="/a/zg1-112/">复周群铮居士书七<span class="vi-line">讲起信论甚好。但恐能领会者少，则于天机浅者失利益矣。</span></a>
+      <a class="vi-link" href="/a/zg1-113/">复洪观乐居士书<span class="vi-line">古之圣贤，无不战战兢兢，以自操持，故其心不随富贵穷通所转。</span></a>
+      <a class="vi-link" href="/a/zg1-114/">复汪谷人居士书<span class="vi-line">真境有限量，乃不识真境二字之妄计。</span></a>
+      <a class="vi-link" href="/a/zg1-115/">复徐蔚如居士书一<span class="vi-line">律藏不许未受戒者看，一则恐其未明远理之人，见其因犯制戒之迹。</span></a>
+      <a class="vi-link" href="/a/zg1-116/">与徐蔚如居士书二<span class="vi-line">前在扬州，知太夫人身婴贵恙，阁下回申侍疾。</span></a>
+      <a class="vi-link" href="/a/zg1-117/">与徐蔚如居士书三<span class="vi-line">昨接手书，并哀启。</span></a>
+      <a class="vi-link" href="/a/zg1-118/">与徐蔚如居士书四<span class="vi-line">前日云雷寄无依道人金刚了义，阅之，知阁下佛学，其来也远，不胜感佩。</span></a>
+      <a class="vi-link" href="/a/zg1-119/">与徐蔚如居士书五<span class="vi-line">王弘愿居士，虽则崇信密宗，颇有效验。</span></a>
+      <a class="vi-link" href="/a/zg1-120/">与徐蔚如居士书六<span class="vi-line">接手书，及观经嘉祥大师义疏。</span></a>
+      <a class="vi-link" href="/a/zg1-121/">与徐蔚如居士书七<span class="vi-line">观经疏，释文释义，甚为疏漏。</span></a>
+      <a class="vi-link" href="/a/zg1-122/">与丁福保居士书<span class="vi-line">近世士大夫，多守拘墟之见。</span></a>
+      <a class="vi-link" href="/a/zg1-123/">复宁波某居士书<span class="vi-line">接手书，知治习之心，唯勤唯切。</span></a>
+      <a class="vi-link" href="/a/zg1-124/">与友人书<span class="vi-line">凡为善知识，一举一动，皆有关于如来慧命，众生善根。</span></a>
+      <a class="vi-link" href="/a/zg1-125/">复岳仙峤居士书<span class="vi-line">若欲此生亲得实益，当依净土法门，信愿念佛，求生西方，则可决定了生脱死。</span></a>
+      <a class="vi-link" href="/a/zg1-126/">与扬州万寿寺寂山和尚书<span class="vi-line">久仰高风，未获一晤。</span></a>
+      <a class="vi-link" href="/a/zg1-127/">复江西端甫黎居士书<span class="vi-line">东风解冻，企阐显密融通之宗。</span></a>
+      <a class="vi-link" href="/a/zg1-128/">与张连胜总戎书（代友人）<span class="vi-line">禹甸春回，尧天日永。</span></a>
+      <a class="vi-link" href="/a/zg1-129/">复张云雷居士书一<span class="vi-line">梁任公，有出群之才，值相忌之世。</span></a>
+      <a class="vi-link" href="/a/zg1-130/">复张云雷居士书二<span class="vi-line">入佛问答一书，导引未悟，令生正信。</span></a>
+      <a class="vi-link" href="/a/zg1-131/">复张伯岩居士书<span class="vi-line">息战书，略阅一遍。</span></a>
+      <a class="vi-link" href="/a/zg1-132/">与谢融脱居士书<span class="vi-line">贵乡之知有净土法门，由林介生之请净土典章。</span></a>
+      <a class="vi-link" href="/a/zg1-133/">复顾显微居士书<span class="vi-line">令友某君，对于佛学种种情见。</span></a>
+      <a class="vi-link" href="/a/zg1-134/">复四川谢诚明居士书<span class="vi-line">适奉手书，知贵地尚有儒佛心法，一肩担荷者，欣慰无似。</span></a>
+      <a class="vi-link" href="/a/zg1-135/">与吴璧华居士书<span class="vi-line">吾人心性，与佛同俦。</span></a>
+      <a class="vi-link" href="/a/zg1-136/">复马契西居士书一<span class="vi-line">所言长斋念佛外之应守规律，即是敦行孝友，务尽伦常。</span></a>
+      <a class="vi-link" href="/a/zg1-137/">复马契西居士书二<span class="vi-line">西方路书中，权实顿渐辨疑之文。</span></a>
+      <a class="vi-link" href="/a/zg1-138/">复马契西居士书三<span class="vi-line">傅大士语录，错讹不胜其多。</span></a>
+      <a class="vi-link" href="/a/zg1-139/">复马契西居士书四<span class="vi-line">永明等录，有何不合。</span></a>
+      <a class="vi-link" href="/a/zg1-140/">复马契西居士书五<span class="vi-line">念佛时各随所宜。今丛林念佛堂，皆先念弥陀经，经完，念往生咒，或三遍或一遍。</span></a>
+      <a class="vi-link" href="/a/zg1-141/">复马契西居士书六<span class="vi-line">修行之人，要息心静养。</span></a>
+      <a class="vi-link" href="/a/zg1-142/">复马契西居士书七<span class="vi-line">名者，实之表。有实有名，亦不为荣。</span></a>
+      <a class="vi-link" href="/a/zg1-143/">复马契西居士书八<span class="vi-line">屡次戒汝，沉潜杜默，一心念佛。</span></a>
+      <a class="vi-link" href="/a/zg1-144/">复马契西居士书九<span class="vi-line">便蒙钞，乃道光末年，红螺山慕莲法师所著。</span></a>
+      <a class="vi-link" href="/a/zg1-145/">复马契西居士书十<span class="vi-line">令爱法名，宜作福贞。</span></a>
+      <a class="vi-link" href="/a/zg1-146/">与马契西居士书十一<span class="vi-line">两次飓风，各处被灾，普陀亦然。</span></a>
+      <a class="vi-link" href="/a/zg1-147/">与马契西居士书十二（戒磕头布上打印）<span class="vi-line">下院当家来，以所寄壬年信及物件交光。</span></a>
+      <a class="vi-link" href="/a/zg1-148/">致陕西陈柏生督军书<span class="vi-line">光一介庸僧，毫无淑状。</span></a>
+      <a class="vi-link" href="/a/zg1-149/">复甬江某居士书<span class="vi-line">色欲一事，乃举世人之通病。</span></a>
+      <a class="vi-link" href="/a/zg1-150/">复徐蔚如居士书<span class="vi-line">接手书，以琐务纷沓，未能即复。</span></a>
+      <a class="vi-link" href="/a/zg1-151/">复徐（彦如，轶如）二居士书<span class="vi-line">所言俗务纠缠，无法摆脱者。</span></a>
+      <a class="vi-link" href="/a/zg1-152/">致包师贤居士书<span class="vi-line">温州之灾，闻之惨然。</span></a>
+      <a class="vi-link" href="/a/zg1-153/">与弘一上人书<span class="vi-line">讲起信论，虽不必定宗裂网疏，然决不可谓裂网为非。</span></a>
+      <a class="vi-link" href="/a/zg1-154/">复法海大师书<span class="vi-line">座下十余年来，参师访道，自利利他，不胜钦羡。</span></a>
+      <a class="vi-link" href="/a/zg1-155/">复王与楫居士书<span class="vi-line">光一介庸僧，毫无淑状。</span></a>
+      <a class="vi-link" href="/a/zg1-156/">与永嘉某居士书<span class="vi-line">令友求子，拟舍百金。</span></a>
+      <a class="vi-link" href="/a/zg1-157/">复黄涵之居士书一<span class="vi-line">接手书，知夫人身婴贵恙，已经月余。</span></a>
+      <a class="vi-link" href="/a/zg1-158/">复黄涵之居士书二<span class="vi-line">五月廿八接廿四手书。</span></a>
+      <a class="vi-link" href="/a/zg1-159/">复黄涵之居士书三<span class="vi-line">初九之书，谅已收到。</span></a>
+      <a class="vi-link" href="/a/zg1-160/">复黄涵之居士书四<span class="vi-line">接手书，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/zg1-161/">复崇明黄玉如书<span class="vi-line">接手书，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/zg1-162/">复何慧昭居士书<span class="vi-line">接手书，知宿根甚深，现行颇纯，故有种种胜境相现。</span></a>
+      <a class="vi-link" href="/a/zg1-163/">复汤昌宏居士书<span class="vi-line">接手书，不胜感愧，光何人斯，何堪如是过誉耶。</span></a>
+      <a class="vi-link" href="/a/zg1-164/">与泉州大同放生会书<span class="vi-line">放生一事，以提倡戒杀护生为本。</span></a>
+      <a class="vi-link" href="/a/zg1-165/">复安徽万安校长书<span class="vi-line">贵校四语，尽性学佛，尽伦学孔，道学为体，科学为用，实为学道不易之宗旨。</span></a>
+      <a class="vi-link" href="/a/zg1-166/">复郁智朗居士书<span class="vi-line">福峻之事，若汝所叙，生前死后，种种是实，则可决定往生。</span></a>
+      <a class="vi-link" href="/a/zg1-167/">复某居士书<span class="vi-line">病与魔，皆由宿业所致，汝但能至诚恳切念佛，则病自痊愈，魔自远离。</span></a>
+      <a class="vi-link" href="/a/zg1-168/">复张季直先生书<span class="vi-line">光一无知无识之粥饭僧耳，由徐蔚如谬以芜稿再四排印，竟致渎及青眼，尚不以芜秽见弃，反谓其儒释融通…</span></a>
+      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书<span class="vi-line">大觉世尊，愍诸众生，迷背自心，轮回六道，久经长劫，莫之能出。</span></a>
+      <a class="vi-link" href="/a/zg1-170/">复河南第五军副司令部杨明斋书<span class="vi-line">所言公门修行，不专指诵经持咒念佛而已。</span></a>
+      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书<span class="vi-line">汝母年高，于净土一法，未能认真修持。</span></a>
+      <a class="vi-link" href="/a/zg1-172/">复冯不疚居士书<span class="vi-line">若欲化人，必须自己实行，人自生信。</span></a>
+      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书<span class="vi-line">接手书，知居士乐道之心，极为真切，至于誉不慧处，未免失于俗派。</span></a>
+      <a class="vi-link" href="/a/zg1-174/">复裘佩卿居士书一<span class="vi-line">所言瞋心，乃宿世习性。</span></a>
+      <a class="vi-link" href="/a/zg1-175/">复裘佩卿居士书二<span class="vi-line">阁下既相信光，当依光所说，方有实益。</span></a>
+      <a class="vi-link" href="/a/zg1-176/">与方圣胤居士书<span class="vi-line">闻有贵恙，想日见痊愈矣。</span></a>
       <h2 class="vi-juan">卷二 · 论</h2>
-      <a class="vi-link" href="/a/zg1-177/">净土决疑论</a>
-      <a class="vi-link" href="/a/zg1-178/">净土法门普被三根论</a>
-      <a class="vi-link" href="/a/zg1-179/">宗教不宜混滥论（因讲经者每喜谈宗而发）</a>
-      <a class="vi-link" href="/a/zg1-180/">佛教以孝为本论</a>
-      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论</a>
-      <a class="vi-link" href="/a/zg1-182/">持经利益随心论</a>
-      <a class="vi-link" href="/a/zg1-183/">竭诚方获实益论</a>
-      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论</a>
+      <a class="vi-link" href="/a/zg1-177/">净土决疑论<span class="vi-line">药无贵贱，愈病者良。</span></a>
+      <a class="vi-link" href="/a/zg1-178/">净土法门普被三根论<span class="vi-line">一切众生，具有如来智慧德相。</span></a>
+      <a class="vi-link" href="/a/zg1-179/">宗教不宜混滥论（因讲经者每喜谈宗而发）<span class="vi-line">如来说经，诸祖造论，宗教二门，原是一法。</span></a>
+      <a class="vi-link" href="/a/zg1-180/">佛教以孝为本论<span class="vi-line">孝之为道，其大无外。</span></a>
+      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论<span class="vi-line">人同此心，心同此理。</span></a>
+      <a class="vi-link" href="/a/zg1-182/">持经利益随心论<span class="vi-line">大觉世尊，所说一切大乘显密尊经，悉皆理本唯心，道符实相，历三世而不易，举十界以咸遵。</span></a>
+      <a class="vi-link" href="/a/zg1-183/">竭诚方获实益论<span class="vi-line">谚云，下人不深，不得其真。</span></a>
+      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论<span class="vi-line">道德仁义，乃吾人本具之性德。</span></a>
       <h2 class="vi-juan">卷二 · 疏</h2>
-      <a class="vi-link" href="/a/zg1-185/">南浔极乐寺重修放生池疏</a>
-      <a class="vi-link" href="/a/zg1-186/">金陵三汊河法云寺放生池疏</a>
-      <a class="vi-link" href="/a/zg1-187/">金陵三汊河法云寺增设佛教慈幼院疏</a>
-      <a class="vi-link" href="/a/zg1-188/">普劝施资助刻大藏疏</a>
-      <a class="vi-link" href="/a/zg1-189/">吉林哈尔滨创建极乐寺疏</a>
-      <a class="vi-link" href="/a/zg1-190/">杭州弥陀寺启建莲社缘起疏</a>
-      <a class="vi-link" href="/a/zg1-191/">杭州南高峰荣国禅寺重修宝塔疏（代住持振机作）</a>
-      <a class="vi-link" href="/a/zg1-192/">佛顶山万年水陆募缘疏（此其悬叙下叙事不录）</a>
-      <a class="vi-link" href="/a/zg1-193/">杭州石经山弥陀寺募修葺殿堂寮舍并浚放生池疏</a>
-      <a class="vi-link" href="/a/zg1-194/">募建普陀山轮船码头疏</a>
-      <a class="vi-link" href="/a/zg1-195/">天台山上方广寺募修三圣殿疏</a>
-      <a class="vi-link" href="/a/zg1-196/">普陀山伴山庵募修大殿疏（代撰）</a>
-      <a class="vi-link" href="/a/zg1-197/">启建普门无遮普度胜会大道场募缘疏（代撰）</a>
-      <a class="vi-link" href="/a/zg1-198/">上海残疾院劝捐疏</a>
-      <a class="vi-link" href="/a/zg1-199/">募修永嘉罗汉山景德禅寺疏</a>
-      <a class="vi-link" href="/a/zg1-200/">庐山青莲寺启建莲社缘起疏</a>
-      <a class="vi-link" href="/a/zg1-201/">普陀山法雨寺募修天王殿及鼓楼疏</a>
-      <a class="vi-link" href="/a/zg1-202/">嘉兴真如寺开念佛堂专修净业缘起疏</a>
-      <a class="vi-link" href="/a/zg1-203/">南京三汊河法云寺募铸幽冥大钟疏</a>
-      <a class="vi-link" href="/a/zg1-204/">法雨寺罗汉装金募缘疏　（代撰）</a>
-      <a class="vi-link" href="/a/zg1-205/">法雨寺建如意寮募缘疏（代撰）</a>
+      <a class="vi-link" href="/a/zg1-185/">南浔极乐寺重修放生池疏<span class="vi-line">戒杀放生之事，浅而易见。</span></a>
+      <a class="vi-link" href="/a/zg1-186/">金陵三汊河法云寺放生池疏<span class="vi-line">金陵为文献之邦，素称佛国。</span></a>
+      <a class="vi-link" href="/a/zg1-187/">金陵三汊河法云寺增设佛教慈幼院疏<span class="vi-line">乾为大父，坤为大母。</span></a>
+      <a class="vi-link" href="/a/zg1-188/">普劝施资助刻大藏疏<span class="vi-line">夫大藏者，乃般若之丛林，真如之府库，一切世出世间诸法之渊海也。</span></a>
+      <a class="vi-link" href="/a/zg1-189/">吉林哈尔滨创建极乐寺疏<span class="vi-line">佛法流通，利益无量。</span></a>
+      <a class="vi-link" href="/a/zg1-190/">杭州弥陀寺启建莲社缘起疏<span class="vi-line">一切众生，一念心性，与佛全同。</span></a>
+      <a class="vi-link" href="/a/zg1-191/">杭州南高峰荣国禅寺重修宝塔疏（代住持振机作）<span class="vi-line">大觉世尊，愍诸众生，迷本妙心，轮回生死。</span></a>
+      <a class="vi-link" href="/a/zg1-192/">佛顶山万年水陆募缘疏（此其悬叙下叙事不录）<span class="vi-line">窃以无缘之慈，方能度无缘之辈。</span></a>
+      <a class="vi-link" href="/a/zg1-193/">杭州石经山弥陀寺募修葺殿堂寮舍并浚放生池疏<span class="vi-line">天下名胜之宣传宇宙者，必先有其地，而后得其人，则其名始著。</span></a>
+      <a class="vi-link" href="/a/zg1-194/">募建普陀山轮船码头疏<span class="vi-line">观音大士，誓愿宏深。</span></a>
+      <a class="vi-link" href="/a/zg1-195/">天台山上方广寺募修三圣殿疏<span class="vi-line">天台，为东南第一名山。</span></a>
+      <a class="vi-link" href="/a/zg1-196/">普陀山伴山庵募修大殿疏（代撰）<span class="vi-line">圆通大士，示迹普陀，誓愿无疆，慈悲莫测。</span></a>
+      <a class="vi-link" href="/a/zg1-197/">启建普门无遮普度胜会大道场募缘疏（代撰）<span class="vi-line">观音大士，乘大愿轮，以普门法，度脱众生。</span></a>
+      <a class="vi-link" href="/a/zg1-198/">上海残疾院劝捐疏<span class="vi-line">一切众生，心性原同，而其身心受用，苦乐悬殊者，以宿世之修持不一，致今生之感报各别也。</span></a>
+      <a class="vi-link" href="/a/zg1-199/">募修永嘉罗汉山景德禅寺疏<span class="vi-line">佛法深妙，非凡情所能测度。</span></a>
+      <a class="vi-link" href="/a/zg1-200/">庐山青莲寺启建莲社缘起疏<span class="vi-line">佛法广大如法界，究竟如虚空，而其全体大用，悉在众生一念心中。</span></a>
+      <a class="vi-link" href="/a/zg1-201/">普陀山法雨寺募修天王殿及鼓楼疏<span class="vi-line">普陀名山，乃大士示迹之胜地，法雨禅寺，实国民祈福之道场。</span></a>
+      <a class="vi-link" href="/a/zg1-202/">嘉兴真如寺开念佛堂专修净业缘起疏<span class="vi-line">佛法深广，犹如大海，虽法身大士，尚不能穷源彻底，况博地凡夫乎。</span></a>
+      <a class="vi-link" href="/a/zg1-203/">南京三汊河法云寺募铸幽冥大钟疏<span class="vi-line">娑婆世界，以音声作佛事，丛林法器，唯大钟为第一。</span></a>
+      <a class="vi-link" href="/a/zg1-204/">法雨寺罗汉装金募缘疏　（代撰）<span class="vi-line">大觉法王，出现世间，随机说法，度脱众生。</span></a>
+      <a class="vi-link" href="/a/zg1-205/">法雨寺建如意寮募缘疏（代撰）<span class="vi-line">生老病死，人各具有，如来说法，首先陈之。</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余分册</h3>
@@ -266,5 +284,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

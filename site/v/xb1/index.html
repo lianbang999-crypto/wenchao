@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/v/xb1/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="续编 · 上册 · 印光法师文钞">
 <meta name="twitter:description" content="续编 · 上册全部篇目共 164 篇，文白对照阅读。印光法师文钞续编">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,6 +32,19 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
 <link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 上册","item":"https://wenchao.foyue.org/v/xb1/"}]}</script>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -51,171 +69,171 @@
     <div class="vol-index">
       <h2 class="vi-juan">卷首</h2>
       <a class="vi-link" href="/a/xb1-001/">前言</a>
-      <a class="vi-link" href="/a/xb1-002/">缘起</a>
-      <a class="vi-link" href="/a/xb1-003/">印光法师文钞续编发刊序</a>
-      <a class="vi-link" href="/a/xb1-004/">附录彻悟禅师十种信心</a>
+      <a class="vi-link" href="/a/xb1-002/">缘起<span class="vi-line">印光大师文钞白话简短摘录</span></a>
+      <a class="vi-link" href="/a/xb1-003/">印光法师文钞续编发刊序<span class="vi-line">净土法门，其大无外，如天普盖，似地均擎。</span></a>
+      <a class="vi-link" href="/a/xb1-004/">附录彻悟禅师十种信心<span class="vi-line">一信生必有死（普天之下从古至今曾无一人逃得）</span></a>
       <h2 class="vi-juan">卷上 · 书</h2>
-      <a class="vi-link" href="/a/xb1-005/">一函遍复</a>
-      <a class="vi-link" href="/a/xb1-006/">致郭庄悟居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-007/">复周孟由问心经色不异空四句书（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-008/">诫吾乡初发心学佛者书</a>
-      <a class="vi-link" href="/a/xb1-009/">与明本师书（民国十六年）</a>
-      <a class="vi-link" href="/a/xb1-010/">复觉明居士书（民国二十三年）</a>
-      <a class="vi-link" href="/a/xb1-011/">复幻修大师书（民国二十三年）</a>
-      <a class="vi-link" href="/a/xb1-012/">复云南王德周居士书（二）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-013/">复周颂尧居士书（民国二十年　附原函）</a>
-      <a class="vi-link" href="/a/xb1-014/">复德畅居士书（民国二十三年）</a>
-      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-016/">复广妙和尚书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-017/">复杨德观居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-018/">复吴慧济居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-019/">复李仲和居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-020/">复王寿彭居士书（二）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-021/">复俞慧郁居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-022/">复峄县宋慧湛居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-023/">复陈重为居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-024/">复陈逸轩居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-025/">复（袁孝谷，曹崧乔）居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）</a>
-      <a class="vi-link" href="/a/xb1-027/">复汤文煊居士书（二）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-028/">复吴沧洲居士书（三）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-029/">复宁德晋居士书（民国二十年　原名志武）</a>
-      <a class="vi-link" href="/a/xb1-030/">复（刘汉云，杨慧昌）居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-031/">复刘德护居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-032/">复姚维一居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-033/">复王晓曦居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-034/">复闵宗经居士书（民国二十年　原名永濂）</a>
-      <a class="vi-link" href="/a/xb1-035/">复传德师书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-036/">复宁（德恒，德复）居士书（民国二十年  皆德晋之弟）</a>
-      <a class="vi-link" href="/a/xb1-037/">复潘仲青居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-038/">致谢浴淮居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-039/">致郭雨三居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-040/">复陈凤梧居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-041/">致陈彦清居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-042/">复王慎斋居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-043/">复熊慧翼居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-044/">复朱南圃居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-045/">复李自初居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-046/">致罗世芳居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-047/">复郭介梅居士书（二）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-048/">复齐用修居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-049/">致戚友卿先生书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-050/">复习怀辛居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-051/">复胡奉尘居士书（民国二十年　又名师远）</a>
-      <a class="vi-link" href="/a/xb1-052/">复鲍衡士居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-053/">复杨树枝居士书（四）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-054/">复李印泉居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-055/">致高契理居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-056/">复李树棠居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-057/">复（冯偏西，郑圆莹）居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-058/">复沈弥生居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-059/">复黄涵之居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-060/">复谈少抚居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-061/">复张云雷居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-062/">复徐书镛居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-063/">复金善生居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-064/">复葛志亮居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-065/">复王心禅居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-066/">复（吴慧诒，罗慧澍）居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-067/">复汤慧振居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-068/">复（又真师，觉三居士）书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-069/">复陈其昌居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-070/">致阮和卿居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-071/">复沈授人居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-072/">复李德明居士书（二）（民国二十四年　原名炳南）</a>
-      <a class="vi-link" href="/a/xb1-073/">复郑观净先生书（民国二十年 附原函）</a>
-      <a class="vi-link" href="/a/xb1-074/">复游有维居士书（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-075/">复念西大师书</a>
-      <a class="vi-link" href="/a/xb1-076/">复周伯遒居士书</a>
-      <a class="vi-link" href="/a/xb1-077/">复唐能诚居士书</a>
-      <a class="vi-link" href="/a/xb1-078/">复净之居士书（民国二十五年）</a>
-      <a class="vi-link" href="/a/xb1-079/">复江景春居士书（二）（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-080/">复某居士书</a>
-      <a class="vi-link" href="/a/xb1-081/">复江有朋居士书</a>
-      <a class="vi-link" href="/a/xb1-082/">复卓智立居士书</a>
-      <a class="vi-link" href="/a/xb1-083/">与李慧澄居士论焚化经灰及往生钱书（民国二十三年）</a>
-      <a class="vi-link" href="/a/xb1-084/">介绍用三星素皂书（民国十八年）</a>
-      <a class="vi-link" href="/a/xb1-085/">致铭光居士书</a>
-      <a class="vi-link" href="/a/xb1-086/">致自觉居士书（民国十六年）</a>
-      <a class="vi-link" href="/a/xb1-087/">复刘仁航居士论弘扬因果书</a>
-      <a class="vi-link" href="/a/xb1-088/">复杨佛典居士书</a>
-      <a class="vi-link" href="/a/xb1-089/">复崔德振居士书（五）（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-090/">复沈来沄居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-091/">复海门蔡锡鼎居士书（三）</a>
-      <a class="vi-link" href="/a/xb1-092/">复梁慧栋居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-093/">复于归净居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-094/">复宗诚居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-095/">复许慧舫居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-096/">复殷德增居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-097/">复郑慧洪居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-098/">与赵奉之居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-099/">与陈慧恭居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-100/">复张纯一居士书</a>
-      <a class="vi-link" href="/a/xb1-101/">复营口徐永业先生书（民国二十四年）</a>
-      <a class="vi-link" href="/a/xb1-102/">复郁智朗居士书</a>
-      <a class="vi-link" href="/a/xb1-103/">复昆明萧长佑居士书</a>
-      <a class="vi-link" href="/a/xb1-104/">复湘阴黄颂平居士书</a>
-      <a class="vi-link" href="/a/xb1-105/">与张静江居士书（民国二十四年）</a>
-      <a class="vi-link" href="/a/xb1-106/">复海门理听涛书（七）（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-107/">复智乐居士书</a>
-      <a class="vi-link" href="/a/xb1-108/">与胡作初居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-109/">与泉州庄慧炬居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-110/">与马星樵医士书</a>
-      <a class="vi-link" href="/a/xb1-111/">复陈慧和居士书（二）（民国十八年）</a>
-      <a class="vi-link" href="/a/xb1-112/">复宅梵居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-113/">复朱德大居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-114/">复沙庸之居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-115/">复南通张海桥居士书（民国二十五年）</a>
-      <a class="vi-link" href="/a/xb1-116/">复翟智淳居士书（民国二十七年　原名文选）</a>
-      <a class="vi-link" href="/a/xb1-117/">复窦智睿居士书（民国二十七年　原名联芳）</a>
-      <a class="vi-link" href="/a/xb1-118/">示柴也愚居士书（法名智韬）</a>
-      <a class="vi-link" href="/a/xb1-119/">复愚僧居士书</a>
-      <a class="vi-link" href="/a/xb1-120/">复邵慧圆居士书</a>
-      <a class="vi-link" href="/a/xb1-121/">与魏梅荪居士书（十六）</a>
-      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-123/">复江易园居士书（四）（民国二十五年）</a>
-      <a class="vi-link" href="/a/xb1-124/">复慧空大师书（民国二十五年）</a>
-      <a class="vi-link" href="/a/xb1-125/">致郭辅庭居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-126/">复卓人居士书（民国十六年）</a>
-      <a class="vi-link" href="/a/xb1-127/">复陈慧新居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb1-128/">复宋德中居士问焚经功过书 （民国二十年　附原书）</a>
-      <a class="vi-link" href="/a/xb1-129/">复金益平居士书（二）</a>
-      <a class="vi-link" href="/a/xb1-130/">复（宋六湛，褚莲净，张子净）三居士书（民国十七年）</a>
-      <a class="vi-link" href="/a/xb1-131/">复无锡佛学会少年学佛社书（民国二十三年）</a>
-      <a class="vi-link" href="/a/xb1-132/">复袁德常居士书（四）（民国二十二及二十七年 原名丽庭）</a>
-      <a class="vi-link" href="/a/xb1-133/">复费范九居士书</a>
-      <a class="vi-link" href="/a/xb1-134/">复慧导居士书（即杨汉公）</a>
-      <a class="vi-link" href="/a/xb1-135/">复翁智奇居士书（二）（原名兆奇）</a>
-      <a class="vi-link" href="/a/xb1-136/">复慧龙居士书（民国二十一年　即窦存吾）</a>
-      <a class="vi-link" href="/a/xb1-137/">复郑棐谌居士书（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-138/">复吴希道居士书</a>
-      <a class="vi-link" href="/a/xb1-139/">复杨慧昌居士书（三）（原名宇昌）</a>
-      <a class="vi-link" href="/a/xb1-140/">复某居士书</a>
-      <a class="vi-link" href="/a/xb1-141/">复张觉明居士书（二）（戊寅除日附来书）</a>
-      <a class="vi-link" href="/a/xb1-142/">复某某夫妇书（二）（附第二次来书）</a>
-      <a class="vi-link" href="/a/xb1-143/">与吴慧德女士书（民国二十八年　附宗绰来书）</a>
-      <a class="vi-link" href="/a/xb1-144/">复济善大师书</a>
-      <a class="vi-link" href="/a/xb1-145/">复（陈慧恭，孙慧甲）书</a>
-      <a class="vi-link" href="/a/xb1-146/">复念佛居士书</a>
-      <a class="vi-link" href="/a/xb1-147/">与黄周福纯女士书</a>
-      <a class="vi-link" href="/a/xb1-148/">与周福渊女士书</a>
-      <a class="vi-link" href="/a/xb1-149/">复周法利居士书（三）</a>
-      <a class="vi-link" href="/a/xb1-150/">复曾怡之居士书</a>
-      <a class="vi-link" href="/a/xb1-151/">复杨慧芳居士书（民国二十八年十月十八日）</a>
-      <a class="vi-link" href="/a/xb1-152/">复刘惠民居士书（五）（法名德惠。民国二十一年起，至二十八年止。节录汇钞。）</a>
-      <a class="vi-link" href="/a/xb1-153/">复善觉大师书（民国二十九年二月 附来书）</a>
-      <a class="vi-link" href="/a/xb1-154/">复宋慧湛居士书</a>
-      <a class="vi-link" href="/a/xb1-155/">复曹培灵居士书</a>
-      <a class="vi-link" href="/a/xb1-156/">致广慧和尚书（民国二十九年正月）</a>
-      <a class="vi-link" href="/a/xb1-157/">致胡子笏居士书（民国二十九年）</a>
-      <a class="vi-link" href="/a/xb1-158/">复杨炜章居士书</a>
-      <a class="vi-link" href="/a/xb1-159/">复章缘净居士书</a>
-      <a class="vi-link" href="/a/xb1-160/">复修净师书</a>
-      <a class="vi-link" href="/a/xb1-161/">钱武肃王强弩射潮发隐颂</a>
+      <a class="vi-link" href="/a/xb1-005/">一函遍复<span class="vi-line">（语虽拙朴，义本佛经。</span></a>
+      <a class="vi-link" href="/a/xb1-006/">致郭庄悟居士书（民国二十一年）<span class="vi-line">接与明道师信，知居士所志者大。</span></a>
+      <a class="vi-link" href="/a/xb1-007/">复周孟由问心经色不异空四句书（民国二十六年）<span class="vi-line">此大士以己所照见五蕴皆空之相示人也。</span></a>
+      <a class="vi-link" href="/a/xb1-008/">诫吾乡初发心学佛者书<span class="vi-line">吾常曰，欲得佛法实益，须向恭敬中求。</span></a>
+      <a class="vi-link" href="/a/xb1-009/">与明本师书（民国十六年）<span class="vi-line">现今举世通病，皆是假公济私，以致民困国危，兵灾联绵。</span></a>
+      <a class="vi-link" href="/a/xb1-010/">复觉明居士书（民国二十三年）<span class="vi-line">昨接汝及范古农之书，知汝宿世固有善根。</span></a>
+      <a class="vi-link" href="/a/xb1-011/">复幻修大师书（民国二十三年）<span class="vi-line">念佛的宗旨，是生真信（即信），发切愿（即愿），专持佛号（即行。</span></a>
+      <a class="vi-link" href="/a/xb1-012/">复云南王德周居士书（二）（民国二十年）<span class="vi-line">居士林宣言书，词理周到，甚善。</span></a>
+      <a class="vi-link" href="/a/xb1-013/">复周颂尧居士书（民国二十年　附原函）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-014/">复德畅居士书（民国二十三年）<span class="vi-line">接汝与明道师函，知第三子年已二十，忽尔夭逝，不胜慨叹。</span></a>
+      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）<span class="vi-line">乐慧斌来，持汝书，并其他求皈依名单。</span></a>
+      <a class="vi-link" href="/a/xb1-016/">复广妙和尚书（民国二十年）<span class="vi-line">冕堂所画三圣相，妙极。</span></a>
+      <a class="vi-link" href="/a/xb1-017/">复杨德观居士书（民国二十年）<span class="vi-line">黄后觉之现象，颇与学佛之人有大利益。</span></a>
+      <a class="vi-link" href="/a/xb1-018/">复吴慧济居士书（民国二十年）<span class="vi-line">人未有不愿生好儿女者。</span></a>
+      <a class="vi-link" href="/a/xb1-019/">复李仲和居士书（民国二十年）<span class="vi-line">女儿出嫁，则减轻负担多多矣。</span></a>
+      <a class="vi-link" href="/a/xb1-020/">复王寿彭居士书（二）（民国二十年）<span class="vi-line">所有求皈依者，均于单子上书名寄回，以人多亦不各说所以。</span></a>
+      <a class="vi-link" href="/a/xb1-021/">复俞慧郁居士书（民国二十年）<span class="vi-line">所言大祸临头，功行浅薄，无有把握，或恐惧失心，打失正念者。</span></a>
+      <a class="vi-link" href="/a/xb1-022/">复峄县宋慧湛居士书（民国二十二年）<span class="vi-line">佛教以孝为本，大乘经多有发明。</span></a>
+      <a class="vi-link" href="/a/xb1-023/">复陈重为居士书（民国二十年）<span class="vi-line">佛法真利益，唯恭敬至诚者，能得其全。</span></a>
+      <a class="vi-link" href="/a/xb1-024/">复陈逸轩居士书（民国二十年）<span class="vi-line">古今许多大英雄豪杰，亦有担荷佛法，极意修持者。</span></a>
+      <a class="vi-link" href="/a/xb1-025/">复（袁孝谷，曹崧乔）居士书（民国二十年）<span class="vi-line">所寄手书，不忍卒读，何我同人，遭此大劫。</span></a>
+      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）<span class="vi-line">刘汉云君，可谓宿有善根。</span></a>
+      <a class="vi-link" href="/a/xb1-027/">复汤文煊居士书（二）（民国二十年）<span class="vi-line">昨明道师持汝书来，观其发露忏悔之词，可谓有志之士。</span></a>
+      <a class="vi-link" href="/a/xb1-028/">复吴沧洲居士书（三）（民国二十年）<span class="vi-line">时疫流行，妻子罹病，当令彼等，各各志诚念南无观世音菩萨。</span></a>
+      <a class="vi-link" href="/a/xb1-029/">复宁德晋居士书（民国二十年　原名志武）<span class="vi-line">礼佛菩萨，心中默念，启口称念，均可。</span></a>
+      <a class="vi-link" href="/a/xb1-030/">复（刘汉云，杨慧昌）居士书（民国二十年）<span class="vi-line">值此大灾见告，当随己力设法救济，以尽自己之天职，则其利大矣。</span></a>
+      <a class="vi-link" href="/a/xb1-031/">复刘德护居士书（民国二十年）<span class="vi-line">令正，既知求僧念佛延生，又当自己常念佛，以求往生。</span></a>
+      <a class="vi-link" href="/a/xb1-032/">复姚维一居士书（民国二十年）<span class="vi-line">人之入道，各有因缘，因缘若到，则有莫明其妙之机感。</span></a>
+      <a class="vi-link" href="/a/xb1-033/">复王晓曦居士书（民国二十年）<span class="vi-line">今年水灾，千古未闻，前途危险万分。</span></a>
+      <a class="vi-link" href="/a/xb1-034/">复闵宗经居士书（民国二十年　原名永濂）<span class="vi-line">读与明道师书，具知为民为法之心，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-035/">复传德师书（民国二十年）<span class="vi-line">现在是一极危险之世道，汝发心闭关，以我所见，不如不闭为妙。</span></a>
+      <a class="vi-link" href="/a/xb1-036/">复宁（德恒，德复）居士书（民国二十年  皆德晋之弟）<span class="vi-line">现今世道人心，坏至其极。</span></a>
+      <a class="vi-link" href="/a/xb1-037/">复潘仲青居士书（民国二十年）<span class="vi-line">去年慧圆来，言汝修持未懈，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/xb1-038/">致谢浴淮居士书（民国二十年）<span class="vi-line">昨接潘仲青函，云汝与汝母及妹，皆欲皈依。</span></a>
+      <a class="vi-link" href="/a/xb1-039/">致郭雨三居士书（民国二十年）<span class="vi-line">城隍，乃世之聪明正直者所为。</span></a>
+      <a class="vi-link" href="/a/xb1-040/">复陈凤梧居士书（民国二十年）<span class="vi-line">人生最苦，是从幼时未遇明师良友，遂至肆意纵情，造诸恶业，所谓唯圣罔念作狂也。</span></a>
+      <a class="vi-link" href="/a/xb1-041/">致陈彦清居士书（民国二十年）<span class="vi-line">近来身体想已大好矣。</span></a>
+      <a class="vi-link" href="/a/xb1-042/">复王慎斋居士书（民国二十年）<span class="vi-line">赵冷姑之夫，弃妻恋妓，于世情论，为冷姑之命薄不幸，依佛法论之，实为大幸。</span></a>
+      <a class="vi-link" href="/a/xb1-043/">复熊慧翼居士书（民国二十年）<span class="vi-line">礼云，拟人必于其伦。</span></a>
+      <a class="vi-link" href="/a/xb1-044/">复朱南圃居士书（民国二十年）<span class="vi-line">大悲咒，若恳切至诚念之，即有不测之感应。</span></a>
+      <a class="vi-link" href="/a/xb1-045/">复李自初居士书（民国二十年）<span class="vi-line">汝已受戒，已有文钞，嘉言录，依之修持，便可不负此生，又何必要访道于明师乎。</span></a>
+      <a class="vi-link" href="/a/xb1-046/">致罗世芳居士书（民国二十年）<span class="vi-line">八月间，了愿大师自福州来，言及居士富室子弟，年甫及冠，不于声色货利撄心，颇好佛法。</span></a>
+      <a class="vi-link" href="/a/xb1-047/">复郭介梅居士书（二）（民国二十年）<span class="vi-line">接手书，并务本丛谈，知阁下乃有心于世道人心者，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-048/">复齐用修居士书（民国二十年）<span class="vi-line">佛光社文，意似可取，文颇芜朴。</span></a>
+      <a class="vi-link" href="/a/xb1-049/">致戚友卿先生书（民国二十年）<span class="vi-line">日前陈豫堂来函，言汝父女二人，均欲皈依，祈为取法名，并示修行法则。</span></a>
+      <a class="vi-link" href="/a/xb1-050/">复习怀辛居士书（民国二十年）<span class="vi-line">汝既知念佛之益，当从此加勉，自可得其一心。</span></a>
+      <a class="vi-link" href="/a/xb1-051/">复胡奉尘居士书（民国二十年　又名师远）<span class="vi-line">学佛之人，当具远见。</span></a>
+      <a class="vi-link" href="/a/xb1-052/">复鲍衡士居士书（民国二十年）<span class="vi-line">重重灾病，总由宿业深，而现行不谨所致。</span></a>
+      <a class="vi-link" href="/a/xb1-053/">复杨树枝居士书（四）（民国二十年）<span class="vi-line">光无状，自光绪七年离家，至今已五十年，依然故我。</span></a>
+      <a class="vi-link" href="/a/xb1-054/">复李印泉居士书（民国二十年）<span class="vi-line">午前来函，初抽出看过，即作复，并令将书五包捆好，交与来人。</span></a>
+      <a class="vi-link" href="/a/xb1-055/">致高契理居士书（民国二十年）<span class="vi-line">汝母七十一岁，来日无多。</span></a>
+      <a class="vi-link" href="/a/xb1-056/">复李树棠居士书（民国二十年）<span class="vi-line">前日由北平刻经院转汝手书，知颇有信心。</span></a>
+      <a class="vi-link" href="/a/xb1-057/">复（冯偏西，郑圆莹）居士书（民国二十年）<span class="vi-line">三四日前，接来函，并汇洋一百圆，已收到，勿念。</span></a>
+      <a class="vi-link" href="/a/xb1-058/">复沈弥生居士书（民国二十年）<span class="vi-line">所言大佛字旁之对，今为一联，不知可用否。</span></a>
+      <a class="vi-link" href="/a/xb1-059/">复黄涵之居士书（民国二十年）<span class="vi-line">子建翁之西归颂，凑起一百六十字，意似可取，文颇拙涩，塞责而已。</span></a>
+      <a class="vi-link" href="/a/xb1-060/">复谈少抚居士书（民国二十年）<span class="vi-line">前接讣闻，拟为说其本末，以期于亲有益，于己无负。</span></a>
+      <a class="vi-link" href="/a/xb1-061/">复张云雷居士书（民国二十年）<span class="vi-line">当此乱世，种种事务，须以简约为第一义。</span></a>
+      <a class="vi-link" href="/a/xb1-062/">复徐书镛居士书（民国二十年）<span class="vi-line">接汝书，知道心未退，志向尚高，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-063/">复金善生居士书（民国二十年）<span class="vi-line">人之宿生，何业不造。</span></a>
+      <a class="vi-link" href="/a/xb1-064/">复葛志亮居士书（民国二十年）<span class="vi-line">前日接手书，不胜欣愧之至。</span></a>
+      <a class="vi-link" href="/a/xb1-065/">复王心禅居士书（民国二十年）<span class="vi-line">汝母既能念佛，当令诸媳陪母念佛。</span></a>
+      <a class="vi-link" href="/a/xb1-066/">复（吴慧诒，罗慧澍）居士书（民国二十年）<span class="vi-line">净土法门，注重在信愿。</span></a>
+      <a class="vi-link" href="/a/xb1-067/">复汤慧振居士书（民国二十年）<span class="vi-line">人于少年，若未遇良师善友，日与燕朋邪友相往还，则危险万状。</span></a>
+      <a class="vi-link" href="/a/xb1-068/">复（又真师，觉三居士）书（民国二十年）<span class="vi-line">念佛之人，当恭敬至诚，字字句句，心里念得清清楚楚，口里念得清清楚楚。</span></a>
+      <a class="vi-link" href="/a/xb1-069/">复陈其昌居士书（民国二十年）<span class="vi-line">观所订发愿文，可谓大愿。</span></a>
+      <a class="vi-link" href="/a/xb1-070/">致阮和卿居士书（民国二十年）<span class="vi-line">前者陈豫堂寄信来，言有六善女人求皈依，令其回信寄于阁下，为其分交。</span></a>
+      <a class="vi-link" href="/a/xb1-071/">复沈授人居士书（民国二十年）<span class="vi-line">三日前接汝书，知令郎荷生，念佛往生。</span></a>
+      <a class="vi-link" href="/a/xb1-072/">复李德明居士书（二）（民国二十四年　原名炳南）<span class="vi-line">谚云，天下本太平，唯人自扰之。</span></a>
+      <a class="vi-link" href="/a/xb1-073/">复郑观净先生书（民国二十年 附原函）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-074/">复游有维居士书（民国二十六年）<span class="vi-line">观来书，词义均好，无可改，故不批。</span></a>
+      <a class="vi-link" href="/a/xb1-075/">复念西大师书<span class="vi-line">接手书，见一味以以凡滥圣之语相誉，不胜惭愧，故置不复。</span></a>
+      <a class="vi-link" href="/a/xb1-076/">复周伯遒居士书<span class="vi-line">手书，于日前接到，近日人事颇烦，故迟迟其复。</span></a>
+      <a class="vi-link" href="/a/xb1-077/">复唐能诚居士书<span class="vi-line">昨接手书，知川中土匪之惨，不禁令人浩叹。</span></a>
+      <a class="vi-link" href="/a/xb1-078/">复净之居士书（民国二十五年）<span class="vi-line">前日夜间，接手书，以目力不给，不能看。</span></a>
+      <a class="vi-link" href="/a/xb1-079/">复江景春居士书（二）（民国二十二年）<span class="vi-line">扶乩，乃灵鬼作用，其言某佛，某菩萨，某仙，皆假冒其名。</span></a>
+      <a class="vi-link" href="/a/xb1-080/">复某居士书<span class="vi-line">人生世间，贵守本分。</span></a>
+      <a class="vi-link" href="/a/xb1-081/">复江有朋居士书<span class="vi-line">大学赞甚好，但光有目如盲。</span></a>
+      <a class="vi-link" href="/a/xb1-082/">复卓智立居士书<span class="vi-line">人与天地，并称三才，非徒然也，必有参赞化育之功，方可不愧。</span></a>
+      <a class="vi-link" href="/a/xb1-083/">与李慧澄居士论焚化经灰及往生钱书（民国二十三年）<span class="vi-line">焚经一事，虽有功德，吾人不敢提倡。</span></a>
+      <a class="vi-link" href="/a/xb1-084/">介绍用三星素皂书（民国十八年）<span class="vi-line">近世杀劫之惨，千古未闻，推原其故，多由杀生食肉而致。</span></a>
+      <a class="vi-link" href="/a/xb1-085/">致铭光居士书<span class="vi-line">净土法门，为佛法中最平常，最高深之法门，若非宿具慧根，实难深生正信。</span></a>
+      <a class="vi-link" href="/a/xb1-086/">致自觉居士书（民国十六年）<span class="vi-line">天下事有定理，无定事，当以理定事，以事论理，俾合乎天理人情，则得之矣。</span></a>
+      <a class="vi-link" href="/a/xb1-087/">复刘仁航居士论弘扬因果书<span class="vi-line">光粥饭庸僧，何可过誉，令光惭愧无地耶。</span></a>
+      <a class="vi-link" href="/a/xb1-088/">复杨佛典居士书<span class="vi-line">接手书，知日诵精勤，欣慰无似。</span></a>
+      <a class="vi-link" href="/a/xb1-089/">复崔德振居士书（五）（民国二十一年）<span class="vi-line">一切众生，具有性德，殊少修德。</span></a>
+      <a class="vi-link" href="/a/xb1-090/">复沈来沄居士书（民国二十一年）<span class="vi-line">一切众生，皆有佛性，皆当作佛。</span></a>
+      <a class="vi-link" href="/a/xb1-091/">复海门蔡锡鼎居士书（三）<span class="vi-line">汝之所执，乃属断见。</span></a>
+      <a class="vi-link" href="/a/xb1-092/">复梁慧栋居士书（民国二十一年）<span class="vi-line">光老矣，无精神为之开示。</span></a>
+      <a class="vi-link" href="/a/xb1-093/">复于归净居士书（民国二十二年）<span class="vi-line">欲学佛，必须敦伦尽分，闲邪存诚，诸恶莫作，众善奉行方可。</span></a>
+      <a class="vi-link" href="/a/xb1-094/">复宗诚居士书（民国二十二年）<span class="vi-line">今之学堂，直是一个陷人坑，不陷于党派中，便陷于自由爱恋，任意冶游。</span></a>
+      <a class="vi-link" href="/a/xb1-095/">复许慧舫居士书（民国二十二年）<span class="vi-line">汝之病，乃宿世或现生，有害人性命之事。</span></a>
+      <a class="vi-link" href="/a/xb1-096/">复殷德增居士书（民国二十二年）<span class="vi-line">欲以读诵大乘，助其净业，非真有深明净土之正知见不可。</span></a>
+      <a class="vi-link" href="/a/xb1-097/">复郑慧洪居士书（民国二十二年）<span class="vi-line">现今世道陵夷，在家修行好，出家反多障碍，切勿萌子女愿了出家之念。</span></a>
+      <a class="vi-link" href="/a/xb1-098/">与赵奉之居士书（民国二十二年）<span class="vi-line">昨接张文理函，言居士近来念佛颇恳切，以未见不慧为憾。</span></a>
+      <a class="vi-link" href="/a/xb1-099/">与陈慧恭居士书（民国二十二年）<span class="vi-line">诚之所至，金石为开，况仗三宝之力乎。</span></a>
+      <a class="vi-link" href="/a/xb1-100/">复张纯一居士书<span class="vi-line">令友陈敦复夫妇，敦行孝友，复能笃信佛法，精修净业，洵为今时不多见之人。</span></a>
+      <a class="vi-link" href="/a/xb1-101/">复营口徐永业先生书（民国二十四年）<span class="vi-line">阅来书，知先生是大有心人，惜于光序，未能详阅，故于无可疑而生疑。</span></a>
+      <a class="vi-link" href="/a/xb1-102/">复郁智朗居士书<span class="vi-line">语云，富翁不知贫人之苦，壮夫不知老人之苦。</span></a>
+      <a class="vi-link" href="/a/xb1-103/">复昆明萧长佑居士书<span class="vi-line">堪舆家言，何可为准。</span></a>
+      <a class="vi-link" href="/a/xb1-104/">复湘阴黄颂平居士书<span class="vi-line">光粥饭僧耳，一向率真，绝不肯虚誉人，亦绝不愿人虚誉己。</span></a>
+      <a class="vi-link" href="/a/xb1-105/">与张静江居士书（民国二十四年）<span class="vi-line">闻居士久已念佛，不知曾注意于信愿求生西方否。</span></a>
+      <a class="vi-link" href="/a/xb1-106/">复海门理听涛书（七）（民国二十一年）<span class="vi-line">兹由陈慧昶转来手书，知年未及壮，颇有信心，日诵金刚经数卷，以期忏悔宿业，是诚人生之一大事也。</span></a>
+      <a class="vi-link" href="/a/xb1-107/">复智乐居士书<span class="vi-line">往生不在识字不识字，只在有信愿与无信愿。</span></a>
+      <a class="vi-link" href="/a/xb1-108/">与胡作初居士书（民国二十二年）<span class="vi-line">数日前，令甥崔澍萍来函，并将阁下与彼之函，亦并寄来，祈光为阁下寄各种书，已令寄矣。</span></a>
+      <a class="vi-link" href="/a/xb1-109/">与泉州庄慧炬居士书（民国二十一年）<span class="vi-line">今之外道，遍世间皆是。</span></a>
+      <a class="vi-link" href="/a/xb1-110/">与马星樵医士书<span class="vi-line">佛为大医王，普治众生身心等病。</span></a>
+      <a class="vi-link" href="/a/xb1-111/">复陈慧和居士书（二）（民国十八年）<span class="vi-line">由慧洪转来手书，知宿因有在，一闻佛法，即生正信。</span></a>
+      <a class="vi-link" href="/a/xb1-112/">复宅梵居士书（民国二十一年）<span class="vi-line">江浙念佛婆，统统都是信受外道无理之理，只知恭敬洁净，而不知按事而论，故有此种瞎说，流毒世间，误…</span></a>
+      <a class="vi-link" href="/a/xb1-113/">复朱德大居士书（民国二十一年）<span class="vi-line">念佛法门，注重信愿。</span></a>
+      <a class="vi-link" href="/a/xb1-114/">复沙庸之居士书（民国二十一年）<span class="vi-line">为人子者，荣亲之道，在于励行修德，俾一切人，均以敬己而追念于所生，方为最切要之方法。</span></a>
+      <a class="vi-link" href="/a/xb1-115/">复南通张海桥居士书（民国二十五年）<span class="vi-line">当此国运危岌，民不聊生，将来之事，不堪设想之时际。</span></a>
+      <a class="vi-link" href="/a/xb1-116/">复翟智淳居士书（民国二十七年　原名文选）<span class="vi-line">手书，及联芳之书，备悉。</span></a>
+      <a class="vi-link" href="/a/xb1-117/">复窦智睿居士书（民国二十七年　原名联芳）<span class="vi-line">佛言，诸佛以八苦为师，故得成无上觉道。</span></a>
+      <a class="vi-link" href="/a/xb1-118/">示柴也愚居士书（法名智韬）<span class="vi-line">人皆可以为尧舜，人皆可以作佛。</span></a>
+      <a class="vi-link" href="/a/xb1-119/">复愚僧居士书<span class="vi-line">放生一事，原为感发同人戒杀护生之心，实行自己恻隐不忍之念而已。</span></a>
+      <a class="vi-link" href="/a/xb1-120/">复邵慧圆居士书<span class="vi-line">昨接来函，言令乡亲有潘仲青者，在张家口来函欲皈依，其人性质诚朴，学问亦有研究。</span></a>
+      <a class="vi-link" href="/a/xb1-121/">与魏梅荪居士书（十六）<span class="vi-line">（民国十一年。原名家骅。</span></a>
+      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）<span class="vi-line">十九人皈依法名，另纸书之。</span></a>
+      <a class="vi-link" href="/a/xb1-123/">复江易园居士书（四）（民国二十五年）<span class="vi-line">（民国二十五年。此时尚未迷信扶乩。</span></a>
+      <a class="vi-link" href="/a/xb1-124/">复慧空大师书（民国二十五年）<span class="vi-line">昨晚接汝书，光于汝来报国，完全忘之。</span></a>
+      <a class="vi-link" href="/a/xb1-125/">致郭辅庭居士书（民国二十一年）<span class="vi-line">昨接葛信，知令严于前月二十八西逝，不胜慨叹。</span></a>
+      <a class="vi-link" href="/a/xb1-126/">复卓人居士书（民国十六年）<span class="vi-line">接手书，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-127/">复陈慧新居士书（民国二十二年）<span class="vi-line">修持功课，随机而立，愈简愈妙。</span></a>
+      <a class="vi-link" href="/a/xb1-128/">复宋德中居士问焚经功过书 （民国二十年　附原书）<span class="vi-line">【原信】</span></a>
+      <a class="vi-link" href="/a/xb1-129/">复金益平居士书（二）<span class="vi-line">欲皈依佛法，了生脱死，超凡入圣，必须要克尽伦常之道。</span></a>
+      <a class="vi-link" href="/a/xb1-130/">复（宋六湛，褚莲净，张子净）三居士书（民国十七年）<span class="vi-line">世乱极矣，不堪言说。</span></a>
+      <a class="vi-link" href="/a/xb1-131/">复无锡佛学会少年学佛社书（民国二十三年）<span class="vi-line">昨接贵社大札，及研究方案，不胜惭愧。</span></a>
+      <a class="vi-link" href="/a/xb1-132/">复袁德常居士书（四）（民国二十二及二十七年 原名丽庭）<span class="vi-line">汝初迷昧造业，所幸宿有善根，则由恶因缘而入佛法，此莫大之徼幸也。</span></a>
+      <a class="vi-link" href="/a/xb1-133/">复费范九居士书<span class="vi-line">数日前，由山转来手书，知慕道心切，修持唯谨，不胜欣羡。</span></a>
+      <a class="vi-link" href="/a/xb1-134/">复慧导居士书（即杨汉公）<span class="vi-line">手书，备悉。所经历处，均得吉人照应，乃三宝加被之所致。</span></a>
+      <a class="vi-link" href="/a/xb1-135/">复翁智奇居士书（二）（原名兆奇）<span class="vi-line">手书，备悉。韩欧之毒小，程朱之毒大。</span></a>
+      <a class="vi-link" href="/a/xb1-136/">复慧龙居士书（民国二十一年　即窦存吾）<span class="vi-line">手书，备悉。避地之事，乃大富翁之行为。</span></a>
+      <a class="vi-link" href="/a/xb1-137/">复郑棐谌居士书（民国二十六年）<span class="vi-line">时局危险万分。陈仲美，当先令注重在吃素念佛，求生西方。</span></a>
+      <a class="vi-link" href="/a/xb1-138/">复吴希道居士书<span class="vi-line">人生世间，第一要亲近良师善友。</span></a>
+      <a class="vi-link" href="/a/xb1-139/">复杨慧昌居士书（三）（原名宇昌）<span class="vi-line">令严临终，神识清爽，念佛而逝，可生西方。</span></a>
+      <a class="vi-link" href="/a/xb1-140/">复某居士书<span class="vi-line">阅来书，知汝聪明尚不彻底，故以儒佛之因果，与世间王法之赏罚同论，则似有理，而实无理矣。</span></a>
+      <a class="vi-link" href="/a/xb1-141/">复张觉明居士书（二）（戊寅除日附来书）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-142/">复某某夫妇书（二）（附第二次来书）<span class="vi-line">接手书，不胜慨叹。</span></a>
+      <a class="vi-link" href="/a/xb1-143/">与吴慧德女士书（民国二十八年　附宗绰来书）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-144/">复济善大师书<span class="vi-line">日前接手书，以字小目昏，天又阴黑，故不即复。</span></a>
+      <a class="vi-link" href="/a/xb1-145/">复（陈慧恭，孙慧甲）书<span class="vi-line">接手书，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-146/">复念佛居士书<span class="vi-line">（即正编文钞所载之永嘉某居士。</span></a>
+      <a class="vi-link" href="/a/xb1-147/">与黄周福纯女士书<span class="vi-line">时局不靖，汝父归来，即速送汝归家。</span></a>
+      <a class="vi-link" href="/a/xb1-148/">与周福渊女士书<span class="vi-line">人生世间，父母，寿命，相貌，学问，夫妻，儿女，皆是前生所作之业之所感召。</span></a>
+      <a class="vi-link" href="/a/xb1-149/">复周法利居士书（三）<span class="vi-line">汝书看过，但汝之所说，通是排场作戏之派，绝非由阅历实行中来。</span></a>
+      <a class="vi-link" href="/a/xb1-150/">复曾怡之居士书<span class="vi-line">观姚荷生所叙其父节卿临终各节，盖其平日实未决欲往生者。</span></a>
+      <a class="vi-link" href="/a/xb1-151/">复杨慧芳居士书（民国二十八年十月十八日）<span class="vi-line">接手书，不胜感叹。</span></a>
+      <a class="vi-link" href="/a/xb1-152/">复刘惠民居士书（五）（法名德惠。民国二十一年起，至二十八年止。节录汇钞。）<span class="vi-line">以合十求皈依，世岂有此理。</span></a>
+      <a class="vi-link" href="/a/xb1-153/">复善觉大师书（民国二十九年二月 附来书）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-154/">复宋慧湛居士书<span class="vi-line">（民国二十七年。弘化社书，加价三成，乃二十七年，按照二十六年定价而言。</span></a>
+      <a class="vi-link" href="/a/xb1-155/">复曹培灵居士书<span class="vi-line">（培灵居士，夫妻连生五女。</span></a>
+      <a class="vi-link" href="/a/xb1-156/">致广慧和尚书（民国二十九年正月）<span class="vi-line">四五年来，未得一晤，不胜忆念。</span></a>
+      <a class="vi-link" href="/a/xb1-157/">致胡子笏居士书（民国二十九年）<span class="vi-line">相晤以来，首尾七年，世界沧桑，不胜感叹。</span></a>
+      <a class="vi-link" href="/a/xb1-158/">复杨炜章居士书<span class="vi-line">今日为写法名，以一函遍复作开示。</span></a>
+      <a class="vi-link" href="/a/xb1-159/">复章缘净居士书<span class="vi-line">民十六年，本欲应香港弟子请，故十七年七月离普陀。</span></a>
+      <a class="vi-link" href="/a/xb1-160/">复修净师书<span class="vi-line">一切法门，皆仗自力了生死。</span></a>
+      <a class="vi-link" href="/a/xb1-161/">钱武肃王强弩射潮发隐颂<span class="vi-line">（此稿到时，版多制定，无处安置，故插于此，亦称附录。</span></a>
       <h2 class="vi-juan">卷上 · 跋</h2>
-      <a class="vi-link" href="/a/xb1-162/">彻悟禅师一乘决疑论说</a>
-      <a class="vi-link" href="/a/xb1-163/">阿弥陀佛百颂小序</a>
-      <a class="vi-link" href="/a/xb1-164/">阿弥陀佛百颂（普陀三圣禅院逸人述）</a>
+      <a class="vi-link" href="/a/xb1-162/">彻悟禅师一乘决疑论说<span class="vi-line">欲得不招无间业，莫谤如来正法轮。</span></a>
+      <a class="vi-link" href="/a/xb1-163/">阿弥陀佛百颂小序<span class="vi-line">昔彻悟禅师以教义宗乘，作念佛伽陀各百首。</span></a>
+      <a class="vi-link" href="/a/xb1-164/">阿弥陀佛百颂（普陀三圣禅院逸人述）<span class="vi-line">阿弥陀佛，因地果位，功德莫名，聊为辑缀。</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余分册</h3>
@@ -223,5 +241,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

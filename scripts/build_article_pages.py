@@ -22,6 +22,7 @@ OUT_DIR = SITE / "a"
 VOL_DIR = SITE / "v"
 TOPIC_DIR = SITE / "t"
 # 每篇文章数据的内容指纹与最后实改日期（随仓库提交，不进 site/ 不对外发布）
+TOPIC_PICKS_FILE = ROOT / "scripts" / "topic_picks.json"
 LASTMOD_FILE = ROOT / "scripts" / "article_lastmod.json"
 # 专题页导言（草稿）：reviewed 为 true 的才渲染进页面
 TOPIC_INTROS_FILE = ROOT / "scripts" / "topic_intros.json"
@@ -319,7 +320,7 @@ def page_html(index_html: str, art: dict, url: str,
     f'\n<meta property="og:url" content="{h(url)}">'
     f'\n<meta property="og:site_name" content="{h(SITE_NAME)}">'
     f'\n<meta property="og:locale" content="zh_CN">'
-    f'\n<meta name="twitter:card" content="summary">'
+    f'\n{OG_IMAGE_META}\n{TWITTER_META}'
     f'\n<meta name="twitter:title" content="{h(full_title)}">'
     f'\n<meta name="twitter:description" content="{h(desc)}">'
     f'\n{jsonld_for(art, full_title, desc, url)}'
@@ -389,6 +390,45 @@ def _ld(data: dict) -> str:
   return f'<script type="application/ld+json">{raw}</script>'
 
 
+# 社交预览图：信笺样式的站名卡，字句全取自本站首页（scripts/build_og_image.js 生成）
+OG_IMAGE = f"{ORIGIN}/img/og.png"
+OG_IMAGE_META = (
+  f'<meta property="og:image" content="{OG_IMAGE}">\n'
+  '<meta property="og:image:width" content="1200">\n'
+  '<meta property="og:image:height" content="630">\n'
+  '<meta property="og:image:alt" content="印光法师文钞 · 文白对照">'
+)
+TWITTER_META = f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{OG_IMAGE}">'
+
+# 静态页（分册、专题）共用：样式载入前先按读者的偏好套好底色与字号，不然夜里会闪一下白
+EARLY_PREFS = """<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>"""
+
+HUB_TOPBAR = """<header class="topbar">
+  <a class="icon-btn" href="/" aria-label="返回首页">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  </a>
+  <a class="topbar-title" href="/">印光法师文钞</a>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
+</header>"""
+
+
+def hub_script(css_link: str) -> str:
+  m = re.search(r"\?v=[\w.-]+", css_link)
+  return f'<script src="/js/prefs.js{m.group(0) if m else ""}" defer></script>'
+
+
 def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
   """单部分册的纯静态目录页：列出该部全部篇目链接，作 SEO 枢纽页。"""
   vid = vol["id"]
@@ -406,9 +446,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
       if cname and cname != "正文":
         rows.append(f'<h3 class="vi-cat">{h(cname)}</h3>')
       for it in cat.get("items", []):
-        rows.append(
-          f'<a class="vi-link" href="{article_path(it["id"])}">{h(nav_title(it.get("title", "")))}</a>'
-        )
+        rows.append(vi_link(it["id"], it.get("title", "")))
   index_body = "\n      ".join(rows)
 
   others = "".join(
@@ -444,7 +482,8 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
 <meta property="og:url" content="{h(url)}">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+{OG_IMAGE_META}
+{TWITTER_META}
 <meta name="twitter:title" content="{h(name)} · 印光法师文钞">
 <meta name="twitter:description" content="{h(desc)}">
 <meta name="theme-color" content="#f6f1e6">
@@ -458,19 +497,14 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+{EARLY_PREFS}
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
 {breadcrumb}
 {collection}
 </head>
 <body>
-<header class="topbar">
-  <a class="icon-btn" href="/" aria-label="返回首页">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-  </a>
-  <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
-</header>
+{HUB_TOPBAR}
 <main class="reader">
   <div class="reader-inner">
     <nav class="crumb-nav"><a href="/">印光法师文钞</a> › <span aria-current="page">{h(name)}</span></nav>
@@ -488,9 +522,28 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
     </nav>
   </div>
 </main>
+{hub_script(css_link)}
 </body>
 </html>
 """
+
+
+def item_line(aid: str) -> str:
+  """目录里篇名下的一行：有提要的用提要，没有的取原文开头一句，不另撰写。"""
+  art = json.loads((ARTICLE_DIR / f"{aid}.json").read_text(encoding="utf-8"))
+  text = clean_text(art.get("summary") or "")
+  if not text:
+    orig = next((p for seg in art.get("segments", []) for p in seg.get("orig", []) if p.strip()), "")
+    text = re.sub(r"\[\d{1,3}\]", "", clean_text(orig))
+    m = re.match(r".{8,}?[。！？；]", text)      # 太短的起首句（「某某居士鉴。」）连下一句
+    text = m.group(0) if m else text
+  return clip(text, 48)
+
+
+def vi_link(aid: str, title: str) -> str:
+  line = item_line(aid)
+  return (f'<a class="vi-link" href="{article_path(aid)}">{h(nav_title(title))}'
+          + (f'<span class="vi-line">{h(line)}</span>' if line else "") + "</a>")
 
 
 def write_volume_pages(books: list[dict], css_link: str) -> list[str]:
@@ -589,7 +642,8 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 <meta property="og:url" content="{h(url)}">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+{OG_IMAGE_META}
+{TWITTER_META}
 <meta name="twitter:title" content="{h(title_full)}">
 <meta name="twitter:description" content="{h(desc)}">
 <meta name="theme-color" content="#f6f1e6">
@@ -603,6 +657,7 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+{EARLY_PREFS}
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
 {ld}
@@ -630,6 +685,41 @@ def load_topic_intros() -> dict:
 
 
 TOPIC_INTROS: dict = {}
+TOPIC_PICKS: dict = {}
+
+
+def load_topic_picks() -> dict:
+  """各专题先列的篇目（scripts/topic_picks.json）。与导言同一规矩：reviewed 为 true 才用。"""
+  try:
+    data = json.loads(TOPIC_PICKS_FILE.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    return {}
+  return {slug: [x["id"] for x in t["items"]]
+          for slug, t in data.get("topics", {}).items() if t.get("reviewed")}
+
+
+# 同一篇常收在几处：精选读本、答问体多是选自正集。专题页只列一次，取正集的那篇。
+VOL_ORDER = ["zg1", "zg2", "xb1", "xb2", "sb1", "sb2", "sbu", "jy", "q600", "jx"]
+
+
+def dedupe_key(art: dict) -> tuple[str, int]:
+  text = "".join(p for seg in art.get("segments", []) for p in seg.get("orig", []))
+  text = re.sub(r"[^\u3400-\u9fff]", "", text)
+  return text[:30], len(text)
+
+
+def dedupe_topic(hits: list[tuple], keys: dict) -> list[tuple]:
+  """开头三十字相同、篇幅相差不过两成的算同一篇；节选（篇幅差得多）不算。"""
+  rank = lambda aid: VOL_ORDER.index(aid.rsplit("-", 1)[0]) if aid.rsplit("-", 1)[0] in VOL_ORDER else 99
+  kept: dict[str, list] = {}
+  out = []
+  for hit in sorted(hits, key=lambda x: rank(x[1])):
+    head, n = keys[hit[1]]
+    if len(head) == 30 and any(min(n, m) >= 0.8 * max(n, m) for m in kept.get(head, [])):
+      continue
+    kept.setdefault(head, []).append(n)
+    out.append(hit)
+  return out
 
 
 def topic_intro_html(slug: str) -> str:
@@ -665,16 +755,22 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
   count = len(rows_items)
   desc = clip(f"{blurb} 印光法师文钞中论及「{name}」的篇章精选，共 {count} 篇，文白对照。", 150)
 
+  # 审过的十篇先列，其余按分册次序收在「更多」里；没有审过的名单就照旧全列
+  by_id = {it["id"]: it for it in rows_items}
+  picks = [by_id[i] for i in TOPIC_PICKS.get(slug, []) if i in by_id]
+  rest = [it for it in rows_items if it not in picks]
+  rest.sort(key=lambda it: it["order"])
   groups: dict[str, list] = {}
-  for it in rows_items:
+  for it in rest:
     groups.setdefault(it["volumeName"] or "文钞", []).append(it)
-  rows: list[str] = []
+  rows: list[str] = [vi_link(it["id"], it["title"]) for it in picks]
+  if picks:
+    rows.append(f'<details class="vi-more"><summary>更多篇目 · {len(rest)} 篇</summary>')
   for vname, arts in groups.items():
     rows.append(f'<h2 class="vi-juan">{h(vname)}</h2>')
-    for it in arts:
-      rows.append(
-        f'<a class="vi-link" href="{article_path(it["id"])}">{h(nav_title(it["title"]))}</a>'
-      )
+    rows.extend(vi_link(it["id"], it["title"]) for it in arts)
+  if picks:
+    rows.append("</details>")
   index_body = "\n      ".join(rows)
 
   others = "".join(
@@ -699,13 +795,7 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
   head = _hub_head(f"{name} · 印光法师文钞", desc, url, css_link, breadcrumb, collection)
   return f"""{head}
 <body>
-<header class="topbar">
-  <a class="icon-btn" href="/" aria-label="返回首页">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-  </a>
-  <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
-</header>
+{HUB_TOPBAR}
 <main class="reader">
   <div class="reader-inner">
     <nav class="crumb-nav"><a href="/">印光法师文钞</a> › <a href="/t/">专题</a> › <span aria-current="page">{h(name)}</span></nav>
@@ -725,6 +815,7 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
     </nav>
   </div>
 </main>
+{hub_script(css_link)}
 </body>
 </html>
 """
@@ -760,13 +851,7 @@ def topic_index_html(meta: dict, css_link: str) -> str:
   head = _hub_head("专题 · 印光法师文钞", desc, url, css_link, breadcrumb, collection)
   return f"""{head}
 <body>
-<header class="topbar">
-  <a class="icon-btn" href="/" aria-label="返回首页">
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-  </a>
-  <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
-</header>
+{HUB_TOPBAR}
 <main class="reader">
   <div class="reader-inner">
     <nav class="crumb-nav"><a href="/">印光法师文钞</a> › <span aria-current="page">专题</span></nav>
@@ -780,20 +865,25 @@ def topic_index_html(meta: dict, css_link: str) -> str:
     </div>
   </div>
 </main>
+{hub_script(css_link)}
 </body>
 </html>
 """
 
 
-def write_topic_pages(topic_hits: dict, css_link: str, art_dates: dict) -> dict:
+def write_topic_pages(topic_hits: dict, css_link: str, art_dates: dict, keys: dict) -> dict:
   """写出全部 /t/{slug}/ 专题页与 /t/ 总览页，返回 {slug: (name, count, lastmod)}。"""
   if TOPIC_DIR.exists():
     shutil.rmtree(TOPIC_DIR)
   TOPIC_DIR.mkdir(parents=True)
   meta: dict = {}
+  order = {aid: i for i, aid in enumerate(keys)}      # keys 按全站目录次序建成
   for t in TOPICS:
-    hits = sorted(topic_hits[t["slug"]], key=lambda x: -x[0])[:TOPIC_CAP]
-    rows_items = [{"id": aid, "title": title, "volumeName": vn} for (_s, aid, title, vn) in hits]
+    picked = TOPIC_PICKS.get(t["slug"], [])
+    hits = sorted(dedupe_topic(topic_hits[t["slug"]], keys),
+                  key=lambda x: (x[1] not in picked, -x[0]))[:TOPIC_CAP]
+    rows_items = [{"id": aid, "title": title, "volumeName": vn, "order": order.get(aid, 0)}
+                  for (_s, aid, title, vn) in hits]
     dates = [art_dates[it["id"]] for it in rows_items if it["id"] in art_dates]
     lm = max(dates) if dates else dt.date.today().isoformat()
     out = TOPIC_DIR / t["slug"] / "index.html"
@@ -923,7 +1013,7 @@ def sync_page_versions(css_link: str) -> list:
     # pwa.js / offline.js / config.js 曾各自停在旧版本串上，正是这么漏的。
     out = re.sub(
       r"((?:css/app\.css|css/fonts\.css|js/app\.js|js/share\.js|js/ask\.js"
-      r"|js/pwa\.js|js/offline\.js|config\.js)\?v=)[\w.-]+",
+      r"|js/prefs\.js|js/pwa\.js|js/offline\.js|config\.js)\?v=)[\w.-]+",
       lambda mm: mm.group(1) + ver, doc)
     if out != doc:
       fp.write_text(out, encoding="utf-8")
@@ -931,10 +1021,33 @@ def sync_page_versions(css_link: str) -> list:
   return synced
 
 
+def sync_ying_shell(index_html: str) -> None:
+  """影像页与阅读器共用 app.js，顶栏和两个抽屉却是手抄的一份，曾停在旧版：
+  没有「我的」和专题，抽屉底下的字号、底色、简繁按钮也早已不通。改为每次照首页的抄。"""
+  fp = SITE / "ying" / "index.html"
+  shell = re.compile(r'<header class="topbar" id="topbar">.*?<div class="overlay" id="overlay" hidden></div>', re.S)
+  src = shell.search(index_html)
+  doc = fp.read_text(encoding="utf-8")
+  if not src or not shell.search(doc):
+    raise RuntimeError("ying/index.html 或首页的外壳标记对不上")
+  out = shell.sub(lambda _m: src.group(0), doc, count=1)
+  if out != doc:
+    fp.write_text(out, encoding="utf-8")
+
+
 HOME_HERO = (
   '<div class="home-hero"><span class="v-sub">文白对照 · 闻思修学</span>'
   '<h1 class="v-title" style="margin:0">印光法师文钞</h1>'
   '<span class="seal" aria-hidden="true">文钞</span></div>'
+)
+# 与 app.js 的 homeFindHtml 同一份标记，改一处要改两处
+HOME_FIND = (
+  '<form class="home-search" role="search"><input type="search" aria-label="搜索文钞"'
+  ' placeholder="搜篇名或正文" autocomplete="off"><button type="submit">搜索</button></form>'
+  '<nav class="home-topics" aria-label="专题"><span>专题</span>'
+  + "".join(f'<a href="/t/{t["slug"]}/">{t["name"].replace("敦伦尽分·", "")}</a>' for t in TOPICS)
+  + '<a href="/t/">全部</a></nav>'
+  '<a class="home-ask" href="/ask/"><strong>问文钞</strong><span>AI 助读</span></a>'
 )
 HOME_NOTE = (
   '<p class="home-note">底本为《印光法师文钞》增广、续编、三编及三编补之文白对照本。'
@@ -960,7 +1073,7 @@ def prerender_home(index_html: str, books: list) -> str:
       f'<span class="vol-count">{count} 篇</span></a>'
     )
   inner = (
-    '<div class="home">' + HOME_HERO +
+    '<div class="home">' + HOME_HERO + HOME_FIND +
     f'<h2>{len(books)} 部 · 共 {total} 篇</h2>' + "".join(cards) +
     '<div class="home-extra"><a class="home-cta" href="/ying/">瞻礼 · 印祖法相与传印长老题词 →</a>'
     '<a class="home-cta" href="https://foyue.org/">佛乐 · 返回净土法音主站 →</a></div>' +
@@ -974,6 +1087,7 @@ def main() -> None:
   books = json.loads((SITE / "data" / "books.json").read_text(encoding="utf-8"))
   items = flatten_books(books)
   TOPIC_INTROS.update(load_topic_intros())
+  TOPIC_PICKS.update(load_topic_picks())
   index_html = (SITE / "index.html").read_text(encoding="utf-8")
   # 剥掉上次构建注入的首页预渲染内容，恢复空壳占位符（幂等；文章页模板始终从空壳出发）
   index_html = re.sub(r'(<main class="reader" id="reader">).*?(</main>)',
@@ -987,6 +1101,7 @@ def main() -> None:
   OUT_DIR.mkdir(parents=True)
   total = len(items)
   topic_hits: dict = {t["slug"]: [] for t in TOPICS}
+  keys: dict = {}
   for i, item in enumerate(items):
     aid = item["id"]
     art = json.loads((ARTICLE_DIR / f"{aid}.json").read_text(encoding="utf-8"))
@@ -998,17 +1113,19 @@ def main() -> None:
     out.write_text(page_html(index_html, art, url, prev, nxt), encoding="utf-8")
     # 顺带按主题归类（复用已加载的 art，避免二次读盘）
     vn = art.get("volumeName", "") or item.get("_volumeName", "")
+    keys[aid] = dedupe_key(art)
     for slug, score in classify_topics(art).items():
       if score >= TOPIC_INCLUDE:
         topic_hits[slug].append((score, aid, art.get("title", ""), vn))
   art_dates = article_dates(items)
-  topics_meta = write_topic_pages(topic_hits, css_link, art_dates)
+  topics_meta = write_topic_pages(topic_hits, css_link, art_dates, keys)
   write_sitemap(items, volumes, topics_meta, art_dates)
   (SITE / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n",
     encoding="utf-8",
   )
   (SITE / "index.html").write_text(prerender_home(index_html, books), encoding="utf-8")
+  sync_ying_shell(index_html)
   synced = sync_page_versions(css_link)
   print(
     f"Generated {len(items)} article pages under {OUT_DIR.relative_to(ROOT)}, "

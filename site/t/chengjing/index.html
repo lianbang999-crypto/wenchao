@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/t/chengjing/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="持戒诚敬 · 印光法师文钞">
 <meta name="twitter:description" content="诚敬存心、持戒惜福——一分诚敬得一分利益，主敬存诚。 印光法师文钞中论及「持戒诚敬」的篇章精选，共 120 篇，文白对照。">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,6 +32,19 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
 <link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://wenchao.foyue.org/t/"},{"@type":"ListItem","position":3,"name":"持戒诚敬","item":"https://wenchao.foyue.org/t/chengjing/"}]}</script>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -51,135 +69,135 @@
     </header>
     <div class="vol-index">
       <h2 class="vi-juan">嘉言录</h2>
-      <a class="vi-link" href="/a/jy-018/">五、勉居心诚敬</a>
-      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑</a>
-      <a class="vi-link" href="/a/jy-011/">乙、明对治习气</a>
-      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道</a>
-      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法</a>
-      <a class="vi-link" href="/a/jy-019/">甲、论因果之理</a>
-      <a class="vi-link" href="/a/jy-012/">丙、论存心立品</a>
-      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信</a>
+      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信<span class="vi-line">净土法门若信得及，何善如之。</span></a>
+      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法<span class="vi-line">既有真信切愿，当修念佛正行。</span></a>
+      <a class="vi-link" href="/a/jy-011/">乙、明对治习气<span class="vi-line">念佛欲得一心，必须发真实心，为了生死，不为得世人谓我真实修行之名。</span></a>
+      <a class="vi-link" href="/a/jy-012/">丙、论存心立品<span class="vi-line">若境遇不嘉者，当作退一步想。</span></a>
+      <a class="vi-link" href="/a/jy-018/">五、勉居心诚敬<span class="vi-line">入道多门，唯人志趣，了无一定之法。</span></a>
+      <a class="vi-link" href="/a/jy-019/">甲、论因果之理<span class="vi-line">因果一法，为佛教入门之初步，亦为诚意、正心、修身、齐家、治国、平天下之要图。</span></a>
+      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑<span class="vi-line">（内分理事、心性、悟证、宗教、持咒、出家、谤佛、师道、戒律、经典、中阴、四土、舍利、臂香、境界…</span></a>
+      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道<span class="vi-line">念佛，固贵专一。然居士上有父母，下有妻室。</span></a>
       <h2 class="vi-juan">白话精选读本</h2>
-      <a class="vi-link" href="/a/jx-066/">66、竭诚方获实益论</a>
-      <a class="vi-link" href="/a/jx-020/">20、复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/jx-007/">7、复高邵麟居士书二</a>
-      <a class="vi-link" href="/a/jx-081/">81、为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/jx-009/">9、复高邵麟居士书四</a>
-      <a class="vi-link" href="/a/jx-022/">22、与徐福贤女士书</a>
-      <a class="vi-link" href="/a/jx-064/">64、如来随机利生浅近论</a>
-      <a class="vi-link" href="/a/jx-052/">52、诫吾乡初发心学佛者书</a>
-      <a class="vi-link" href="/a/jx-051/">51、一函遍复</a>
-      <a class="vi-link" href="/a/jx-004/">4、复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/jx-036/">36、复无锡尤惜阴居士书</a>
-      <a class="vi-link" href="/a/jx-010/">10、与陈锡周居士书</a>
-      <a class="vi-link" href="/a/jx-026/">26、复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/jx-005/">5、复邓伯诚居士书二</a>
-      <a class="vi-link" href="/a/jx-008/">8、复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/jx-093/">93、普劝戒杀吃素挽回劫运说</a>
-      <a class="vi-link" href="/a/jx-096/">96、中兴净宗印光大师行业记</a>
+      <a class="vi-link" href="/a/jx-026/">26、复永嘉某居士书一<span class="vi-line">论心若至诚法法皆灵和初发心菩萨的含义</span></a>
       <h2 class="vi-juan">增广文钞 · 上册</h2>
-      <a class="vi-link" href="/a/zg1-183/">竭诚方获实益论</a>
-      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/zg1-019/">复高邵麟居士书二</a>
-      <a class="vi-link" href="/a/zg1-021/">复高邵麟居士书四</a>
-      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书</a>
-      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论</a>
-      <a class="vi-link" href="/a/zg1-170/">复河南第五军副司令部杨明斋书</a>
-      <a class="vi-link" href="/a/zg1-061/">复弘一师书一</a>
-      <a class="vi-link" href="/a/zg1-066/">复尤弘如居士书</a>
-      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）</a>
-      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书</a>
-      <a class="vi-link" href="/a/zg1-130/">复张云雷居士书二</a>
-      <a class="vi-link" href="/a/zg1-132/">与谢融脱居士书</a>
-      <a class="vi-link" href="/a/zg1-167/">复某居士书</a>
-      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书</a>
-      <a class="vi-link" href="/a/zg1-015/">复邓伯诚居士书二</a>
-      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三</a>
-      <h2 class="vi-juan">三编补</h2>
-      <a class="vi-link" href="/a/sbu-145/">上堂法语（居普陀山时代友作，六十七篇，出自原三编手抄本）</a>
-      <a class="vi-link" href="/a/sbu-141/">世界佛教居士林观音成道日开示法语</a>
-      <a class="vi-link" href="/a/sbu-186/">催生子（长生蜗）</a>
-      <a class="vi-link" href="/a/sbu-089/">复苏致祥居士书</a>
-      <a class="vi-link" href="/a/sbu-120/">刻藏缘起按语三</a>
-      <a class="vi-link" href="/a/sbu-135/">浙江崇德县福严寺启建念佛堂疏</a>
+      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）<span class="vi-line">大觉世尊，于无量劫，剥皮为纸，析骨为笔，刺血为墨，以髓为水，流通常住法宝，普度一切众生。</span></a>
+      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书<span class="vi-line">遥捧云章，实深惭愧。</span></a>
+      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一<span class="vi-line">相晤已来，忽满六年。</span></a>
+      <a class="vi-link" href="/a/zg1-015/">复邓伯诚居士书二<span class="vi-line">接手书，读之令人心神畅悦。</span></a>
+      <a class="vi-link" href="/a/zg1-019/">复高邵麟居士书二<span class="vi-line">来书言礼法华经，摄心念佛，及欲寡其过而未能，拟欲依功过格日常检点。</span></a>
+      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三<span class="vi-line">书中语语真实，欲得佛法实益。</span></a>
+      <a class="vi-link" href="/a/zg1-021/">复高邵麟居士书四<span class="vi-line">接手书。知居士近来修持亲切，自讼寡过，希圣希贤。</span></a>
+      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书<span class="vi-line">如来出世，说法度生，原欲一切众生，直下了生脱死，亲证无上觉道而已。</span></a>
+      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五<span class="vi-line">自去腊至三月下旬，所接四书，及师㲀所持二位与徐君问答，并布匹食物等，足见为法心切，爱我情深。</span></a>
+      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书<span class="vi-line">余寄食普陀二十余年，在家二众，概无交涉。</span></a>
+      <a class="vi-link" href="/a/zg1-061/">复弘一师书一<span class="vi-line">座下勇猛精进，为人所难能。</span></a>
+      <a class="vi-link" href="/a/zg1-066/">复尤弘如居士书<span class="vi-line">阁下宿根深厚，慕道心切。</span></a>
+      <a class="vi-link" href="/a/zg1-130/">复张云雷居士书二<span class="vi-line">入佛问答一书，导引未悟，令生正信。</span></a>
+      <a class="vi-link" href="/a/zg1-132/">与谢融脱居士书<span class="vi-line">贵乡之知有净土法门，由林介生之请净土典章。</span></a>
+      <a class="vi-link" href="/a/zg1-167/">复某居士书<span class="vi-line">病与魔，皆由宿业所致，汝但能至诚恳切念佛，则病自痊愈，魔自远离。</span></a>
+      <a class="vi-link" href="/a/zg1-170/">复河南第五军副司令部杨明斋书<span class="vi-line">所言公门修行，不专指诵经持咒念佛而已。</span></a>
+      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论<span class="vi-line">人同此心，心同此理。</span></a>
+      <a class="vi-link" href="/a/zg1-183/">竭诚方获实益论<span class="vi-line">谚云，下人不深，不得其真。</span></a>
       <h2 class="vi-juan">增广文钞 · 下册</h2>
-      <a class="vi-link" href="/a/zg2-226/">普劝发心印造经像文（弘一释演音示纲  弘实尤惜阴演译）</a>
-      <a class="vi-link" href="/a/zg2-190/">为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/zg2-066/">京师第一监狱于甲子元旦普说三归五戒序</a>
-      <a class="vi-link" href="/a/zg2-005/">石印普陀山志序</a>
-      <a class="vi-link" href="/a/zg2-076/">慈悲道场忏法随闻录序（俗称梁皇忏）</a>
-      <a class="vi-link" href="/a/zg2-098/">梵网经心地品菩萨戒疏注节要跋</a>
-      <h2 class="vi-juan">三编 · 下册</h2>
-      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）</a>
-      <a class="vi-link" href="/a/sb2-364/">文疏</a>
-      <a class="vi-link" href="/a/sb2-300/">观世音菩萨本迹感应颂题辞</a>
-      <a class="vi-link" href="/a/sb2-074/">复周陈慧净居士书</a>
-      <a class="vi-link" href="/a/sb2-350/">答缘净居士问</a>
-      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一</a>
-      <a class="vi-link" href="/a/sb2-075/">复荣柏云居士书</a>
-      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/sb2-144/">复王（雨，雪）夕居士书</a>
-      <a class="vi-link" href="/a/sb2-202/">复崔益荣居士书二</a>
-      <a class="vi-link" href="/a/sb2-099/">复章道生居士书三</a>
-      <a class="vi-link" href="/a/sb2-085/">复福州佛学社书</a>
-      <a class="vi-link" href="/a/sb2-097/">复章道生居士书一</a>
-      <a class="vi-link" href="/a/sb2-126/">复朱石僧居士书二</a>
-      <a class="vi-link" href="/a/sb2-252/">朝暮课诵白话解释序</a>
-      <a class="vi-link" href="/a/sb2-301/">安士全书题辞</a>
-      <h2 class="vi-juan">印光法师答念佛600问</h2>
-      <a class="vi-link" href="/a/q600-317/">317、念佛一法为什么要恭敬至诚？</a>
-      <a class="vi-link" href="/a/q600-318/">318、念佛如何注意至诚恭敬？</a>
-      <a class="vi-link" href="/a/q600-396/">396、为什么没受戒的人也要持戒？</a>
-      <a class="vi-link" href="/a/q600-325/">325、如何才能得到佛法实益？</a>
-      <a class="vi-link" href="/a/q600-323/">323、为什么说诚敬是入道不变的原则？</a>
-      <a class="vi-link" href="/a/q600-328/">328、阅读佛经为什么要主敬存诚，如面佛天？</a>
-      <a class="vi-link" href="/a/q600-397/">397、在家念佛人为什么要以五戒为根本？</a>
-      <a class="vi-link" href="/a/q600-414/">414、如何拜经？有何功德？</a>
-      <a class="vi-link" href="/a/q600-324/">324、超凡入圣，了生脱死之极妙秘诀是什么？</a>
-      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？</a>
-      <a class="vi-link" href="/a/q600-475/">475、怎样消除魔鬼搅扰？</a>
-      <a class="vi-link" href="/a/q600-559/">559、为什么要重订《西方公据》？</a>
-      <a class="vi-link" href="/a/q600-595/">595、《往生咒》需要学梵文吗？怎样持咒利益大？</a>
-      <a class="vi-link" href="/a/q600-616/">616、怎样才能使庄稼果树不生虫？</a>
-      <a class="vi-link" href="/a/q600-289/">289、念佛人怎么做才可以保证决定往生？</a>
-      <a class="vi-link" href="/a/q600-333/">333、经书善书应当送给什么人？</a>
-      <a class="vi-link" href="/a/q600-173/">173、什么人能作真念佛人？怎样做才是真念佛人？</a>
-      <a class="vi-link" href="/a/q600-314/">314、如何持念大悲咒咒水治病？以大悲咒、观音圣号加持对药效有什么作用？</a>
-      <a class="vi-link" href="/a/q600-426/">426、欲为佛弟子，怎样行持才可不愧佛心之名？</a>
-      <a class="vi-link" href="/a/q600-447/">447、在家念佛人如何闭关专修？</a>
-      <a class="vi-link" href="/a/q600-312/">312、女人临产应如何避免难产？</a>
-      <a class="vi-link" href="/a/q600-321/">321、为什么古人修行皆能证道，今人修行少见明心？</a>
-      <a class="vi-link" href="/a/q600-329/">329、恭敬写经的要求是什么？</a>
-      <a class="vi-link" href="/a/q600-411/">411、正确阅经的方法和原则是什么？</a>
-      <a class="vi-link" href="/a/q600-538/">538、为什么说《安士全书》实同佛经，唯敬信方有实益？</a>
-      <a class="vi-link" href="/a/q600-322/">322、什么是从初心至究竟之决定实义？</a>
-      <a class="vi-link" href="/a/q600-466/">466、念佛好静厌喧是病相吗？如不速改有何危险？</a>
-      <a class="vi-link" href="/a/q600-485/">485、如何治疗怨业病？</a>
-      <a class="vi-link" href="/a/q600-580/">580、印祖对《印光法师嘉言录》编辑作了什么开示？</a>
-      <h2 class="vi-juan">三编 · 上册</h2>
-      <a class="vi-link" href="/a/sb1-035/">复恒惭法师书二</a>
-      <a class="vi-link" href="/a/sb1-378/">复卓智立居士书四</a>
-      <a class="vi-link" href="/a/sb1-159/">复宁德晋居士书十八</a>
-      <a class="vi-link" href="/a/sb1-390/">复陈莲英女居士书</a>
-      <a class="vi-link" href="/a/sb1-018/">复明心师书</a>
-      <a class="vi-link" href="/a/sb1-202/">复蒋德泽居士书</a>
-      <a class="vi-link" href="/a/sb1-351/">复施元亮居士书三</a>
-      <h2 class="vi-juan">续编 · 下册</h2>
-      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-151/">普劝敬惜字纸及尊敬经书说（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-069/">法华经写本序（民二十二年）</a>
+      <a class="vi-link" href="/a/zg2-005/">石印普陀山志序<span class="vi-line">观世音菩萨于无量劫前，久成佛道，号正法明。</span></a>
+      <a class="vi-link" href="/a/zg2-066/">京师第一监狱于甲子元旦普说三归五戒序<span class="vi-line">众生心性，与佛无异。</span></a>
+      <a class="vi-link" href="/a/zg2-076/">慈悲道场忏法随闻录序（俗称梁皇忏）<span class="vi-line">吾人之心，体本明净，由无明故，烦惑遂生。</span></a>
+      <a class="vi-link" href="/a/zg2-098/">梵网经心地品菩萨戒疏注节要跋<span class="vi-line">佛法广大如法界，究竟如虚空。</span></a>
+      <a class="vi-link" href="/a/zg2-158/">普劝戒杀吃素挽回劫运说<span class="vi-line">甚矣，世人习为残忍，事事以杀生为礼，而不知其非也。</span></a>
+      <a class="vi-link" href="/a/zg2-190/">为在家弟子略说三归五戒十善义<span class="vi-line">悲哉众生，从无始来，轮回六道，流转四生。</span></a>
+      <a class="vi-link" href="/a/zg2-213/">金刚经劝持发隐<span class="vi-line">十法界凡圣生佛，虽则高下不同，苦乐迥异。</span></a>
+      <a class="vi-link" href="/a/zg2-226/">普劝发心印造经像文（弘一释演音示纲  弘实尤惜阴演译）<span class="vi-line">众生沉沦于苦海，必赖慈航救济，而后度脱有期。</span></a>
       <h2 class="vi-juan">续编 · 上册</h2>
-      <a class="vi-link" href="/a/xb1-008/">诫吾乡初发心学佛者书</a>
-      <a class="vi-link" href="/a/xb1-005/">一函遍复</a>
-      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-043/">复熊慧翼居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-112/">复宅梵居士书（民国二十一年）</a>
-      <a class="vi-link" href="/a/xb1-053/">复杨树枝居士书（四）（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-110/">与马星樵医士书</a>
-      <a class="vi-link" href="/a/xb1-024/">复陈逸轩居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-067/">复汤慧振居士书（民国二十年）</a>
+      <a class="vi-link" href="/a/xb1-005/">一函遍复<span class="vi-line">（语虽拙朴，义本佛经。</span></a>
+      <a class="vi-link" href="/a/xb1-008/">诫吾乡初发心学佛者书<span class="vi-line">吾常曰，欲得佛法实益，须向恭敬中求。</span></a>
+      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）<span class="vi-line">乐慧斌来，持汝书，并其他求皈依名单。</span></a>
+      <a class="vi-link" href="/a/xb1-020/">复王寿彭居士书（二）（民国二十年）<span class="vi-line">所有求皈依者，均于单子上书名寄回，以人多亦不各说所以。</span></a>
+      <a class="vi-link" href="/a/xb1-023/">复陈重为居士书（民国二十年）<span class="vi-line">佛法真利益，唯恭敬至诚者，能得其全。</span></a>
+      <a class="vi-link" href="/a/xb1-024/">复陈逸轩居士书（民国二十年）<span class="vi-line">古今许多大英雄豪杰，亦有担荷佛法，极意修持者。</span></a>
+      <a class="vi-link" href="/a/xb1-043/">复熊慧翼居士书（民国二十年）<span class="vi-line">礼云，拟人必于其伦。</span></a>
+      <a class="vi-link" href="/a/xb1-053/">复杨树枝居士书（四）（民国二十年）<span class="vi-line">光无状，自光绪七年离家，至今已五十年，依然故我。</span></a>
+      <a class="vi-link" href="/a/xb1-067/">复汤慧振居士书（民国二十年）<span class="vi-line">人于少年，若未遇良师善友，日与燕朋邪友相往还，则危险万状。</span></a>
+      <a class="vi-link" href="/a/xb1-073/">复郑观净先生书（民国二十年 附原函）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-110/">与马星樵医士书<span class="vi-line">佛为大医王，普治众生身心等病。</span></a>
+      <a class="vi-link" href="/a/xb1-112/">复宅梵居士书（民国二十一年）<span class="vi-line">江浙念佛婆，统统都是信受外道无理之理，只知恭敬洁净，而不知按事而论，故有此种瞎说，流毒世间，误…</span></a>
+      <h2 class="vi-juan">续编 · 下册</h2>
+      <a class="vi-link" href="/a/xb2-042/">佛学救劫编序（民二十一年）<span class="vi-line">世乱极矣，人亟望治。</span></a>
+      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）<span class="vi-line">食肉一事，大是怪事，但以习行既久，不知其非，反以为礼。</span></a>
+      <a class="vi-link" href="/a/xb2-069/">法华经写本序（民二十二年）<span class="vi-line">法华一经，义理宏深，功德广大。</span></a>
+      <a class="vi-link" href="/a/xb2-151/">普劝敬惜字纸及尊敬经书说（民二十四年）<span class="vi-line">人生世间，所资以成德达才，建功立业，以及一才一艺，养活身家者，皆由文字主持之力，而得成就。</span></a>
+      <h2 class="vi-juan">三编 · 上册</h2>
+      <a class="vi-link" href="/a/sb1-018/">复明心师书<span class="vi-line">闭关专修净业，当以念佛为正行。</span></a>
+      <a class="vi-link" href="/a/sb1-035/">复恒惭法师书二<span class="vi-line">接手书，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/sb1-140/">复季国香居士书二<span class="vi-line">泥塑木雕之佛，作真佛敬。</span></a>
+      <a class="vi-link" href="/a/sb1-159/">复宁德晋居士书十八<span class="vi-line">常念恭敬观世音菩萨，乃常念常恭敬。</span></a>
+      <a class="vi-link" href="/a/sb1-202/">复蒋德泽居士书<span class="vi-line">今幸因病，而礼佛以瘳。</span></a>
+      <a class="vi-link" href="/a/sb1-221/">复周伯遒居士书十八<span class="vi-line">所言临隐时赐一函，以为圭臬。</span></a>
+      <a class="vi-link" href="/a/sb1-351/">复施元亮居士书三<span class="vi-line">四法名，另纸书附上，祈转交。</span></a>
+      <a class="vi-link" href="/a/sb1-378/">复卓智立居士书四<span class="vi-line">接手书，备悉。汝所附问之事，实为贵地沐佛法之渐。</span></a>
+      <a class="vi-link" href="/a/sb1-390/">复陈莲英女居士书<span class="vi-line">念佛法门，如如意宝珠，能随人意，雨一切宝。</span></a>
+      <a class="vi-link" href="/a/sb1-468/">复费师敏居士书<span class="vi-line">手书备悉。光老矣，目力精神均不给，不能详为开示。</span></a>
+      <h2 class="vi-juan">三编 · 下册</h2>
+      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一<span class="vi-line">接手书，知道念日纯，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-074/">复周陈慧净居士书<span class="vi-line">接手书，知修持精进，誓愿广大，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/sb2-075/">复荣柏云居士书<span class="vi-line">人生世间，数十年即成古人。</span></a>
+      <a class="vi-link" href="/a/sb2-085/">复福州佛学社书<span class="vi-line">初六日接陈士牧来函，中有诸位求皈依函，外有大事记及纲目二本。</span></a>
+      <a class="vi-link" href="/a/sb2-097/">复章道生居士书一<span class="vi-line">接手书，知发勇猛心，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-099/">复章道生居士书三<span class="vi-line">久未通函，不知近来修持若何，念念。</span></a>
+      <a class="vi-link" href="/a/sb2-126/">复朱石僧居士书二<span class="vi-line">凡皈依佛法之人，无论男女，必须敦伦尽分，闲邪存诚。</span></a>
+      <a class="vi-link" href="/a/sb2-144/">复王（雨，雪）夕居士书<span class="vi-line">佛法法门无量，无一不以戒为基址，净土为归宿者。</span></a>
+      <a class="vi-link" href="/a/sb2-202/">复崔益荣居士书二<span class="vi-line">前接汝募铸钟之信，以冗忙不能即复。</span></a>
+      <a class="vi-link" href="/a/sb2-252/">朝暮课诵白话解释序<span class="vi-line">大教东传，垂二千年。</span></a>
+      <a class="vi-link" href="/a/sb2-300/">观世音菩萨本迹感应颂题辞<span class="vi-line">观世音菩萨，誓愿弘深，慈悲广大。</span></a>
+      <a class="vi-link" href="/a/sb2-301/">安士全书题辞<span class="vi-line">读书须知</span></a>
+      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记<span class="vi-line">印光无知无识，少参少学。</span></a>
+      <a class="vi-link" href="/a/sb2-344/">答念佛居士问（即周孟由）<span class="vi-line">彻悟大师复香严居士书，直须深信谛了，心外无佛，佛外无心，全心即佛，全佛即心，一念现前，即一念相…</span></a>
+      <a class="vi-link" href="/a/sb2-350/">答缘净居士问<span class="vi-line">问，念佛行人，首宜以严持五戒为急务，庶念佛易得心净，临终亦稳往生。</span></a>
+      <a class="vi-link" href="/a/sb2-364/">文疏<span class="vi-line">植福祈嗣佛七文疏</span></a>
+      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）<span class="vi-line">自序（民二十五年）</span></a>
+      <a class="vi-link" href="/a/sb2-371/">中兴净宗印光大师行业记<span class="vi-line">师讳圣量，字印光，别号常惭愧僧，陕西郃阳赵氏子。</span></a>
+      <h2 class="vi-juan">三编补</h2>
+      <a class="vi-link" href="/a/sbu-089/">复苏致祥居士书<span class="vi-line">昨接古农及汝之书，备悉贵地外道兴盛。</span></a>
+      <a class="vi-link" href="/a/sbu-120/">刻藏缘起按语三<span class="vi-line">读圣贤书，皆当盥手漱口，正身端坐。</span></a>
+      <a class="vi-link" href="/a/sbu-135/">浙江崇德县福严寺启建念佛堂疏<span class="vi-line">大觉世尊，愍诸众生，迷本妙心，轮回生死。</span></a>
+      <a class="vi-link" href="/a/sbu-141/">世界佛教居士林观音成道日开示法语<span class="vi-line">今日为观世音菩萨成道良辰，特述菩萨本迹感应如次。</span></a>
+      <a class="vi-link" href="/a/sbu-145/">上堂法语（居普陀山时代友作，六十七篇，出自原三编手抄本）<span class="vi-line">（一）</span></a>
+      <a class="vi-link" href="/a/sbu-186/">催生子（长生蜗）<span class="vi-line">催生子，亦名长生蜗，生海沙中。</span></a>
+      <h2 class="vi-juan">印光法师答念佛600问</h2>
+      <a class="vi-link" href="/a/q600-095/">95、净土法门有没有口传心授之秘？<span class="vi-line">念佛一法，是按经典所说而修的，不是有秘密的，绝无口传心授的道理。若有口传心授之秘，便是魔外，不…</span></a>
+      <a class="vi-link" href="/a/q600-128/">128、为什么说念佛一法于在家善信，最为合机？<span class="vi-line">善人修净业正因，基址巩固，故念佛能得真实利益。又在家人身在世网，事务多端。唯念佛一法，最为方便…</span></a>
+      <a class="vi-link" href="/a/q600-173/">173、什么人能作真念佛人？怎样做才是真念佛人？<span class="vi-line">通宗通教之人，方能作真念佛人。而一无所知一无所能之人，但止口会说话，亦可为真念佛人。 念佛人须…</span></a>
+      <a class="vi-link" href="/a/q600-289/">289、念佛人怎么做才可以保证决定往生？<span class="vi-line">《梦东语录》，《弥陀要解》，死心依从。常阅《净土三经》，及十要等。仰信佛祖诚言，的生真信、发切…</span></a>
+      <a class="vi-link" href="/a/q600-311/">311、应如何存心才能感应佛菩萨的护持？<span class="vi-line">若遇刀兵、水火、饥馑、虫蝗、瘟疫、旱涝、贼匪、怨家、恶兽、毒蛇、恶鬼、妖魅、怨业病、小人陷害等…</span></a>
+      <a class="vi-link" href="/a/q600-312/">312、女人临产应如何避免难产？<span class="vi-line">女人临产，若出现种种危险者，至诚恳切出声朗念南无观世音菩萨。在旁照应者，同皆出声念观世音。家人…</span></a>
+      <a class="vi-link" href="/a/q600-314/">314、如何持念大悲咒咒水治病？以大悲咒、观音圣号加持对药效有什么作用？<span class="vi-line">大悲咒咒水治病，当发至诚恳切心，方有灵验。为人治病不得贪名贪利，唯欲救人病苦，则便灵。贪名利或…</span></a>
+      <a class="vi-link" href="/a/q600-317/">317、念佛一法为什么要恭敬至诚？<span class="vi-line">欲得佛法实益，须向恭敬中求。有一分恭敬，则消一分罪业，增一分福慧。有十分恭敬，则消十分罪业，增…</span></a>
+      <a class="vi-link" href="/a/q600-318/">318、念佛如何注意至诚恭敬？<span class="vi-line">视佛像一如活佛，视佛经祖语，一如佛祖对己说法一样，不敢稍存疑慢。至于平时念佛，声默随意。若睡卧…</span></a>
+      <a class="vi-link" href="/a/q600-320/">320、女子月信期中可否礼佛？<span class="vi-line">凡事皆须推情度理，方得其宜，守经达权始可适中。故知妇女月经时礼佛诵经，亦不妨，但宜少礼，多在己…</span></a>
+      <a class="vi-link" href="/a/q600-321/">321、为什么古人修行皆能证道，今人修行少见明心？<span class="vi-line">历观传记高人，咸皆视经像如视活佛。其敬畏之迹，虽忠臣之奉圣主，孝子之读遗嘱，何能仿佛一二。因其…</span></a>
+      <a class="vi-link" href="/a/q600-322/">322、什么是从初心至究竟之决定实义？<span class="vi-line">向恭敬中求佛法实益，系从初心至究竟之决定实义。故凡见一切信心人，皆须以此意告之。</span></a>
+      <a class="vi-link" href="/a/q600-323/">323、为什么说诚敬是入道不变的原则？<span class="vi-line">入道多门，唯人志趣，了无一定之法。其一定者，曰诚，曰恭敬。此二事虽尽未来际诸佛出世，皆不能易也。</span></a>
+      <a class="vi-link" href="/a/q600-324/">324、超凡入圣，了生脱死之极妙秘诀是什么？<span class="vi-line">诚与恭敬，此语举世咸知，此道举世咸昧，实为超凡入圣了生脱死之极妙秘诀。世出世间，一切诸法，欲得…</span></a>
+      <a class="vi-link" href="/a/q600-325/">325、如何才能得到佛法实益？<span class="vi-line">欲得佛法实益，须向恭敬中求。若毫无恭敬，虽诵经念佛，亦非毫无利益。若现生竭诚尽敬，则现生即可仗…</span></a>
+      <a class="vi-link" href="/a/q600-328/">328、阅读佛经为什么要主敬存诚，如面佛天？<span class="vi-line">阅读佛经须生感恩心，作难遭想。净手洁案，主敬存诚，如面佛天，如临师保，则无边利益，自可亲得。若…</span></a>
+      <a class="vi-link" href="/a/q600-329/">329、恭敬写经的要求是什么？<span class="vi-line">书经时须比新进士下殿试场，严恭寅畏，无稍怠忽。能如是者，必能即业识心，成如来藏，于选佛场中，可…</span></a>
+      <a class="vi-link" href="/a/q600-333/">333、经书善书应当送给什么人？<span class="vi-line">当送通文理、有信心、能恭敬者。善书为入圣超凡之前导，须送给稍有信心，通达文理之人。送时又须诫以…</span></a>
+      <a class="vi-link" href="/a/q600-364/">364、怎样才能摄心归一？为什么不可定求瑞相？<span class="vi-line">欲得摄心归一，需生死心切，恳切至诚，著实从心中念，切勿滑口读过。或依《文钞》十念记数之法，自可…</span></a>
+      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？<span class="vi-line">欲生净土，当净其心。欲净其心，非持佛净戒不可。念佛人如能严持佛戒以清净身心，以深信愿，持佛名号…</span></a>
+      <a class="vi-link" href="/a/q600-396/">396、为什么没受戒的人也要持戒？<span class="vi-line">五戒前之杀盗淫妄四条，乃性戒，无论受戒不受戒，皆不可犯。犯之均有罪过。但未受戒者犯之，则按事论…</span></a>
+      <a class="vi-link" href="/a/q600-397/">397、在家念佛人为什么要以五戒为根本？<span class="vi-line">戒为佛法基址。在家念佛人如能以持五戒为根本，以深信愿，持佛名号。迨至临终，感应道交，定能蒙佛接…</span></a>
+      <a class="vi-link" href="/a/q600-411/">411、正确阅经的方法和原则是什么？<span class="vi-line">若欲作法师，为众宣扬，当先阅经文，次看注疏。若欲随分亲得实益，必须至诚恳切，清净三业，端身正坐…</span></a>
+      <a class="vi-link" href="/a/q600-414/">414、如何拜经？有何功德？<span class="vi-line">拜经需至诚恭敬。能观则观，否则竭诚致敬，蓦直拜去，亦自功德无量。还可以供经佛前，专一礼阿弥陀佛…</span></a>
+      <a class="vi-link" href="/a/q600-419/">419、如何正确处理利人与利己的关系？<span class="vi-line">利人一事，唯大菩萨方能担荷，降此谁敢说此大话。中下之人，随分随力以行利人之事，乃方可合于修行自…</span></a>
+      <a class="vi-link" href="/a/q600-426/">426、欲为佛弟子，怎样行持才可不愧佛心之名？<span class="vi-line">为佛弟子，必须依教奉行。于家庭必须尽孝、尽悌，对朋友必须劝善规过，居心必以诚敬为主，作事必以慎…</span></a>
+      <a class="vi-link" href="/a/q600-447/">447、在家念佛人如何闭关专修？<span class="vi-line">在家闭关专修净业，实为最善。但须至诚恭敬，不得懈怠漫无章程。日间四时或六时念经念佛念《往生咒》…</span></a>
+      <a class="vi-link" href="/a/q600-466/">466、念佛好静厌喧是病相吗？如不速改有何危险？<span class="vi-line">至诚恭敬，心系佛号，久久当静闹一如，则无惊厌魔事发生。</span></a>
+      <a class="vi-link" href="/a/q600-475/">475、怎样消除魔鬼搅扰？<span class="vi-line">病与魔，皆由宿业所致，如能至诚恳切念佛，则病自痊愈，魔自远离。</span></a>
+      <a class="vi-link" href="/a/q600-485/">485、如何治疗怨业病？<span class="vi-line">凡属危险大病，多由宿世现生杀业而得。必须戒杀吃素，及复至诚念佛，及念观音，则必可速愈。除此治法…</span></a>
+      <a class="vi-link" href="/a/q600-538/">538、为什么说《安士全书》实同佛经，唯敬信方有实益？<span class="vi-line">书虽名善书，实同佛经。以其中非引佛经之文，即案佛经之义，读者当与佛经一目视之。理宜洁净恭敬，不…</span></a>
+      <a class="vi-link" href="/a/q600-559/">559、为什么要重订《西方公据》？<span class="vi-line">《西方公据》一书，流传已久，内容及编辑方式多有不如法处。《重订西方公据》首列经、咒、念佛仪；次…</span></a>
+      <a class="vi-link" href="/a/q600-580/">580、印祖对《印光法师嘉言录》编辑作了什么开示？<span class="vi-line">尤当以注重因果诚敬伦常，为救国救民弘法利生之要务。凡涉此义，似宜多采。</span></a>
+      <a class="vi-link" href="/a/q600-595/">595、《往生咒》需要学梵文吗？怎样持咒利益大？<span class="vi-line">学固宜学，断断不可起优劣胜负之念，则利益自不可思议矣。持咒以不知义理，但只至诚恳切持去，竭诚之…</span></a>
+      <a class="vi-link" href="/a/q600-616/">616、怎样才能使庄稼果树不生虫？<span class="vi-line">以至诚心持《大悲咒》，咒净水一百八遍。如不会《大悲咒》，可至诚念南无大慈大悲救苦救难观世音菩萨…</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余专题</h3>
@@ -188,5 +206,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

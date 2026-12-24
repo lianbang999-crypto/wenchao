@@ -14,18 +14,23 @@
 <meta property="og:title" content="问文钞 · 印光法师文钞 AI 助读">
 <meta property="og:description" content="心有所惑，皆可来问。依《印光法师文钞》原文为您解答，并附出处可查。">
 <meta property="og:url" content="https://wenchao.foyue.org/ask/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <!-- 进入前先按本地偏好应用主题/字号，避免闪烁，并与主站一致 -->
 <script>
 (function () {
   try {
-    var T = { paper: ['', '#f6f1e6'], plain: ['plain', '#e8e7e3'], night: ['night', '#171310'] };
-    var theme = JSON.parse(localStorage.getItem('wc.theme')) || 'paper';
-    var fs = JSON.parse(localStorage.getItem('wc.fs')) || 17;
-    var t = T[theme] || T.paper;
-    document.documentElement.dataset.theme = t[0];
-    document.documentElement.style.setProperty('--fs', fs + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t[1]);
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
   } catch (e) {}
 })();
 </script>
@@ -48,7 +53,7 @@
   .ask-head .ask-spacer { flex: 1; }
   /* 两枚角标：飞白色、无边框（首页与聊天统一） */
   .ask-back, .icon-btn { display: inline-flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; border-radius: 9px; border: 1px solid transparent;
+    width: 44px; height: 44px; border-radius: 9px; border: 1px solid transparent;
     background: transparent; color: var(--ink-3); cursor: pointer; }
   .ask-back:hover, .icon-btn:hover { color: var(--cinnabar); }
   .ask-shell .ai-log { flex: 1; }
@@ -96,6 +101,7 @@
       <small>基于印光法师文钞全集</small>
     </div>
     <span class="ask-spacer"></span>
+    <button class="icon-btn" type="button" data-aa aria-label="阅读设置" title="阅读设置"><span class="mb-aa-g">Aa</span></button>
     <button class="icon-btn" id="btn-ai-new" aria-label="新对话" title="新对话">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>
@@ -134,6 +140,7 @@
 
 <script src="/config.js?v=20261224-trad"></script>
 <script src="/js/share.js?v=20261224-trad" defer></script>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 <script type="module" src="/js/ask.js?v=20261224-trad"></script>
 </body>
 </html>

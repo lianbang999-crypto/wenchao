@@ -775,6 +775,16 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
   font-family: var(--kai); font-size: calc(var(--fs) - 1px);
 }
 .vi-link:hover { color: var(--cinnabar); }
+/* 篇名下的一行：提要，或原文开头一句 */
+.vi-line {
+  display: block; margin-top: 2px; font-size: var(--t-s); line-height: 1.7; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.vi-more > summary {
+  padding: 14px 4px; cursor: pointer; font-size: var(--t-m); color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+.vi-more > summary:hover { color: var(--cinnabar); }
 .vol-others { margin-top: 2.6em; padding-top: 1.2em; border-top: 1px solid var(--line); }
 .vol-others h3 {
   font-size: var(--t-s); letter-spacing: .3em; color: var(--ink-3);
@@ -788,10 +798,10 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
 .vol-others a:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
 
 /* ---------------- 首页 ---------------- */
-.home { padding: 40px 22px calc(60px + env(safe-area-inset-bottom)); }
-.home-hero { display: flex; justify-content: center; gap: 22px; padding: 28px 0 36px; }
+.home { padding: 24px 22px calc(60px + env(safe-area-inset-bottom)); }
+.home-hero { display: flex; justify-content: center; gap: 20px; padding: 6px 0 22px; }
 .home-hero .v-title {
-  writing-mode: vertical-rl; font-size: 34px; font-weight: 900;
+  writing-mode: vertical-rl; font-size: 28px; font-weight: 900;
   letter-spacing: .28em; line-height: 1.3;
 }
 .home-hero .v-sub {
@@ -799,6 +809,30 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
   letter-spacing: .42em; padding-top: 10px; font-family: var(--kai);
 }
 .home-hero .seal { width: 46px; height: 46px; font-size: 15px; align-self: flex-end; }
+/* 找文入口：搜索 · 专题 · 问文钞 */
+.home-search { display: flex; gap: 8px; margin: 0 0 12px; }
+.home-search input {
+  flex: 1; min-width: 0; height: 46px; padding: 0 14px; font: 16px var(--serif);
+  color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; outline: none;
+}
+.home-search input:focus { border-color: var(--cinnabar); }
+.home-search button {
+  flex: none; height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px;
+  background: none; color: var(--ink); font-size: 16px; cursor: pointer;
+}
+.home-search button:active { color: var(--cinnabar); border-color: var(--cinnabar); }
+.home-topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; }
+.home-topics span { font-size: var(--t-s); color: var(--ink-3); letter-spacing: .18em; }
+.home-topics a { padding: 7px 0; font-size: var(--t-m); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.home-topics a:hover, .home-topics a:active { color: var(--cinnabar); }
+.home-ask {
+  display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; padding: 13px 2px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: var(--t-l);
+}
+.home-ask span { font-size: var(--t-s); color: var(--ink-3); }
+.home-ask::after { content: '›'; margin-left: auto; color: var(--ink-3); }
+.home-ask:hover strong { color: var(--cinnabar); }
 .resume-card {
   display: block; width: 100%; text-align: left; cursor: pointer;
   border: 1px solid var(--line); background: var(--paper-2);
@@ -1145,4 +1179,16 @@ a, button, summary, [role="tab"], input, textarea { -webkit-tap-highlight-color:
   .overlay { display: none; }
   #btn-nav { visibility: hidden; }
   #btn-ai, #btn-ai-close { visibility: visible; }
+}
+
+/* 宽屏：设置收成居中的一张小卡，不再横贯整个窗口；专题一行放不下就折行，不藏在看不见的横向滚动里 */
+@media (min-width: 720px) {
+  .aa-panel {
+    top: 18vh; bottom: auto; max-width: 440px; margin: 0 auto; padding: 18px 24px 22px;
+    border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 50px rgba(40, 28, 12, .24);
+  }
+  .aa-panel .sheet-grip { display: none; }
+}
+@media (min-width: 1180px) {
+  .nav-topics { flex-wrap: wrap; overflow-x: visible; gap: 2px 14px; }
 }

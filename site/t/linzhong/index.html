@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/t/linzhong/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="临终助念 · 印光法师文钞">
 <meta name="twitter:description" content="临终一念与助念之法——命终关头如何护持正念、成就往生。 印光法师文钞中论及「临终助念」的篇章精选，共 120 篇，文白对照。">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,6 +32,19 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
 <link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://wenchao.foyue.org/t/"},{"@type":"ListItem","position":3,"name":"临终助念","item":"https://wenchao.foyue.org/t/linzhong/"}]}</script>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -51,135 +69,135 @@
     </header>
     <div class="vol-index">
       <h2 class="vi-juan">嘉言录</h2>
-      <a class="vi-link" href="/a/jy-017/">丙、示临终切要</a>
-      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑</a>
-      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力</a>
-      <a class="vi-link" href="/a/jy-023/">七、分禅净界限</a>
-      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿</a>
-      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道</a>
-      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信</a>
-      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法</a>
+      <a class="vi-link" href="/a/jy-006/">一、赞净土超胜<span class="vi-line">大矣哉！净土法门之为教也。</span></a>
+      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信<span class="vi-line">净土法门若信得及，何善如之。</span></a>
+      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿<span class="vi-line">纵令恪修五戒十善，得人天身。</span></a>
+      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力<span class="vi-line">光自西徂东，由北至南，往返万余里，阅人多矣。</span></a>
+      <a class="vi-link" href="/a/jy-017/">丙、示临终切要<span class="vi-line">临终一关，最为要紧。</span></a>
+      <a class="vi-link" href="/a/jy-023/">七、分禅净界限<span class="vi-line">禅与净土，理本无二。</span></a>
+      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑<span class="vi-line">（内分理事、心性、悟证、宗教、持咒、出家、谤佛、师道、戒律、经典、中阴、四土、舍利、臂香、境界…</span></a>
+      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法<span class="vi-line">如来说法，恒顺众生。</span></a>
+      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道<span class="vi-line">念佛，固贵专一。然居士上有父母，下有妻室。</span></a>
       <h2 class="vi-juan">白话精选读本</h2>
-      <a class="vi-link" href="/a/jx-083/">83、临终三大要（民十九年）</a>
-      <a class="vi-link" href="/a/jx-060/">60、净土决疑论</a>
-      <a class="vi-link" href="/a/jx-092/">92、一切念佛人往生及不往生之证据</a>
-      <a class="vi-link" href="/a/jx-050/">50、复周孟由昆弟书</a>
-      <a class="vi-link" href="/a/jx-051/">51、一函遍复</a>
-      <a class="vi-link" href="/a/jx-089/">89、净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/jx-014/">14、与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/jx-022/">22、与徐福贤女士书</a>
-      <a class="vi-link" href="/a/jx-056/">56、致广慧和尚书（民国二十九年正月）</a>
-      <a class="vi-link" href="/a/jx-003/">3、与大兴善寺体安和尚书</a>
-      <a class="vi-link" href="/a/jx-008/">8、复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/jx-020/">20、复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/jx-024/">24、与某居士书（代了余师作）</a>
-      <a class="vi-link" href="/a/jx-049/">49、复黄涵之居士书四</a>
-      <a class="vi-link" href="/a/jx-081/">81、为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/jx-088/">88、示冯右书居士临终法语</a>
-      <a class="vi-link" href="/a/jx-094/">94、跋三</a>
-      <h2 class="vi-juan">续编 · 下册</h2>
-      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-173/">得助念失助念之损益比较</a>
-      <a class="vi-link" href="/a/xb2-080/">天台山国清寺创建养老养病助念三堂碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-165/">海门汲浜镇助念往生社缘起（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-161/">莲宗正传跋（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-015/">饬终津梁序（民国十九年）</a>
-      <a class="vi-link" href="/a/xb2-145/">答曲天翔居士问二十七则（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-146/">示周余志莲女居士法语（民二十年）</a>
-      <h2 class="vi-juan">印光法师答念佛600问</h2>
-      <a class="vi-link" href="/a/q600-514/">514、临终助念有哪三大要点？</a>
-      <a class="vi-link" href="/a/q600-511/">511、为什么平时要令眷属知道临终助念的利害关系？</a>
-      <a class="vi-link" href="/a/q600-570/">570、《法雨涓滴录》一书主要讲什么内容？</a>
-      <a class="vi-link" href="/a/q600-501/">501、临终助念的重要作用是什么？</a>
-      <a class="vi-link" href="/a/q600-512/">512、为什么说临终助念利益甚大？</a>
-      <a class="vi-link" href="/a/q600-521/">521、临终助念适合用什么法器？</a>
-      <a class="vi-link" href="/a/q600-502/">502、为什么说不知佛法之子孙，破坏念佛人临终正念是落井下石？</a>
-      <a class="vi-link" href="/a/q600-603/">603、中阴是怎么回事？</a>
-      <a class="vi-link" href="/a/q600-523/">523、为什么临终时只可念佛，切勿另诵别种经咒？</a>
-      <a class="vi-link" href="/a/q600-518/">518、平时练习助念有什么重要意义？</a>
-      <a class="vi-link" href="/a/q600-519/">519、临终助念可以念观音吗？</a>
-      <a class="vi-link" href="/a/q600-280/">280、为什么临终闻法念佛也能往生？</a>
-      <a class="vi-link" href="/a/q600-520/">520、子女平时轮班给老人助念有什么好处？</a>
-      <a class="vi-link" href="/a/q600-510/">510、为什么临终一关，最为要紧？</a>
-      <a class="vi-link" href="/a/q600-516/">516、老年人怎样为往生做好准备？</a>
-      <a class="vi-link" href="/a/q600-513/">513、劝眷属常念佛对临终有什么帮助？</a>
-      <a class="vi-link" href="/a/q600-517/">517、亲人临命终时应如何处理？</a>
-      <a class="vi-link" href="/a/q600-522/">522、临终助念应该念几字佛号？</a>
-      <a class="vi-link" href="/a/q600-389/">389、念佛人如何尽孝？</a>
-      <a class="vi-link" href="/a/q600-505/">505、如何尽心力为临终亲人念佛求往生？</a>
-      <a class="vi-link" href="/a/q600-525/">525、生死事大，人所不免，最后一着，念佛人应如何以同体之悲心，助临终人成就往生大事？</a>
-      <a class="vi-link" href="/a/q600-220/">220、常作临终想对念佛有什么帮助？</a>
-      <a class="vi-link" href="/a/q600-286/">286、临终所见之佛是什么佛？</a>
-      <a class="vi-link" href="/a/q600-245/">245、念佛人多，往生者少的原因是什么？</a>
-      <a class="vi-link" href="/a/q600-281/">281、五逆十恶之流临终十念与平常十念有何不同？谤法之人也能带业往生？</a>
-      <a class="vi-link" href="/a/q600-559/">559、为什么要重订《西方公据》？</a>
-      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？</a>
-      <a class="vi-link" href="/a/q600-524/">524、断气后，最少应念几个小时的佛？</a>
-      <a class="vi-link" href="/a/q600-061/">61、靠自力和靠佛力的具体含意是什么？</a>
-      <a class="vi-link" href="/a/q600-068/">68、如何认识自力了生死与仗佛力了生死的区别？</a>
-      <a class="vi-link" href="/a/q600-233/">233、什么是正确的发愿？</a>
-      <a class="vi-link" href="/a/q600-303/">303、阿弥陀佛能否救苦厄，观音菩萨能否接引生西？</a>
-      <a class="vi-link" href="/a/q600-507/">507、如何为大病临身，存亡莫保的老人助念？</a>
-      <a class="vi-link" href="/a/q600-248/">248、为什么平生绝无信愿者，临终决定难仗佛力？</a>
-      <a class="vi-link" href="/a/q600-503/">503、荐亡为什么要以念佛为主？</a>
-      <h2 class="vi-juan">三编 · 下册</h2>
-      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）</a>
-      <a class="vi-link" href="/a/sb2-338/">一切念佛人往生及不往生之证据</a>
-      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/sb2-274/">闽侯罗梓生居士生西记</a>
-      <a class="vi-link" href="/a/sb2-096/">复江德懋居士书</a>
-      <a class="vi-link" href="/a/sb2-002/">复（开生，宁生）昆季书一</a>
-      <a class="vi-link" href="/a/sb2-165/">与陈燮和居士书</a>
-      <a class="vi-link" href="/a/sb2-336/">饬终津梁跋</a>
-      <a class="vi-link" href="/a/sb2-023/">复马宗道居士书二</a>
-      <a class="vi-link" href="/a/sb2-143/">复张仁本居士书</a>
-      <a class="vi-link" href="/a/sb2-003/">复（开生，宁生）昆季书二</a>
-      <a class="vi-link" href="/a/sb2-297/">饬终津梁提要</a>
-      <a class="vi-link" href="/a/sb2-325/">上海法藏寺念佛开示（马契西记）</a>
-      <a class="vi-link" href="/a/sb2-345/">答卓智立居士问</a>
+      <a class="vi-link" href="/a/jx-024/">24、与某居士书（代了余师作）<span class="vi-line">谈唯求临终往生净土，则与佛誓愿相契相合</span></a>
+      <a class="vi-link" href="/a/jx-049/">49、复黄涵之居士书四<span class="vi-line">在生助念法</span></a>
       <h2 class="vi-juan">增广文钞 · 上册</h2>
-      <a class="vi-link" href="/a/zg1-177/">净土决疑论</a>
-      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二</a>
-      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书</a>
-      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书</a>
-      <a class="vi-link" href="/a/zg1-004/">与大兴善寺体安和尚书</a>
-      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五</a>
-      <h2 class="vi-juan">三编 · 上册</h2>
-      <a class="vi-link" href="/a/sb1-297/">复章缘净居士书三</a>
-      <a class="vi-link" href="/a/sb1-306/">复觉僧居士书</a>
-      <a class="vi-link" href="/a/sb1-318/">复智圆居士书</a>
-      <a class="vi-link" href="/a/sb1-300/">复德培居士书三</a>
-      <a class="vi-link" href="/a/sb1-120/">复独山杨慧芳居士书一</a>
-      <a class="vi-link" href="/a/sb1-323/">复倪文卿居士书</a>
-      <a class="vi-link" href="/a/sb1-274/">复方耀廷居士书二</a>
-      <a class="vi-link" href="/a/sb1-191/">复宗愿居士书</a>
-      <a class="vi-link" href="/a/sb1-161/">复吕智明居士书</a>
-      <a class="vi-link" href="/a/sb1-280/">复常逢春居士书二</a>
-      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书</a>
-      <h2 class="vi-juan">续编 · 上册</h2>
-      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）</a>
-      <a class="vi-link" href="/a/xb1-005/">一函遍复</a>
-      <a class="vi-link" href="/a/xb1-150/">复曾怡之居士书</a>
-      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-151/">复杨慧芳居士书（民国二十八年十月十八日）</a>
-      <a class="vi-link" href="/a/xb1-017/">复杨德观居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-156/">致广慧和尚书（民国二十九年正月）</a>
-      <h2 class="vi-juan">三编补</h2>
-      <a class="vi-link" href="/a/sbu-151/">临终舟楫</a>
-      <a class="vi-link" href="/a/sbu-129/">王母汪太君往生记跋</a>
-      <a class="vi-link" href="/a/sbu-146/">沈荷生生西决疑（印光大师评 沈授人录）</a>
-      <a class="vi-link" href="/a/sbu-024/">复江易园居士书一</a>
-      <a class="vi-link" href="/a/sbu-155/">普济寺建如意寮开念佛堂功德碑记</a>
+      <a class="vi-link" href="/a/zg1-004/">与大兴善寺体安和尚书<span class="vi-line">（戊戌年稿。教行理三，唯约教论。</span></a>
+      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三<span class="vi-line">书中语语真实，欲得佛法实益。</span></a>
+      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二<span class="vi-line">佛法至今，衰残实甚。</span></a>
+      <a class="vi-link" href="/a/zg1-034/">复永嘉某居士书五<span class="vi-line">自去腊至三月下旬，所接四书，及师㲀所持二位与徐君问答，并布匹食物等，足见为法心切，爱我情深。</span></a>
+      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书<span class="vi-line">余寄食普陀二十余年，在家二众，概无交涉。</span></a>
+      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二<span class="vi-line">中阴者，即识神也。</span></a>
+      <a class="vi-link" href="/a/zg1-117/">与徐蔚如居士书三<span class="vi-line">昨接手书，并哀启。</span></a>
+      <a class="vi-link" href="/a/zg1-159/">复黄涵之居士书三<span class="vi-line">初九之书，谅已收到。</span></a>
+      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书<span class="vi-line">汝母年高，于净土一法，未能认真修持。</span></a>
+      <a class="vi-link" href="/a/zg1-177/">净土决疑论<span class="vi-line">药无贵贱，愈病者良。</span></a>
       <h2 class="vi-juan">增广文钞 · 下册</h2>
-      <a class="vi-link" href="/a/zg2-120/">陈圣性贞女贞孝净业记</a>
-      <a class="vi-link" href="/a/zg2-162/">陈了常优婆夷往生事迹兼佛性发隐</a>
-      <a class="vi-link" href="/a/zg2-159/">冯平斋宜人事实发隐</a>
-      <a class="vi-link" href="/a/zg2-055/">乐清虹桥净土堂序</a>
-      <a class="vi-link" href="/a/zg2-146/">沙健庵居士往生记</a>
-      <a class="vi-link" href="/a/zg2-168/">崔母孙夫人往生传发隐</a>
-      <a class="vi-link" href="/a/zg2-009/">重刻龙舒净土文题词并序（代王弘愿作）</a>
+      <a class="vi-link" href="/a/zg2-009/">重刻龙舒净土文题词并序（代王弘愿作）<span class="vi-line">众生心性，与佛同俦。</span></a>
+      <a class="vi-link" href="/a/zg2-055/">乐清虹桥净土堂序<span class="vi-line">净土法门者，乃如来普度众生，最圆顿，直捷，广大，简易之法门也。</span></a>
+      <a class="vi-link" href="/a/zg2-098/">梵网经心地品菩萨戒疏注节要跋<span class="vi-line">佛法广大如法界，究竟如虚空。</span></a>
+      <a class="vi-link" href="/a/zg2-120/">陈圣性贞女贞孝净业记<span class="vi-line">真如法性，生佛体同。</span></a>
+      <a class="vi-link" href="/a/zg2-146/">沙健庵居士往生记<span class="vi-line">沙健庵，名元炳，江苏如皋人。</span></a>
+      <a class="vi-link" href="/a/zg2-159/">冯平斋宜人事实发隐<span class="vi-line">人生世间，善恶各须辅助，方克有成。</span></a>
+      <a class="vi-link" href="/a/zg2-162/">陈了常优婆夷往生事迹兼佛性发隐<span class="vi-line">一切众生皆有佛性。</span></a>
+      <a class="vi-link" href="/a/zg2-163/">大慈悲室发隐<span class="vi-line">大慈悲室者，王母朱夫人之卧室也。</span></a>
+      <a class="vi-link" href="/a/zg2-168/">崔母孙夫人往生传发隐<span class="vi-line">圣人诚明之道，如来真常之法，匹夫匹妇，皆堪与知与能，以人同此心，心同此理，凡圣虽异，心体无殊。</span></a>
+      <a class="vi-link" href="/a/zg2-190/">为在家弟子略说三归五戒十善义<span class="vi-line">悲哉众生，从无始来，轮回六道，流转四生。</span></a>
+      <h2 class="vi-juan">续编 · 上册</h2>
+      <a class="vi-link" href="/a/xb1-005/">一函遍复<span class="vi-line">（语虽拙朴，义本佛经。</span></a>
+      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）<span class="vi-line">乐慧斌来，持汝书，并其他求皈依名单。</span></a>
+      <a class="vi-link" href="/a/xb1-017/">复杨德观居士书（民国二十年）<span class="vi-line">黄后觉之现象，颇与学佛之人有大利益。</span></a>
+      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）<span class="vi-line">刘汉云君，可谓宿有善根。</span></a>
+      <a class="vi-link" href="/a/xb1-066/">复（吴慧诒，罗慧澍）居士书（民国二十年）<span class="vi-line">净土法门，注重在信愿。</span></a>
+      <a class="vi-link" href="/a/xb1-150/">复曾怡之居士书<span class="vi-line">观姚荷生所叙其父节卿临终各节，盖其平日实未决欲往生者。</span></a>
+      <a class="vi-link" href="/a/xb1-151/">复杨慧芳居士书（民国二十八年十月十八日）<span class="vi-line">接手书，不胜感叹。</span></a>
+      <a class="vi-link" href="/a/xb1-156/">致广慧和尚书（民国二十九年正月）<span class="vi-line">四五年来，未得一晤，不胜忆念。</span></a>
+      <h2 class="vi-juan">续编 · 下册</h2>
+      <a class="vi-link" href="/a/xb2-015/">饬终津梁序（民国十九年）<span class="vi-line">人同此心，心同此理。</span></a>
+      <a class="vi-link" href="/a/xb2-080/">天台山国清寺创建养老养病助念三堂碑记（民二十三年）<span class="vi-line">娑婆为极苦之邦，固属客途旅舍。</span></a>
+      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）<span class="vi-line">世间最可惨者，莫甚于死，而且举世之人，无一能幸免者，以故有心欲自利利人者，不可不早为之计虑也。</span></a>
+      <a class="vi-link" href="/a/xb2-145/">答曲天翔居士问二十七则（民二十一年）<span class="vi-line">●问，弟子信佛之原因，以研究催眠术始。</span></a>
+      <a class="vi-link" href="/a/xb2-146/">示周余志莲女居士法语（民二十年）<span class="vi-line">汝已七十多岁，不久就要死了。</span></a>
+      <a class="vi-link" href="/a/xb2-147/">示冯右书居士临终法语<span class="vi-line">汝病既重，但当一心念佛，求佛接引往生西方。</span></a>
+      <a class="vi-link" href="/a/xb2-161/">莲宗正传跋（民十八年）<span class="vi-line">法雨涓滴录一书，于临终助念，及洗沐，换衣，哭泣等，破坏正念之利害，颇有发明。</span></a>
+      <a class="vi-link" href="/a/xb2-165/">海门汲浜镇助念往生社缘起（民二十年）<span class="vi-line">世间一材一艺，皆须大家互相资助，方能有成。</span></a>
+      <a class="vi-link" href="/a/xb2-173/">得助念失助念之损益比较<span class="vi-line">刘晓愚居士，名景烈，江西赣县人。</span></a>
+      <h2 class="vi-juan">三编 · 上册</h2>
+      <a class="vi-link" href="/a/sb1-096/">复蔡锡鼎居士书二<span class="vi-line">薛某之妻与子，乃宿世有大怨者，故必以快心为事。</span></a>
+      <a class="vi-link" href="/a/sb1-120/">复独山杨慧芳居士书一<span class="vi-line">了生脱死，是人生最大的一件事。</span></a>
+      <a class="vi-link" href="/a/sb1-161/">复吕智明居士书<span class="vi-line">来信何得姓名俱不写。</span></a>
+      <a class="vi-link" href="/a/sb1-185/">复霁清居士书<span class="vi-line">今日陈鹤年居士来，持汝书及佛学八识之批评，不禁令人长叹。</span></a>
+      <a class="vi-link" href="/a/sb1-191/">复宗愿居士书<span class="vi-line">所记令妻临终种种景象，足见助念一法，利益大矣。</span></a>
+      <a class="vi-link" href="/a/sb1-274/">复方耀廷居士书二<span class="vi-line">手书备悉。近来念佛人多，其感应亦时有所闻。</span></a>
+      <a class="vi-link" href="/a/sb1-280/">复常逢春居士书二<span class="vi-line">慧佐之死，乃其父母祖母所致。</span></a>
+      <a class="vi-link" href="/a/sb1-290/">复常逢春居士书十二<span class="vi-line">昨接手书，知王兰馨饱受程朱韩欧之毒者，亦得由汝劝化而得往生。</span></a>
+      <a class="vi-link" href="/a/sb1-297/">复章缘净居士书三<span class="vi-line">接手书，知阁下宿根深厚，感得妻室儿女同皆笃信佛法，克敦孝道，钦佩无似。</span></a>
+      <a class="vi-link" href="/a/sb1-300/">复德培居士书三<span class="vi-line">三时系念，乃后人所著，冒中峰国师之名。</span></a>
+      <a class="vi-link" href="/a/sb1-306/">复觉僧居士书<span class="vi-line">接手书，知青海尚有弘扬净土法门者，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb1-318/">复智圆居士书<span class="vi-line">手书备悉。十圆邮票收到，待后当为酌寄各书。</span></a>
+      <a class="vi-link" href="/a/sb1-323/">复倪文卿居士书<span class="vi-line">阅与妙真师书，不能吃饭，麦饭馒头能吃，不足为病，又何须求中西医医治乎。</span></a>
+      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书<span class="vi-line">来书备悉。须知佛法，具足世出世间一切诸法。</span></a>
+      <h2 class="vi-juan">三编 · 下册</h2>
+      <a class="vi-link" href="/a/sb2-002/">复（开生，宁生）昆季书一<span class="vi-line">昨接汝书，知汝父病极沉重。</span></a>
+      <a class="vi-link" href="/a/sb2-003/">复（开生，宁生）昆季书二<span class="vi-line">手书备悉。世间为儿女者，于亲临终，多是落井下石。</span></a>
+      <a class="vi-link" href="/a/sb2-023/">复马宗道居士书二<span class="vi-line">前函收到，以无关紧要，故不复。</span></a>
+      <a class="vi-link" href="/a/sb2-096/">复江德懋居士书<span class="vi-line">观汝兄书，知彼之学佛，盖欲作一通家，非欲为了生死计也。</span></a>
+      <a class="vi-link" href="/a/sb2-143/">复张仁本居士书<span class="vi-line">手书并生西记，悉知。</span></a>
+      <a class="vi-link" href="/a/sb2-165/">与陈燮和居士书<span class="vi-line">闻士牧将往云南，以老父已八十有二，不能常侍膝下，陪以念佛为歉。</span></a>
+      <a class="vi-link" href="/a/sb2-206/">复崔益荣居士书六<span class="vi-line">接手书，知健庵居士归西，不禁为居士幸为如皋人叹也（已失向导）。</span></a>
+      <a class="vi-link" href="/a/sb2-274/">闽侯罗梓生居士生西记<span class="vi-line">世出世间，以诚为本。</span></a>
+      <a class="vi-link" href="/a/sb2-297/">饬终津梁提要<span class="vi-line">临命终时，四大分张，众苦毕集。</span></a>
+      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）<span class="vi-line">原夫众生与佛，本性原无二无别。</span></a>
+      <a class="vi-link" href="/a/sb2-320/">净业社开示法语（寄尘记）<span class="vi-line">今天，是念佛七的第一日。</span></a>
+      <a class="vi-link" href="/a/sb2-322/">世界佛教居士林开示法语（显荫笔记）<span class="vi-line">佛法的最要问题，就是了生死。</span></a>
+      <a class="vi-link" href="/a/sb2-325/">上海法藏寺念佛开示（马契西记）<span class="vi-line">念佛法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/sb2-336/">饬终津梁跋<span class="vi-line">古人云，死生亦大矣，可不悲哉。</span></a>
+      <a class="vi-link" href="/a/sb2-338/">一切念佛人往生及不往生之证据<span class="vi-line">如来一代时教所说一切法门，皆令众生修戒定慧，断贪瞋痴。</span></a>
+      <a class="vi-link" href="/a/sb2-339/">张慧炳往生西方决疑论<span class="vi-line">一切众生，皆有佛性，皆当作佛。</span></a>
+      <a class="vi-link" href="/a/sb2-345/">答卓智立居士问<span class="vi-line">问，净土法门，既能三根普被，利钝全收，我佛当日，何以不专谈净土，俾万法归一，一路同归，竟尔兼谈…</span></a>
+      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）<span class="vi-line">自序（民二十五年）</span></a>
+      <a class="vi-link" href="/a/sb2-370/">跋三<span class="vi-line">夫断惑证真，了生脱死，岂易言哉。</span></a>
+      <h2 class="vi-juan">三编补</h2>
+      <a class="vi-link" href="/a/sbu-024/">复江易园居士书一<span class="vi-line">昨由味农转来手书，知令夫人正念往生，不胜感叹。</span></a>
+      <a class="vi-link" href="/a/sbu-035/">致郑鸣之居士书<span class="vi-line">印光粥饭庸僧，素昧生平，何敢妄投芜简，以自取辱乎哉。</span></a>
+      <a class="vi-link" href="/a/sbu-082/">复李德明居士书五<span class="vi-line">令慈年老，当为眷属说临终助念之利益，及未终前即为揩身换衣哭泣之祸害，令彼等练习熟悉，利害明了。</span></a>
+      <a class="vi-link" href="/a/sbu-129/">王母汪太君往生记跋<span class="vi-line">往生西方，注重信愿。</span></a>
+      <a class="vi-link" href="/a/sbu-146/">沈荷生生西决疑（印光大师评 沈授人录）<span class="vi-line">世出世间一切诸事，皆由内因外缘而得成就。</span></a>
+      <a class="vi-link" href="/a/sbu-151/">临终舟楫<span class="vi-line">佛制亡僧焚化，原为令其离分段之假形，而证真常之法身也。</span></a>
+      <a class="vi-link" href="/a/sbu-155/">普济寺建如意寮开念佛堂功德碑记<span class="vi-line">普陀名山，乃大士示迹之胜地。</span></a>
+      <h2 class="vi-juan">印光法师答念佛600问</h2>
+      <a class="vi-link" href="/a/q600-054/">54、如何正确理解《永明四料简》的含义？<span class="vi-line">今当末世，众生根劣障重，知识稀少，若舍净土，无由解脱。永明禅师恐世不知，故特举料简以示来兹。诚…</span></a>
+      <a class="vi-link" href="/a/q600-061/">61、靠自力和靠佛力的具体含意是什么？<span class="vi-line">靠自力，须深明教理，依教修行。修行功深，断惑证真，方出生死。靠佛力，纵不明教理，未断惑业，但能…</span></a>
+      <a class="vi-link" href="/a/q600-068/">68、如何认识自力了生死与仗佛力了生死的区别？<span class="vi-line">仗自力了生死，皆须功深，断惑证真，见思烦恼丝毫无余。仗佛力，至诚恳切，心与佛合，心与道合，临命…</span></a>
+      <a class="vi-link" href="/a/q600-220/">220、常作临终想对念佛有什么帮助？<span class="vi-line">生死到来，人各有此日，故宜常作临终想。以怖苦心念佛，即是出苦第一妙法。</span></a>
+      <a class="vi-link" href="/a/q600-233/">233、什么是正确的发愿？<span class="vi-line">修净土人，断断不可求来生人天福乐。唯欲临命终时，蒙佛接引，往生西方，了生脱死，便是正确的发愿。</span></a>
+      <a class="vi-link" href="/a/q600-245/">245、念佛人多，往生者少的原因是什么？<span class="vi-line">信愿不真切，口说往生，心恋尘境。悠悠泛泛，希图来世富贵。平时不教眷属念佛，及至临终，不唯不助念…</span></a>
+      <a class="vi-link" href="/a/q600-248/">248、为什么平生绝无信愿者，临终决定难仗佛力？<span class="vi-line">以不愿生故，故难仗佛力往生。</span></a>
+      <a class="vi-link" href="/a/q600-271/">271、崔母以五六年工夫就能往生有何依据？<span class="vi-line">崔母五六年来，日夕系念。临终不起爱恋，密默念佛，竖手示敬，端坐而逝，即此数端，便是往生之相，况…</span></a>
+      <a class="vi-link" href="/a/q600-274/">274、四十八愿中有唯除五逆之句，《观经》下下品中又许五逆往生，是否互相冲突？<span class="vi-line">四十八愿，系约平时说。《观经》下下品，乃约临终说。由时事不同，故摄否有异。</span></a>
+      <a class="vi-link" href="/a/q600-280/">280、为什么临终闻法念佛也能往生？<span class="vi-line">由阿弥陀佛四十八愿中十念称名因缘，平素不念佛人，临终善友开示，一心念佛，或止念上十声即命终，亦…</span></a>
+      <a class="vi-link" href="/a/q600-281/">281、五逆十恶之流临终十念与平常十念有何不同？谤法之人也能带业往生？<span class="vi-line">此之十念，比平常十念，其猛切有天渊相殊之势，故得往生也。以地狱极苦所逼，其一闻佛名，乃以全副精…</span></a>
+      <a class="vi-link" href="/a/q600-286/">286、临终所见之佛是什么佛？<span class="vi-line">临终见佛，乃自心所感之佛，不得只归于自心，而谓无佛来迎之事。</span></a>
+      <a class="vi-link" href="/a/q600-303/">303、阿弥陀佛能否救苦厄，观音菩萨能否接引生西？<span class="vi-line">念佛人临终亲见佛及圣众亲垂接引，何得此种死执著。生西当以信愿为本，若遇危险念观音，有信愿命终决…</span></a>
+      <a class="vi-link" href="/a/q600-389/">389、念佛人如何尽孝？<span class="vi-line">念佛人尽孝莫过于以净土法门利益劝父母，令其念佛求生西方。父母若能信受奉行，临命终时，定得往生。…</span></a>
+      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？<span class="vi-line">欲生净土，当净其心。欲净其心，非持佛净戒不可。念佛人如能严持佛戒以清净身心，以深信愿，持佛名号…</span></a>
+      <a class="vi-link" href="/a/q600-503/">503、荐亡为什么要以念佛为主？<span class="vi-line">人当临终，唯同声念佛为有益。若识心未去，沐浴举哀等，大有所妨。是以修净业人，须于平日，与眷属说…</span></a>
+      <a class="vi-link" href="/a/q600-505/">505、如何尽心力为临终亲人念佛求往生？<span class="vi-line">人生世间，无论久暂，终有一死。其死不足惜，其死而所归之处，可不预为安顿乎？有力量者，自己预为安…</span></a>
+      <a class="vi-link" href="/a/q600-507/">507、如何为大病临身，存亡莫保的老人助念？<span class="vi-line">儿女眷属轮班念佛，借此令尽孝思，令种善根。此法无令中辍，其利益不可思议。凡有信心人，欲成就父母…</span></a>
+      <a class="vi-link" href="/a/q600-510/">510、为什么临终一关，最为要紧？<span class="vi-line">世有愚人，于父母眷属临终时，辄为悲痛哭泣，洗身换衣，只图世人好看，不计贻害亡人。凡修净业者，当…</span></a>
+      <a class="vi-link" href="/a/q600-511/">511、为什么平时要令眷属知道临终助念的利害关系？<span class="vi-line">念佛之人不仅平时精进修持，而且要常常将临终助念之利害说与眷属悉知。防止眷属临终时哭泣及瞎张罗，…</span></a>
+      <a class="vi-link" href="/a/q600-512/">512、为什么说临终助念利益甚大？<span class="vi-line">念佛之人，于临命终时，请众居士助念，其利益甚大。自家眷属，通为念佛，此人必能仗佛力生西方。纵不…</span></a>
+      <a class="vi-link" href="/a/q600-513/">513、劝眷属常念佛对临终有什么帮助？<span class="vi-line">劝家中眷属，同生信心，同常念佛。以备彼等于父母，及诸眷属之有命终者，为之助念。否则，不但不助其…</span></a>
+      <a class="vi-link" href="/a/q600-516/">516、老年人怎样为往生做好准备？<span class="vi-line">常为眷属说知临终助念之利益，及不得瞎张罗，致成落井下石之事；日日常作将往生想，心中不留一事；当…</span></a>
+      <a class="vi-link" href="/a/q600-517/">517、亲人临命终时应如何处理？<span class="vi-line">人生百岁，亦有去日，切不可作无益之悲伤。但宜劝彼一心念佛。最忌者，未死先哭及瞎张罗，令彼难往生…</span></a>
+      <a class="vi-link" href="/a/q600-518/">518、平时练习助念有什么重要意义？<span class="vi-line">平时眷属常练习助念，一则以娱高堂；二则令彼各种善根；三则知晓助念及瞎张罗哭泣之利害。一但令慈归…</span></a>
+      <a class="vi-link" href="/a/q600-519/">519、临终助念可以念观音吗？<span class="vi-line">为人助念，何可为念观音，又为祈寿乎？念佛，寿未尽亦能延生。念观音，则无求往生之心念。若寿已尽，…</span></a>
+      <a class="vi-link" href="/a/q600-520/">520、子女平时轮班给老人助念有什么好处？<span class="vi-line">一则辅助己之正念；二则曲为彼等种最胜善根；三则开通风气，以期大家效法；四则若至临终，自不致张罗…</span></a>
+      <a class="vi-link" href="/a/q600-521/">521、临终助念适合用什么法器？<span class="vi-line">念佛法器，唯用引磬。引磬声清，听之令人心地清净。木鱼声浊，故不宜用于临终助念。</span></a>
+      <a class="vi-link" href="/a/q600-522/">522、临终助念应该念几字佛号？<span class="vi-line">初起时，念几句六字，以后专念阿弥陀佛四字。</span></a>
+      <a class="vi-link" href="/a/q600-523/">523、为什么临终时只可念佛，切勿另诵别种经咒？<span class="vi-line">凡一切念佛不念佛人，临终俱宜念佛以助，切勿另诵别种经咒。人之临终，只可念佛，不宜持咒。</span></a>
+      <a class="vi-link" href="/a/q600-524/">524、断气后，最少应念几个小时的佛？<span class="vi-line">光《文钞》中，顺人情，令过二小时后再举行，尚属太早。以恐人情耐不得，实则宜四五时方好。尚有经一…</span></a>
+      <a class="vi-link" href="/a/q600-559/">559、为什么要重订《西方公据》？<span class="vi-line">《西方公据》一书，流传已久，内容及编辑方式多有不如法处。《重订西方公据》首列经、咒、念佛仪；次…</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余专题</h3>
@@ -188,5 +206,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

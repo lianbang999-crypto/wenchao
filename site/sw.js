@@ -5,10 +5,13 @@
      文字勘误下次打开即见（stale-while-revalidate）。
    - HTML / books.json：网络优先、写穿缓存，离线回退——目录与页面壳始终最新。
    - config.js：恒取网络（no-store），离线才回缓存。 */
-const VER = 'wc-v74';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
+const VER = 'wc-v77';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
 // 用户主动"下载整册"的离线缓存：与外壳版本解耦，升版时不清除（见 activate）。
 // 取数失败时 caches.match 会自动跨 cache 命中这里。
 const DL = 'wc-dl';
+// 因内容有害而撤改的篇目：下载过整册的读者，缓存里还是旧文，且会一直先命中它。
+// 激活时强制换成新文；取不到就删掉旧文，宁缺勿留。
+const RECALL = ['/data/articles/zg2-223.json'];
 // 注：opencc.js(1.1MB)/qrcode.js(55KB) 是懒加载件，不进首装清单——运行时缓存优先会在首次使用后自动离线可用；
 // 塞进 SHELL 会让每个新访客装 SW 时白下 1.2MB，且 addAll 原子安装在弱网下更易整体失败。
 const SHELL = ['./', 'index.html', 'css/app.css?v=20261214-jyhead', 'js/app.js?v=20261214-jyhead', 'js/ai-core.js', 'js/share.js?v=20261214-jyhead', 'js/pwa.js?v=20261214-jyhead', 'js/offline.js?v=20261214-jyhead', 'config.js?v=20261214-jyhead', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json'];
@@ -27,9 +30,21 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== VER && k !== DL).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    ).then(recallStale).then(() => self.clients.claim())
   );
 });
+async function recallStale() {
+  if (!(await caches.has(DL))) return;
+  const c = await caches.open(DL);
+  await Promise.all(RECALL.map(async (u) => {
+    if (!(await c.match(u))) return;
+    await c.delete(u);
+    try {
+      const res = await fetchTimeout(u, T_JSON, { cache: 'no-store' });
+      if (res.ok) await c.put(u, res);
+    } catch (err) { /* 离线：旧文已删，联网再读时自会取新 */ }
+  }));
+}
 
 /* 带超时的取数。
    要点：fetch() 只在连接彻底失败时才 reject，而国内连境外 CDN 的典型故障不是

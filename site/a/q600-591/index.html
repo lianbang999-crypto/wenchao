@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"591、什么是真谛和俗谛？ · 印光法师文钞","description":"真谛则一法不立，所谓实际理地，不受一尘也。俗谛则无法不备，所谓佛事门中，不舍一法也。须知真俗同体，并非二物。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-591/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-591/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"591、什么是真谛和俗谛？","item":"https://wenchao.foyue.org/a/q600-591/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"591、什么是真谛和俗谛？","acceptedAnswer":{"@type":"Answer","text":"真谛则一法不立，所谓实际理地，不受一尘也。俗谛则无法不备，所谓佛事门中，不舍一法也。须知真俗同体，并非二物。 若是真实地论及到佛法的大体，其实不出真俗二谛。就真谛而言，则离一切相、一法不立，所谓在真实本际的理地，不能蒙受一个微尘。就俗谛而言，则没有一法不具完备，所谓在佛事门中，不舍弃任何一法。在教下则真谛与俗谛同时阐述，然而大多是就俗谛而言。在宗门则是当于世俗法当中来说其真谛，而大多是扫除世俗之相。必须知道真谛与俗谛同时具足于一体当中，并非是两个不同之物。就好像一个广大圆满的清净宝镜，其虚通光明洞澈一切万事万物，而自身却了无一物。然而虽然了无一物，而却又是胡人来则现胡人像，汉人来则现汉人像，森罗众多的万象全部一起来，则一切万物俱时显现。虽然说一切万相全部同时显现，而大圆宝镜的自身仍然是了无一物；虽其自身是了无一物，而并不妨碍万相全部同时显现。 宗门便是在那个一切万相同时显现之处，专门说明其本体了无一物；教下则是在那个了无一物之处，详细谈论其所显万相的因缘事理。所以宗门是在事相修行当中来说明本有理体，而不舍弃事相之修行；教下则是在本有的理性当中而谈论事相修行，最后仍是还归于本有之理性。这正是所谓的称合本性以起而修行，全部的修行全是在本有理性当中。本性不变而随于事缘，随于事缘而本性不变，事相和理性两者兼得，宗门和教下彼此不二啊。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -136,10 +156,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

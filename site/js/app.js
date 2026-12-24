@@ -55,8 +55,9 @@ function defaultTheme() {
   return window.__wcNative ? 'paper' : 'auto';
 }
 const prefs = {
-  fs: store.get('fs', 17),
-  theme: store.get('theme', defaultTheme()),
+  fs: store.get('fs', 20),
+  theme: store.get('theme', defaultTheme()),   // 底色
+  skin: store.get('skin', 'ci'),               // 主题：ci 磁青书函 | yan 雁笺 | hai 海山一灯（与底色各管各的）
   // 原文 / 白话 各自的字体：song 宋 | kai 楷 | hei 黑。默认原文宋、白话楷（文白一眼分得开）
   fontOrig: store.get('fontOrig', 'song'),
   fontTrans: store.get('fontTrans', 'kai'),
@@ -108,12 +109,15 @@ function goMine() {
 /* 卷名缩写：「增广印光法师文钞卷第一」→「卷第一」 */
 const shortJuan = (j) => j.replace(/^(增广)?印光法师文钞(续编|三编)?/, '') || j;
 
-/* 底色主题表：id → { data-theme 属性值, 浏览器 UI 主题色 } */
-const THEMES = {
-  paper: { attr: '',      color: '#f6f1e6' },  /* 纸色（默认） */
-  plain: { attr: 'plain', color: '#e8e7e3' },  /* 素白 · 墨水屏 */
-  night: { attr: 'night', color: '#171310' },  /* 墨夜 */
+/* 主题 × 底色 → 浏览器 UI 色。底色 id → data-theme：paper 为空串（缺省），其余同名。
+   这张表与 index.html <head> 里的「首帧主题」内联脚本同口径，改一处要改两处。 */
+const PLAIN_COLOR = '#ebe9e4';
+const SKINS = {
+  ci:  { name: '磁青', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函（默认） */
+  yan: { name: '雁笺', paper: '#fbf8f0', night: '#1d1a18' },
+  hai: { name: '海山', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
 };
+if (!SKINS[prefs.skin]) prefs.skin = 'ci';
 
 // auto 底色解析：跟随系统深浅色 → 墨夜/纸色
 const sysDark = matchMedia('(prefers-color-scheme: dark)');
@@ -122,13 +126,16 @@ sysDark.addEventListener('change', () => { if (prefs.theme === 'auto') applyPref
 
 function applyPrefs() {
   document.documentElement.style.setProperty('--fs', prefs.fs + 'px');
-  const t = THEMES[resolveTheme()] || THEMES.paper;
+  const t = resolveTheme();
+  const skin = SKINS[prefs.skin];
   const de = document.documentElement;
-  de.dataset.theme = t.attr;
+  de.dataset.skin = prefs.skin;
+  de.dataset.theme = t === 'night' || t === 'plain' ? t : '';
   // 默认值不写属性，让 :root 的默认变量生效（少一层覆盖，也便于排查）
   if (prefs.fontOrig !== 'song') de.dataset.fo = prefs.fontOrig; else delete de.dataset.fo;
   if (prefs.fontTrans !== 'kai') de.dataset.ft = prefs.fontTrans; else delete de.dataset.ft;
-  document.querySelector('meta[name=theme-color]').setAttribute('content', t.color);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',
+    t === 'plain' ? PLAIN_COLOR : t === 'night' ? skin.night : skin.paper);
   syncSettings();   // 同步所有已渲染设置组（Aa 面板 /「我的」页）的选中态
 }
 
@@ -598,7 +605,7 @@ function renderMine() {
         <div class="set-card">
           <button class="set-line" id="mine-aa">
             <span class="set-k">阅读设置</span>
-            <span class="set-v">字号 · 字体 · 底色 · 简繁</span></button>
+            <span class="set-v">主题 · 字号 · 底色</span></button>
           <div class="set-row"><span class="set-k">整册离线</span><span class="set-c">
             <button class="chip-btn" id="offline-open">下载整册</button></span></div>
           ${updateRowHtml()}
@@ -776,7 +783,8 @@ async function loadArticle(id) {
   return a;
 }
 
-/* 在原文段中为本篇注释词条加下划点标（只标每词首次出现） */
+/* 在原文段中为本篇注释词条加下划点标（只标每词首次出现）。
+   用 span 而非 button：button 是行内块，词后的逗号、句号会被折到下一行行首。 */
 function markTerms(text, terms, seen) {
   let html = esc(text);
   for (const t of terms) {
@@ -785,7 +793,7 @@ function markTerms(text, terms, seen) {
     if (i === -1) continue;
     seen.add(t.term);
     html = html.slice(0, i) +
-      `<button class="term" data-note="${t.key}">${t.term}</button>` +
+      `<span class="term" role="button" tabindex="0" data-note="${t.key}">${t.term}</span>` +
       html.slice(i + t.term.length);
   }
   return html;
@@ -946,6 +954,12 @@ async function renderArticle(id) {
       ).join('')}</div>`
     : '';
 
+  // 宽屏「对照」分左右两栏：只有成对段落才分得开
+  const duoOK = canSeg && body.includes('class="para-pair"');
+  const syncDuo = () => {
+    const ab = reader.querySelector('.art-body');
+    reader.querySelector('.reader-inner').classList.toggle('duo', duoOK && ab.dataset.mode === 'both');
+  };
   reader.innerHTML = `<div class="reader-inner">
       ${modeBar}
       <header class="art-head">
@@ -961,6 +975,8 @@ async function renderArticle(id) {
       ${srcLine}
       ${navHtml}
     </div>`;
+
+  syncDuo();
 
   // 供分享卡读取：书名（系列正名，去掉「 · 十编主题分类」等副标题）+ 篇名
   const _bk = books.find((b) => b.id === art.volume) || {};
@@ -984,6 +1000,7 @@ async function renderArticle(id) {
       void ab.offsetWidth;                 // 强制回流，让动画能连点重放
       ab.classList.add('mode-swap');
       ab.dataset.mode = prefs.mode;
+      syncDuo();
       reader.querySelectorAll('.mode-bar .seg').forEach((x) =>
         x.classList.toggle('on', x === b));
       measureMax(); paintProgress();   // 可见段落变了，总高随之变 → 刷新高度缓存与进度条
@@ -999,6 +1016,9 @@ async function renderArticle(id) {
     b.onclick = () => {
       const n = allNotes.find((x) => x.key === b.dataset.note);
       if (n) openSheet(n);
+    };
+    b.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
     };
   });
   // 行内角标弹卡（按编号取首个匹配）
@@ -1792,10 +1812,10 @@ function nativeIsOnline() {
 /* ---------- 偏好控件 ---------- */
 // 调字号/换字体后正文重排、总高变化 → 刷新高度缓存与进度条（续读落点不动，仅让进度条即时准确）
 const afterFontChange = () => { applyPrefs(); measureMax(); paintProgress(); };
-const incFont = () => { prefs.fs = Math.min(24, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
+const incFont = () => { prefs.fs = Math.min(28, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
 const decFont = () => { prefs.fs = Math.max(14, prefs.fs - 1); store.set('fs', prefs.fs); afterFontChange(); };
 
-/* ---------- 阅读设置（唯一一套）：字号 · 字体 · 底色 · 文字 ----------
+/* ---------- 阅读设置（唯一一套）：字号 · 字体 · 主题 · 底色 · 文字 ----------
    同一份渲染两处落位：文章页「Aa」底部弹卡（正文就在后面，所见即所得）
    与「我的」页平铺卡片。data-set/data-v 驱动，不用 id——两处并存不打架。 */
 function settingsRowsHtml() {
@@ -1810,6 +1830,8 @@ function settingsRowsHtml() {
       chip('fo', 'song', '宋') + chip('fo', 'kai', '楷') + chip('fo', 'hei', '黑') + `</span></div>` +
     `<div class="rb-set"><span class="rb-set-k">白话</span><span class="rb-chips">` +
       chip('ft', 'song', '宋') + chip('ft', 'kai', '楷') + chip('ft', 'hei', '黑') + `</span></div>` +
+    `<div class="rb-set"><span class="rb-set-k">主题</span><span class="rb-chips">` +
+      Object.keys(SKINS).map((k) => chip('skin', k, SKINS[k].name)).join('') + `</span></div>` +
     `<div class="rb-set"><span class="rb-set-k">底色</span><span class="rb-chips">` +
       chip('theme', 'auto', '自动', ' aria-label="底色跟随系统"') +
       chip('theme', 'paper', '纸色') + chip('theme', 'plain', '素白') + chip('theme', 'night', '墨夜') + `</span></div>` +
@@ -1822,6 +1844,7 @@ function applySetting(k, v) {
   if (k === 'fo') { prefs.fontOrig = v; store.set('fontOrig', v); afterFontChange(); return; }
   if (k === 'ft') { prefs.fontTrans = v; store.set('fontTrans', v); afterFontChange(); return; }
   if (k === 'theme') { prefs.theme = v; store.set('theme', v); applyPrefs(); return; }
+  if (k === 'skin') { prefs.skin = v; store.set('skin', v); afterFontChange(); return; }   // 换主题会动行高 → 重测高度
   if (k === 'trad') { setTrad(v === '1'); }                        // setTrad 内部 applyPrefs
 }
 function wireSettings(root) {
@@ -1831,7 +1854,7 @@ function wireSettings(root) {
 }
 // 所有已渲染设置组一起同步选中态（applyPrefs 每次调用；不在页的组安全跳过）
 function syncSettings() {
-  const on = { fo: prefs.fontOrig, ft: prefs.fontTrans, theme: prefs.theme, trad: prefs.trad ? '1' : '0' };
+  const on = { fo: prefs.fontOrig, ft: prefs.fontTrans, theme: prefs.theme, skin: prefs.skin, trad: prefs.trad ? '1' : '0' };
   document.querySelectorAll('[data-set]').forEach((b) => {
     const k = b.dataset.set;
     if (k !== 'fs') b.classList.toggle('on', on[k] === b.dataset.v);

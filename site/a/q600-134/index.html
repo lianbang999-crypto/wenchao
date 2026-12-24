@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"134、念佛有什么现世利益？ · 印光法师文钞","description":"世人独知念佛身后益，其知身前利益多多。昔明教嵩禅师，日课十万声观音圣号，后于世间经书，悉皆不读而知。又如世人由于不知临产劝念之益，致许多母子受无量苦，或致殒命，无可救法。女人能从小常念佛，及观音圣号，后来决无产难之苦。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-134/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-134/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"134、念佛有什么现世利益？","item":"https://wenchao.foyue.org/a/q600-134/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"134、念佛有什么现世利益？","acceptedAnswer":{"@type":"Answer","text":"世人独知念佛身后益，其知身前利益多多。昔明教嵩禅师，日课十万声观音圣号，后于世间经书，悉皆不读而知。又如世人由于不知临产劝念之益，致许多母子受无量苦，或致殒命，无可救法。女人能从小常念佛，及观音圣号，后来决无产难之苦。 念佛所注重的是往生，念到极处，也能明心见性，并非对于现世完全没有利益。从前，被称为“明教大师”的嵩禅师，每日功课都要念十万声的观音圣号，后来对于世间的经书，都能不读而知。 应当看《净土十要》、《净土圣贤录》，就可以知道念佛的妙处。我在《文钞》中也反复地提到了。你说念佛对现世没有利益，这说明你不但没有深刻体会净土诸经论的道理，而且对我的《文钞》也只是走马观灯地读了一下，并没有详细深究其中的道理啊。 又念佛之法，于人之生与死，均有利益。世独知临终助念之益，而不知临产劝念之益，致许多母子受无量苦，或致殒命，无可救法。女人能从小常念佛及观音圣号，后来决无产难之苦。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -138,10 +158,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

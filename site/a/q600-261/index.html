@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"261、修行净土为什么不必问他人之效验？ · 印光法师文钞","description":"以佛祖诚言可凭故。若问他人效验，便是信佛言未极，而以人言为定，便是偷心，便不济事。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-261/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-261/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"261、修行净土为什么不必问他人之效验？","item":"https://wenchao.foyue.org/a/q600-261/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"261、修行净土为什么不必问他人之效验？","acceptedAnswer":{"@type":"Answer","text":"以佛祖诚言可凭故。若问他人效验，便是信佛言未极，而以人言为定，便是偷心，便不济事。 修行净土法门，要有决定不怀疑的心理，何必去问别人有没有效验？纵然全世界的人都没有效验，也不生一念疑心。因为有佛祖挚诚的教言可以依凭。假如去问别人有没有效验，就是对佛的言论信得还不够彻底，而要用人言来定论。这就是偷心，这是不能成事的。英烈汉子绝对不至于舍信佛言而去相信人言。自己心中没有主张，为效验佛语的真伪专门去听人说的话，而将人的话作为自己的前途导师，那不是悲哀吗？"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -135,10 +155,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

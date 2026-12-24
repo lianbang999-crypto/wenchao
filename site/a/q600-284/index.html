@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"284、为什么说求生西方，比求来生做人容易？ · 印光法师文钞","description":"人一生中所造罪业，不知多少。无量劫来所造罪业，更是无量无边。宿业若现，三途恶道，定规难逃。想再做人，千难万难。求生西方，仗佛力加被，宿世恶业容易消。纵未能消尽，以佛力故，不致偿报。今幸遇净土法门，当生信发愿，求生西方，则不负佛恩。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-284/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-284/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"284、为什么说求生西方，比求来生做人容易？","item":"https://wenchao.foyue.org/a/q600-284/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"284、为什么说求生西方，比求来生做人容易？","acceptedAnswer":{"@type":"Answer","text":"人一生中所造罪业，不知多少。无量劫来所造罪业，更是无量无边。宿业若现，三途恶道，定规难逃。想再做人，千难万难。求生西方，仗佛力加被，宿世恶业容易消。纵未能消尽，以佛力故，不致偿报。今幸遇净土法门，当生信发愿，求生西方，则不负佛恩。 又汝既皈依佛法念佛，当依佛教而行。佛教你求生西方，你偏不肯求生西方，偏要求来生。你今活了几十年，不知经过多少回刀兵水旱饥馑疾疫等灾。若未遇佛法，且复皈依为佛弟子，偏偏不信佛的话，任自己的愚见，胡思乱想，想来生还做人。你要晓得来生做人，比临终往生还难。何以故，人一生中所造罪业，不知多少。别的罪有无且勿论，从小吃肉杀生之罪，实在多得了不得。要发大慈悲心，求生西方，待见佛得道后，度脱此等众生，则仗佛慈力，即可不偿此债。若求来生，则无大道心，纵修行的工夫好，其功德有限。以系凡夫人我心做出来，故莫有大功德。况汝从无量劫来，不知造到多少罪业。宿业若现，三途恶道，定规难逃，想再做人，千难万难。是故说求生西方，比求来生做人尚容易。以仗佛力加被故，宿世恶业容易消。纵未能消尽，以佛力故，不致偿报。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -135,10 +155,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

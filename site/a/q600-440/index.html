@@ -19,7 +19,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"440、念佛方法为什么不可执定一法？ · 印光法师文钞","description":"在家人念佛，须称量自己之精神气力，宿昔善根，或大、或小、或金刚、或默，坐立绕跪，皆无不可。若常途通行，宜先绕，次坐，次跪。绕跪皆觉辛苦，宜坐念。坐念若起昏沉，宜绕念，或立念。昏沉去，当复坐念。宜按钟，不宜掐珠，以掐珠难养心故。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-440/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-440/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"440、念佛方法为什么不可执定一法？","item":"https://wenchao.foyue.org/a/q600-440/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"440、念佛方法为什么不可执定一法？","acceptedAnswer":{"@type":"Answer","text":"在家人念佛，须称量自己之精神气力，宿昔善根，或大、或小、或金刚、或默，坐立绕跪，皆无不可。若常途通行，宜先绕，次坐，次跪。绕跪皆觉辛苦，宜坐念。坐念若起昏沉，宜绕念，或立念。昏沉去，当复坐念。宜按钟，不宜掐珠，以掐珠难养心故。 念佛的方法，怎么可以执著一定呢。古人建立法则，如同药铺中，各种药品全都具备。我们使用的方法，必须称量自己的精神气力和宿世的善根。或者大声念，或者小声念，或者金刚念，或者默念，都可以。昏沉时，就不妨大声念来消退昏沉。散乱时，也要如此大声念。 但如果常常大声念，必定导致身体受病。不要说普通人不可常常如此。即使是极为强健的人也不可常常如此。一天之中，热了，就脱去衣服；冷了，就加衣服，为何在念佛了生死这个方法上，却死死地执著定法，不取适宜，这还能称为知法吗？ 还有，提倡掐珠记数的，这个方法也是有利有弊。利，就是念一句佛号，一掐珠，不轻易放过，那么心容易归一；弊，就是静坐的时候掐珠，必定导致心很难安定，久了就容易成病。再者，人的精神，有种种不同，怎么可以执定一种方法，而不知道调停应变来做呢？ 凡是大众共修，必须按照大家的精神，另外再定；个人的修持，也必须按照自己的精神来定。哪会仅有一个死板的方法，让人遵守呢？精神使用过度之后，不是退缩怠惰，就是生病。如果能够量力而为，就有益无损了。 在家人不是大家一起修行的，每人各自念佛的时候，坐着念，站着念，跪着念或者绕佛念，都没什么不可以的。但不能执定一个方法不变。如果执定一个方法不变，人就容易疲劳，心就难以相应了。 应当根据自己的身体和功夫的情况来斟酌，采取适合自己的方法行持，则有益。常途通行的做法，宜先绕念，次坐念，再次跪念。如果绕、跪都觉得辛苦，宜坐念。坐念如果起昏沉，宜绕念，或立念。昏沉去掉了，应当恢复坐念。宜按钟点来念，不宜掐珠念，这是因为掐珠难以养心的缘故。"}}]}</script>
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#f8f6ef">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'ci';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,8 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-skins">
+<link rel="stylesheet" href="css/app.css?v=20261224-skins">
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -141,10 +161,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261224-skins"></script>
+<script src="js/pwa.js?v=20261224-skins" defer></script>
+<script src="js/offline.js?v=20261224-skins" defer></script>
+<script type="module" src="js/app.js?v=20261224-skins"></script>
+<script src="js/share.js?v=20261224-skins" defer></script>
 </body>
 </html>

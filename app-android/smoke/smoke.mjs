@@ -42,6 +42,7 @@ async function attach() {
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   ws.onmessage = (m) => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d); waiting.delete(d.id); };
 }
+// userGesture：没有真人点按的跳转，WebView 会当成网页自作主张，按返回时直接略过那一页
 function js(expression) {
   return new Promise((ok, no) => {
     const id = ++seq;
@@ -50,7 +51,7 @@ function js(expression) {
       if (!r || r.exceptionDetails) no(new Error(JSON.stringify(d).slice(0, 400)));
       else ok(r.result.value);
     });
-    ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+    ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
     setTimeout(() => { if (waiting.delete(id)) no(new Error('页面没有回应')); }, 15000);
   });
 }

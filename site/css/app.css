@@ -672,6 +672,18 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
 .seg-src.linked:active { opacity: .6; }
 .art-body[data-mode="orig"] .seg-src { margin-top: .2em; }
 
+/* 编者提醒（药方、生死、临产等篇首）：标题与文字紧挨、中间没有正文段，据此认出。
+   框起来、用正文字号，与大师原文和白话分开；不可选取，免得被当成大师的话分享出去 */
+.art-body .seg-head + .seg-src {
+  margin: 0 0 1.8em; padding: .8em 1em;
+  border: 1px solid var(--line); border-left: 3px solid var(--cinnabar); border-radius: 6px;
+  background: var(--paper-2); color: var(--ink);
+  font-family: var(--serif); font-size: calc(var(--fs) - 1px); line-height: 1.85;
+  text-align: left; letter-spacing: 0;
+  -webkit-user-select: none; user-select: none;
+}
+.art-body .seg-head + .seg-src::before { content: none; }
+
 /* 反向链接：本篇入选《嘉言录》 */
 .backrefs {
   margin: 2.2em 0 0; padding: 1em 0 0;

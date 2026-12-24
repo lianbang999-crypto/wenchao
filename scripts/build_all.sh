@@ -20,6 +20,9 @@ python3 scripts/build_600.py
 #   再从已有白话的文钞篇目里，把同一段话的现成译文配回来（只搬不译，见脚本说明）
 python3 scripts/link_600.py
 
+echo "==> 套用旧白话审校的改正与编者提醒（底本没有这些，不跑就会退回旧文）"
+python3 scripts/apply_baihua_fixes.py
+
 echo "==> 5/5 生成文章独立 URL 页面"
 python3 scripts/build_article_pages.py
 # 字体按语料子集化（site/font/ + css/fonts.css）已就位。语料字集变了（增删篇目）才需重跑：

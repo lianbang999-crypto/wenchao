@@ -19,23 +19,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"461、念佛人见到善恶境界时该如何对待？ · 印光法师文钞","description":"恶境不可怖畏，但摄心正念，其境即消。善境不可欢喜，但摄心正念，必有所得。念佛人切勿欲得境界，以免成障碍也。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-461/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-461/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"461、念佛人见到善恶境界时该如何对待？","item":"https://wenchao.foyue.org/a/q600-461/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"461、念佛人见到善恶境界时该如何对待？","acceptedAnswer":{"@type":"Answer","text":"恶境不可怖畏，但摄心正念，其境即消。善境不可欢喜，但摄心正念，必有所得。念佛人切勿欲得境界，以免成障碍也。 念佛所见之境，恶境不可怖畏，但摄心正念，其境即消。善境不可欢喜，但摄心正念，必有所得。谓业消智朗，然有浅有深，不可即生满足想。摄心正念，善境或愈显，或即泯，切勿以为念。但使念不离佛，佛不离念即已。见善境，心地清凉，了无躁妄取著之心，亦不必定是入定。此是了知唯心所现，不是对境无心。……圣境若现，知属唯心，取著则非唯心矣。以初心一见圣境，多多不知唯心，故生取著。一生取著，则不是得少为足，便是著魔发狂。故经云：“不作圣心，谓己已证，名善境界。若作圣解，即受群邪，著魔发狂。”……境现而勘，汝谓是分别。汝既能见境，勘又何碍。勘者非特起别种法，乃摄心于佛，不令起二念耳。由汝不识勘之事，意谓另有勘之一法，反成分别。念佛人并不是一笼统，无分晓。乃于一切境，如镜照相，相来即现，相去即无。汝所说者，通是未著魔而欲著魔之话，非防著魔之话。以汝躁妄心，急欲得此境，故反成障碍也。"}}]}</script>
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 <!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
      色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
 <script>
 (function (d) {
   try {
     var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
-    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
-    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
-    if (!C[s]) s = 'ci';
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
     if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
     d.dataset.skin = s;
     d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
     if (fo !== 'song') d.dataset.fo = fo;
     if (ft !== 'kai') d.dataset.ft = ft;
-    d.style.setProperty('--fs', get('fs', 20) + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+    d.style.setProperty('--fs', get('fs', s === 'yuan' ? 17 : 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
   } catch (e) {}
 })(document.documentElement);
 </script>
@@ -51,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261224-pick">
-<link rel="stylesheet" href="css/app.css?v=20261224-pick">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-yuan">
+<link rel="stylesheet" href="css/app.css?v=20261224-yuan">
+<!-- SKIN-CSS-START 原版只用 app.css；选了磁青、雁笺、海山才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261224-yuan">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -155,10 +161,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261224-pick"></script>
-<script src="js/pwa.js?v=20261224-pick" defer></script>
-<script src="js/offline.js?v=20261224-pick" defer></script>
-<script type="module" src="js/app.js?v=20261224-pick"></script>
-<script src="js/share.js?v=20261224-pick" defer></script>
+<script src="config.js?v=20261224-yuan"></script>
+<script src="js/pwa.js?v=20261224-yuan" defer></script>
+<script src="js/offline.js?v=20261224-yuan" defer></script>
+<script type="module" src="js/app.js?v=20261224-yuan"></script>
+<script src="js/share.js?v=20261224-yuan" defer></script>
 </body>
 </html>

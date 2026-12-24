@@ -55,9 +55,9 @@ function defaultTheme() {
   return window.__wcNative ? 'paper' : 'auto';
 }
 const prefs = {
-  fs: store.get('fs', 20),
+  fs: 17,                                      // 读者没调过时：原版 17，另三款 20（见 defaultFs）
   theme: store.get('theme', defaultTheme()),   // 底色
-  skin: store.get('skin', 'ci'),               // 主题：ci 磁青书函 | yan 雁笺 | hai 海山一灯（与底色各管各的）
+  skin: store.get('skin', 'yuan'),             // 主题：yuan 原版 | ci 磁青书函 | yan 雁笺 | hai 海山一灯（与底色各管各的）
   // 原文 / 白话 各自的字体：song 宋 | kai 楷 | hei 黑。默认原文宋、白话楷（文白一眼分得开）
   fontOrig: store.get('fontOrig', 'song'),
   fontTrans: store.get('fontTrans', 'kai'),
@@ -113,11 +113,38 @@ const shortJuan = (j) => j.replace(/^(增广)?印光法师文钞(续编|三编)?
    这张表与 index.html <head> 里的「首帧主题」内联脚本同口径，改一处要改两处。 */
 const PLAIN_COLOR = '#ebe9e4';
 const SKINS = {
-  ci:  { name: '磁青', sub: '线装书，泥金莲花', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函（默认） */
+  yuan: { name: '原版', sub: '原来的样子，宣纸墨字', paper: '#f6f1e6', night: '#171310', plain: '#e8e7e3' },   /* 默认，只用 app.css */
+  ci:  { name: '磁青', sub: '线装书，泥金莲花', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函 */
   yan: { name: '雁笺', sub: '信笺红格，芦雁传书', paper: '#fbf8f0', night: '#1d1a18' },
   hai: { name: '海山', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
 };
-if (!SKINS[prefs.skin]) prefs.skin = 'ci';
+if (!SKINS[prefs.skin]) prefs.skin = 'yuan';
+/* 字号的出厂值随主题走；读者自己调过（wc.fs 有值）就一律用他的，换主题也不动 */
+const defaultFs = () => (prefs.skin === 'yuan' ? 17 : 20);
+prefs.fs = store.get('fs', defaultFs());
+
+/* 另三款主题的样式（skins.css）：首帧由 <head> 里 SKIN-CSS 那段载入；读者中途改选，在这里补上或停用。
+   版本串照抄本页 app.css 的，免得两处各改各的。用 media 而非 disabled 停用：预取时也要能先下载、不生效。 */
+let skinCss = document.getElementById('skin-css');
+if (skinCss && !skinCss.sheet) { skinCss.remove(); skinCss = null; }   // 首帧没取到：当没载入过，再选时重取
+let skinCssReady = skinCss ? Promise.resolve() : null;
+function loadSkinCss() {
+  if (skinCssReady) return skinCssReady;
+  const app = document.querySelector('link[href*="css/app.css"]');
+  const ver = app ? (app.getAttribute('href').split('?')[1] || '') : '';
+  skinCss = document.createElement('link');
+  skinCss.rel = 'stylesheet';
+  skinCss.id = 'skin-css';
+  skinCss.media = 'not all';
+  skinCssReady = new Promise((resolve, reject) => {
+    skinCss.onload = resolve;
+    skinCss.onerror = () => { skinCss.remove(); skinCss = null; skinCssReady = null; reject(new Error('主题样式载入失败')); };
+  });
+  skinCss.href = '/css/skins.css' + (ver ? '?' + ver : '');
+  // 紧跟 app.css：页内自带的样式（问文钞、瞻礼页）仍排在它后面，与首帧载入时次序一致
+  if (app) app.after(skinCss); else document.head.appendChild(skinCss);
+  return skinCssReady;
+}
 
 // auto 底色解析：跟随系统深浅色 → 墨夜/纸色
 const sysDark = matchMedia('(prefers-color-scheme: dark)');
@@ -130,12 +157,13 @@ function applyPrefs() {
   const skin = SKINS[prefs.skin];
   const de = document.documentElement;
   de.dataset.skin = prefs.skin;
+  if (skinCss) skinCss.media = prefs.skin === 'yuan' ? 'not all' : 'all';
   de.dataset.theme = t === 'night' || t === 'plain' ? t : '';
   // 默认值不写属性，让 :root 的默认变量生效（少一层覆盖，也便于排查）
   if (prefs.fontOrig !== 'song') de.dataset.fo = prefs.fontOrig; else delete de.dataset.fo;
   if (prefs.fontTrans !== 'kai') de.dataset.ft = prefs.fontTrans; else delete de.dataset.ft;
   document.querySelector('meta[name=theme-color]').setAttribute('content',
-    t === 'plain' ? PLAIN_COLOR : t === 'night' ? skin.night : skin.paper);
+    t === 'plain' ? skin.plain || PLAIN_COLOR : t === 'night' ? skin.night : skin.paper);
   syncSettings();   // 同步所有已渲染设置组（Aa 面板 /「我的」页）的选中态
 }
 
@@ -1817,7 +1845,8 @@ function nativeIsOnline() {
 /* ---------- 偏好控件 ---------- */
 // 调字号/换字体后正文重排、总高变化 → 刷新高度缓存与进度条（续读落点不动，仅让进度条即时准确）
 const afterFontChange = () => { applyPrefs(); measureMax(); paintProgress(); };
-const incFont = () => { prefs.fs = Math.min(28, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
+const maxFs = () => (prefs.skin === 'yuan' ? 24 : 28);
+const incFont = () => { prefs.fs = Math.max(prefs.fs, Math.min(maxFs(), prefs.fs + 1)); store.set('fs', prefs.fs); afterFontChange(); };
 const decFont = () => { prefs.fs = Math.max(14, prefs.fs - 1); store.set('fs', prefs.fs); afterFontChange(); };
 
 /* ---------- 阅读设置（唯一一套）：字号 · 字体 · 主题 · 底色 · 文字 ----------
@@ -1844,12 +1873,26 @@ function settingsRowsHtml() {
       chip('trad', '0', '简体') + chip('trad', '1', '繁体') + `</span></div>`
   );
 }
+/* 换主题：样式没到就先等它到，免得半新半旧；取不到就留在原来那款，并告诉读者 */
+let skinWant = '';
+function setSkin(v) {
+  skinWant = v;
+  const done = () => {
+    if (skinWant !== v) return true;      // 等的时候又改选了别的
+    prefs.skin = v; store.set('skin', v);
+    prefs.fs = store.get('fs', defaultFs());
+    afterFontChange();                    // 换主题会动行高 → 重测高度
+    return true;
+  };
+  if (v === 'yuan' || (skinCss && skinCss.sheet)) return Promise.resolve(done());
+  return loadSkinCss().then(done, () => { toast('这款没有载入成功，请联网后再试'); return false; });
+}
 function applySetting(k, v) {
   if (k === 'fs') { (v === '+' ? incFont : decFont)(); return; }   // afterFontChange → applyPrefs → syncSettings
   if (k === 'fo') { prefs.fontOrig = v; store.set('fontOrig', v); afterFontChange(); return; }
   if (k === 'ft') { prefs.fontTrans = v; store.set('fontTrans', v); afterFontChange(); return; }
   if (k === 'theme') { prefs.theme = v; store.set('theme', v); applyPrefs(); return; }
-  if (k === 'skin') { prefs.skin = v; store.set('skin', v); afterFontChange(); return; }   // 换主题会动行高 → 重测高度
+  if (k === 'skin') { setSkin(v); return; }
   if (k === 'trad') { setTrad(v === '1'); }                        // setTrad 内部 applyPrefs
 }
 function wireSettings(root) {
@@ -1979,15 +2022,18 @@ function maybePickSkin() {
     `</div>`;
   pickEl.querySelectorAll('[data-pick]').forEach((b) => {
     b.onclick = () => {
-      applySetting('skin', b.dataset.pick);
-      closePicker();
-      const msg = `已用「${SKINS[b.dataset.pick].name}」，可在「我的」里更换`;
-      toast(prefs.trad && _conv ? _conv(msg) : msg);
+      setSkin(b.dataset.pick).then((ok) => {
+        if (!ok) return;                 // 没载入成功：留在这一页，可再点或另选
+        closePicker();
+        const msg = `已用「${SKINS[b.dataset.pick].name}」，可在「我的」里更换`;
+        toast(prefs.trad && _conv ? _conv(msg) : msg);
+      });
     };
   });
   pickEl.querySelector('.pick-skip').onclick = () => closePicker();
   maybeTradify(pickEl);
   pickEl.hidden = false;
+  loadSkinCss().catch(() => {});   // 先取来备用，点了就换
   pickEl.scrollTop = 0;
   syncInert();
   pickEl.querySelector('.pick-panel').focus({ preventScroll: true });

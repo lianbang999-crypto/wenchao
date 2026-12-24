@@ -19,23 +19,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"500、如何避免以佛法结恶缘？ · 印光法师文钞","description":"念佛人遇事只究自心，不计他非。俗知见人，能劝化则善巧劝化，不能则一心念佛，只生怜悯彼等之心。若如是则善缘增长，前途必有大相应境，不至终日以佛法结恶缘。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-500/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-500/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"500、如何避免以佛法结恶缘？","item":"https://wenchao.foyue.org/a/q600-500/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"500、如何避免以佛法结恶缘？","acceptedAnswer":{"@type":"Answer","text":"念佛人遇事只究自心，不计他非。俗知见人，能劝化则善巧劝化，不能则一心念佛，只生怜悯彼等之心。若如是则善缘增长，前途必有大相应境，不至终日以佛法结恶缘。 昨接来书，不胜叹息。汝十数年来，完全不在自己心地上用功，但于表面上强支持。人生世间，各有职分。汝上有父母，中有弟，彼等既不能依汝，只可任之。自己但为父母弟等，与所杀之生，念佛超度。为父母弟等，解怨释结，何可生此极大之嗔恨心乎（孝弟之心安在）？此心，即是堕恶道毒虫之最猛利心。若是由此命终，汝不生毒蛇猛兽中，将何所生？学佛要解脱烦恼，（尽己心，不计人之依否。）汝反增长烦恼，试思汝若不闻佛法，还能与世异趣乎？（恐汝好杀好吃之心，更盛于彼等。）祈从此只究自心，不计他非。俗知见人，能劝化则善巧劝化，不能则一心念佛，只生怜悯彼等若杀生者若所杀之生之心。又须生欣幸心，我若不闻佛法，现在同彼杀食生类，将来堕于生类，为他所杀。生此二心，极力念佛，则嗔恨不生，善缘增长，前途必有大相应境，不至终日以佛法结恶缘。华严行愿全经云（四十卷行愿品中）：“牛饮水成乳，蛇饮水成毒。智学了生死，愚学入泥犁。”吾言止此。"}}]}</script>
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 <!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
      色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
 <script>
 (function (d) {
   try {
     var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
-    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
-    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
-    if (!C[s]) s = 'ci';
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
     if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
     d.dataset.skin = s;
     d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
     if (fo !== 'song') d.dataset.fo = fo;
     if (ft !== 'kai') d.dataset.ft = ft;
-    d.style.setProperty('--fs', get('fs', 20) + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+    d.style.setProperty('--fs', get('fs', s === 'yuan' ? 17 : 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
   } catch (e) {}
 })(document.documentElement);
 </script>
@@ -51,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261224-pick">
-<link rel="stylesheet" href="css/app.css?v=20261224-pick">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-yuan">
+<link rel="stylesheet" href="css/app.css?v=20261224-yuan">
+<!-- SKIN-CSS-START 原版只用 app.css；选了磁青、雁笺、海山才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261224-yuan">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -155,10 +161,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261224-pick"></script>
-<script src="js/pwa.js?v=20261224-pick" defer></script>
-<script src="js/offline.js?v=20261224-pick" defer></script>
-<script type="module" src="js/app.js?v=20261224-pick"></script>
-<script src="js/share.js?v=20261224-pick" defer></script>
+<script src="config.js?v=20261224-yuan"></script>
+<script src="js/pwa.js?v=20261224-yuan" defer></script>
+<script src="js/offline.js?v=20261224-yuan" defer></script>
+<script type="module" src="js/app.js?v=20261224-yuan"></script>
+<script src="js/share.js?v=20261224-yuan" defer></script>
 </body>
 </html>

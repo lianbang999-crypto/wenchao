@@ -15,8 +15,10 @@ for v in 00 jy 01 02 03 04 05 06 07; do python3 scripts/migrate_v2.py "$v"; done
 echo "==> 3/5 构建嘉言录↔文钞双链"
 python3 scripts/link_src.py
 
-echo "==> 4/5 构建《答念佛600问》(全文言原文，只切分不配白话)"
+echo "==> 4/5 构建《答念佛600问》(原文切分 + 回配文钞现成白话)"
 python3 scripts/build_600.py
+#   再从已有白话的文钞篇目里，把同一段话的现成译文配回来（只搬不译，见脚本说明）
+python3 scripts/link_600.py
 
 echo "==> 5/5 生成文章独立 URL 页面"
 python3 scripts/build_article_pages.py

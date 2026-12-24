@@ -57,11 +57,12 @@ function js(expression) {
 }
 const has = (sel) => js(`!!document.querySelector(${JSON.stringify(sel)})`);
 const click = (sel) => js(`document.querySelector(${JSON.stringify(sel)}).click()`);
+// 首页先有一份写死的目录（a.vol-card），脚本跑起来才换成按钮；等到按钮才算真的就绪
 async function launch() {
   adb('shell', 'am', 'force-stop', PKG);
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
   await attach();
-  await until(() => has('.vol-card'), '首页目录', 60000);
+  await until(() => has('button.vol-card'), '首页目录', 60000);
   await sleep(1200);
 }
 async function offline(on) {
@@ -93,7 +94,7 @@ if (what === 'debug') {
   await sleep(800); shot(`2-断网阅读`);
 
   adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
-  await until(() => has('.vol-card'), '返回首页');
+  await until(() => has('button.vol-card'), '返回首页');
   check('返回键回到首页，没有退出', front());
 
   await click('.vol-card[data-vol="zg1"]'); await sleep(900); shot(`3-目录`);

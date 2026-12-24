@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>问文钞 · 印光法师文钞 AI 助读</title>
-<meta name="description" content="向《印光法师文钞》请教：念佛、信愿、因果、临终大事，依大师原文作答并附出处可查。">
+<meta name="description" content="问念佛、信愿、因果、临终大事：AI 检索文钞作答，并附出处可查。">
 <link rel="canonical" href="https://wenchao.foyue.org/ask/">
 <meta name="theme-color" content="#f6f1e6">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <!-- 分享预览卡（微信/社交） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="问文钞 · 印光法师文钞 AI 助读">
-<meta property="og:description" content="心有所惑，皆可来问。依《印光法师文钞》原文为您解答，并附出处可查。">
+<meta property="og:description" content="AI 检索文钞作答，并附出处可查。">
 <meta property="og:url" content="https://wenchao.foyue.org/ask/">
 <meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -87,7 +87,6 @@
 
   /* 护栏一句话（仅文字，最轻一级） */
   .ask-trust { text-align: center; margin-top: 26px; font-size: var(--t-s); color: var(--ink-3); letter-spacing: .04em; }
-  .ask-trust i { font-style: normal; color: var(--line); margin: 0 6px; }
 </style>
 </head>
 <body>
@@ -111,13 +110,13 @@
   <section class="ai-home" id="ai-home" aria-label="问文钞首页">
     <div class="ask-hero">
       <h1 class="ask-brand">问文钞</h1>
-      <p class="ask-lead">依《印光法师文钞》原文作答</p>
+      <p class="ask-lead">AI 检索《印光法师文钞》，整理作答</p>
     </div>
 
     <!-- 单一输入框在首页态移入此槽 -->
     <div id="ask-input-slot"></div>
 
-    <p class="ask-trust">据文作答<i>·</i>不妄说</p>
+    <p class="ask-trust">回答由 AI 整理，不是大师亲答，请仔细核对《文钞》出处</p>
   </section>
 
   <!-- ===== 对话态 ===== -->
@@ -128,7 +127,7 @@
     <textarea id="ai-text" rows="1" placeholder="向印祖文钞请益"></textarea>
     <button type="submit" class="chip-btn ai-send">发送</button>
   </form>
-  <p class="ai-disclaimer">回答仅供参考，请仔细核对《文钞》出处</p>
+  <p class="ai-disclaimer">回答由 AI 整理，不是大师亲答，请仔细核对《文钞》出处</p>
 </main>
 
 <!-- 出处弹卡（复用 app.css 的 sheet 样式） -->

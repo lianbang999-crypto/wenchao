@@ -2100,7 +2100,7 @@ function aiWelcome() {
   div.innerHTML =
     '<p class="aw-greet">南无阿弥陀佛</p>' +
     '<p class="aw-lead">心有所惑，皆可来问。</p>' +
-    '<p>无论念佛、信愿、因果、家庭，还是病苦、临终大事，我都会依《印光法师文钞》原文为您解答，并附出处可查。</p>' +
+    '<p>念佛、信愿、因果、家庭，或是病苦、临终大事，都可以问。AI 检索文钞作答，并附出处可查。</p>' +
     '<p class="aw-hint">点上方常见问题，或在下方直接问。</p>';
   aiLog.appendChild(div);
 }

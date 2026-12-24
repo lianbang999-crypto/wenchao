@@ -780,6 +780,11 @@ sup.note-ref:active { background: var(--cinnabar-soft); border-radius: 3px; }
   display: block; margin-top: 2px; font-size: var(--t-s); line-height: 1.7; color: var(--ink-3);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* 篇名旁的标注（非大师亲撰者注明）与篇目下的提示 */
+.vi-by { margin-left: .6em; font-size: var(--t-s); color: var(--ink-3); }
+.vi-by::before { content: '（'; } .vi-by::after { content: '）'; }
+.vi-note { margin: 0; padding: 8px 4px 10px; font-size: var(--t-s); line-height: 1.8; color: var(--ink-2); border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.vi-notice { margin: 0 0 8px; padding: 10px 14px; font-size: var(--t-m); border: 1px solid var(--line); border-radius: 8px; background: var(--paper-2); }
 .vi-more > summary {
   padding: 14px 4px; cursor: pointer; font-size: var(--t-m); color: var(--ink-2);
   border-bottom: 1px solid var(--line);

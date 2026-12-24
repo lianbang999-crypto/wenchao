@@ -540,9 +540,10 @@ def item_line(aid: str) -> str:
   return clip(text, 48)
 
 
-def vi_link(aid: str, title: str) -> str:
+def vi_link(aid: str, title: str, by: str = "") -> str:
   line = item_line(aid)
   return (f'<a class="vi-link" href="{article_path(aid)}">{h(nav_title(title))}'
+          + (f'<span class="vi-by">{h(by)}</span>' if by else "")
           + (f'<span class="vi-line">{h(line)}</span>' if line else "") + "</a>")
 
 
@@ -694,8 +695,11 @@ def load_topic_picks() -> dict:
     data = json.loads(TOPIC_PICKS_FILE.read_text(encoding="utf-8"))
   except (OSError, ValueError):
     return {}
-  return {slug: [x["id"] for x in t["items"]]
-          for slug, t in data.get("topics", {}).items() if t.get("reviewed")}
+  return {slug: t for slug, t in data.get("topics", {}).items() if t.get("reviewed")}
+
+
+def pick_ids(slug: str) -> list[str]:
+  return [x["id"] for x in TOPIC_PICKS.get(slug, {}).get("items", [])]
 
 
 # 同一篇常收在几处：精选读本、答问体多是选自正集。专题页只列一次，取正集的那篇。
@@ -762,13 +766,21 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
 
   # 审过的十篇先列，其余按分册次序收在「更多」里；没有审过的名单就照旧全列
   by_id = {it["id"]: it for it in rows_items}
-  picks = [by_id[i] for i in TOPIC_PICKS.get(slug, []) if i in by_id]
+  chosen = TOPIC_PICKS.get(slug, {})
+  marks = {x["id"]: x for x in chosen.get("items", [])}
+  picks = [by_id[i] for i in marks if i in by_id]
   rest = [it for it in rows_items if it not in picks]
   rest.sort(key=lambda it: it["order"])
   groups: dict[str, list] = {}
   for it in rest:
     groups.setdefault(it["volumeName"] or "文钞", []).append(it)
-  rows: list[str] = [vi_link(it["id"], it["title"]) for it in picks]
+  rows: list[str] = []
+  if chosen.get("notice"):
+    rows.append(f'<p class="vi-note vi-notice">{h(chosen["notice"])}</p>')
+  for it in picks:
+    rows.append(vi_link(it["id"], it["title"], marks[it["id"]].get("by", "")))
+    if marks[it["id"]].get("note"):
+      rows.append(f'<p class="vi-note">{h(marks[it["id"]]["note"])}</p>')
   if picks:
     rows.append(f'<details class="vi-more"><summary>更多篇目 · {len(rest)} 篇</summary>')
   for vname, arts in groups.items():
@@ -884,7 +896,7 @@ def write_topic_pages(topic_hits: dict, css_link: str, art_dates: dict, keys: di
   meta: dict = {}
   order = {aid: i for i, aid in enumerate(keys)}      # keys 按全站目录次序建成
   for t in TOPICS:
-    picked = TOPIC_PICKS.get(t["slug"], [])
+    picked = pick_ids(t["slug"])
     hits = sorted(dedupe_topic(topic_hits[t["slug"]], keys),
                   key=lambda x: (x[1] not in picked, -x[0]))[:TOPIC_CAP]
     rows_items = [{"id": aid, "title": title, "volumeName": vn, "order": order.get(aid, 0)}
@@ -1120,7 +1132,7 @@ def main() -> None:
     vn = art.get("volumeName", "") or item.get("_volumeName", "")
     keys[aid] = dedupe_key(art)
     for slug, score in classify_topics(art).items():
-      if score >= TOPIC_INCLUDE:
+      if score >= TOPIC_INCLUDE or aid in pick_ids(slug):
         topic_hits[slug].append((score, aid, art.get("title", ""), vn))
   art_dates = article_dates(items)
   topics_meta = write_topic_pages(topic_hits, css_link, art_dates, keys)

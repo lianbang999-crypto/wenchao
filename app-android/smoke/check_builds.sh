@@ -26,7 +26,7 @@ echo "随包经文 $n 篇"
 for f in src/main/assets/js/*.js src/main/assets/app-only.js; do
   npx --yes acorn@8.15.0 --ecma2018 --module --silent "$f" || fail "$f 有旧 WebView 不认的语法"
   if grep -nE '\(\?<[=!]|\\p\{|\.(replaceAll|matchAll|flat|flatMap|fromEntries|allSettled)\(|globalThis|structuredClone' "$f" \
-      | grep -v '不用\|不能用' | cut -c1-160 | grep .; then
+      | grep -v '不用\|不能用\|typeof globalThis' | cut -c1-160 | grep .; then
     fail "$f 用了旧 WebView 没有的功能"
   fi
 done

@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/v/jx/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="白话精选读本 · 印光法师文钞">
 <meta name="twitter:description" content="白话精选读本全部篇目共 97 篇，文白对照阅读。印光法师文钞白话精选读本">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"白话精选读本 · 印光法师文钞","url":"https://wenchao.foyue.org/v/jx/","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,109 +68,109 @@
     </header>
     <div class="vol-index">
       <h2 class="vi-juan">第一部分·书信</h2>
-      <a class="vi-link" href="/a/jx-001/">1、大师自述</a>
-      <a class="vi-link" href="/a/jx-002/">2、复蔡契诚居士书三</a>
-      <a class="vi-link" href="/a/jx-003/">3、与大兴善寺体安和尚书</a>
-      <a class="vi-link" href="/a/jx-004/">4、复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/jx-005/">5、复邓伯诚居士书二</a>
-      <a class="vi-link" href="/a/jx-006/">6、复高邵麟居士书一</a>
-      <a class="vi-link" href="/a/jx-007/">7、复高邵麟居士书二</a>
-      <a class="vi-link" href="/a/jx-008/">8、复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/jx-009/">9、复高邵麟居士书四</a>
-      <a class="vi-link" href="/a/jx-010/">10、与陈锡周居士书</a>
-      <a class="vi-link" href="/a/jx-011/">11、与卫锦洲居士书</a>
-      <a class="vi-link" href="/a/jx-012/">12、复泰顺林介生居士书一</a>
-      <a class="vi-link" href="/a/jx-013/">13、复泰顺林介生居士书二</a>
-      <a class="vi-link" href="/a/jx-014/">14、与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/jx-015/">15、复永嘉某居士昆季书</a>
-      <a class="vi-link" href="/a/jx-016/">16、复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/jx-017/">17、复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/jx-018/">18、复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/jx-019/">19、复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/jx-020/">20、复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/jx-021/">21、复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/jx-022/">22、与徐福贤女士书</a>
-      <a class="vi-link" href="/a/jx-023/">23、与广东许豁然居士书（代康泽师作）</a>
-      <a class="vi-link" href="/a/jx-024/">24、与某居士书（代了余师作）</a>
-      <a class="vi-link" href="/a/jx-025/">25、与海盐某夫人书（代悟开师作）</a>
-      <a class="vi-link" href="/a/jx-026/">26、复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/jx-027/">27、复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/jx-028/">28、复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/jx-029/">29、复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/jx-030/">30、复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/jx-031/">31、复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/jx-032/">32、复永嘉某居士书七</a>
-      <a class="vi-link" href="/a/jx-033/">33、复永嘉某居士书八</a>
-      <a class="vi-link" href="/a/jx-034/">34、复永嘉某居士书九</a>
-      <a class="vi-link" href="/a/jx-035/">35、复弘一法师书</a>
-      <a class="vi-link" href="/a/jx-036/">36、复无锡尤惜阴居士书</a>
-      <a class="vi-link" href="/a/jx-037/">37、复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/jx-038/">38、复永嘉某居士书二</a>
-      <a class="vi-link" href="/a/jx-039/">39、复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/jx-040/">40、复永嘉某居士书四</a>
-      <a class="vi-link" href="/a/jx-041/">41、复永嘉某居士书五</a>
-      <a class="vi-link" href="/a/jx-042/">42、复永嘉某居士书六</a>
-      <a class="vi-link" href="/a/jx-043/">43、复永嘉某居士书七</a>
-      <a class="vi-link" href="/a/jx-044/">44、复永嘉某居士书八</a>
-      <a class="vi-link" href="/a/jx-045/">45、复永嘉某居士书九</a>
-      <a class="vi-link" href="/a/jx-046/">46、复周群铮居士书三</a>
-      <a class="vi-link" href="/a/jx-047/">47、复顾显微居士书</a>
-      <a class="vi-link" href="/a/jx-048/">48、与永嘉某居士书</a>
-      <a class="vi-link" href="/a/jx-049/">49、复黄涵之居士书四</a>
-      <a class="vi-link" href="/a/jx-050/">50、复周孟由昆弟书</a>
-      <a class="vi-link" href="/a/jx-051/">51、一函遍复</a>
-      <a class="vi-link" href="/a/jx-052/">52、诫吾乡初发心学佛者书</a>
-      <a class="vi-link" href="/a/jx-053/">53、复江景春居士书一（民国二十二年）</a>
-      <a class="vi-link" href="/a/jx-054/">54、复陈慧新居士书（民国二十二年）</a>
-      <a class="vi-link" href="/a/jx-055/">55、复善觉大师书（民国二十九年二月 附来书）</a>
-      <a class="vi-link" href="/a/jx-056/">56、致广慧和尚书（民国二十九年正月）</a>
-      <a class="vi-link" href="/a/jx-057/">57、复修净师书</a>
-      <a class="vi-link" href="/a/jx-058/">58、复宁德晋居士书九</a>
-      <a class="vi-link" href="/a/jx-059/">59、复念佛居士书</a>
+      <a class="vi-link" href="/a/jx-001/">1、大师自述<span class="vi-line">大师略述经历，每日行事，主义及念佛教义</span></a>
+      <a class="vi-link" href="/a/jx-002/">2、复蔡契诚居士书三<span class="vi-line">做人念佛八句纲宗</span></a>
+      <a class="vi-link" href="/a/jx-003/">3、与大兴善寺体安和尚书<span class="vi-line">（戊戌年稿。教行理三，唯约教论。</span></a>
+      <a class="vi-link" href="/a/jx-004/">4、复邓伯诚居士书一<span class="vi-line">谈恳切志诚和仰信诸佛诸祖诚言</span></a>
+      <a class="vi-link" href="/a/jx-005/">5、复邓伯诚居士书二<span class="vi-line">谈惭愧忏悔和专心念佛法则</span></a>
+      <a class="vi-link" href="/a/jx-006/">6、复高邵麟居士书一<span class="vi-line">讲改过迁善方法</span></a>
+      <a class="vi-link" href="/a/jx-007/">7、复高邵麟居士书二<span class="vi-line">讲拜经方法和主敬存诚</span></a>
+      <a class="vi-link" href="/a/jx-008/">8、复高邵麟居士书三<span class="vi-line">开示净土宗旨、正行、助行、寡过、发愿、普劝等</span></a>
+      <a class="vi-link" href="/a/jx-009/">9、复高邵麟居士书四<span class="vi-line">开示烦恼预防方法、净土宗要、摄心念佛、十念记数念佛和恭敬</span></a>
+      <a class="vi-link" href="/a/jx-010/">10、与陈锡周居士书<span class="vi-line">比较通途法门和净土法门难易，系统开示净土信愿行，念佛功课，晨朝十念，发愿回向。</span></a>
+      <a class="vi-link" href="/a/jx-011/">11、与卫锦洲居士书<span class="vi-line">开示如何对待逆境，讲解三世因果</span></a>
+      <a class="vi-link" href="/a/jx-012/">12、复泰顺林介生居士书一<span class="vi-line">开示逆境、圣贤之学和在家学佛法则</span></a>
+      <a class="vi-link" href="/a/jx-013/">13、复泰顺林介生居士书二<span class="vi-line">开示报通三世，子有四因</span></a>
+      <a class="vi-link" href="/a/jx-014/">14、与泰顺林枝芬居士书二<span class="vi-line">佛法至今，衰残实甚。</span></a>
+      <a class="vi-link" href="/a/jx-015/">15、复永嘉某居士昆季书<span class="vi-line">开示善导专修法门、念佛与持咒关系、普劝念佛</span></a>
+      <a class="vi-link" href="/a/jx-016/">16、复永嘉某居士书一<span class="vi-line">讲自反才能入道，开示启发信愿之法</span></a>
+      <a class="vi-link" href="/a/jx-017/">17、复永嘉某居士书二<span class="vi-line">开示《弥陀衷论》和会集本不可流通，赞叹《弥陀要解》</span></a>
+      <a class="vi-link" href="/a/jx-018/">18、复永嘉某居士书三<span class="vi-line">开示弥陀经当依蕅益要解，受持读诵，为佛门始终正行。看经要具圆顿眼。</span></a>
+      <a class="vi-link" href="/a/jx-019/">19、复永嘉某居士书四<span class="vi-line">讲解他心通和神通，扶乩多是灵鬼假冒仙佛神圣</span></a>
+      <a class="vi-link" href="/a/jx-020/">20、复永嘉某居士书五<span class="vi-line">开示念佛三昧修法，论诚与恭敬，讲解四土、悟二空理、证实相法，说明南岳、智者、蕅益三大师示现的位…</span></a>
+      <a class="vi-link" href="/a/jx-021/">21、复永嘉某居士书六<span class="vi-line">谈智者大师所证，说对家庭要委曲方便</span></a>
+      <a class="vi-link" href="/a/jx-022/">22、与徐福贤女士书<span class="vi-line">系统开示信愿行、应读净土经书和自誓受戒法</span></a>
+      <a class="vi-link" href="/a/jx-023/">23、与广东许豁然居士书（代康泽师作）<span class="vi-line">介绍《安士全书》，指出炼丹为外道法</span></a>
+      <a class="vi-link" href="/a/jx-024/">24、与某居士书（代了余师作）<span class="vi-line">谈唯求临终往生净土，则与佛誓愿相契相合</span></a>
+      <a class="vi-link" href="/a/jx-025/">25、与海盐某夫人书（代悟开师作）<span class="vi-line">勉励罹灾戾而猛修持</span></a>
+      <a class="vi-link" href="/a/jx-026/">26、复永嘉某居士书一<span class="vi-line">论心若至诚法法皆灵和初发心菩萨的含义</span></a>
+      <a class="vi-link" href="/a/jx-027/">27、复永嘉某居士书二<span class="vi-line">论净土法门，修有专圆</span></a>
+      <a class="vi-link" href="/a/jx-028/">28、复永嘉某居士书三<span class="vi-line">常念观世音菩萨名号，自于一切时一切处，常蒙覆被</span></a>
+      <a class="vi-link" href="/a/jx-029/">29、复永嘉某居士书四<span class="vi-line">谈子弟之成，唯在家教，及具体教育方法</span></a>
+      <a class="vi-link" href="/a/jx-030/">30、复永嘉某居士书五<span class="vi-line">谈各守一法，以期自利兼以利于有缘</span></a>
+      <a class="vi-link" href="/a/jx-031/">31、复永嘉某居士书六<span class="vi-line">谈性德、修德和随心造业随心转业</span></a>
+      <a class="vi-link" href="/a/jx-032/">32、复永嘉某居士书七<span class="vi-line">讲从乩违教之失</span></a>
+      <a class="vi-link" href="/a/jx-033/">33、复永嘉某居士书八<span class="vi-line">不可执理废事，拨无因果，当切实修持信愿行法</span></a>
+      <a class="vi-link" href="/a/jx-034/">34、复永嘉某居士书九<span class="vi-line">谈专修净业的利益</span></a>
+      <a class="vi-link" href="/a/jx-035/">35、复弘一法师书<span class="vi-line">于心未一之前，切不可以躁妄心先求感通</span></a>
+      <a class="vi-link" href="/a/jx-036/">36、复无锡尤惜阴居士书<span class="vi-line">谈皈依恭敬三宝</span></a>
+      <a class="vi-link" href="/a/jx-037/">37、复永嘉某居士书一<span class="vi-line">教女为齐家治国之本，佛教虽为出世之法，实具足经世良谟</span></a>
+      <a class="vi-link" href="/a/jx-038/">38、复永嘉某居士书二<span class="vi-line">谈周群铮适合在家修行</span></a>
+      <a class="vi-link" href="/a/jx-039/">39、复永嘉某居士书三<span class="vi-line">谈教子女之法有体有用</span></a>
+      <a class="vi-link" href="/a/jx-040/">40、复永嘉某居士书四<span class="vi-line">谈劝家属信因果和念佛</span></a>
+      <a class="vi-link" href="/a/jx-041/">41、复永嘉某居士书五<span class="vi-line">谈教育子女的根本是孝亲济众，忍辱笃行</span></a>
+      <a class="vi-link" href="/a/jx-042/">42、复永嘉某居士书六<span class="vi-line">谈夫妇相处之道，以怖苦心念佛，即是出苦第一妙法。</span></a>
+      <a class="vi-link" href="/a/jx-043/">43、复永嘉某居士书七<span class="vi-line">谈善教子女的意义和方法，净土仗佛力</span></a>
+      <a class="vi-link" href="/a/jx-044/">44、复永嘉某居士书八<span class="vi-line">谈普敬僧尼，居心通皆恭敬，行事则亲贤远愚</span></a>
+      <a class="vi-link" href="/a/jx-045/">45、复永嘉某居士书九<span class="vi-line">以病为药，则病不为累，三种回向</span></a>
+      <a class="vi-link" href="/a/jx-046/">46、复周群铮居士书三<span class="vi-line">自利与利他，一门深入尽废余门，唯打七时方可</span></a>
+      <a class="vi-link" href="/a/jx-047/">47、复顾显微居士书<span class="vi-line">令友某君，对于佛学种种情见。</span></a>
+      <a class="vi-link" href="/a/jx-048/">48、与永嘉某居士书<span class="vi-line">令友求子，拟舍百金。</span></a>
+      <a class="vi-link" href="/a/jx-049/">49、复黄涵之居士书四<span class="vi-line">在生助念法</span></a>
+      <a class="vi-link" href="/a/jx-050/">50、复周孟由昆弟书<span class="vi-line">为周孟由居士母亲从生病到往生后印光大师给周氏兄弟的十封信，谈念佛人如何对待疾病，临终助念方法，…</span></a>
+      <a class="vi-link" href="/a/jx-051/">51、一函遍复<span class="vi-line">略说念佛修持方法，及立身涉世，事亲教子之道</span></a>
+      <a class="vi-link" href="/a/jx-052/">52、诫吾乡初发心学佛者书<span class="vi-line">吾常曰，欲得佛法实益，须向恭敬中求。</span></a>
+      <a class="vi-link" href="/a/jx-053/">53、复江景春居士书一（民国二十二年）<span class="vi-line">扶乩，乃灵鬼作用，其言某佛，某菩萨，某仙，皆假冒其名。</span></a>
+      <a class="vi-link" href="/a/jx-054/">54、复陈慧新居士书（民国二十二年）<span class="vi-line">净土法门，超胜一切法门者，在仗佛力</span></a>
+      <a class="vi-link" href="/a/jx-055/">55、复善觉大师书（民国二十九年二月 附来书）<span class="vi-line">示普通法门与净土法门的区别，解释唯除五逆，诽谤正法</span></a>
+      <a class="vi-link" href="/a/jx-056/">56、致广慧和尚书（民国二十九年正月）<span class="vi-line">四五年来，未得一晤，不胜忆念。</span></a>
+      <a class="vi-link" href="/a/jx-057/">57、复修净师书<span class="vi-line">解释都摄六根，净念相继</span></a>
+      <a class="vi-link" href="/a/jx-058/">58、复宁德晋居士书九<span class="vi-line">示在家人念佛功课</span></a>
+      <a class="vi-link" href="/a/jx-059/">59、复念佛居士书<span class="vi-line">昨接来函，具知一一。</span></a>
       <h2 class="vi-juan">第二部分·论文</h2>
-      <a class="vi-link" href="/a/jx-060/">60、净土决疑论</a>
-      <a class="vi-link" href="/a/jx-061/">61、净土法门普被三根论</a>
-      <a class="vi-link" href="/a/jx-062/">62、宗教不宜混滥论（因讲经者每喜谈宗而发）</a>
-      <a class="vi-link" href="/a/jx-063/">63、佛教以孝为本论</a>
-      <a class="vi-link" href="/a/jx-064/">64、如来随机利生浅近论</a>
-      <a class="vi-link" href="/a/jx-065/">65、持经利益随心论</a>
-      <a class="vi-link" href="/a/jx-066/">66、竭诚方获实益论</a>
-      <a class="vi-link" href="/a/jx-067/">67、挽回劫运护国救民正本清源论</a>
+      <a class="vi-link" href="/a/jx-060/">60、净土决疑论<span class="vi-line">药无贵贱，愈病者良。</span></a>
+      <a class="vi-link" href="/a/jx-061/">61、净土法门普被三根论<span class="vi-line">说阿弥陀佛大愿，示净土普被三根</span></a>
+      <a class="vi-link" href="/a/jx-062/">62、宗教不宜混滥论（因讲经者每喜谈宗而发）<span class="vi-line">如来说经，诸祖造论，宗教二门，原是一法。</span></a>
+      <a class="vi-link" href="/a/jx-063/">63、佛教以孝为本论<span class="vi-line">比较世间之孝与出世之孝，阐述佛教之孝广大无边</span></a>
+      <a class="vi-link" href="/a/jx-064/">64、如来随机利生浅近论<span class="vi-line">阐述五戒十善等人天乘法</span></a>
+      <a class="vi-link" href="/a/jx-065/">65、持经利益随心论<span class="vi-line">道本唯一真如，益随心而胜劣</span></a>
+      <a class="vi-link" href="/a/jx-066/">66、竭诚方获实益论<span class="vi-line">谚云，下人不深，不得其真。</span></a>
+      <a class="vi-link" href="/a/jx-067/">67、挽回劫运护国救民正本清源论<span class="vi-line">道德仁义，乃吾人本具之性德。</span></a>
       <h2 class="vi-juan">第三部分·疏文</h2>
-      <a class="vi-link" href="/a/jx-068/">68、南浔极乐寺重修放生池疏</a>
-      <a class="vi-link" href="/a/jx-069/">69、礼念观世音菩萨求子疏（民二十九年庚辰季春作）</a>
+      <a class="vi-link" href="/a/jx-068/">68、南浔极乐寺重修放生池疏<span class="vi-line">讲戒杀放生之理，答戒杀放生之疑</span></a>
+      <a class="vi-link" href="/a/jx-069/">69、礼念观世音菩萨求子疏（民二十九年庚辰季春作）<span class="vi-line">伏以观音大士，誓愿洪深，法界有情，等蒙摄受。</span></a>
       <h2 class="vi-juan">第四部分·序文</h2>
-      <a class="vi-link" href="/a/jx-070/">70、袁了凡四训铸板流通序</a>
-      <a class="vi-link" href="/a/jx-071/">71、四书蕅益解重刻序</a>
-      <a class="vi-link" href="/a/jx-072/">72、儒释一贯序</a>
-      <a class="vi-link" href="/a/jx-073/">73、近代往生传序</a>
-      <a class="vi-link" href="/a/jx-074/">74、寿康宝鉴序</a>
-      <a class="vi-link" href="/a/jx-075/">75、净土五经重刊序（民国二十二年）</a>
+      <a class="vi-link" href="/a/jx-070/">70、袁了凡四训铸板流通序<span class="vi-line">圣贤之道，唯诚与明。</span></a>
+      <a class="vi-link" href="/a/jx-071/">71、四书蕅益解重刻序<span class="vi-line">道在人心，如水在地。</span></a>
+      <a class="vi-link" href="/a/jx-072/">72、儒释一贯序<span class="vi-line">儒释无二道，生佛无两心。</span></a>
+      <a class="vi-link" href="/a/jx-073/">73、近代往生传序<span class="vi-line">区分通途法门与特别法门</span></a>
+      <a class="vi-link" href="/a/jx-074/">74、寿康宝鉴序<span class="vi-line">人未有不欲长寿康宁，子孙蕃衍，功业卓著，吉曜照临者。</span></a>
+      <a class="vi-link" href="/a/jx-075/">75、净土五经重刊序（民国二十二年）<span class="vi-line">阐明净土五经的大义和编订净土五经的缘起</span></a>
       <h2 class="vi-juan">第五部分·记文</h2>
-      <a class="vi-link" href="/a/jx-076/">76、灵岩寺永作十方专修净土道场及此次建筑功德碑记（民二十一年）</a>
+      <a class="vi-link" href="/a/jx-076/">76、灵岩寺永作十方专修净土道场及此次建筑功德碑记（民二十一年）<span class="vi-line">得最胜之地，方可宏最胜之道。</span></a>
       <h2 class="vi-juan">第六部分·杂著</h2>
-      <a class="vi-link" href="/a/jx-077/">77、潮阳佛教分会演说一（代了清师作）</a>
-      <a class="vi-link" href="/a/jx-078/">78、因果为儒释圣教之根本说</a>
-      <a class="vi-link" href="/a/jx-079/">79、普劝全球同胞同念观音圣号启事</a>
-      <a class="vi-link" href="/a/jx-080/">80、净土问答并序</a>
-      <a class="vi-link" href="/a/jx-081/">81、为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/jx-082/">82、示净土法门及对治瞋恚等义</a>
-      <a class="vi-link" href="/a/jx-083/">83、临终三大要（民十九年）</a>
-      <a class="vi-link" href="/a/jx-084/">84、净土指要（民二十年）</a>
-      <a class="vi-link" href="/a/jx-085/">85、家庭教育为天下太平之根本发隐（民二十七年）</a>
-      <a class="vi-link" href="/a/jx-086/">86、人字发隐（民二十七年为一弟子说）</a>
-      <a class="vi-link" href="/a/jx-087/">87、示华权师病中法语（民二十一年）</a>
-      <a class="vi-link" href="/a/jx-088/">88、示冯右书居士临终法语</a>
-      <a class="vi-link" href="/a/jx-089/">89、净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/jx-091/">91、世界佛教居士林释尊圣诞日开示法语（希觉速记）</a>
-      <a class="vi-link" href="/a/jx-092/">92、一切念佛人往生及不往生之证据</a>
-      <a class="vi-link" href="/a/jx-093/">93、普劝戒杀吃素挽回劫运说</a>
-      <a class="vi-link" href="/a/jx-094/">94、跋三</a>
+      <a class="vi-link" href="/a/jx-077/">77、潮阳佛教分会演说一（代了清师作）<span class="vi-line">说佛出世因缘，中国佛教历史，护佛与毁佛的因果</span></a>
+      <a class="vi-link" href="/a/jx-078/">78、因果为儒释圣教之根本说<span class="vi-line">因果报应者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/jx-079/">79、普劝全球同胞同念观音圣号启事<span class="vi-line">至诚称念南无观世音菩萨即可蒙菩萨加被</span></a>
+      <a class="vi-link" href="/a/jx-080/">80、净土问答并序<span class="vi-line">解答佛力、自力大小优劣</span></a>
+      <a class="vi-link" href="/a/jx-081/">81、为在家弟子略说三归五戒十善义<span class="vi-line">讲解三皈、五戒、十善</span></a>
+      <a class="vi-link" href="/a/jx-082/">82、示净土法门及对治瞋恚等义<span class="vi-line">论净土法门特点，示对治烦恼习气方法</span></a>
+      <a class="vi-link" href="/a/jx-083/">83、临终三大要（民十九年）<span class="vi-line">开示临终助念有开导安慰，令生正信，换班念佛，以助净念，切戒搬动哭泣三大要点</span></a>
+      <a class="vi-link" href="/a/jx-084/">84、净土指要（民二十年）<span class="vi-line">示修净业的三条要求和修持法则</span></a>
+      <a class="vi-link" href="/a/jx-085/">85、家庭教育为天下太平之根本发隐（民二十七年）<span class="vi-line">开示家庭教育的内容和重要作用</span></a>
+      <a class="vi-link" href="/a/jx-086/">86、人字发隐（民二十七年为一弟子说）<span class="vi-line">人为倮虫之长，身不过数尺，寿不过数旬，竟与高厚悠久莫测之天地，并称三才，其义何属。</span></a>
+      <a class="vi-link" href="/a/jx-087/">87、示华权师病中法语（民二十一年）<span class="vi-line">唯有阿弥陀佛，能令你出生死轮回</span></a>
+      <a class="vi-link" href="/a/jx-088/">88、示冯右书居士临终法语<span class="vi-line">仗佛慈力，带业往生如乘大火轮</span></a>
+      <a class="vi-link" href="/a/jx-089/">89、净土法门说要（王求是，龚云伯记）<span class="vi-line">辨别佛力、自力，解释永明禅师禅净四料简</span></a>
+      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记<span class="vi-line">说净土法门与五乘佛法的关系，必须戒杀吃素的四大理由</span></a>
+      <a class="vi-link" href="/a/jx-091/">91、世界佛教居士林释尊圣诞日开示法语（希觉速记）<span class="vi-line">只要深信切愿，不必一心不乱。都可仗佛威力接引，往生西方。</span></a>
+      <a class="vi-link" href="/a/jx-092/">92、一切念佛人往生及不往生之证据<span class="vi-line">净土特别法门，不得以通途教理而论</span></a>
+      <a class="vi-link" href="/a/jx-093/">93、普劝戒杀吃素挽回劫运说<span class="vi-line">甚矣，世人习为残忍，事事以杀生为礼，而不知其非也。</span></a>
+      <a class="vi-link" href="/a/jx-094/">94、跋三<span class="vi-line">夫断惑证真，了生脱死，岂易言哉。</span></a>
       <h2 class="vi-juan">第七部分·附录</h2>
-      <a class="vi-link" href="/a/jx-095/">95、明管东溟先生劝人积阴德文</a>
-      <a class="vi-link" href="/a/jx-096/">96、中兴净宗印光大师行业记</a>
-      <a class="vi-link" href="/a/jx-097/">选编说明</a>
+      <a class="vi-link" href="/a/jx-095/">95、明管东溟先生劝人积阴德文<span class="vi-line">（先生名志道，字登之，江苏太仓人，学者称东溟先生，生于嘉靖十四年，卒于万历三十五年，寿七十三。</span></a>
+      <a class="vi-link" href="/a/jx-096/">96、中兴净宗印光大师行业记<span class="vi-line">师讳圣量，字印光，别号常惭愧僧，陕西郃阳赵氏子。</span></a>
+      <a class="vi-link" href="/a/jx-097/">选编说明<span class="vi-line">印光大师文钞白话简短摘录</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余分册</h3>
@@ -160,5 +178,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

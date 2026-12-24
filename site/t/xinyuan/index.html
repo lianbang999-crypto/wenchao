@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/t/xinyuan/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="信愿往生 · 印光法师文钞">
 <meta name="twitter:description" content="真信切愿、求生西方——净土法门的宗要与往生正因。 印光法师文钞中论及「信愿往生」的篇章精选，共 120 篇，文白对照。">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://wenchao.foyue.org/t/"},{"@type":"ListItem","position":3,"name":"信愿往生","item":"https://wenchao.foyue.org/t/xinyuan/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"信愿往生 · 印光法师文钞","url":"https://wenchao.foyue.org/t/xinyuan/","description":"真信切愿、求生西方——净土法门的宗要与往生正因。","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,136 +68,137 @@
       <div class="rule"></div>
     </header>
     <div class="vol-index">
+      <a class="vi-link" href="/a/xb2-136/">净土指要（民二十年）<span class="vi-line">净土法门，乃如来一代时教中之特别法门。</span></a>
+      <a class="vi-link" href="/a/xb1-050/">复习怀辛居士书（民国二十年）<span class="vi-line">汝既知念佛之益，当从此加勉，自可得其一心。</span></a>
+      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书<span class="vi-line">如来出世，说法度生，原欲一切众生，直下了生脱死，亲证无上觉道而已。</span></a>
+      <a class="vi-link" href="/a/zg1-125/">复岳仙峤居士书<span class="vi-line">若欲此生亲得实益，当依净土法门，信愿念佛，求生西方，则可决定了生脱死。</span></a>
+      <a class="vi-link" href="/a/zg2-108/">信愿念佛决定往生浅说跋<span class="vi-line">净土法门，为诸法之归宿。</span></a>
+      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书<span class="vi-line">遥捧云章，实深惭愧。</span></a>
+      <a class="vi-link" href="/a/xb1-049/">致戚友卿先生书（民国二十年）<span class="vi-line">日前陈豫堂来函，言汝父女二人，均欲皈依，祈为取法名，并示修行法则。</span></a>
+      <a class="vi-link" href="/a/xb1-068/">复（又真师，觉三居士）书（民国二十年）<span class="vi-line">念佛之人，当恭敬至诚，字字句句，心里念得清清楚楚，口里念得清清楚楚。</span></a>
+      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）<span class="vi-by">弟子记录</span><span class="vi-line">原夫众生与佛，本性原无二无别。</span></a>
+      <a class="vi-link" href="/a/sb2-349/">答俞大锡居士问<span class="vi-line">谨将平时疑义，开列十四条于左，伏乞诲正。</span></a>
+      <details class="vi-more"><summary>更多篇目 · 110 篇</summary>
       <h2 class="vi-juan">嘉言录</h2>
-      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿</a>
-      <a class="vi-link" href="/a/jy-006/">一、赞净土超胜</a>
-      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑</a>
-      <a class="vi-link" href="/a/jy-023/">七、分禅净界限</a>
-      <a class="vi-link" href="/a/jy-007/">甲、示真信切愿</a>
-      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信</a>
-      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法</a>
-      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力</a>
-      <a class="vi-link" href="/a/jy-013/">丁、评修持各法</a>
-      <a class="vi-link" href="/a/jy-012/">丙、论存心立品</a>
-      <a class="vi-link" href="/a/jy-029/">十、标应读典籍</a>
-      <a class="vi-link" href="/a/jy-011/">乙、明对治习气</a>
-      <h2 class="vi-juan">三编 · 下册</h2>
-      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）</a>
-      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/sb2-325/">上海法藏寺念佛开示（马契西记）</a>
-      <a class="vi-link" href="/a/sb2-349/">答俞大锡居士问</a>
-      <a class="vi-link" href="/a/sb2-366/">由上海回至灵岩开示法语（民国二十五年十月十七晚说）</a>
-      <a class="vi-link" href="/a/sb2-322/">世界佛教居士林开示法语（显荫笔记）</a>
-      <a class="vi-link" href="/a/sb2-344/">答念佛居士问（即周孟由）</a>
-      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/sb2-246/">净土生无生论讲义发刊序</a>
-      <h2 class="vi-juan">印光法师答念佛600问</h2>
-      <a class="vi-link" href="/a/q600-164/">164、信愿行三者是什么关系？有行无信愿不能往生；有信愿无行亦不能往生吗？</a>
-      <a class="vi-link" href="/a/q600-254/">254、为什么说有真信者必有切愿？没有信愿就不得往生？</a>
-      <a class="vi-link" href="/a/q600-170/">170、念佛必须念到一心不乱才能往生吗？</a>
-      <a class="vi-link" href="/a/q600-159/">159、念佛决定往生的条件是什么？</a>
-      <a class="vi-link" href="/a/q600-101/">101、什么叫带业往生？念佛为什么能带业往生？</a>
-      <a class="vi-link" href="/a/q600-240/">240、为什么说念佛一法信愿最为要紧？</a>
-      <a class="vi-link" href="/a/q600-231/">231、念佛人如何才能感通佛力？</a>
-      <a class="vi-link" href="/a/q600-162/">162、为什么说真为生死，发菩提心，以深信愿，持佛名号十六字为念佛法门一大纲宗？</a>
-      <a class="vi-link" href="/a/q600-265/">265、为什么无论业力大小，皆可仗佛慈力往生西方？</a>
-      <a class="vi-link" href="/a/q600-273/">273、不识字的人念佛也能往生吗？</a>
-      <a class="vi-link" href="/a/q600-146/">146、真信愿持佛名号能否避免困苦？</a>
-      <a class="vi-link" href="/a/q600-229/">229、什么是真信？</a>
-      <a class="vi-link" href="/a/q600-156/">156、为什么说佛法真利益多被愚人所得？</a>
-      <a class="vi-link" href="/a/q600-304/">304、可以念观音求生西方吗？念观音可得往生西方吗？</a>
-      <a class="vi-link" href="/a/q600-169/">169、世人多多注重一心，不注重信愿错在哪里？</a>
-      <a class="vi-link" href="/a/q600-228/">228、信的内容、信的依据和真信的标准是什么？</a>
-      <a class="vi-link" href="/a/q600-573/">573、《龙舒净土文》的内容和宗旨是什么？</a>
-      <a class="vi-link" href="/a/q600-179/">179、为什么要认清净土法门宗旨？</a>
-      <a class="vi-link" href="/a/q600-493/">493、念佛不相应能往生吗？为求相应打饿七就能相应吗？</a>
-      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？</a>
-      <a class="vi-link" href="/a/q600-112/">112、为什么笃修世善，信愿念佛，求生西方一法为最切要、最普通、最易下手、最易成就之法？</a>
-      <a class="vi-link" href="/a/q600-061/">61、靠自力和靠佛力的具体含意是什么？</a>
-      <a class="vi-link" href="/a/q600-553/">553、《信愿念佛决定往生浅说》是一本什么书？</a>
-      <a class="vi-link" href="/a/q600-239/">239、怎样培养真信切愿？</a>
-      <a class="vi-link" href="/a/q600-203/">203、印祖是如何劝念佛人深信因果，求生极乐的？</a>
-      <a class="vi-link" href="/a/q600-242/">242、如何理解净土法门唯信为本？</a>
-      <a class="vi-link" href="/a/q600-244/">244、为什么有真信切愿者个个都能够往生？</a>
-      <a class="vi-link" href="/a/q600-262/">262、判断往生的标准是什么？</a>
-      <a class="vi-link" href="/a/q600-284/">284、为什么说求生西方，比求来生做人容易？</a>
-      <a class="vi-link" href="/a/q600-289/">289、念佛人怎么做才可以保证决定往生？</a>
-      <a class="vi-link" href="/a/q600-294/">294、回向与信愿是什么关系？</a>
-      <a class="vi-link" href="/a/q600-092/">92、为什么说信愿念佛法门是药王中之药王？</a>
-      <a class="vi-link" href="/a/q600-218/">218、求生西方者为什么不可怕死？</a>
-      <a class="vi-link" href="/a/q600-250/">250、念佛念到极处亦能开悟。纵悟到极处，若无信愿，则断难往生。为什么？</a>
-      <a class="vi-link" href="/a/q600-272/">272、有信愿，但未得一心不乱，能够往生吗？</a>
-      <a class="vi-link" href="/a/q600-022/">22、古今知识，为什么极力宏扬净土法门？</a>
-      <a class="vi-link" href="/a/q600-067/">67、净土法门为什么最要在有信愿？</a>
-      <a class="vi-link" href="/a/q600-171/">171、既然往生不必一心不乱，那可以一任随便吗？</a>
-      <a class="vi-link" href="/a/q600-177/">177、要了生死，做到哪一点就足够了？</a>
-      <a class="vi-link" href="/a/q600-247/">247、为什么信愿门中尤宜致力？</a>
-      <a class="vi-link" href="/a/q600-264/">264、念佛没有境界和瑞相能否往生？</a>
-      <a class="vi-link" href="/a/q600-278/">278、念佛功夫不得力能否往生？</a>
-      <h2 class="vi-juan">白话精选读本</h2>
-      <a class="vi-link" href="/a/jx-060/">60、净土决疑论</a>
-      <a class="vi-link" href="/a/jx-010/">10、与陈锡周居士书</a>
-      <a class="vi-link" href="/a/jx-097/">选编说明</a>
-      <a class="vi-link" href="/a/jx-089/">89、净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/jx-022/">22、与徐福贤女士书</a>
-      <a class="vi-link" href="/a/jx-051/">51、一函遍复</a>
-      <a class="vi-link" href="/a/jx-008/">8、复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/jx-091/">91、世界佛教居士林释尊圣诞日开示法语（希觉速记）</a>
-      <a class="vi-link" href="/a/jx-088/">88、示冯右书居士临终法语</a>
-      <a class="vi-link" href="/a/jx-082/">82、示净土法门及对治瞋恚等义</a>
-      <a class="vi-link" href="/a/jx-061/">61、净土法门普被三根论</a>
-      <a class="vi-link" href="/a/jx-073/">73、近代往生传序</a>
-      <a class="vi-link" href="/a/jx-083/">83、临终三大要（民十九年）</a>
+      <a class="vi-link" href="/a/jy-006/">一、赞净土超胜<span class="vi-line">大矣哉！净土法门之为教也。</span></a>
+      <a class="vi-link" href="/a/jy-007/">甲、示真信切愿<span class="vi-line">所言信者，须信娑婆实实是苦，极乐实实是乐。</span></a>
+      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信<span class="vi-line">净土法门若信得及，何善如之。</span></a>
+      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿<span class="vi-line">纵令恪修五戒十善，得人天身。</span></a>
+      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法<span class="vi-line">既有真信切愿，当修念佛正行。</span></a>
+      <a class="vi-link" href="/a/jy-011/">乙、明对治习气<span class="vi-line">念佛欲得一心，必须发真实心，为了生死，不为得世人谓我真实修行之名。</span></a>
+      <a class="vi-link" href="/a/jy-012/">丙、论存心立品<span class="vi-line">若境遇不嘉者，当作退一步想。</span></a>
+      <a class="vi-link" href="/a/jy-013/">丁、评修持各法<span class="vi-line">窃维修持法门，有二种不同。</span></a>
+      <a class="vi-link" href="/a/jy-014/">戊、勉行人努力<span class="vi-line">人生世间，具足八苦。</span></a>
+      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力<span class="vi-line">光自西徂东，由北至南，往返万余里，阅人多矣。</span></a>
+      <a class="vi-link" href="/a/jy-023/">七、分禅净界限<span class="vi-line">禅与净土，理本无二。</span></a>
+      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑<span class="vi-line">（内分理事、心性、悟证、宗教、持咒、出家、谤佛、师道、戒律、经典、中阴、四土、舍利、臂香、境界…</span></a>
+      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道<span class="vi-line">念佛，固贵专一。然居士上有父母，下有妻室。</span></a>
+      <a class="vi-link" href="/a/jy-029/">十、标应读典籍<span class="vi-line">大启愿轮，深明缘起，其唯《无量寿经》。</span></a>
       <h2 class="vi-juan">增广文钞 · 上册</h2>
-      <a class="vi-link" href="/a/zg1-177/">净土决疑论</a>
-      <a class="vi-link" href="/a/zg1-022/">与陈锡周居士书</a>
-      <a class="vi-link" href="/a/zg1-002/">缘起</a>
-      <a class="vi-link" href="/a/zg1-011/">复濮大凡居士书</a>
-      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书</a>
-      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书</a>
-      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三</a>
-      <a class="vi-link" href="/a/zg1-175/">复裘佩卿居士书二</a>
-      <a class="vi-link" href="/a/zg1-162/">复何慧昭居士书</a>
-      <a class="vi-link" href="/a/zg1-178/">净土法门普被三根论</a>
-      <h2 class="vi-juan">续编 · 上册</h2>
-      <a class="vi-link" href="/a/xb1-002/">缘起</a>
-      <a class="vi-link" href="/a/xb1-146/">复念佛居士书</a>
-      <a class="vi-link" href="/a/xb1-005/">一函遍复</a>
-      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-105/">与张静江居士书（民国二十四年）</a>
-      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）</a>
-      <a class="vi-link" href="/a/xb1-068/">复（又真师，觉三居士）书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-100/">复张纯一居士书</a>
-      <a class="vi-link" href="/a/xb1-049/">致戚友卿先生书（民国二十年）</a>
-      <h2 class="vi-juan">三编 · 上册</h2>
-      <a class="vi-link" href="/a/sb1-002/">缘起</a>
-      <a class="vi-link" href="/a/sb1-361/">复琳圃居士书</a>
-      <a class="vi-link" href="/a/sb1-355/">复杨宗慎居士书</a>
-      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书</a>
-      <a class="vi-link" href="/a/sb1-322/">复郑琴樵居士书</a>
-      <a class="vi-link" href="/a/sb1-374/">复王诚中居士书</a>
-      <h2 class="vi-juan">三编补</h2>
-      <a class="vi-link" href="/a/sbu-002/">缘起</a>
-      <a class="vi-link" href="/a/sbu-150/">附 守培法师一心念佛即得往生论</a>
-      <a class="vi-link" href="/a/sbu-148/">三转四谛法轮略释</a>
+      <a class="vi-link" href="/a/zg1-002/">缘起<span class="vi-line">印光大师文钞白话简短摘录</span></a>
+      <a class="vi-link" href="/a/zg1-020/">复高邵麟居士书三<span class="vi-line">书中语语真实，欲得佛法实益。</span></a>
+      <a class="vi-link" href="/a/zg1-036/">与徐福贤女士书<span class="vi-line">余寄食普陀二十余年，在家二众，概无交涉。</span></a>
+      <a class="vi-link" href="/a/zg1-162/">复何慧昭居士书<span class="vi-line">接手书，知宿根甚深，现行颇纯，故有种种胜境相现。</span></a>
+      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书<span class="vi-line">大觉世尊，愍诸众生，迷背自心，轮回六道，久经长劫，莫之能出。</span></a>
+      <a class="vi-link" href="/a/zg1-175/">复裘佩卿居士书二<span class="vi-line">阁下既相信光，当依光所说，方有实益。</span></a>
+      <a class="vi-link" href="/a/zg1-177/">净土决疑论<span class="vi-line">药无贵贱，愈病者良。</span></a>
+      <a class="vi-link" href="/a/zg1-178/">净土法门普被三根论<span class="vi-line">一切众生，具有如来智慧德相。</span></a>
+      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论<span class="vi-line">道德仁义，乃吾人本具之性德。</span></a>
       <h2 class="vi-juan">增广文钞 · 下册</h2>
-      <a class="vi-link" href="/a/zg2-009/">重刻龙舒净土文题词并序（代王弘愿作）</a>
-      <a class="vi-link" href="/a/zg2-108/">信愿念佛决定往生浅说跋</a>
-      <a class="vi-link" href="/a/zg2-054/">西方公据重刻序</a>
-      <a class="vi-link" href="/a/zg2-165/">曹云荪了义居士舍宅为念佛林发隐</a>
-      <a class="vi-link" href="/a/zg2-141/">创建菩提精舍缘起碑记</a>
-      <a class="vi-link" href="/a/zg2-195/">示净土法门及对治瞋恚等义</a>
-      <a class="vi-link" href="/a/zg2-068/">佛遗教经解刊布流通序</a>
-      <a class="vi-link" href="/a/zg2-075/">近代往生传序</a>
-      <a class="vi-link" href="/a/zg2-098/">梵网经心地品菩萨戒疏注节要跋</a>
-      <a class="vi-link" href="/a/zg2-120/">陈圣性贞女贞孝净业记</a>
-      <a class="vi-link" href="/a/zg2-136/">汪含章夫人往生记</a>
+      <a class="vi-link" href="/a/zg2-009/">重刻龙舒净土文题词并序（代王弘愿作）<span class="vi-line">众生心性，与佛同俦。</span></a>
+      <a class="vi-link" href="/a/zg2-054/">西方公据重刻序<span class="vi-line">净土法门，乃如来普度众生之特别法门也。</span></a>
+      <a class="vi-link" href="/a/zg2-068/">佛遗教经解刊布流通序<span class="vi-line">甚矣佛恩之广大周遍而无有穷尽也。</span></a>
+      <a class="vi-link" href="/a/zg2-075/">近代往生传序<span class="vi-line">如来调御众生，随机说法，虽权实顿渐不同，大小偏圆有异，要皆为令众生，亲证即心本具之真如佛性而已。</span></a>
+      <a class="vi-link" href="/a/zg2-098/">梵网经心地品菩萨戒疏注节要跋<span class="vi-line">佛法广大如法界，究竟如虚空。</span></a>
+      <a class="vi-link" href="/a/zg2-113/">陕西南五台山大觉岩西林茅篷专修净业缘起记<span class="vi-line">真如法性，生佛体同。</span></a>
+      <a class="vi-link" href="/a/zg2-120/">陈圣性贞女贞孝净业记<span class="vi-line">真如法性，生佛体同。</span></a>
+      <a class="vi-link" href="/a/zg2-136/">汪含章夫人往生记<span class="vi-line">道之在人，如水之在地，无处不有，苟不加穿凿之功，则其水决难发现。</span></a>
+      <a class="vi-link" href="/a/zg2-141/">创建菩提精舍缘起碑记<span class="vi-line">净土法门者，十方三世一切诸佛，上成佛道，下化众生，成始成终之法门也。</span></a>
+      <a class="vi-link" href="/a/zg2-165/">曹云荪了义居士舍宅为念佛林发隐<span class="vi-line">佛法广大如法界，究竟如虚空。</span></a>
+      <a class="vi-link" href="/a/zg2-195/">示净土法门及对治瞋恚等义<span class="vi-line">如来出世，原为令诸众生，断惑证真，了生脱死，直下成佛而已。</span></a>
+      <h2 class="vi-juan">续编 · 上册</h2>
+      <a class="vi-link" href="/a/xb1-005/">一函遍复<span class="vi-line">（语虽拙朴，义本佛经。</span></a>
+      <a class="vi-link" href="/a/xb1-015/">复许熙唐居士书（民国二十年）<span class="vi-line">乐慧斌来，持汝书，并其他求皈依名单。</span></a>
+      <a class="vi-link" href="/a/xb1-026/">复杨慧昌居士书（二）（民国二十年　原名宇昌）<span class="vi-line">刘汉云君，可谓宿有善根。</span></a>
+      <a class="vi-link" href="/a/xb1-053/">复杨树枝居士书（四）（民国二十年）<span class="vi-line">光无状，自光绪七年离家，至今已五十年，依然故我。</span></a>
+      <a class="vi-link" href="/a/xb1-100/">复张纯一居士书<span class="vi-line">令友陈敦复夫妇，敦行孝友，复能笃信佛法，精修净业，洵为今时不多见之人。</span></a>
+      <a class="vi-link" href="/a/xb1-105/">与张静江居士书（民国二十四年）<span class="vi-line">闻居士久已念佛，不知曾注意于信愿求生西方否。</span></a>
+      <a class="vi-link" href="/a/xb1-146/">复念佛居士书<span class="vi-line">（即正编文钞所载之永嘉某居士。</span></a>
       <h2 class="vi-juan">续编 · 下册</h2>
-      <a class="vi-link" href="/a/xb2-011/">弥陀圣典序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-053/">念佛恳辞序</a>
-      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-147/">示冯右书居士临终法语</a>
+      <a class="vi-link" href="/a/xb2-011/">弥陀圣典序（民二十年）<span class="vi-line">念佛一法，乃佛教之总持法门。</span></a>
+      <a class="vi-link" href="/a/xb2-053/">念佛恳辞序<span class="vi-line">念佛求生净土法门，乃如来一代时教中之特别法门。</span></a>
+      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）<span class="vi-line">世间最可惨者，莫甚于死，而且举世之人，无一能幸免者，以故有心欲自利利人者，不可不早为之计虑也。</span></a>
+      <a class="vi-link" href="/a/xb2-145/">答曲天翔居士问二十七则（民二十一年）<span class="vi-line">●问，弟子信佛之原因，以研究催眠术始。</span></a>
+      <a class="vi-link" href="/a/xb2-147/">示冯右书居士临终法语<span class="vi-line">汝病既重，但当一心念佛，求佛接引往生西方。</span></a>
+      <h2 class="vi-juan">三编 · 上册</h2>
+      <a class="vi-link" href="/a/sb1-322/">复郑琴樵居士书<span class="vi-line">汝年已六十五，戒受过两次，尚未吃素。</span></a>
+      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书<span class="vi-line">来书备悉。须知佛法，具足世出世间一切诸法。</span></a>
+      <a class="vi-link" href="/a/sb1-355/">复杨宗慎居士书<span class="vi-line">手书备悉。世间愚人，不知因果。</span></a>
+      <a class="vi-link" href="/a/sb1-361/">复琳圃居士书<span class="vi-line">遗传之病，亦宿业所感。</span></a>
+      <a class="vi-link" href="/a/sb1-374/">复王诚中居士书<span class="vi-line">接手书，备悉。光乃无常识之一粥饭劣僧耳。</span></a>
+      <h2 class="vi-juan">三编 · 下册</h2>
+      <a class="vi-link" href="/a/sb2-097/">复章道生居士书一<span class="vi-line">接手书，知发勇猛心，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-236/">大方广佛华严经普贤行愿品流通序<span class="vi-line">如来一代所说诸法，举其大宗，其名有五。</span></a>
+      <a class="vi-link" href="/a/sb2-246/">净土生无生论讲义发刊序<span class="vi-line">净土法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记<span class="vi-line">印光无知无识，少参少学。</span></a>
+      <a class="vi-link" href="/a/sb2-322/">世界佛教居士林开示法语（显荫笔记）<span class="vi-line">佛法的最要问题，就是了生死。</span></a>
+      <a class="vi-link" href="/a/sb2-325/">上海法藏寺念佛开示（马契西记）<span class="vi-line">念佛法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/sb2-339/">张慧炳往生西方决疑论<span class="vi-line">一切众生，皆有佛性，皆当作佛。</span></a>
+      <a class="vi-link" href="/a/sb2-344/">答念佛居士问（即周孟由）<span class="vi-line">彻悟大师复香严居士书，直须深信谛了，心外无佛，佛外无心，全心即佛，全佛即心，一念现前，即一念相…</span></a>
+      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）<span class="vi-line">自序（民二十五年）</span></a>
+      <a class="vi-link" href="/a/sb2-366/">由上海回至灵岩开示法语（民国二十五年十月十七晚说）<span class="vi-line">灵岩，乃天造地设之圣道场地。</span></a>
+      <h2 class="vi-juan">三编补</h2>
+      <a class="vi-link" href="/a/sbu-148/">三转四谛法轮略释<span class="vi-line">初示相转，谓此是苦，逼迫性。</span></a>
+      <a class="vi-link" href="/a/sbu-150/">附 守培法师一心念佛即得往生论<span class="vi-line">或问云，信愿念为净土法门三种资粮，势如鼎足，缺一不可。</span></a>
+      <h2 class="vi-juan">印光法师答念佛600问</h2>
+      <a class="vi-link" href="/a/q600-022/">22、古今知识，为什么极力宏扬净土法门？<span class="vi-line">时当末法，人根陋劣，匪仗如来宏誓愿力，其谁能断烦惑以出生死，见本性而证无生乎？唯以真信切愿，持…</span></a>
+      <a class="vi-link" href="/a/q600-040/">40、什么是通途法门？什么是特别法门？<span class="vi-line">仗自力修戒定慧，以迄断惑证真，了生脱死者，名为通途法门。具真信切愿，持佛名号，以期仗佛慈力，往…</span></a>
+      <a class="vi-link" href="/a/q600-055/">55、什么是禅净，什么是有禅有净土？<span class="vi-line">禅者，即吾人本具之真如佛性，宗门所谓父母未生以前本来面目。净土者，即信愿持名，求生西方。非偏指…</span></a>
+      <a class="vi-link" href="/a/q600-059/">59、信愿念佛往生是靠什么力量？<span class="vi-line">信、愿、念佛、求生西方，完全是佛力，不是自己道力。</span></a>
+      <a class="vi-link" href="/a/q600-061/">61、靠自力和靠佛力的具体含意是什么？<span class="vi-line">靠自力，须深明教理，依教修行。修行功深，断惑证真，方出生死。靠佛力，纵不明教理，未断惑业，但能…</span></a>
+      <a class="vi-link" href="/a/q600-067/">67、净土法门为什么最要在有信愿？<span class="vi-line">有信愿，则决定肯认真修持。肯修持，则即可得往生之益。</span></a>
+      <a class="vi-link" href="/a/q600-092/">92、为什么说信愿念佛法门是药王中之药王？<span class="vi-line">信愿念佛求生西方，名为阿伽陀药，万病总治，乃药王中之药王也。</span></a>
+      <a class="vi-link" href="/a/q600-101/">101、什么叫带业往生？念佛为什么能带业往生？<span class="vi-line">众生无力断惑业，靠真信切愿念佛之力，感佛垂慈接引，故能带业往生也。</span></a>
+      <a class="vi-link" href="/a/q600-112/">112、为什么笃修世善，信愿念佛，求生西方一法为最切要、最普通、最易下手、最易成就之法？<span class="vi-line">若不笃修世善，何能上希佛佑。若不念佛求生西方，谁能现生断尽烦惑，了生脱死。是以我佛愍念不能顿断…</span></a>
+      <a class="vi-link" href="/a/q600-146/">146、真信愿持佛名号能否避免困苦？<span class="vi-line">果能以真信愿持佛名号，决定求生极乐世界。亦能病者愈，弱者健，愚者慧，诸凡顺遂。家纵贫不至有祸，…</span></a>
+      <a class="vi-link" href="/a/q600-156/">156、为什么说佛法真利益多被愚人所得？<span class="vi-line">老实头颛蒙念佛，以真信切愿，持佛名号，求生西方之诚，必能与佛感应道交，亲蒙接引，即得带业往生。…</span></a>
+      <a class="vi-link" href="/a/q600-159/">159、念佛决定往生的条件是什么？<span class="vi-line">信愿行三法具足，决定往生。若无真信切愿，纵有真行，亦不能生。蕅益所谓得生与否，全由信愿之有无，…</span></a>
+      <a class="vi-link" href="/a/q600-162/">162、为什么说真为生死，发菩提心，以深信愿，持佛名号十六字为念佛法门一大纲宗？<span class="vi-line">净土法门，大纲在信愿行三。必须要真为了生脱死，以发上求佛道下化众生之大菩提心。修持之要：都摄六…</span></a>
+      <a class="vi-link" href="/a/q600-164/">164、信愿行三者是什么关系？有行无信愿不能往生；有信愿无行亦不能往生吗？<span class="vi-line">信愿为先导，念佛为正行。有行无信愿，不能往生。有信愿无行，亦不能往生。信愿行三，具足无缺，决定…</span></a>
+      <a class="vi-link" href="/a/q600-169/">169、世人多多注重一心，不注重信愿错在哪里？<span class="vi-line">未得一心，亦可往生。得一心，若无信愿，亦不得往生。</span></a>
+      <a class="vi-link" href="/a/q600-170/">170、念佛必须念到一心不乱才能往生吗？<span class="vi-line">菩萨行道，以利人为先。修净业人，以真信切愿为本。只要深信切愿，不必一心不乱，都可仗佛威力接引，…</span></a>
+      <a class="vi-link" href="/a/q600-171/">171、既然往生不必一心不乱，那可以一任随便吗？<span class="vi-line">汝不察光意，遂谓一任随便。眼前随便者，决非信愿真切之人。使信愿真切，决不至泛泛然随便。一任随便…</span></a>
+      <a class="vi-link" href="/a/q600-177/">177、要了生死，做到哪一点就足够了？<span class="vi-line">欲了生死，实不在多，只一真信切愿，念佛求生西方足矣。</span></a>
+      <a class="vi-link" href="/a/q600-179/">179、为什么要认清净土法门宗旨？<span class="vi-line">念佛求生西方一法，其大无外。十方三世一切诸佛，上成佛道，下化众生，无不资此以成始成终也。世之好…</span></a>
+      <a class="vi-link" href="/a/q600-203/">203、印祖是如何劝念佛人深信因果，求生极乐的？<span class="vi-line">是以光每为一切人说，必须敦笃伦常，恪尽己分，闲邪存诚，克己复礼，诸恶莫作，众善奉行，戒杀茹素，…</span></a>
+      <a class="vi-link" href="/a/q600-218/">218、求生西方者为什么不可怕死？<span class="vi-line">怕死便因贪成障，净土之境不现，往生西方，便成画饼。故修西方人，今日死也好，再活一百二十岁死也好…</span></a>
+      <a class="vi-link" href="/a/q600-228/">228、信的内容、信的依据和真信的标准是什么？<span class="vi-line">所言信者，须信娑婆之苦，苦不可言。极乐之乐，乐无能喻。能如是信，可谓真信。自己见得及者如是信，…</span></a>
+      <a class="vi-link" href="/a/q600-229/">229、什么是真信？<span class="vi-line">深信佛言，了无疑惑，方名真信。有真信，必定有真愿真行。否则不名真信。</span></a>
+      <a class="vi-link" href="/a/q600-234/">234、真信、切愿、力行的内容是什么？何为用功之道？<span class="vi-line">信者，诸佛现前劝慰，令修余法，不为所动；愿者，此生誓往西方，不取多生修习；行者，真实依教起行，…</span></a>
+      <a class="vi-link" href="/a/q600-239/">239、怎样培养真信切愿？<span class="vi-line">深信持名佛号，广阅净土经论，参承净业知识。</span></a>
+      <a class="vi-link" href="/a/q600-240/">240、为什么说念佛一法信愿最为要紧？<span class="vi-line">若无信愿，故不能与佛相应。蕅益云：得生与否，全由信愿之有无。品位高下，全由持名之深浅。乃千佛出…</span></a>
+      <a class="vi-link" href="/a/q600-242/">242、如何理解净土法门唯信为本？<span class="vi-line">净土法门，乃即生了生死之无上直捷圆顿法门，若具真信切愿念佛求生西方，无一人不得生者。我人虽根器…</span></a>
+      <a class="vi-link" href="/a/q600-243/">243、“万修万人去”的人是指什么样的人？<span class="vi-line">指对净土法门信愿具足者言也。</span></a>
+      <a class="vi-link" href="/a/q600-244/">244、为什么有真信切愿者个个都能够往生？<span class="vi-line">此之一法，乃完全是仗佛慈力加被接引耳，不是靠自力。故只要生信发愿，个个都能够往生。</span></a>
+      <a class="vi-link" href="/a/q600-247/">247、为什么信愿门中尤宜致力？<span class="vi-line">信愿门中，尤宜致力，庶可决定深得念佛之实益。若效他宗，专以功夫为事，弃信愿而不讲，其失大矣。</span></a>
+      <a class="vi-link" href="/a/q600-250/">250、念佛念到极处亦能开悟。纵悟到极处，若无信愿，则断难往生。为什么？<span class="vi-line">净土宗要，唯信愿行三法而已。若置信愿于度外，纵悟到极处，也断难往生。以故蕅益大师恐人受病，令其…</span></a>
+      <a class="vi-link" href="/a/q600-254/">254、为什么说有真信者必有切愿？没有信愿就不得往生？<span class="vi-line">今既不发愿，亦岂有信？信愿全无，故不能与弥陀宏誓感应道交。故有真信者，必有切愿。 念佛一法，乃…</span></a>
+      <a class="vi-link" href="/a/q600-262/">262、判断往生的标准是什么？<span class="vi-line">念佛人平时有真信切愿，无一不得往生。何以故？以信愿感佛，佛以慈悲摄受，感应道交，必能仗佛慈力，…</span></a>
+      <a class="vi-link" href="/a/q600-264/">264、念佛没有境界和瑞相能否往生？<span class="vi-line">心与佛相应，有真信愿，决定往生。</span></a>
+      <a class="vi-link" href="/a/q600-265/">265、为什么无论业力大小，皆可仗佛慈力往生西方？<span class="vi-line">仗佛慈力，不计业力大小，唯以真信切愿，念阿弥陀佛名号，即得与佛感应道交，故蒙佛慈接引往生西方。…</span></a>
+      <a class="vi-link" href="/a/q600-272/">272、有信愿，但未得一心不乱，能够往生吗？<span class="vi-line">果具真信、切愿，虽未到一心不乱，亦可仗佛慈力往生。</span></a>
+      <a class="vi-link" href="/a/q600-273/">273、不识字的人念佛也能往生吗？<span class="vi-line">往生不在识字不识字，只在有信愿与无信愿。有信愿，决定往生，无信愿，决不得往生。</span></a>
+      <a class="vi-link" href="/a/q600-278/">278、念佛功夫不得力能否往生？<span class="vi-line">得生与否，全由信愿之有无。何得妄说闲谈。</span></a>
+      <a class="vi-link" href="/a/q600-284/">284、为什么说求生西方，比求来生做人容易？<span class="vi-line">人一生中所造罪业，不知多少。无量劫来所造罪业，更是无量无边。宿业若现，三途恶道，定规难逃。想再…</span></a>
+      <a class="vi-link" href="/a/q600-287/">287、为什么念佛时间不长的人也能往生？<span class="vi-line">佛之念众生，甚于众生之念佛。须知往生西方，全仗佛力。倘有真信切愿，十念尚能往生。固不须论修持之…</span></a>
+      <a class="vi-link" href="/a/q600-289/">289、念佛人怎么做才可以保证决定往生？<span class="vi-line">《梦东语录》，《弥陀要解》，死心依从。常阅《净土三经》，及十要等。仰信佛祖诚言，的生真信、发切…</span></a>
+      <a class="vi-link" href="/a/q600-294/">294、回向与信愿是什么关系？<span class="vi-line">回向即信愿之发于口者。其心中但具愿生之念，即是常时回向。</span></a>
+      <a class="vi-link" href="/a/q600-304/">304、可以念观音求生西方吗？念观音可得往生西方吗？<span class="vi-line">是究竟成佛尚可得，况往生西方乎！且观音与弥陀，同为一度众生事，有何分别。不观楞严云，求妻得妻，…</span></a>
+      <a class="vi-link" href="/a/q600-394/">394、持戒念佛的必要性和利益是什么？<span class="vi-line">欲生净土，当净其心。欲净其心，非持佛净戒不可。念佛人如能严持佛戒以清净身心，以深信愿，持佛名号…</span></a>
+      <a class="vi-link" href="/a/q600-493/">493、念佛不相应能往生吗？为求相应打饿七就能相应吗？<span class="vi-line">念佛法门，以信、愿为先锋，若无真信、切愿，勿道不相应不能往生，即相应亦不能决定往生。一心不乱，…</span></a>
+      <a class="vi-link" href="/a/q600-553/">553、《信愿念佛决定往生浅说》是一本什么书？<span class="vi-line">古德所说经论，皆文深义奥，初机不易领会。童莲国居士乃宗其义意，而以浅近之语言出之，因名之为浅说。</span></a>
+      <a class="vi-link" href="/a/q600-573/">573、《龙舒净土文》的内容和宗旨是什么？<span class="vi-line">龙舒著净土文，发挥儒佛之心宗，普遍倡导。言浅而典，理深而著。俯顺劣机，循循善诱，曲尽婆心，无所…</span></a>
+      </details>
     </div>
     <nav class="vol-others">
       <h3>其余专题</h3>
@@ -188,5 +207,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

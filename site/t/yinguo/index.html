@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/t/yinguo/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="因果报应 · 印光法师文钞">
 <meta name="twitter:description" content="深信因果、明辨罪福——三世因果与断恶修善之理。 印光法师文钞中论及「因果报应」的篇章精选，共 120 篇，文白对照。">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://wenchao.foyue.org/t/"},{"@type":"ListItem","position":3,"name":"因果报应","item":"https://wenchao.foyue.org/t/yinguo/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"因果报应 · 印光法师文钞","url":"https://wenchao.foyue.org/t/yinguo/","description":"深信因果、明辨罪福——三世因果与断恶修善之理。","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,136 +68,138 @@
       <div class="rule"></div>
     </header>
     <div class="vol-index">
+      <a class="vi-link" href="/a/zg2-157/">因果为儒释圣教之根本说<span class="vi-line">因果报应者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论<span class="vi-line">道德仁义，乃吾人本具之性德。</span></a>
+      <a class="vi-link" href="/a/zg2-077/">因果录序<span class="vi-line">因果报应者，乃人事与天理或顺或逆之影响也。</span></a>
+      <a class="vi-link" href="/a/xb2-013/">历史感应统纪序（民十八年）<span class="vi-line">历史者，古今治乱贤愚之陈迹也。</span></a>
+      <a class="vi-link" href="/a/sb2-251/">因果实证序<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-050/">道德丛书序<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/zg2-216/">佛说轮转五道罪福报应经集解题词<span class="vi-line">众生本性，爰无生灭，由迷背故，轮转永劫。</span></a>
+      <a class="vi-link" href="/a/xb2-042/">佛学救劫编序（民二十一年）<span class="vi-line">世乱极矣，人亟望治。</span></a>
+      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记<span class="vi-by">弟子记录</span><span class="vi-line">印光无知无识，少参少学。</span></a>
+      <p class="vi-note">念佛与就医并行，有病请先就医，不可停药。</p>
+      <a class="vi-link" href="/a/xb2-144/">示殷德增母子法语二则（民二十五年）<span class="vi-line">因果二字，遍摄世出世间一切诸法，罄无不尽。</span></a>
+      <details class="vi-more"><summary>更多篇目 · 110 篇</summary>
       <h2 class="vi-juan">嘉言录</h2>
-      <a class="vi-link" href="/a/jy-019/">甲、论因果之理</a>
-      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑</a>
-      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由</a>
-      <a class="vi-link" href="/a/jy-026/">乙、论家庭教育</a>
-      <a class="vi-link" href="/a/jy-020/">乙、明因果之事</a>
-      <a class="vi-link" href="/a/jy-011/">乙、明对治习气</a>
-      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要</a>
-      <h2 class="vi-juan">三编 · 下册</h2>
-      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）</a>
-      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/sb2-251/">因果实证序</a>
-      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一</a>
-      <a class="vi-link" href="/a/sb2-280/">南通金沙区佛教居士林成立宣言</a>
-      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/sb2-371/">中兴净宗印光大师行业记</a>
-      <a class="vi-link" href="/a/sb2-058/">复林赞华居士书一</a>
-      <a class="vi-link" href="/a/sb2-112/">复慧海居士书八</a>
-      <a class="vi-link" href="/a/sb2-189/">复周群铮居士书</a>
-      <h2 class="vi-juan">白话精选读本</h2>
-      <a class="vi-link" href="/a/jx-067/">67、挽回劫运护国救民正本清源论</a>
-      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/jx-078/">78、因果为儒释圣教之根本说</a>
-      <a class="vi-link" href="/a/jx-095/">95、明管东溟先生劝人积阴德文</a>
-      <a class="vi-link" href="/a/jx-072/">72、儒释一贯序</a>
-      <a class="vi-link" href="/a/jx-070/">70、袁了凡四训铸板流通序</a>
-      <a class="vi-link" href="/a/jx-089/">89、净土法门说要（王求是，龚云伯记）</a>
-      <a class="vi-link" href="/a/jx-037/">37、复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/jx-096/">96、中兴净宗印光大师行业记</a>
-      <a class="vi-link" href="/a/jx-014/">14、与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/jx-039/">39、复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/jx-004/">4、复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/jx-064/">64、如来随机利生浅近论</a>
+      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信<span class="vi-line">净土法门若信得及，何善如之。</span></a>
+      <a class="vi-link" href="/a/jy-011/">乙、明对治习气<span class="vi-line">念佛欲得一心，必须发真实心，为了生死，不为得世人谓我真实修行之名。</span></a>
+      <a class="vi-link" href="/a/jy-019/">甲、论因果之理<span class="vi-line">因果一法，为佛教入门之初步，亦为诚意、正心、修身、齐家、治国、平天下之要图。</span></a>
+      <a class="vi-link" href="/a/jy-020/">乙、明因果之事<span class="vi-line">经云：“菩萨畏因，众生畏果。</span></a>
+      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由<span class="vi-line">娑婆之苦，说不能尽。</span></a>
+      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要<span class="vi-line">天地之大德曰生，如来之大道曰慈。</span></a>
+      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑<span class="vi-line">（内分理事、心性、悟证、宗教、持咒、出家、谤佛、师道、戒律、经典、中阴、四土、舍利、臂香、境界…</span></a>
+      <a class="vi-link" href="/a/jy-026/">乙、论家庭教育<span class="vi-line">人家欲兴，必由家规严整始。</span></a>
       <h2 class="vi-juan">增广文钞 · 上册</h2>
-      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论</a>
-      <a class="vi-link" href="/a/zg1-131/">复张伯岩居士书</a>
-      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）</a>
-      <a class="vi-link" href="/a/zg1-096/">复永嘉某居士书一</a>
-      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二</a>
-      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书</a>
-      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二</a>
-      <a class="vi-link" href="/a/zg1-098/">复永嘉某居士书三</a>
-      <a class="vi-link" href="/a/zg1-134/">复四川谢诚明居士书</a>
-      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一</a>
-      <a class="vi-link" href="/a/zg1-111/">复周群铮居士书六</a>
-      <a class="vi-link" href="/a/zg1-122/">与丁福保居士书</a>
-      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论</a>
-      <h2 class="vi-juan">续编 · 下册</h2>
-      <a class="vi-link" href="/a/xb2-042/">佛学救劫编序（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-144/">示殷德增母子法语二则（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-013/">历史感应统纪序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-001/">挽回世道人心标本同治录序</a>
-      <a class="vi-link" href="/a/xb2-054/">纪文达公笔记摘要序</a>
-      <a class="vi-link" href="/a/xb2-140/">婺源县内成立佛光分社发隐（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-045/">杯度斋文集序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-039/">到光明之路序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-167/">福州佛学图书馆缘起（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-050/">道德丛书序</a>
-      <a class="vi-link" href="/a/xb2-029/">学佛浅说序（民十三年）</a>
-      <a class="vi-link" href="/a/xb2-036/">劝世白话文发隐序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-071/">敦伦莲社缘起序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-043/">务本丛谭序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-031/">正学启蒙三字颂齐注序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-035/">罗两峰居士正信录序</a>
-      <a class="vi-link" href="/a/xb2-081/">吴县香山草庵香光莲社创修西方三圣殿碑记（民二十三年）</a>
-      <h2 class="vi-juan">印光法师答念佛600问</h2>
-      <a class="vi-link" href="/a/q600-192/">192、提倡因果及家庭教育对当今社会和谐和培养后人有什么重要意义？</a>
-      <a class="vi-link" href="/a/q600-185/">185、为什么说世间圣人也讲因果？因果是古今国家治乱兴衰之关键吗？</a>
-      <a class="vi-link" href="/a/q600-196/">196、为什么说佛法包括所有世间经世之道？三世因果，生死轮回何以深则见深，浅则见浅？</a>
-      <a class="vi-link" href="/a/q600-184/">184、有人说因果是小乘法对吗？</a>
-      <a class="vi-link" href="/a/q600-191/">191、如何理解因果是治理天下和度脱众生之大权？</a>
-      <a class="vi-link" href="/a/q600-180/">180、何为因果？修净土者为什么要提倡因果？</a>
-      <a class="vi-link" href="/a/q600-195/">195、学佛法专重理性，拨弃事修及因果是以身谤法吗？</a>
-      <a class="vi-link" href="/a/q600-199/">199、世出世间圣人若最初不以因果是究，有什么后果？</a>
-      <a class="vi-link" href="/a/q600-205/">205、知识分子如何信因果？印祖为什么劝知识分子把学问抛向东洋大海外，力修净业？</a>
-      <a class="vi-link" href="/a/q600-207/">207、为什么说因果净土是成佛的根本？</a>
-      <a class="vi-link" href="/a/q600-202/">202、宋程朱辟佛与否定因果，给天下后世带来什么危害？</a>
-      <a class="vi-link" href="/a/q600-190/">190、不信因果的危害是什么？</a>
-      <a class="vi-link" href="/a/q600-182/">182、印祖为什么劝弘法人要常常向普通人讲因果净土？</a>
-      <a class="vi-link" href="/a/q600-208/">208、末世学佛者，如何在知因果与修净土上下功夫？</a>
-      <a class="vi-link" href="/a/q600-201/">201、人死之后则告了脱，并无善恶果报之说，这样认为对吗？</a>
-      <a class="vi-link" href="/a/q600-193/">193、念佛人为什么也会惨死？</a>
-      <a class="vi-link" href="/a/q600-197/">197、有人见为善而得祸，便说善不可为；见作恶而得福，便说恶不可戒。遇到如此愚人应如何劝教？</a>
-      <a class="vi-link" href="/a/q600-181/">181、劝人修净土首先要劝其深信因果，为什么？</a>
-      <a class="vi-link" href="/a/q600-200/">200、人多有外彰善相，实则暗存恶心以行恶事，以为人不知鬼不觉。何以解释？</a>
-      <a class="vi-link" href="/a/q600-206/">206、念佛人为何要与一切不著、一切皆空之人敬而远之？</a>
-      <a class="vi-link" href="/a/q600-572/">572、《净土生无生论》之大旨是什么？</a>
+      <a class="vi-link" href="/a/zg1-010/">与佛学报馆书（节录）<span class="vi-line">大觉世尊，于无量劫，剥皮为纸，析骨为笔，刺血为墨，以髓为水，流通常住法宝，普度一切众生。</span></a>
+      <a class="vi-link" href="/a/zg1-014/">复邓伯诚居士书一<span class="vi-line">相晤已来，忽满六年。</span></a>
+      <a class="vi-link" href="/a/zg1-018/">复高邵麟居士书一<span class="vi-line">谢恩光来山，持阁下书，展读之下，见其慕道心切，而愿力宏大，誓期深入，而不肯得少为足，欣慰无量。</span></a>
+      <a class="vi-link" href="/a/zg1-028/">与泰顺林枝芬居士书二<span class="vi-line">佛法至今，衰残实甚。</span></a>
+      <a class="vi-link" href="/a/zg1-071/">复范古农居士书二<span class="vi-line">中阴者，即识神也。</span></a>
+      <a class="vi-link" href="/a/zg1-096/">复永嘉某居士书一<span class="vi-line">昨接来书，言及教女为齐家治国之本，可谓见理透彻。</span></a>
+      <a class="vi-link" href="/a/zg1-098/">复永嘉某居士书三<span class="vi-line">昨接手书，知又得麟儿。</span></a>
+      <a class="vi-link" href="/a/zg1-111/">复周群铮居士书六<span class="vi-line">因果一法，为佛教入门之初步，亦为诚意，正心，修身，齐家，治国，平天下之要图。</span></a>
+      <a class="vi-link" href="/a/zg1-122/">与丁福保居士书<span class="vi-line">近世士大夫，多守拘墟之见。</span></a>
+      <a class="vi-link" href="/a/zg1-131/">复张伯岩居士书<span class="vi-line">息战书，略阅一遍。</span></a>
+      <a class="vi-link" href="/a/zg1-134/">复四川谢诚明居士书<span class="vi-line">适奉手书，知贵地尚有儒佛心法，一肩担荷者，欣慰无似。</span></a>
+      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书<span class="vi-line">接手书，知居士乐道之心，极为真切，至于誉不慧处，未免失于俗派。</span></a>
+      <a class="vi-link" href="/a/zg1-177/">净土决疑论<span class="vi-line">药无贵贱，愈病者良。</span></a>
+      <a class="vi-link" href="/a/zg1-181/">如来随机利生浅近论<span class="vi-line">人同此心，心同此理。</span></a>
       <h2 class="vi-juan">增广文钞 · 下册</h2>
-      <a class="vi-link" href="/a/zg2-157/">因果为儒释圣教之根本说</a>
-      <a class="vi-link" href="/a/zg2-077/">因果录序</a>
-      <a class="vi-link" href="/a/zg2-216/">佛说轮转五道罪福报应经集解题词</a>
-      <a class="vi-link" href="/a/zg2-219/">明管东溟先生劝人积阴德文</a>
-      <a class="vi-link" href="/a/zg2-074/">儒释一贯序</a>
-      <a class="vi-link" href="/a/zg2-090/">教诲浅说序</a>
-      <a class="vi-link" href="/a/zg2-010/">佛学指南，佛学起信编，六道轮回录总序</a>
-      <a class="vi-link" href="/a/zg2-013/">袁了凡四训铸板流通序</a>
-      <a class="vi-link" href="/a/zg2-175/">乐清柳市募建净土堂缘起</a>
-      <a class="vi-link" href="/a/zg2-047/">厦门流通佛经缘起序</a>
-      <a class="vi-link" href="/a/zg2-103/">项伯吹先生定海县监狱讲经参观记跋</a>
-      <a class="vi-link" href="/a/zg2-172/">广东高州佛学研究会缘起（代何剑菁作）</a>
-      <h2 class="vi-juan">三编 · 上册</h2>
-      <a class="vi-link" href="/a/sb1-046/">复叶玉甫居士书</a>
-      <a class="vi-link" href="/a/sb1-170/">复罗智声居士书四</a>
-      <a class="vi-link" href="/a/sb1-172/">复李慰农居士书一</a>
-      <a class="vi-link" href="/a/sb1-239/">复谢慧霖居士书十二</a>
-      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书</a>
-      <a class="vi-link" href="/a/sb1-085/">复朱仲华居士书一</a>
-      <a class="vi-link" href="/a/sb1-375/">复卓智立居士书一</a>
-      <a class="vi-link" href="/a/sb1-061/">复丁福保居士书九</a>
-      <a class="vi-link" href="/a/sb1-109/">复万梁居士书二</a>
-      <a class="vi-link" href="/a/sb1-240/">复谢慧霖居士书十三</a>
-      <a class="vi-link" href="/a/sb1-183/">复陈飞青居士书三</a>
-      <a class="vi-link" href="/a/sb1-374/">复王诚中居士书</a>
+      <a class="vi-link" href="/a/zg2-010/">佛学指南，佛学起信编，六道轮回录总序<span class="vi-line">一切众生，一念心性，直下与三世诸佛，无二无别。</span></a>
+      <a class="vi-link" href="/a/zg2-013/">袁了凡四训铸板流通序<span class="vi-line">圣贤之道，唯诚与明。</span></a>
+      <a class="vi-link" href="/a/zg2-047/">厦门流通佛经缘起序<span class="vi-line">如来说法，各随机宜。</span></a>
+      <a class="vi-link" href="/a/zg2-074/">儒释一贯序<span class="vi-line">儒释无二道，生佛无两心。</span></a>
+      <a class="vi-link" href="/a/zg2-090/">教诲浅说序<span class="vi-line">家庭教育，因果报应，乃现今挽救世道人心之至极要务。</span></a>
+      <a class="vi-link" href="/a/zg2-103/">项伯吹先生定海县监狱讲经参观记跋<span class="vi-line">为政贵得大体。得大体则事无大小，皆有成效。</span></a>
+      <a class="vi-link" href="/a/zg2-155/">普劝爱惜物命同用清明素皂以减杀业说<span class="vi-line">甚矣近世天灾人祸之频数，而人民死亡之多且惨也。</span></a>
+      <a class="vi-link" href="/a/zg2-156/">息灾卫生豫说<span class="vi-line">凡事豫则立，不豫则废。</span></a>
+      <a class="vi-link" href="/a/zg2-172/">广东高州佛学研究会缘起（代何剑菁作）<span class="vi-line">佛法大无不包，细无不举。</span></a>
+      <a class="vi-link" href="/a/zg2-175/">乐清柳市募建净土堂缘起<span class="vi-line">三界无安，犹如火宅。</span></a>
+      <a class="vi-link" href="/a/zg2-219/">明管东溟先生劝人积阴德文<span class="vi-line">（先生名志道，字登之，江苏太仓人，学者称东溟先生，生于嘉靖十四年，卒于万历三十五年，寿七十三。</span></a>
       <h2 class="vi-juan">续编 · 上册</h2>
-      <a class="vi-link" href="/a/xb1-121/">与魏梅荪居士书（十六）</a>
-      <a class="vi-link" href="/a/xb1-072/">复李德明居士书（二）（民国二十四年　原名炳南）</a>
-      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-037/">复潘仲青居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-036/">复宁（德恒，德复）居士书（民国二十年  皆德晋之弟）</a>
-      <a class="vi-link" href="/a/xb1-130/">复（宋六湛，褚莲净，张子净）三居士书（民国十七年）</a>
-      <a class="vi-link" href="/a/xb1-140/">复某居士书</a>
-      <a class="vi-link" href="/a/xb1-123/">复江易园居士书（四）（民国二十五年）</a>
-      <a class="vi-link" href="/a/xb1-146/">复念佛居士书</a>
-      <a class="vi-link" href="/a/xb1-126/">复卓人居士书（民国十六年）</a>
+      <a class="vi-link" href="/a/xb1-013/">复周颂尧居士书（民国二十年　附原函）<span class="vi-line">【来信】</span></a>
+      <a class="vi-link" href="/a/xb1-036/">复宁（德恒，德复）居士书（民国二十年  皆德晋之弟）<span class="vi-line">现今世道人心，坏至其极。</span></a>
+      <a class="vi-link" href="/a/xb1-037/">复潘仲青居士书（民国二十年）<span class="vi-line">去年慧圆来，言汝修持未懈，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/xb1-072/">复李德明居士书（二）（民国二十四年　原名炳南）<span class="vi-line">谚云，天下本太平，唯人自扰之。</span></a>
+      <a class="vi-link" href="/a/xb1-087/">复刘仁航居士论弘扬因果书<span class="vi-line">光粥饭庸僧，何可过誉，令光惭愧无地耶。</span></a>
+      <a class="vi-link" href="/a/xb1-121/">与魏梅荪居士书（十六）<span class="vi-line">（民国十一年。原名家骅。</span></a>
+      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）<span class="vi-line">十九人皈依法名，另纸书之。</span></a>
+      <a class="vi-link" href="/a/xb1-123/">复江易园居士书（四）（民国二十五年）<span class="vi-line">（民国二十五年。此时尚未迷信扶乩。</span></a>
+      <a class="vi-link" href="/a/xb1-126/">复卓人居士书（民国十六年）<span class="vi-line">接手书，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/xb1-130/">复（宋六湛，褚莲净，张子净）三居士书（民国十七年）<span class="vi-line">世乱极矣，不堪言说。</span></a>
+      <a class="vi-link" href="/a/xb1-140/">复某居士书<span class="vi-line">阅来书，知汝聪明尚不彻底，故以儒佛之因果，与世间王法之赏罚同论，则似有理，而实无理矣。</span></a>
+      <a class="vi-link" href="/a/xb1-146/">复念佛居士书<span class="vi-line">（即正编文钞所载之永嘉某居士。</span></a>
+      <h2 class="vi-juan">续编 · 下册</h2>
+      <a class="vi-link" href="/a/xb2-001/">挽回世道人心标本同治录序<span class="vi-line">（民国己卯冬作 时年七十九）</span></a>
+      <a class="vi-link" href="/a/xb2-029/">学佛浅说序（民十三年）<span class="vi-line">佛法深广，有如大海，唯佛与佛，方能彻其源底。</span></a>
+      <a class="vi-link" href="/a/xb2-031/">正学启蒙三字颂齐注序（民二十年）<span class="vi-line">人同此心，心同此理，生佛不二，凡圣一如。</span></a>
+      <a class="vi-link" href="/a/xb2-035/">罗两峰居士正信录序<span class="vi-line">一切众生，皆有佛性，皆当作佛，以故佛视一切众生皆是佛。</span></a>
+      <a class="vi-link" href="/a/xb2-036/">劝世白话文发隐序（民十九年）<span class="vi-line">甚矣，今日之世道人心，陷溺已至其极。</span></a>
+      <a class="vi-link" href="/a/xb2-039/">到光明之路序（民十七年）<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-043/">务本丛谭序（民二十年）<span class="vi-line">世乱已极，无可救药，究其祸本，只因理学先贤，破斥佛所说之三世因果，六道轮回等事理，谓为佛凭空设…</span></a>
+      <a class="vi-link" href="/a/xb2-045/">杯度斋文集序（民二十二年）<span class="vi-line">世乱极矣，凡有心者，莫不怀忧。</span></a>
+      <a class="vi-link" href="/a/xb2-054/">纪文达公笔记摘要序<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-068/">大方广佛华严经楷书序（民二十四年）<span class="vi-line">实际理地，不立一尘，凡圣生佛，均难称谓。</span></a>
+      <a class="vi-link" href="/a/xb2-071/">敦伦莲社缘起序（民二十年）<span class="vi-line">佛法者，心法也。此之心法，乃生佛凡圣各所同具。</span></a>
+      <a class="vi-link" href="/a/xb2-081/">吴县香山草庵香光莲社创修西方三圣殿碑记（民二十三年）<span class="vi-line">大觉世尊，善治众生身心等病，善使天下太平，人民安乐。</span></a>
+      <a class="vi-link" href="/a/xb2-140/">婺源县内成立佛光分社发隐（民二十二年）<span class="vi-line">佛光者，心光也。此之心光，在凡不减，在圣不增。</span></a>
+      <a class="vi-link" href="/a/xb2-167/">福州佛学图书馆缘起（民二十七年）<span class="vi-line">佛者，觉也。自觉，觉他，觉行圆满，方名为佛。</span></a>
+      <h2 class="vi-juan">三编 · 上册</h2>
+      <a class="vi-link" href="/a/sb1-028/">复宝静法师书<span class="vi-line">接手书及旬刊，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/sb1-046/">复叶玉甫居士书<span class="vi-line">接手书，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/sb1-061/">复丁福保居士书九<span class="vi-line">光宿业甚深，有目如盲。</span></a>
+      <a class="vi-link" href="/a/sb1-070/">复丁福保居士书十八<span class="vi-line">兹十五日接到佛学撮要一包，静坐法精义一本，随即一阅。</span></a>
+      <a class="vi-link" href="/a/sb1-085/">复朱仲华居士书一<span class="vi-line">接手书，知令严已于十一月廿六日去世（哀启尚未来，亦无须看哀启，可以了知生西与否）。</span></a>
+      <a class="vi-link" href="/a/sb1-109/">复万梁居士书二<span class="vi-line">古人云，因地而倒，因地而起，离地求起，决无是理。</span></a>
+      <a class="vi-link" href="/a/sb1-170/">复罗智声居士书四<span class="vi-line">世之聪明人，每每欲为千古尊崇之人，卒至学说偏僻，立异树奇，以致遗误后人，为圣道障。</span></a>
+      <a class="vi-link" href="/a/sb1-172/">复李慰农居士书一<span class="vi-line">接手书，不胜浩叹。</span></a>
+      <a class="vi-link" href="/a/sb1-183/">复陈飞青居士书三<span class="vi-line">接手书备悉。既必欲以粥饭庸僧为师，虽有高明者亦不肯转求，是殆宿世有缘之所致。</span></a>
+      <a class="vi-link" href="/a/sb1-239/">复谢慧霖居士书十二<span class="vi-line">孝经略义复函，当已收到。</span></a>
+      <a class="vi-link" href="/a/sb1-240/">复谢慧霖居士书十三<span class="vi-line">前日真达和尚由上海来，持居士书并讲演稿，阅之不胜欢喜。</span></a>
+      <a class="vi-link" href="/a/sb1-330/">复丁普瀞居士书<span class="vi-line">来书备悉。须知佛法，具足世出世间一切诸法。</span></a>
+      <a class="vi-link" href="/a/sb1-374/">复王诚中居士书<span class="vi-line">接手书，备悉。光乃无常识之一粥饭劣僧耳。</span></a>
+      <a class="vi-link" href="/a/sb1-375/">复卓智立居士书一<span class="vi-line">念佛一法，唯死得下狂妄知见者，方能得益。</span></a>
+      <h2 class="vi-juan">三编 · 下册</h2>
+      <a class="vi-link" href="/a/sb2-011/">复骆季和居士书一<span class="vi-line">接手书，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一<span class="vi-line">接手书，知道念日纯，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-058/">复林赞华居士书一<span class="vi-line">前接手书，以冗忙未能即复。</span></a>
+      <a class="vi-link" href="/a/sb2-112/">复慧海居士书八<span class="vi-line">接手书，知去职家居，日与眷属修持净业。</span></a>
+      <a class="vi-link" href="/a/sb2-189/">复周群铮居士书<span class="vi-line">了清和尚，以手书见示，深感居士为法真心，爱我至意，而不知其为爱之之道，故不得不略陈梗概，以去疑…</span></a>
+      <a class="vi-link" href="/a/sb2-241/">无锡佛教净业社第二期年刊序<span class="vi-line">世出世间一切法，均不出因果之外。</span></a>
+      <a class="vi-link" href="/a/sb2-280/">南通金沙区佛教居士林成立宣言<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/sb2-317/">净土法门说要（王求是，龚云伯记）<span class="vi-line">原夫众生与佛，本性原无二无别。</span></a>
+      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）<span class="vi-line">自序（民二十五年）</span></a>
+      <a class="vi-link" href="/a/sb2-370/">跋三<span class="vi-line">夫断惑证真，了生脱死，岂易言哉。</span></a>
+      <a class="vi-link" href="/a/sb2-371/">中兴净宗印光大师行业记<span class="vi-line">师讳圣量，字印光，别号常惭愧僧，陕西郃阳赵氏子。</span></a>
       <h2 class="vi-juan">三编补</h2>
-      <a class="vi-link" href="/a/sbu-030/">复江易园居士书七</a>
-      <a class="vi-link" href="/a/sbu-035/">致郑鸣之居士书</a>
-      <a class="vi-link" href="/a/sbu-125/">宝鉴编印施救世序</a>
-      <a class="vi-link" href="/a/sbu-024/">复江易园居士书一</a>
-      <a class="vi-link" href="/a/sbu-162/">感应篇直讲封二题辞</a>
+      <a class="vi-link" href="/a/sbu-024/">复江易园居士书一<span class="vi-line">昨由味农转来手书，知令夫人正念往生，不胜感叹。</span></a>
+      <a class="vi-link" href="/a/sbu-030/">复江易园居士书七<span class="vi-line">久未通函，长时忆念。</span></a>
+      <a class="vi-link" href="/a/sbu-035/">致郑鸣之居士书<span class="vi-line">印光粥饭庸僧，素昧生平，何敢妄投芜简，以自取辱乎哉。</span></a>
+      <a class="vi-link" href="/a/sbu-125/">宝鉴编印施救世序<span class="vi-line">因果报应者，世出世间圣人平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/sbu-162/">感应篇直讲封二题辞<span class="vi-line">因果报应之理，五经中屡言之。</span></a>
+      <h2 class="vi-juan">印光法师答念佛600问</h2>
+      <a class="vi-link" href="/a/q600-180/">180、何为因果？修净土者为什么要提倡因果？<span class="vi-line">因是种因，果是结果。由此因而得此果，是因果义。又因是所作者，果是所受者。种善因必得善果，种恶因…</span></a>
+      <a class="vi-link" href="/a/q600-181/">181、劝人修净土首先要劝其深信因果，为什么？<span class="vi-line">人心本善，随习而转。随于无信人，则便毁谤佛法。随于有正信之人，则便修持净业。故劝人修净土，当以…</span></a>
+      <a class="vi-link" href="/a/q600-182/">182、印祖为什么劝弘法人要常常向普通人讲因果净土？<span class="vi-line">末世众生无力断惑，不依净土法门，谁能现生了脱？故对于普通人，宜以因果报应、生死轮回及净土法门仗…</span></a>
+      <a class="vi-link" href="/a/q600-184/">184、有人说因果是小乘法对吗？<span class="vi-line">大乘小乘，总不外因果二字。小乘是小因果，大乘是大因果。不独世间人皆在因果之中，即菩萨佛，亦不出…</span></a>
+      <a class="vi-link" href="/a/q600-185/">185、为什么说世间圣人也讲因果？因果是古今国家治乱兴衰之关键吗？<span class="vi-line">因果二字，遍摄世出世间一切诸法，罄无不尽。世间圣人，非不明示因果，而是后之学者不能深体圣人之意…</span></a>
+      <a class="vi-link" href="/a/q600-190/">190、不信因果的危害是什么？<span class="vi-line">深信因果者，自然意诚、心正、而身修。从而成为淑世善民。废经废伦，废孝免耻，互相残杀，民不聊生，…</span></a>
+      <a class="vi-link" href="/a/q600-191/">191、如何理解因果是治理天下和度脱众生之大权？<span class="vi-line">欲知前世因，今生受者是。欲知来世果，今生作者是。人每谓现生所享受苦乐吉凶者为命，岂不知乃自己前…</span></a>
+      <a class="vi-link" href="/a/q600-192/">192、提倡因果及家庭教育对当今社会和谐和培养后人有什么重要意义？<span class="vi-line">如人人知因果报应，则举心动念，皆有所畏惧，而不敢肆纵。故其心不随富贵穷通所转。穷则独善其身，达…</span></a>
+      <a class="vi-link" href="/a/q600-193/">193、念佛人为什么也会惨死？<span class="vi-line">《华严经》云，假使恶业有体相者，十方虚空不能容受。须知人之修持，果真诚无伪，便能转业。转重报后…</span></a>
+      <a class="vi-link" href="/a/q600-195/">195、学佛法专重理性，拨弃事修及因果是以身谤法吗？<span class="vi-line">此种人虽聪明学佛法，但因执理废事，不修因果，为偏邪狂妄之人。究其行为，与市井无知无识者无异。故…</span></a>
+      <a class="vi-link" href="/a/q600-196/">196、为什么说佛法包括所有世间经世之道？三世因果，生死轮回何以深则见深，浅则见浅？<span class="vi-line">举凡华父慈、子孝，兄友、弟恭，夫和、妇顺，主仁、仆忠，咸与世间圣人所说无异。世间圣人，唯令人尽…</span></a>
+      <a class="vi-link" href="/a/q600-197/">197、有人见为善而得祸，便说善不可为；见作恶而得福，便说恶不可戒。遇到如此愚人应如何劝教？<span class="vi-line">如此愚人当以三世因果，六道轮回之事理为其详细剖明，报应事迹，为其揭示，以警其操行，束其身心。须…</span></a>
+      <a class="vi-link" href="/a/q600-199/">199、世出世间圣人若最初不以因果是究，有什么后果？<span class="vi-line">通宗通教之后，尚或有错因果事。因果一错，则堕落有分，超升无由矣。且勿谓此理浅近而忽之。如来成正…</span></a>
+      <a class="vi-link" href="/a/q600-200/">200、人多有外彰善相，实则暗存恶心以行恶事，以为人不知鬼不觉。何以解释？<span class="vi-line">须知吾人之心，与天地鬼神，及诸佛菩萨之心，息息相通。我心随起一念，彼则无不了知。故曰人间私语，…</span></a>
+      <a class="vi-link" href="/a/q600-201/">201、人死之后则告了脱，并无善恶果报之说，这样认为对吗？<span class="vi-line">此为最误天下后世之邪见。须知人死之后，神识不灭。如人人能知神识不灭，则乐于为善。若不知神识不灭…</span></a>
+      <a class="vi-link" href="/a/q600-202/">202、宋程朱辟佛与否定因果，给天下后世带来什么危害？<span class="vi-line">学说误人，深可畏惧。程朱昧心辟佛与否定因果，既毁佛又毁儒，违悖儒教先圣。由不提倡因果，则治国治…</span></a>
+      <a class="vi-link" href="/a/q600-205/">205、知识分子如何信因果？印祖为什么劝知识分子把学问抛向东洋大海外，力修净业？<span class="vi-line">知因果，则不敢损人以利已，伤天而害理矣。世之强暴，语以道德仁义，或绝无动心处。语以因果报应，勿…</span></a>
+      <a class="vi-link" href="/a/q600-206/">206、念佛人为何要与一切不著、一切皆空之人敬而远之？<span class="vi-line">因为此种人厌闻因果报应之事，及与勤劳修持之法，借此以遮懒惰懈怠之迹。待至业报已熟，阎老当以最上…</span></a>
+      <a class="vi-link" href="/a/q600-207/">207、为什么说因果净土是成佛的根本？<span class="vi-line">因果报应者，世出世间圣人，平治天下度脱众生之大权也。净土法门者，一切六道三乘，了生脱死圆证菩提…</span></a>
+      <a class="vi-link" href="/a/q600-208/">208、末世学佛者，如何在知因果与修净土上下功夫？<span class="vi-line">因果净土，为成佛之根本。以知因果，则不敢自欺欺人，作伤天害理损人利己之事。修净土，则虽是具缚凡…</span></a>
+      <a class="vi-link" href="/a/q600-572/">572、《净土生无生论》之大旨是什么？<span class="vi-line">以信愿念佛，求生于自己心具心造心作心是之西方，故虽生而无有生相，虽无生而不住无生之相。此生无生…</span></a>
+      </details>
     </div>
     <nav class="vol-others">
       <h3>其余专题</h3>
@@ -188,5 +208,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

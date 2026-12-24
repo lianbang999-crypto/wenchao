@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/v/jy/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="嘉言录 · 印光法师文钞">
 <meta name="twitter:description" content="嘉言录全部篇目共 34 篇，文白对照阅读。印光法师嘉言录 · 十编主题分类">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"嘉言录","item":"https://wenchao.foyue.org/v/jy/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"嘉言录 · 印光法师文钞","url":"https://wenchao.foyue.org/v/jy/","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,52 +68,52 @@
     </header>
     <div class="vol-index">
       <h2 class="vi-juan">卷首</h2>
-      <a class="vi-link" href="/a/jy-001/">印光法师语</a>
-      <a class="vi-link" href="/a/jy-002/">嘉言录封面题词</a>
-      <a class="vi-link" href="/a/jy-003/">嘉言录原书封二题词</a>
-      <a class="vi-link" href="/a/jy-004/">嘉言录重排序</a>
-      <a class="vi-link" href="/a/jy-005/">《印光法师文钞》选读</a>
+      <a class="vi-link" href="/a/jy-001/">印光法师语<span class="vi-line">一切佛经，及阐扬佛法诸书，无不令人趋吉避凶，改过迁善。</span></a>
+      <a class="vi-link" href="/a/jy-002/">嘉言录封面题词<span class="vi-line">因果报应者，儒释圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/jy-003/">嘉言录原书封二题词<span class="vi-line">净土法门，谛理甚深，唯佛与佛，乃能究尽。</span></a>
+      <a class="vi-link" href="/a/jy-004/">嘉言录重排序<span class="vi-line">净土法门，理极高深，事甚简易。</span></a>
+      <a class="vi-link" href="/a/jy-005/">《印光法师文钞》选读<span class="vi-line">《文钞》以文体类别先后，故难易轻重互见，致初机难以得益。</span></a>
       <h2 class="vi-juan">一、赞净土超胜</h2>
-      <a class="vi-link" href="/a/jy-006/">一、赞净土超胜</a>
+      <a class="vi-link" href="/a/jy-006/">一、赞净土超胜<span class="vi-line">大矣哉！净土法门之为教也。</span></a>
       <h2 class="vi-juan">二、诫信愿真切</h2>
-      <a class="vi-link" href="/a/jy-007/">甲、示真信切愿</a>
-      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信</a>
-      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿</a>
+      <a class="vi-link" href="/a/jy-007/">甲、示真信切愿<span class="vi-line">所言信者，须信娑婆实实是苦，极乐实实是乐。</span></a>
+      <a class="vi-link" href="/a/jy-008/">乙、劝祛疑生信<span class="vi-line">净土法门若信得及，何善如之。</span></a>
+      <a class="vi-link" href="/a/jy-009/">丙、勉具足信愿<span class="vi-line">纵令恪修五戒十善，得人天身。</span></a>
       <h2 class="vi-juan">三、示修持方法</h2>
-      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法</a>
-      <a class="vi-link" href="/a/jy-011/">乙、明对治习气</a>
-      <a class="vi-link" href="/a/jy-012/">丙、论存心立品</a>
-      <a class="vi-link" href="/a/jy-013/">丁、评修持各法</a>
-      <a class="vi-link" href="/a/jy-014/">戊、勉行人努力</a>
+      <a class="vi-link" href="/a/jy-010/">甲、示念佛方法<span class="vi-line">既有真信切愿，当修念佛正行。</span></a>
+      <a class="vi-link" href="/a/jy-011/">乙、明对治习气<span class="vi-line">念佛欲得一心，必须发真实心，为了生死，不为得世人谓我真实修行之名。</span></a>
+      <a class="vi-link" href="/a/jy-012/">丙、论存心立品<span class="vi-line">若境遇不嘉者，当作退一步想。</span></a>
+      <a class="vi-link" href="/a/jy-013/">丁、评修持各法<span class="vi-line">窃维修持法门，有二种不同。</span></a>
+      <a class="vi-link" href="/a/jy-014/">戊、勉行人努力<span class="vi-line">人生世间，具足八苦。</span></a>
       <h2 class="vi-juan">四、论生死事大</h2>
-      <a class="vi-link" href="/a/jy-015/">甲、警人命无常</a>
-      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力</a>
-      <a class="vi-link" href="/a/jy-017/">丙、示临终切要</a>
+      <a class="vi-link" href="/a/jy-015/">甲、警人命无常<span class="vi-line">光阴迅速，时序更迁。</span></a>
+      <a class="vi-link" href="/a/jy-016/">乙、勉专仗佛力<span class="vi-line">光自西徂东，由北至南，往返万余里，阅人多矣。</span></a>
+      <a class="vi-link" href="/a/jy-017/">丙、示临终切要<span class="vi-line">临终一关，最为要紧。</span></a>
       <h2 class="vi-juan">五、勉居心诚敬</h2>
-      <a class="vi-link" href="/a/jy-018/">五、勉居心诚敬</a>
+      <a class="vi-link" href="/a/jy-018/">五、勉居心诚敬<span class="vi-line">入道多门，唯人志趣，了无一定之法。</span></a>
       <h2 class="vi-juan">六、告注重因果</h2>
-      <a class="vi-link" href="/a/jy-019/">甲、论因果之理</a>
-      <a class="vi-link" href="/a/jy-020/">乙、明因果之事</a>
-      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由</a>
-      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要</a>
+      <a class="vi-link" href="/a/jy-019/">甲、论因果之理<span class="vi-line">因果一法，为佛教入门之初步，亦为诚意、正心、修身、齐家、治国、平天下之要图。</span></a>
+      <a class="vi-link" href="/a/jy-020/">乙、明因果之事<span class="vi-line">经云：“菩萨畏因，众生畏果。</span></a>
+      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由<span class="vi-line">娑婆之苦，说不能尽。</span></a>
+      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要<span class="vi-line">天地之大德曰生，如来之大道曰慈。</span></a>
       <h2 class="vi-juan">七、分禅净界限</h2>
-      <a class="vi-link" href="/a/jy-023/">七、分禅净界限</a>
+      <a class="vi-link" href="/a/jy-023/">七、分禅净界限<span class="vi-line">禅与净土，理本无二。</span></a>
       <h2 class="vi-juan">八、释普通疑惑</h2>
-      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑</a>
+      <a class="vi-link" href="/a/jy-024/">八、释普通疑惑<span class="vi-line">（内分理事、心性、悟证、宗教、持咒、出家、谤佛、师道、戒律、经典、中阴、四土、舍利、臂香、境界…</span></a>
       <h2 class="vi-juan">九、谕在家善信</h2>
-      <a class="vi-link" href="/a/jy-025/">甲、示伦常大教</a>
-      <a class="vi-link" href="/a/jy-026/">乙、论家庭教育</a>
-      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法</a>
-      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道</a>
+      <a class="vi-link" href="/a/jy-025/">甲、示伦常大教<span class="vi-line">尽性学佛，方能尽伦学孔。</span></a>
+      <a class="vi-link" href="/a/jy-026/">乙、论家庭教育<span class="vi-line">人家欲兴，必由家规严整始。</span></a>
+      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法<span class="vi-line">如来说法，恒顺众生。</span></a>
+      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道<span class="vi-line">念佛，固贵专一。然居士上有父母，下有妻室。</span></a>
       <h2 class="vi-juan">十、标应读典籍</h2>
-      <a class="vi-link" href="/a/jy-029/">十、标应读典籍</a>
+      <a class="vi-link" href="/a/jy-029/">十、标应读典籍<span class="vi-line">大启愿轮，深明缘起，其唯《无量寿经》。</span></a>
       <h2 class="vi-juan">增附</h2>
-      <a class="vi-link" href="/a/jy-030/">附</a>
+      <a class="vi-link" href="/a/jy-030/">附<span class="vi-line">示柴也愚书（此一书，《文钞》中无有，因世人多疑迷悟生佛及圣狂等义，故附录于此，以释群疑。</span></a>
       <h2 class="vi-juan">附录</h2>
-      <a class="vi-link" href="/a/jy-031/">修订说明</a>
-      <a class="vi-link" href="/a/jy-032/">东林佛号曲谱</a>
-      <a class="vi-link" href="/a/jy-033/">念佛的心态与音声</a>
-      <a class="vi-link" href="/a/jy-034/">回向偈</a>
+      <a class="vi-link" href="/a/jy-031/">修订说明<span class="vi-line">修订内容主要包括：</span></a>
+      <a class="vi-link" href="/a/jy-032/">东林佛号曲谱<span class="vi-line">| ：引磬木鱼同敲；</span></a>
+      <a class="vi-link" href="/a/jy-033/">念佛的心态与音声<span class="vi-line">音声乃心性的外显，南无阿弥陀佛六字洪名即为妙音，从实相中流现。</span></a>
+      <a class="vi-link" href="/a/jy-034/">回向偈<span class="vi-line">愿以此功德庄严佛净土上报四重恩下济三涂苦若有见闻者悉发菩提心尽此一报身同生极乐国普为助印及读诵…</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余分册</h3>
@@ -103,5 +121,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

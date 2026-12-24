@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/v/xb2/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="续编 · 下册 · 印光法师文钞">
 <meta name="twitter:description" content="续编 · 下册全部篇目共 184 篇，文白对照阅读。印光法师文钞续编">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"续编 · 下册 · 印光法师文钞","url":"https://wenchao.foyue.org/v/xb2/","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,192 +68,192 @@
     </header>
     <div class="vol-index">
       <h2 class="vi-juan">卷下 · 序</h2>
-      <a class="vi-link" href="/a/xb2-001/">挽回世道人心标本同治录序</a>
-      <a class="vi-link" href="/a/xb2-002/">净土五经重刊序（民国二十二年）</a>
-      <a class="vi-link" href="/a/xb2-003/">净土五经后附华严经净行品缘起序（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-004/">心经添足重刊流通序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-005/">地藏经石印流通序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-006/">梵网经菩萨戒集证序（民国十七年）</a>
-      <a class="vi-link" href="/a/xb2-007/">普门品讲义序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-008/">大佛顶首楞严经楷书以供众读诵序</a>
-      <a class="vi-link" href="/a/xb2-009/">净土十要序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-010/">念佛三昧宝王论疏序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-011/">弥陀圣典序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-012/">净土辑要序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-013/">历史感应统纪序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-014/">感应篇直讲序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-015/">饬终津梁序（民国十九年）</a>
-      <a class="vi-link" href="/a/xb2-016/">新编观音灵感录序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-017/">地藏菩萨本迹灵感录序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-018/">观音感应课序</a>
-      <a class="vi-link" href="/a/xb2-019/">净土圣贤录序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-020/">重订西方公据序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-021/">普陀洛迦新志序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-022/">重修清凉山志序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-023/">重修峨眉山志序（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-024/">重修九华山志序（民二十六年）</a>
-      <a class="vi-link" href="/a/xb2-025/">日诵经咒选录序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-026/">净土篇序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-027/">净土问辨功过格合刊序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-028/">觉后编序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-029/">学佛浅说序（民十三年）</a>
-      <a class="vi-link" href="/a/xb2-030/">佛祖心灯禅净双勖合编流通序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-031/">正学启蒙三字颂齐注序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-032/">正学启蒙三字颂游注序</a>
-      <a class="vi-link" href="/a/xb2-033/">晋莲宗初祖庐山慧远法师文钞序（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-034/">卫生集序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-035/">罗两峰居士正信录序</a>
-      <a class="vi-link" href="/a/xb2-036/">劝世白话文发隐序（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-037/">重印达生福幼二编序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-038/">江苏水灾义赈会驻扬办赈经历报告书序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-039/">到光明之路序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-040/">杨椒山先生言行录序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-041/">重印寰球名人德育宝鉴序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-042/">佛学救劫编序（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-043/">务本丛谭序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-044/">昆山佛教西方莲华会缘起序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-045/">杯度斋文集序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-046/">放生杀生现报录戒杀放生各文合编序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-047/">圆瑛法汇序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-048/">上海市佛教会慈幼院序</a>
-      <a class="vi-link" href="/a/xb2-049/">上海市佛教会慈幼院添建房屋落成发隐颂并序</a>
-      <a class="vi-link" href="/a/xb2-050/">道德丛书序</a>
-      <a class="vi-link" href="/a/xb2-051/">石印闺范缘起序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-052/">阜宁合兴镇净念莲社缘起序（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-053/">念佛恳辞序</a>
-      <a class="vi-link" href="/a/xb2-054/">纪文达公笔记摘要序</a>
-      <a class="vi-link" href="/a/xb2-055/">历朝名画观音圣像珂罗版印流通序（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-056/">法云寺放生征信录序（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-057/">无量寿经颂序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-058/">地藏菩萨往劫救母记序（民十七年）</a>
-      <a class="vi-link" href="/a/xb2-059/">灵岩山寺专修净土道场念诵仪规序（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-060/">灵岩山寺万年簿序（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-061/">影印宋碛砂版大藏经序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-062/">嘉言录题词并序</a>
-      <a class="vi-link" href="/a/xb2-063/">释门法戒录序（民二十六年）</a>
-      <a class="vi-link" href="/a/xb2-064/">净土三要述义序（民十六年）</a>
-      <a class="vi-link" href="/a/xb2-065/">物犹如此序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-066/">歧路指归序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-068/">大方广佛华严经楷书序（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-069/">法华经写本序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-070/">无锡佛教净业社年刊序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-071/">敦伦莲社缘起序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-072/">赵运昌请影印宋版藏经序（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-073/">劝修念佛法门序（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-074/">蛰园札记序</a>
+      <a class="vi-link" href="/a/xb2-001/">挽回世道人心标本同治录序<span class="vi-line">（民国己卯冬作 时年七十九）</span></a>
+      <a class="vi-link" href="/a/xb2-002/">净土五经重刊序（民国二十二年）<span class="vi-line">净土法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/xb2-003/">净土五经后附华严经净行品缘起序（民二十三年）<span class="vi-line">华严妙典，理事圆融，理由事显，事因理成，理事各臻其极，圆证毗卢法身。</span></a>
+      <a class="vi-link" href="/a/xb2-004/">心经添足重刊流通序（民十九年）<span class="vi-line">心经，发挥三世诸佛所证之菩提涅槃，一切众生本具之真如佛性，十方如来度生之要道，凡百行人作佛之良…</span></a>
+      <a class="vi-link" href="/a/xb2-005/">地藏经石印流通序（民十七年）<span class="vi-line">众生之心，与佛无二。</span></a>
+      <a class="vi-link" href="/a/xb2-006/">梵网经菩萨戒集证序（民国十七年）<span class="vi-line">梵网经者，如来陶炼一切若圣若凡，俾其究竟断除三惑，亲证三德，复本具之佛性，成无上之佛果之大法也。</span></a>
+      <a class="vi-link" href="/a/xb2-007/">普门品讲义序（民十八年）<span class="vi-line">观世音菩萨，于无量劫前，早成正觉，号正法明。</span></a>
+      <a class="vi-link" href="/a/xb2-008/">大佛顶首楞严经楷书以供众读诵序<span class="vi-line">如来藏妙真如性，生佛同具，了无增减。</span></a>
+      <a class="vi-link" href="/a/xb2-009/">净土十要序（民十九年）<span class="vi-line">如来一代所说一切法门，虽则大，小，顿，渐不同，权，实，偏，圆各异，无非令一切众生，就路还家，复…</span></a>
+      <a class="vi-link" href="/a/xb2-010/">念佛三昧宝王论疏序（民十九年）<span class="vi-line">肇法师云，天地之内，宇宙之间，中有一宝，秘在形山。</span></a>
+      <a class="vi-link" href="/a/xb2-011/">弥陀圣典序（民二十年）<span class="vi-line">念佛一法，乃佛教之总持法门。</span></a>
+      <a class="vi-link" href="/a/xb2-012/">净土辑要序（民十七年）<span class="vi-line">药无贵贱，愈病者良。</span></a>
+      <a class="vi-link" href="/a/xb2-013/">历史感应统纪序（民十八年）<span class="vi-line">历史者，古今治乱贤愚之陈迹也。</span></a>
+      <a class="vi-link" href="/a/xb2-014/">感应篇直讲序（民十七年）<span class="vi-line">人性本善，由对境涉缘，不加检察，遂致起诸执著，好恶，种种情见，以埋没本性者，比比皆是。</span></a>
+      <a class="vi-link" href="/a/xb2-015/">饬终津梁序（民国十九年）<span class="vi-line">人同此心，心同此理。</span></a>
+      <a class="vi-link" href="/a/xb2-016/">新编观音灵感录序（民十八年）<span class="vi-line">观世音菩萨，誓愿宏深，慈悲广大，以故分身尘刹，随类逐形，寻声救苦，度脱众生。</span></a>
+      <a class="vi-link" href="/a/xb2-017/">地藏菩萨本迹灵感录序（民十八年）<span class="vi-line">地藏菩萨，誓愿宏深。</span></a>
+      <a class="vi-link" href="/a/xb2-018/">观音感应课序<span class="vi-line">观世音菩萨，愍念众生之心，不可以言语形容。</span></a>
+      <a class="vi-link" href="/a/xb2-019/">净土圣贤录序（民二十二年）<span class="vi-line">净土法门，广大如法界，究竟如虚空。</span></a>
+      <a class="vi-link" href="/a/xb2-020/">重订西方公据序（民十九年）<span class="vi-line">西方公据一书，流传已久。</span></a>
+      <a class="vi-link" href="/a/xb2-021/">普陀洛迦新志序（民二十年）<span class="vi-line">世出世间一切诸法，皆由时节因缘而为发起。</span></a>
+      <a class="vi-link" href="/a/xb2-022/">重修清凉山志序（民二十二年）<span class="vi-line">文殊菩萨，道证一真，德超十地。</span></a>
+      <a class="vi-link" href="/a/xb2-023/">重修峨眉山志序（民二十三年）<span class="vi-line">普贤菩萨，道证一真，德圆两足。</span></a>
+      <a class="vi-link" href="/a/xb2-024/">重修九华山志序（民二十六年）<span class="vi-line">真如佛性，生佛体同，在凡不减，在圣不增。</span></a>
+      <a class="vi-link" href="/a/xb2-025/">日诵经咒选录序（民十八年）<span class="vi-line">佛法大无不包，细无不举，唯佛与佛，乃能究尽。</span></a>
+      <a class="vi-link" href="/a/xb2-026/">净土篇序（民二十年）<span class="vi-line">净土法门，普被三根。</span></a>
+      <a class="vi-link" href="/a/xb2-027/">净土问辨功过格合刊序（民十八年）<span class="vi-line">古人云，死生亦大矣，可不悲哉。</span></a>
+      <a class="vi-link" href="/a/xb2-028/">觉后编序（民十八年）<span class="vi-line">孔子曰，性相近也，习相远也。</span></a>
+      <a class="vi-link" href="/a/xb2-029/">学佛浅说序（民十三年）<span class="vi-line">佛法深广，有如大海，唯佛与佛，方能彻其源底。</span></a>
+      <a class="vi-link" href="/a/xb2-030/">佛祖心灯禅净双勖合编流通序（民二十年）<span class="vi-line">佛祖心灯，亘古常明。</span></a>
+      <a class="vi-link" href="/a/xb2-031/">正学启蒙三字颂齐注序（民二十年）<span class="vi-line">人同此心，心同此理，生佛不二，凡圣一如。</span></a>
+      <a class="vi-link" href="/a/xb2-032/">正学启蒙三字颂游注序<span class="vi-line">（民二十七年。作此二序时，尚仍未知江居士等，已深埋没于沙盘木笔中。</span></a>
+      <a class="vi-link" href="/a/xb2-033/">晋莲宗初祖庐山慧远法师文钞序（民二十四年）<span class="vi-line">如来大法，弥纶法界，包括空有。</span></a>
+      <a class="vi-link" href="/a/xb2-034/">卫生集序（民二十年）<span class="vi-line">天地间完全一团太和元气。</span></a>
+      <a class="vi-link" href="/a/xb2-035/">罗两峰居士正信录序<span class="vi-line">一切众生，皆有佛性，皆当作佛，以故佛视一切众生皆是佛。</span></a>
+      <a class="vi-link" href="/a/xb2-036/">劝世白话文发隐序（民十九年）<span class="vi-line">甚矣，今日之世道人心，陷溺已至其极。</span></a>
+      <a class="vi-link" href="/a/xb2-037/">重印达生福幼二编序（民十八年）<span class="vi-line">善治病者，治之于未病之先，则受益深而无所费。</span></a>
+      <a class="vi-link" href="/a/xb2-038/">江苏水灾义赈会驻扬办赈经历报告书序（民二十年）<span class="vi-line">乾为大父，坤为大母，民吾同胞，物吾与也。</span></a>
+      <a class="vi-link" href="/a/xb2-039/">到光明之路序（民十七年）<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-040/">杨椒山先生言行录序（民二十年）<span class="vi-line">人禀天地之正气以生，当效法天地高厚覆载之德，以参赞化育，继往开来，庶可不愧与天地并立为三，以称…</span></a>
+      <a class="vi-link" href="/a/xb2-041/">重印寰球名人德育宝鉴序（民十八年）<span class="vi-line">天下无二道，圣凡无两心。</span></a>
+      <a class="vi-link" href="/a/xb2-042/">佛学救劫编序（民二十一年）<span class="vi-line">世乱极矣，人亟望治。</span></a>
+      <a class="vi-link" href="/a/xb2-043/">务本丛谭序（民二十年）<span class="vi-line">世乱已极，无可救药，究其祸本，只因理学先贤，破斥佛所说之三世因果，六道轮回等事理，谓为佛凭空设…</span></a>
+      <a class="vi-link" href="/a/xb2-044/">昆山佛教西方莲华会缘起序（民二十二年）<span class="vi-line">净土法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/xb2-045/">杯度斋文集序（民二十二年）<span class="vi-line">世乱极矣，凡有心者，莫不怀忧。</span></a>
+      <a class="vi-link" href="/a/xb2-046/">放生杀生现报录戒杀放生各文合编序（民十八年）<span class="vi-line">凡有血气者，必有知觉。</span></a>
+      <a class="vi-link" href="/a/xb2-047/">圆瑛法汇序（民二十二年）<span class="vi-line">如来知见，众生同具，佛若不说，谁能自知。</span></a>
+      <a class="vi-link" href="/a/xb2-048/">上海市佛教会慈幼院序<span class="vi-line">人之幼时，教养为急，良以知识初开，熏习易入。</span></a>
+      <a class="vi-link" href="/a/xb2-049/">上海市佛教会慈幼院添建房屋落成发隐颂并序<span class="vi-line">子舆氏有言曰，老吾老，以及人之老。</span></a>
+      <a class="vi-link" href="/a/xb2-050/">道德丛书序<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-051/">石印闺范缘起序（民十七年）<span class="vi-line">天地以阴阳二气，化生万物。</span></a>
+      <a class="vi-link" href="/a/xb2-052/">阜宁合兴镇净念莲社缘起序（民二十四年）<span class="vi-line">净土法门，乃如来一代时教之特别法门，三根普被，利钝全收。</span></a>
+      <a class="vi-link" href="/a/xb2-053/">念佛恳辞序<span class="vi-line">念佛求生净土法门，乃如来一代时教中之特别法门。</span></a>
+      <a class="vi-link" href="/a/xb2-054/">纪文达公笔记摘要序<span class="vi-line">因果者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-055/">历朝名画观音圣像珂罗版印流通序（民二十七年）<span class="vi-line">观世音菩萨，于无量劫前，久成佛道，号正法明，安住寂光净土，恒享真常法乐。</span></a>
+      <a class="vi-link" href="/a/xb2-056/">法云寺放生征信录序（民二十一年）<span class="vi-line">旷观古今，治时少而乱时多，纵令大治，亦不过百数十年而已，其故何哉。</span></a>
+      <a class="vi-link" href="/a/xb2-057/">无量寿经颂序（民二十五年）<span class="vi-line">净土法门，其大无外。</span></a>
+      <a class="vi-link" href="/a/xb2-058/">地藏菩萨往劫救母记序（民十七年）<span class="vi-line">众生之心，与佛无二。</span></a>
+      <a class="vi-link" href="/a/xb2-059/">灵岩山寺专修净土道场念诵仪规序（民二十七年）<span class="vi-line">闻夫弥陀誓愿，示众生心作心是之方，普被九界。</span></a>
+      <a class="vi-link" href="/a/xb2-060/">灵岩山寺万年簿序（民二十一年）<span class="vi-line">灵岩寺，乃梁宝志禅师开山，智积菩萨重兴，历代禅教律高僧住持之胜道场地。</span></a>
+      <a class="vi-link" href="/a/xb2-061/">影印宋碛砂版大藏经序（民二十五年）<span class="vi-line">大藏经者，如来之慧命，人天之眼目。</span></a>
+      <a class="vi-link" href="/a/xb2-062/">嘉言录题词并序<span class="vi-line">（题词系民十六年二月排报纸本所作。</span></a>
+      <a class="vi-link" href="/a/xb2-063/">释门法戒录序（民二十六年）<span class="vi-line">如来不出兴，大千等长夜。</span></a>
+      <a class="vi-link" href="/a/xb2-064/">净土三要述义序（民十六年）<span class="vi-line">绍兴骆季和居士，宿具灵根，笃信佛法，自行化他，唯以信愿持佛名号，求生西方为事。</span></a>
+      <a class="vi-link" href="/a/xb2-065/">物犹如此序（民二十五年）<span class="vi-line">一切众生，皆有佛性，皆当作佛。</span></a>
+      <a class="vi-link" href="/a/xb2-066/">歧路指归序（民二十五年）<span class="vi-line">三界无非旅邸，六道均是穷人。</span></a>
+      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）<span class="vi-line">食肉一事，大是怪事，但以习行既久，不知其非，反以为礼。</span></a>
+      <a class="vi-link" href="/a/xb2-068/">大方广佛华严经楷书序（民二十四年）<span class="vi-line">实际理地，不立一尘，凡圣生佛，均难称谓。</span></a>
+      <a class="vi-link" href="/a/xb2-069/">法华经写本序（民二十二年）<span class="vi-line">法华一经，义理宏深，功德广大。</span></a>
+      <a class="vi-link" href="/a/xb2-070/">无锡佛教净业社年刊序（民二十五年）<span class="vi-line">如来圣教，法门无量，随依一法，以菩提心修持，皆可以了生死，成佛道。</span></a>
+      <a class="vi-link" href="/a/xb2-071/">敦伦莲社缘起序（民二十年）<span class="vi-line">佛法者，心法也。此之心法，乃生佛凡圣各所同具。</span></a>
+      <a class="vi-link" href="/a/xb2-072/">赵运昌请影印宋版藏经序（民二十二年）<span class="vi-line">南通包场镇，运昌赵君，世德相承，耕读传家。</span></a>
+      <a class="vi-link" href="/a/xb2-073/">劝修念佛法门序（民二十七年）<span class="vi-line">净土法门，普被三根，实如来上成佛道，下化众生，成始成终之妙道。</span></a>
+      <a class="vi-link" href="/a/xb2-074/">蛰园札记序<span class="vi-line">世乱已极，无可救药，有志之士，何忍坐视，虽居畎亩，于家庭朋友间所谈叙者，未始非挽救世道人心之嘉…</span></a>
       <h2 class="vi-juan">卷下 · 记</h2>
-      <a class="vi-link" href="/a/xb2-075/">普陀山三圣禅院八功德泉表异碑记</a>
-      <a class="vi-link" href="/a/xb2-076/">灵岩山笃修净土道场启建大殿记（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-077/">灵岩寺永作十方专修净土道场及此次建筑功德碑记（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-078/">中国济生会苏州分会捐放生池园永为灵岩山寺下院功德碑记（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-079/">天台山国清寺创开放生池碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-080/">天台山国清寺创建养老养病助念三堂碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-081/">吴县香山草庵香光莲社创修西方三圣殿碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-082/">无锡西方殿缘起碑记（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-083/">南京三汊河创建法云寺缘起碑记（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-084/">四川乐山县大佛陵云寺创建藏经楼功德碑记（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-085/">大慈老人塔院重修记（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-086/">五台山碧山寺由广济茅篷接法成就永为十方常住碑记（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-087/">灵岩山寺下院放生池附设放生会缘起碑记（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-088/">灵岩山寺启建四众普同塔碑记（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-089/">周紫珊居士生西记</a>
-      <a class="vi-link" href="/a/xb2-090/">常熟莲华庵放生池碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-091/">灵岩山寺重修弥勒楼阁功德碑记（民国二十九年庚辰季夏）</a>
-      <a class="vi-link" href="/a/xb2-092/">佛宝赞</a>
-      <a class="vi-link" href="/a/xb2-093/">法宝赞</a>
-      <a class="vi-link" href="/a/xb2-094/">僧宝赞</a>
-      <a class="vi-link" href="/a/xb2-095/">药师佛像赞</a>
-      <a class="vi-link" href="/a/xb2-096/">药师佛偈</a>
-      <a class="vi-link" href="/a/xb2-097/">阿弥陀佛像赞</a>
-      <a class="vi-link" href="/a/xb2-098/">阿弥陀经塔赞</a>
-      <a class="vi-link" href="/a/xb2-099/">西方三圣像赞</a>
-      <a class="vi-link" href="/a/xb2-100/">多宝塔赞</a>
-      <a class="vi-link" href="/a/xb2-101/">观世音菩萨像赞</a>
-      <a class="vi-link" href="/a/xb2-102/">观世音菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-103/">观音七回向偈</a>
-      <a class="vi-link" href="/a/xb2-104/">庆祝观音偈</a>
-      <a class="vi-link" href="/a/xb2-105/">改正俗传观音偈赞</a>
-      <a class="vi-link" href="/a/xb2-106/">大势至菩萨像赞</a>
-      <a class="vi-link" href="/a/xb2-107/">大势至菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-108/">地藏菩萨像赞</a>
-      <a class="vi-link" href="/a/xb2-109/">地藏菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-110/">弥勒菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-111/">文殊师利菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-112/">普贤菩萨偈赞</a>
-      <a class="vi-link" href="/a/xb2-113/">智积菩萨像赞</a>
-      <a class="vi-link" href="/a/xb2-114/">智积菩萨赞（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-115/">净土宗祖堂赞（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-116/">远公大师像赞（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-117/">莲宗十二祖赞颂</a>
-      <a class="vi-link" href="/a/xb2-118/">彻悟禅师像赞（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-119/">达磨祖师像赞</a>
-      <a class="vi-link" href="/a/xb2-120/">济公禅师像赞</a>
-      <a class="vi-link" href="/a/xb2-121/">南屏宗乘颂</a>
-      <a class="vi-link" href="/a/xb2-122/">贵池刘公鲁猪齿臼佛记赞（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-123/">念诚大德像赞</a>
-      <a class="vi-link" href="/a/xb2-124/">上海慈幼院新屋落成颂</a>
-      <a class="vi-link" href="/a/xb2-125/">净土法门殊胜颂（唯其法门殊胜故，智宜女士得往生）</a>
-      <a class="vi-link" href="/a/xb2-126/">徐蔚如居士西归颂</a>
-      <a class="vi-link" href="/a/xb2-127/">沙公雪舫懿德颂（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-128/">屈子建居士西归颂（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-129/">张冕堂居士懿行颂（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-130/">周母徐老太太懿行颂（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-131/">张珊贞烈女颂</a>
-      <a class="vi-link" href="/a/xb2-132/">婺源程志鹏居士懿行颂（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-133/">齐庾南公暨金夫人百岁冥寿颂</a>
-      <a class="vi-link" href="/a/xb2-134/">普为现在印送及永远流布文钞者回向颂（民十六年）</a>
-      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-136/">净土指要（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-137/">林文忠公行舆日课发隐（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-138/">家庭教育为天下太平之根本发隐（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-139/">婺源翀田佛光分社发隐（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-140/">婺源县内成立佛光分社发隐（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-141/">人字发隐（民二十七年为一弟子说）</a>
-      <a class="vi-link" href="/a/xb2-142/">学医发隐（民二十七年为弟子朱清泰说）</a>
-      <a class="vi-link" href="/a/xb2-143/">示华权师病中法语（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-144/">示殷德增母子法语二则（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-145/">答曲天翔居士问二十七则（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-146/">示周余志莲女居士法语（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-147/">示冯右书居士临终法语</a>
-      <a class="vi-link" href="/a/xb2-148/">江苏吴县佛教会通告各寺院僧众巽言（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-149/">题王宗懿女士书弥陀经弁言（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-150/">法云寺佛教慈幼院规约书后诫勖诸生（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-151/">普劝敬惜字纸及尊敬经书说（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-152/">三余德堂名说（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-153/">宗道名说（民十九年）</a>
-      <a class="vi-link" href="/a/xb2-154/">普陀山普济寺浚莲华池募缘疏（民二十年代作）</a>
-      <a class="vi-link" href="/a/xb2-155/">赣州寿量寺重兴缘起疏（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-156/">郃阳东乡赵家村观音寺募修葺殿宇圣像疏（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-157/">扬州江都扬善坝莲修精舍募建大殿疏（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-158/">杭州南天竺演福寺募修大殿并各殿堂寮舍疏（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-159/">募建永年祈祷普利会疏（民十八年，代王一亭居士等作。后因明觉师旋逝，未行）</a>
-      <a class="vi-link" href="/a/xb2-160/">礼念观世音菩萨求子疏（民二十九年庚辰季春作）</a>
-      <a class="vi-link" href="/a/xb2-161/">莲宗正传跋（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-162/">印送净土五经跋（民二十六年）</a>
-      <a class="vi-link" href="/a/xb2-163/">成复初忏悔文跋（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-164/">涵江三江口仙庆寺净业社缘起（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-165/">海门汲浜镇助念往生社缘起（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-166/">企庐莲社缘起（民二十四年）</a>
-      <a class="vi-link" href="/a/xb2-167/">福州佛学图书馆缘起（民二十七年）</a>
-      <a class="vi-link" href="/a/xb2-168/">募修苏州报恩寺报恩塔缘起</a>
-      <a class="vi-link" href="/a/xb2-169/">阜阳资福寺重建念佛堂开莲社缘起（民二十六年）</a>
-      <a class="vi-link" href="/a/xb2-170/">募印观世音菩萨本迹感应颂说明（民十四年 办法从略）</a>
+      <a class="vi-link" href="/a/xb2-075/">普陀山三圣禅院八功德泉表异碑记<span class="vi-line">观世音菩萨，于十方世界，随类现身，寻声救苦，而复以普陀为应化之地者，欲令一切四众，投诚有处也。</span></a>
+      <a class="vi-link" href="/a/xb2-076/">灵岩山笃修净土道场启建大殿记（民二十四年）<span class="vi-line">华严妙典，理事圆融。</span></a>
+      <a class="vi-link" href="/a/xb2-077/">灵岩寺永作十方专修净土道场及此次建筑功德碑记（民二十一年）<span class="vi-line">得最胜之地，方可宏最胜之道。</span></a>
+      <a class="vi-link" href="/a/xb2-078/">中国济生会苏州分会捐放生池园永为灵岩山寺下院功德碑记（民二十五年）<span class="vi-line">大觉世尊，为三界大师，四生慈父，视一切众生，犹如一子。</span></a>
+      <a class="vi-link" href="/a/xb2-079/">天台山国清寺创开放生池碑记（民二十三年）<span class="vi-line">大觉世尊，至而漠然置之也（与前碑文全同，故略）。</span></a>
+      <a class="vi-link" href="/a/xb2-080/">天台山国清寺创建养老养病助念三堂碑记（民二十三年）<span class="vi-line">娑婆为极苦之邦，固属客途旅舍。</span></a>
+      <a class="vi-link" href="/a/xb2-081/">吴县香山草庵香光莲社创修西方三圣殿碑记（民二十三年）<span class="vi-line">大觉世尊，善治众生身心等病，善使天下太平，人民安乐。</span></a>
+      <a class="vi-link" href="/a/xb2-082/">无锡西方殿缘起碑记（民二十二年）<span class="vi-line">净土法门者，如来一代时教之特别法门也。</span></a>
+      <a class="vi-link" href="/a/xb2-083/">南京三汊河创建法云寺缘起碑记（民二十二年）<span class="vi-line">如来为一大事因缘故，出现于世。</span></a>
+      <a class="vi-link" href="/a/xb2-084/">四川乐山县大佛陵云寺创建藏经楼功德碑记（民二十四年）<span class="vi-line">佛法僧三宝，乃无明长夜之灯烛，生死苦海之舟航。</span></a>
+      <a class="vi-link" href="/a/xb2-085/">大慈老人塔院重修记（民十九年）<span class="vi-line">旷观古今出格英贤，轶群硕彦，在家则立大功，建大业，致君泽民，仪型后世，出家则彻悟自心，深入经藏…</span></a>
+      <a class="vi-link" href="/a/xb2-086/">五台山碧山寺由广济茅篷接法成就永为十方常住碑记（民十八年）<span class="vi-line">窃以具缚凡夫，以迷染为受生之本。</span></a>
+      <a class="vi-link" href="/a/xb2-087/">灵岩山寺下院放生池附设放生会缘起碑记（民二十五年）<span class="vi-line">天地之大德曰生，人民之大本曰善。</span></a>
+      <a class="vi-link" href="/a/xb2-088/">灵岩山寺启建四众普同塔碑记（民二十七年）<span class="vi-line">人生世间，直同幻化，纵寿百年，亦弹指顷。</span></a>
+      <a class="vi-link" href="/a/xb2-089/">周紫珊居士生西记<span class="vi-line">居士，讳毓英，号紫珊，江西吉安巨商周扶九先生之长孙。</span></a>
+      <a class="vi-link" href="/a/xb2-090/">常熟莲华庵放生池碑记（民二十三年）<span class="vi-line">乾为大父，坤为大母，民吾同胞，物吾与也，此儒者民物一视之素志也。</span></a>
+      <a class="vi-link" href="/a/xb2-091/">灵岩山寺重修弥勒楼阁功德碑记（民国二十九年庚辰季夏）<span class="vi-line">弥勒者，当来下生娑婆世界之教主也。</span></a>
+      <a class="vi-link" href="/a/xb2-092/">佛宝赞<span class="vi-line">佛宝赞无穷，尘劫前证大雄。</span></a>
+      <a class="vi-link" href="/a/xb2-093/">法宝赞<span class="vi-line">法宝实难量，空有体用圆彰。</span></a>
+      <a class="vi-link" href="/a/xb2-094/">僧宝赞<span class="vi-line">僧宝不可思，本迹凡圣难知。</span></a>
+      <a class="vi-link" href="/a/xb2-095/">药师佛像赞<span class="vi-line">十二大愿德难量，称名即得脱苦缰。</span></a>
+      <a class="vi-link" href="/a/xb2-096/">药师佛偈<span class="vi-line">药师如来琉璃光，誓愿宏深世莫量。</span></a>
+      <a class="vi-link" href="/a/xb2-097/">阿弥陀佛像赞<span class="vi-line">四十八愿度众生，逆恶归心也来迎。</span></a>
+      <a class="vi-link" href="/a/xb2-098/">阿弥陀经塔赞<span class="vi-line">宝塔巍巍耸太空，无边法藏悉包融。</span></a>
+      <a class="vi-link" href="/a/xb2-099/">西方三圣像赞<span class="vi-line">三圣各已证无心，无心遍应有心人。</span></a>
+      <a class="vi-link" href="/a/xb2-100/">多宝塔赞<span class="vi-line">多宝如来，为满宿愿。</span></a>
+      <a class="vi-link" href="/a/xb2-101/">观世音菩萨像赞<span class="vi-line">遍尘刹国悉现身，尤怜娑婆世界人。</span></a>
+      <a class="vi-link" href="/a/xb2-102/">观世音菩萨偈赞<span class="vi-line">观音誓愿妙难思，赴感应机不失时。</span></a>
+      <a class="vi-link" href="/a/xb2-103/">观音七回向偈<span class="vi-line">愿此持诵胜功德，即蒙大士垂加被。</span></a>
+      <a class="vi-link" href="/a/xb2-104/">庆祝观音偈<span class="vi-line">端坐普陀常入禅，众生有叩遍垂怜。</span></a>
+      <a class="vi-link" href="/a/xb2-105/">改正俗传观音偈赞<span class="vi-line">观音菩萨德最优，正法明佛久证修。</span></a>
+      <a class="vi-link" href="/a/xb2-106/">大势至菩萨像赞<span class="vi-line">如子忆母勤念佛，都摄六根耳听著。</span></a>
+      <a class="vi-link" href="/a/xb2-107/">大势至菩萨偈赞<span class="vi-line">势至菩萨德无疆，辅弼弥陀作慈航。</span></a>
+      <a class="vi-link" href="/a/xb2-108/">地藏菩萨像赞<span class="vi-line">猗欤大士，誓愿宏深。</span></a>
+      <a class="vi-link" href="/a/xb2-109/">地藏菩萨偈赞<span class="vi-line">大士誓愿不可测，运悲周遍尘刹国。</span></a>
+      <a class="vi-link" href="/a/xb2-110/">弥勒菩萨偈赞<span class="vi-line">慈无能胜补处尊，常居兜率演圆音。</span></a>
+      <a class="vi-link" href="/a/xb2-111/">文殊师利菩萨偈赞<span class="vi-line">文殊菩萨德难量，久成龙种上法王。</span></a>
+      <a class="vi-link" href="/a/xb2-112/">普贤菩萨偈赞<span class="vi-line">菩萨慈悲不可陈，圣凡悉使证圆因。</span></a>
+      <a class="vi-link" href="/a/xb2-113/">智积菩萨像赞<span class="vi-line">久侍多宝佛，来礼释迦尊。</span></a>
+      <a class="vi-link" href="/a/xb2-114/">智积菩萨赞（民二十三年）<span class="vi-line">缅维菩萨，悲智洪深。</span></a>
+      <a class="vi-link" href="/a/xb2-115/">净土宗祖堂赞（民二十七年）<span class="vi-line">净土一宗，肇自普贤。</span></a>
+      <a class="vi-link" href="/a/xb2-116/">远公大师像赞（民二十四年）<span class="vi-line">缅维远公，乘愿再来。</span></a>
+      <a class="vi-link" href="/a/xb2-117/">莲宗十二祖赞颂<span class="vi-line">晋初祖庐山东林慧远大师</span></a>
+      <a class="vi-link" href="/a/xb2-118/">彻悟禅师像赞（民二十三年）<span class="vi-line">儒门之俊杰，佛家之魁雄，禅窟之巨狮，教海之神龙。</span></a>
+      <a class="vi-link" href="/a/xb2-119/">达磨祖师像赞<span class="vi-line">特地西来传佛心，东土原多大乘根。</span></a>
+      <a class="vi-link" href="/a/xb2-120/">济公禅师像赞<span class="vi-line">为启众生真正信，故显种种大神通。</span></a>
+      <a class="vi-link" href="/a/xb2-121/">南屏宗乘颂<span class="vi-line">醉菩提，菩提醉，无智之人莫逐队。</span></a>
+      <a class="vi-link" href="/a/xb2-122/">贵池刘公鲁猪齿臼佛记赞（民二十年）<span class="vi-line">一切众生，皆具佛性。</span></a>
+      <a class="vi-link" href="/a/xb2-123/">念诚大德像赞<span class="vi-line">念公大德，冀复灵岩。</span></a>
+      <a class="vi-link" href="/a/xb2-124/">上海慈幼院新屋落成颂<span class="vi-line">济济孤儿，头角峥嵘。</span></a>
+      <a class="vi-link" href="/a/xb2-125/">净土法门殊胜颂（唯其法门殊胜故，智宜女士得往生）<span class="vi-line">净土法门，有教无类。</span></a>
+      <a class="vi-link" href="/a/xb2-126/">徐蔚如居士西归颂<span class="vi-line">猗欤徐君，宿具慧根。</span></a>
+      <a class="vi-link" href="/a/xb2-127/">沙公雪舫懿德颂（民二十二年）<span class="vi-line">懿哉沙叟，宿根甚深。</span></a>
+      <a class="vi-link" href="/a/xb2-128/">屈子建居士西归颂（民二十年）<span class="vi-line">佛心众生心，本体原无二。</span></a>
+      <a class="vi-link" href="/a/xb2-129/">张冕堂居士懿行颂（民二十年）<span class="vi-line">猗欤冕堂公，乘愿而示生。</span></a>
+      <a class="vi-link" href="/a/xb2-130/">周母徐老太太懿行颂（民二十年）<span class="vi-line">猗欤周母，宿有慧根。</span></a>
+      <a class="vi-link" href="/a/xb2-131/">张珊贞烈女颂<span class="vi-line">天地之正气，人当大展施。</span></a>
+      <a class="vi-link" href="/a/xb2-132/">婺源程志鹏居士懿行颂（民二十二年）<span class="vi-line">生今之世，行古之道。</span></a>
+      <a class="vi-link" href="/a/xb2-133/">齐庾南公暨金夫人百岁冥寿颂<span class="vi-line">齐公孝友德超群，夫人更能助芳芬。</span></a>
+      <a class="vi-link" href="/a/xb2-134/">普为现在印送及永远流布文钞者回向颂（民十六年）<span class="vi-line">净土法门，是法界藏。</span></a>
+      <a class="vi-link" href="/a/xb2-135/">临终三大要（民十九年）<span class="vi-line">世间最可惨者，莫甚于死，而且举世之人，无一能幸免者，以故有心欲自利利人者，不可不早为之计虑也。</span></a>
+      <a class="vi-link" href="/a/xb2-136/">净土指要（民二十年）<span class="vi-line">净土法门，乃如来一代时教中之特别法门。</span></a>
+      <a class="vi-link" href="/a/xb2-137/">林文忠公行舆日课发隐（民二十三年）<span class="vi-line">详观古之大忠大孝，建大功，立大业，道济当时，德被后世，浩气塞天地，精忠贯日月者，皆由学佛得力而…</span></a>
+      <a class="vi-link" href="/a/xb2-138/">家庭教育为天下太平之根本发隐（民二十七年）<span class="vi-line">世乱极矣，人各望治，不知其本，望亦徒劳。</span></a>
+      <a class="vi-link" href="/a/xb2-139/">婺源翀田佛光分社发隐（民二十年）<span class="vi-line">佛光者，心光也。此之心光，生佛同具，平等一如，佛不加增，生不加减。</span></a>
+      <a class="vi-link" href="/a/xb2-140/">婺源县内成立佛光分社发隐（民二十二年）<span class="vi-line">佛光者，心光也。此之心光，在凡不减，在圣不增。</span></a>
+      <a class="vi-link" href="/a/xb2-141/">人字发隐（民二十七年为一弟子说）<span class="vi-line">人为倮虫之长，身不过数尺，寿不过数旬，竟与高厚悠久莫测之天地，并称三才，其义何属。</span></a>
+      <a class="vi-link" href="/a/xb2-142/">学医发隐（民二十七年为弟子朱清泰说）<span class="vi-line">佛为大医王，普治众生身心生死等病。</span></a>
+      <a class="vi-link" href="/a/xb2-143/">示华权师病中法语（民二十一年）<span class="vi-line">人生在世，皆不能免疾病死亡之苦。</span></a>
+      <a class="vi-link" href="/a/xb2-144/">示殷德增母子法语二则（民二十五年）<span class="vi-line">因果二字，遍摄世出世间一切诸法，罄无不尽。</span></a>
+      <a class="vi-link" href="/a/xb2-145/">答曲天翔居士问二十七则（民二十一年）<span class="vi-line">●问，弟子信佛之原因，以研究催眠术始。</span></a>
+      <a class="vi-link" href="/a/xb2-146/">示周余志莲女居士法语（民二十年）<span class="vi-line">汝已七十多岁，不久就要死了。</span></a>
+      <a class="vi-link" href="/a/xb2-147/">示冯右书居士临终法语<span class="vi-line">汝病既重，但当一心念佛，求佛接引往生西方。</span></a>
+      <a class="vi-link" href="/a/xb2-148/">江苏吴县佛教会通告各寺院僧众巽言（民二十三年）<span class="vi-line">大觉世尊，乘悲愿以示生，本人心而立教。</span></a>
+      <a class="vi-link" href="/a/xb2-149/">题王宗懿女士书弥陀经弁言（民二十四年）<span class="vi-line">世出世间诸法，无不以诚为本，诸修行人，更当致诚。</span></a>
+      <a class="vi-link" href="/a/xb2-150/">法云寺佛教慈幼院规约书后诫勖诸生（民二十一年）<span class="vi-line">天下事，均以诚为根本。</span></a>
+      <a class="vi-link" href="/a/xb2-151/">普劝敬惜字纸及尊敬经书说（民二十四年）<span class="vi-line">人生世间，所资以成德达才，建功立业，以及一才一艺，养活身家者，皆由文字主持之力，而得成就。</span></a>
+      <a class="vi-link" href="/a/xb2-152/">三余德堂名说（民二十年）<span class="vi-line">宁子德晋，以己之三余堂求开示，冀即世间法，贯通佛法，俾后世子孙，各守敦伦修心之道，以行自利利人…</span></a>
+      <a class="vi-link" href="/a/xb2-153/">宗道名说（民十九年）<span class="vi-line">未生儿，法名宗道，此名即作毕生之称呼，不必更起乳名，冠名并字与号也。</span></a>
+      <a class="vi-link" href="/a/xb2-154/">普陀山普济寺浚莲华池募缘疏（民二十年代作）<span class="vi-line">普陀名山，乃大士示迹之胜地。</span></a>
+      <a class="vi-link" href="/a/xb2-155/">赣州寿量寺重兴缘起疏（民二十二年）<span class="vi-line">实际理地，历尘劫而不变不迁。</span></a>
+      <a class="vi-link" href="/a/xb2-156/">郃阳东乡赵家村观音寺募修葺殿宇圣像疏（民二十四年）<span class="vi-line">观音大士，誓愿弘深，法界众生，等蒙摄受。</span></a>
+      <a class="vi-link" href="/a/xb2-157/">扬州江都扬善坝莲修精舍募建大殿疏（民二十三年）<span class="vi-line">净土法门，三根普被，利钝全收。</span></a>
+      <a class="vi-link" href="/a/xb2-158/">杭州南天竺演福寺募修大殿并各殿堂寮舍疏（民十八年）<span class="vi-line">观世音菩萨，于无量劫前，早成佛道，号正法明。</span></a>
+      <a class="vi-link" href="/a/xb2-159/">募建永年祈祷普利会疏（民十八年，代王一亭居士等作。后因明觉师旋逝，未行）<span class="vi-line">窃以世界本清宁，由情见互异，而遂成棼乱。</span></a>
+      <a class="vi-link" href="/a/xb2-160/">礼念观世音菩萨求子疏（民二十九年庚辰季春作）<span class="vi-line">伏以观音大士，誓愿洪深，法界有情，等蒙摄受。</span></a>
+      <a class="vi-link" href="/a/xb2-161/">莲宗正传跋（民十八年）<span class="vi-line">法雨涓滴录一书，于临终助念，及洗沐，换衣，哭泣等，破坏正念之利害，颇有发明。</span></a>
+      <a class="vi-link" href="/a/xb2-162/">印送净土五经跋（民二十六年）<span class="vi-line">梵网经云，汝是当成佛，我是已成佛，常作如是信，戒品已具足。</span></a>
+      <a class="vi-link" href="/a/xb2-163/">成复初忏悔文跋（民二十五年）<span class="vi-line">因果者，圣人治天下，佛度众生之大权也。</span></a>
+      <a class="vi-link" href="/a/xb2-164/">涵江三江口仙庆寺净业社缘起（民二十年）<span class="vi-line">念佛一法，乃佛法中之总持法门。</span></a>
+      <a class="vi-link" href="/a/xb2-165/">海门汲浜镇助念往生社缘起（民二十年）<span class="vi-line">世间一材一艺，皆须大家互相资助，方能有成。</span></a>
+      <a class="vi-link" href="/a/xb2-166/">企庐莲社缘起（民二十四年）<span class="vi-line">大觉世尊，愍诸众生，迷本妙心，轮回生死。</span></a>
+      <a class="vi-link" href="/a/xb2-167/">福州佛学图书馆缘起（民二十七年）<span class="vi-line">佛者，觉也。自觉，觉他，觉行圆满，方名为佛。</span></a>
+      <a class="vi-link" href="/a/xb2-168/">募修苏州报恩寺报恩塔缘起<span class="vi-line">一切众生，皆有佛性，皆当作佛，是名正因，此属性德，亦本觉也。</span></a>
+      <a class="vi-link" href="/a/xb2-169/">阜阳资福寺重建念佛堂开莲社缘起（民二十六年）<span class="vi-line">如来圣教，法门无量，随依一法，以菩提心修持，皆可以了生死，成佛道。</span></a>
+      <a class="vi-link" href="/a/xb2-170/">募印观世音菩萨本迹感应颂说明（民十四年 办法从略）<span class="vi-line">观世音菩萨，于过去无量劫前，久成佛道，号正法明。</span></a>
       <h2 class="vi-juan">卷下 · 附录</h2>
-      <a class="vi-link" href="/a/xb2-171/">念佛摄心偈（见云水堂书壁，照录）</a>
-      <a class="vi-link" href="/a/xb2-172/">许止净居士往生记并颂</a>
-      <a class="vi-link" href="/a/xb2-173/">得助念失助念之损益比较</a>
-      <a class="vi-link" href="/a/xb2-174/">吃素念佛修净业人，须平时事事多与净行相合，乃可往生</a>
-      <a class="vi-link" href="/a/xb2-175/">复恩施法院院长黄晓浦居士书（附来书 法名德宏）</a>
-      <a class="vi-link" href="/a/xb2-176/">跋傅邹仁显念佛感虎舍猪记后（附来记）</a>
-      <a class="vi-link" href="/a/xb2-177/">藉崔居士复游居士书顺答江易园居士启</a>
-      <a class="vi-link" href="/a/xb2-178/">答周群铮居士书</a>
-      <a class="vi-link" href="/a/xb2-179/">普陀山天华禅院承顶上海崇宁庵募捐启</a>
-      <a class="vi-link" href="/a/xb2-180/">答曾怡芝居士四问</a>
-      <a class="vi-link" href="/a/xb2-181/">傅春浦居士生西记（民国二十七年九月述。余蕅生，陈展西同记）</a>
-      <a class="vi-link" href="/a/xb2-182/">聂云生居士生西记（陈展西记）</a>
-      <a class="vi-link" href="/a/xb2-183/">化痰止咳丸方</a>
-      <a class="vi-link" href="/a/xb2-184/">白矾救命神效方（白矾又名明矾或名矾石）</a>
+      <a class="vi-link" href="/a/xb2-171/">念佛摄心偈（见云水堂书壁，照录）<span class="vi-line">蕅益大师阿弥陀经要解有云，若信愿坚固，临终十念一念，亦决得生。</span></a>
+      <a class="vi-link" href="/a/xb2-172/">许止净居士往生记并颂<span class="vi-line">居士，名业笏，江西彭泽人，清光绪甲辰翰林。</span></a>
+      <a class="vi-link" href="/a/xb2-173/">得助念失助念之损益比较<span class="vi-line">刘晓愚居士，名景烈，江西赣县人。</span></a>
+      <a class="vi-link" href="/a/xb2-174/">吃素念佛修净业人，须平时事事多与净行相合，乃可往生<span class="vi-line">曹亚伯居士，湖北阳新人。</span></a>
+      <a class="vi-link" href="/a/xb2-175/">复恩施法院院长黄晓浦居士书（附来书 法名德宏）<span class="vi-line">端午后二日来示，延至大暑日拜读，计时三十一天。</span></a>
+      <a class="vi-link" href="/a/xb2-176/">跋傅邹仁显念佛感虎舍猪记后（附来记）<span class="vi-line">傅邹仁显，江西清江县东郭村，傅春浦居士之妻（其夫春浦生西事，再见本附录之末）。</span></a>
+      <a class="vi-link" href="/a/xb2-177/">藉崔居士复游居士书顺答江易园居士启<span class="vi-line">江易园居士，本有宿根，有学问之大文人。</span></a>
+      <a class="vi-link" href="/a/xb2-178/">答周群铮居士书<span class="vi-line">来示云，时当末法，彼邪见魔党，往往身泰体健。</span></a>
+      <a class="vi-link" href="/a/xb2-179/">普陀山天华禅院承顶上海崇宁庵募捐启<span class="vi-line">观世音菩萨，誓愿弘深，寻声救苦。</span></a>
+      <a class="vi-link" href="/a/xb2-180/">答曾怡芝居士四问<span class="vi-line">（一）灵岩佛七，多一次回向（他处亦多如此行者）。</span></a>
+      <a class="vi-link" href="/a/xb2-181/">傅春浦居士生西记（民国二十七年九月述。余蕅生，陈展西同记）<span class="vi-line">居士，讳川，号春浦，江西清江县东郭村人。</span></a>
+      <a class="vi-link" href="/a/xb2-182/">聂云生居士生西记（陈展西记）<span class="vi-line">居士，讳传曾，号云生，江西清江人。</span></a>
+      <a class="vi-link" href="/a/xb2-183/">化痰止咳丸方<span class="vi-line">【制法】用荆芥 桔梗 紫菀 百部 白前 陈皮 桑白皮 甘草 各一两 均生研极细末 另加生萝卜子…</span></a>
+      <a class="vi-link" href="/a/xb2-184/">白矾救命神效方（白矾又名明矾或名矾石）<span class="vi-line">凡误食河豚，及其他一切毒物。</span></a>
     </div>
     <nav class="vol-others">
       <h3>其余分册</h3>
@@ -243,5 +261,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

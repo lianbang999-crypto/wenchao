@@ -7,6 +7,16 @@ import { aiFormat, citationExcerpt, aiSpeakToggle, aiSpeakStop, verifyBadgeHTML,
   FB_ICON, citeHover, copyText, appendVerify, localPron } from './ai-core.js';
 
 const $ = (s) => document.querySelector(s);
+const V_TRAD = '20261224-1';     // trad.js / t2s.js 的版本：两者按不可变缓存发出，改了内容就要改这里
+function loadScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => { s.remove(); resolve(false); };
+    document.head.appendChild(s);
+  });
+}
 const CFG = window.WENCHAO_CONFIG || {};
 
 /* ---------- 外语翻译：先决定这台机器要不要这枚键 ----------
@@ -273,13 +283,36 @@ function nativeOffline() {
   } catch (e) { return false; }
 }
 
-async function fullSearch(kw) {
+/* 搜索词认繁体：正文是简体，读者打「往生淨土」要能搜到「往生净土」。
+   字表首次用到搜索框时才载入；没载到就照原样搜，不拦人。
+   返回依次可试的写法，篇名与正文同一套口径。 */
+let _t2s = null;
+function loadT2S() {
+  if (!_t2s) _t2s = loadScript('/js/t2s.js?v=' + V_TRAD).then((ok) => { if (!ok) _t2s = null; return ok; });
+  return _t2s;
+}
+const kwVariants = (kw) => (window.WenchaoT2S ? window.WenchaoT2S.variants(kw) : [kw]);
+const titleHit = (title, kws) => kws.some((k) => title.includes(k));
+async function searchBody(q) {
+  const res = await fetch(CFG.aiEndpoint.replace(/\/$/, '') + '/search', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ q }),
+  });
+  if (!res.ok) throw new Error('search ' + res.status);
+  return res.json();
+}
+
+async function fullSearch(raw) {
+  let kw = raw;
   const tree = $('#nav-tree');
   tree.innerHTML = '<p class="nav-empty">正在搜索…</p>';
+  await loadT2S();
+  const kws = kwVariants(raw);
+  kw = kws[0];
   const hits = [];
   const seen = new Set();
   for (const it of flat) {                 // 篇名匹配：本地过滤已加载目录，无需请求
-    if (!it.title.includes(kw)) continue;
+    if (!titleHit(it.title, kws)) continue;
     seen.add(it.id);
     hits.push({ id: it.id, t: it.title, v: it.volName || '', snip: '' });
     if (hits.length >= 100) break;
@@ -290,12 +323,12 @@ async function fullSearch(kw) {
       bodyFailed = true;
     } else {
       try {
-        const res = await fetch(CFG.aiEndpoint.replace(/\/$/, '') + '/search', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ q: kw }),
-        });
-        if (!res.ok) throw new Error('search ' + res.status);
-        const data = await res.json();
+        let data = await searchBody(kw);
+        // 头一种写法没有，再试别的（多半用不上：绝大多数词只有一种写法）
+        for (let i = 1; i < kws.length && data.ready !== false && !(data.hits || []).length; i++) {
+          data = await searchBody(kws[i]);
+          if ((data.hits || []).length) kw = kws[i];
+        }
         if (data.ready === false) indexEmpty = true;   // 后端正文索引未建（lexRows=0）
         for (const h of (data.hits || [])) {
           if (seen.has(h.i) || hits.length >= 100) continue;
@@ -314,7 +347,7 @@ async function fullSearch(kw) {
       ? (nativeOffline()
           ? '当前没有网络，正文检索用不了，只能按篇名搜。<br>正文已在本机，照常翻阅不受影响。'
           : '正文全文搜索暂不可用，请检查网络（也可只按篇名搜）')
-      : '没有找到「' + esc(kw) + '」';
+      : '没有找到「' + esc(raw) + '」';
   tree.innerHTML = hits.length
     ? `<p class="search-count">共找到 ${hits.length}${hits.length >= 100 ? '+' : ''} 篇</p>` +
       hits.map((h) => `
@@ -368,20 +401,19 @@ function ensureTree() {
   treeDone = true;
   renderTree();
   highlightNav();
-  maybeTradify($('#nav-tree'));   // 繁体模式下晚建的树也要跟着转
 }
 function renderTree(filter) {
   const tree = $('#nav-tree');
   if (filter) {
     const kw = filter.trim();
-    const hits = flat.filter((it) => it.title.includes(kw)).slice(0, 80);
+    const kws = kwVariants(kw);
+    const hits = flat.filter((it) => titleHit(it.title, kws)).slice(0, 80);
     tree.innerHTML =
       `<button class="ft-btn" id="ft-go">全文搜索「${esc(kw)}」</button>` +
       (hits.length
         ? hits.map((it) => navItemHtml(it, true)).join('')
         : '<p class="nav-empty">无此篇名，可试全文搜索</p>');
     bindNavItems(tree);
-    maybeTradify(tree);
     $("#ft-go").onclick = () => fullSearch(kw);
     return;
   }
@@ -402,7 +434,6 @@ function renderTree(filter) {
     return `<details class="nav-vol" data-vol="${vol.id}"><summary><span class="tri"></span>${esc(vol.name)}<span class="count">${count}篇</span></summary>${juans}</details>`;
   }).join('');
   bindNavItems(tree);
-  maybeTradify(tree);
 }
 // 目录显示用篇名：去掉卷首长标题尾部的编者注「（附录于后）」，正文页仍用全名
 const navTitle = (t) => t.replace(/（附录于后）$/, '');
@@ -427,7 +458,11 @@ function highlightNav() {
   const volEl = $(`.nav-vol[data-vol="${current.volume}"]`);
   if (volEl) volEl.open = true;
 }
-$('#nav-search').addEventListener('input', (e) => renderTree(e.target.value));
+$('#nav-search').addEventListener('input', (e) => {
+  renderTree(e.target.value);
+  // 字表头一回载到时，用框里现有的字再筛一次
+  if (!window.WenchaoT2S) loadT2S().then((ok) => { const v = $('#nav-search').value; if (ok && v) renderTree(v); });
+});
 
 /* ---------- 路由 ---------- */
 window.addEventListener('popstate', route);
@@ -457,18 +492,16 @@ async function route() {
     current = null;
     $('#topbar-title').textContent = '印祖法相';
     $('#ai-context').textContent = '基于印光法师文钞全集';
-    maybeTradify($('#reader'));
     return;
   }
   // 「我的」页（hash 路由，仅在非文章路径下命中）
   if (location.hash === '#me' && !/^\/a\//.test(location.pathname)) {
-    await booksReady; renderMine(); maybeTradify($('#reader')); return;
+    await booksReady; renderMine(); return;
   }
   const r = articleRoute();
   // 首页/「我的」要照着目录画；文章页不必——renderArticle 只在拼上下篇时才等目录
-  if (!r) { await booksReady; renderHome(); maybeTradify($('#reader')); return; }
+  if (!r) { await booksReady; renderHome(); return; }
   await renderArticle(r.id);
-  maybeTradify($('#reader'));     // 繁体模式：正文渲染后转换
   // 分享二维码深链：?p=N 进入文白对照并定位到所引段落（便于对照原文/白话；不改用户保存的模式）
   if (r.p !== null && r.p !== undefined && r.p !== '') {
     const ab = document.querySelector('#reader .art-body');
@@ -534,6 +567,29 @@ function wireMineItems(root, delRerender) {
   });
 }
 
+/* 首页的找文入口：搜索、专题、问文钞。此前三样都收在左右抽屉里，头一回来的人看不见。
+   与 build_article_pages.py 的 HOME_FIND 是同一份标记，改一处要改两处。 */
+const HOME_TOPICS = [['nianfo', '念佛法门'], ['xinyuan', '信愿往生'], ['linzhong', '临终助念'], ['yinguo', '因果报应'],
+  ['jiesha', '戒杀护生'], ['dunlun', '家庭教育'], ['chengjing', '持戒诚敬'], ['guanyin', '观音感应']];
+const homeFindHtml = () =>
+  `<form class="home-search" role="search"><input type="search" aria-label="搜索文钞" placeholder="搜篇名或正文" autocomplete="off"><button type="submit">搜索</button></form>
+      <nav class="home-topics" aria-label="专题"><span>专题</span>${HOME_TOPICS.map(([s, n]) => `<a href="/t/${s}/">${n}</a>`).join('')}<a href="/t/">全部</a></nav>
+      <a class="home-ask" href="/ask/"><strong>问文钞</strong><span>AI 助读</span></a>`;
+function wireHomeFind() {
+  const f = $('#reader .home-search');
+  if (!f) return;
+  const box = f.querySelector('input');
+  box.addEventListener('focus', loadT2S, { once: true });
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const kw = box.value.trim();
+    if (!kw) { box.focus(); return; }
+    openDrawer('L');                  // 结果列在目录栏里，与那边的搜索是同一处
+    $('#nav-search').value = kw;
+    fullSearch(kw);
+  };
+}
+
 function renderHome() {
   current = null;
   document.body.classList.remove('nav-hidden');   // 回首页顶栏必现
@@ -558,6 +614,7 @@ function renderHome() {
         <h1 class="v-title" style="margin:0">印光法师文钞</h1>
         <span class="seal" aria-hidden="true">文钞</span>
       </div>
+      ${homeFindHtml()}
       ${resumeCardHtml()}
       <h2>${books.length} 部 · 共 ${total} 篇</h2>
       ${vols}
@@ -569,6 +626,7 @@ function renderHome() {
     </div>`;
   paintProgress();
   { const rc = $('#reader .resume-card'); if (rc) rc.onclick = () => goArticle(rc.dataset.id); }
+  wireHomeFind();
   document.querySelectorAll('.vol-card').forEach((b) => {
     b.onclick = () => {
       openDrawer('L');
@@ -804,6 +862,27 @@ function segSrcHtml(seg) {
     : `<div class="seg-src">${esc(seg.src)}</div>`;
 }
 
+/* 分享本篇：取开篇一段入卡，约一百五十字、收在句末；二维码直达全篇。
+   有原文取原文，只有白话的篇目取白话，层次由 share.js 标明。 */
+function shareArticle(art) {
+  if (!(window.WenchaoShare && window.WenchaoShare.card)) { copyText(location.href); toast('已复制本篇链接'); return; }
+  const layer = art.segments.some((s) => s.orig.length) ? 'orig' : 'trans';
+  const paras = art.segments.reduce((a, s) => a.concat(s[layer]), []);
+  let text = '';
+  for (const p of paras) {
+    for (const sent of p.replace(/\[\d{1,3}\]/g, '').trim().match(/[^。！？]*[。！？]?[”’」』）]*/g) || []) {
+      if (text && (text + sent).length > 150) break;
+      text += sent;
+    }
+    if (text.length >= 60) break;
+    text += '\n';
+  }
+  const meta = window.__wcShare || {};
+  const show = (s) => (tradOn() ? window.WenchaoTrad.conv(s) : s);
+  window.WenchaoShare.card({ parts: [{ kind: layer, text: show(text.trim()) }], title: meta.title || art.title, book: meta.book || '' },
+    (CFG.shareBase || location.origin).replace(/\/+$/, '') + articleHref(art.id));
+}
+
 async function renderArticle(id) {
   const reader = $('#reader');
   // 直接进入 /a/{id}/ 时正文已由 build_article_pages.py 预渲染在 HTML 里，首屏早就画好了。
@@ -959,6 +1038,7 @@ async function renderArticle(id) {
       ${notesHtml}
       ${backHtml}
       ${srcLine}
+      <p class="art-share"><button type="button">分享本篇</button></p>
       ${navHtml}
     </div>`;
 
@@ -968,6 +1048,8 @@ async function renderArticle(id) {
     book: ((_bk.group || art.volumeName || '').split(/\s*·\s*/)[0] || '').trim(),
     title: art.title || '',
   };
+
+  reader.querySelector('.art-share button').onclick = () => shareArticle(art);
 
   // 模式切换（无白话篇：分层条恒显但仅「原文」可用，点灰键轻提示）
   reader.querySelectorAll('.mode-bar .seg').forEach((b) => {
@@ -1210,7 +1292,7 @@ function addHighlightFromSelection(range) {
     const whole = document.createRange(); whole.selectNodeContents(el);
     const s = r.compareBoundaryPoints(Range.START_TO_START, whole) <= 0 ? 0 : offsetIn(el, r.startContainer, r.startOffset);
     const e = r.compareBoundaryPoints(Range.END_TO_END, whole) >= 0 ? el.textContent.length : offsetIn(el, r.endContainer, r.endOffset);
-    if (e > s) add.push({ p, s, e, t: el.textContent.slice(s, Math.min(e, s + 40)) });
+    if (e > s) add.push({ p, s, e, t: elSrcText(el).slice(s, Math.min(e, s + 40)) });
   });
   if (!add.length) return false;
   setHls(current.id, mergeHls([...getHls(current.id), ...add]));
@@ -1365,7 +1447,7 @@ function buildUnits(layer) {
       acceptNode: (n) => (n.nodeValue && !(n.parentElement && n.parentElement.closest('sup.note-ref')))
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
     });
-    let n; while ((n = w.nextNode())) { const v = n.nodeValue; for (let i = 0; i < v.length; i++) { map.push([n, i]); s += v[i]; } }
+    let n; while ((n = w.nextNode())) { const v = srcText(n); for (let i = 0; i < v.length; i++) { map.push([n, i]); s += v[i]; } }
     const push = (a, b) => {
       let ai = a; while (ai < b && /\s/.test(s[ai])) ai++;
       let bi = b - 1; while (bi > ai && /\s/.test(s[bi])) bi--;
@@ -1732,7 +1814,7 @@ async function toggleTranslate(btn) {
   if (!paras.length) { toast('本篇没有可翻译的正文'); return; }
 
   // 断网时先说清楚，别让人对着转圈等一场空。本机已缓存过的仍照常展开。
-  const anyCached = paras.some((p) => trCacheGet((p.textContent || '').trim()));
+  const anyCached = paras.some((p) => trCacheGet(elSrcText(p).trim()));
   if (!anyCached && !nativeIsOnline()) { toast('翻译需要联网'); return; }
 
   trOn = true; trBusy = true;
@@ -1749,7 +1831,7 @@ async function toggleTranslate(btn) {
   let failed = 0;
   for (let i = 0; i < paras.length; i++) {
     if (token !== trToken) return;                 // 已被收起或切篇
-    const src = (paras[i].textContent || '').trim();
+    const src = elSrcText(paras[i]).trim();
     if (!src) continue;
 
     let tr = trCacheGet(src);
@@ -1792,7 +1874,7 @@ function nativeIsOnline() {
 /* ---------- 偏好控件 ---------- */
 // 调字号/换字体后正文重排、总高变化 → 刷新高度缓存与进度条（续读落点不动，仅让进度条即时准确）
 const afterFontChange = () => { applyPrefs(); measureMax(); paintProgress(); };
-const incFont = () => { prefs.fs = Math.min(24, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
+const incFont = () => { prefs.fs = Math.min(30, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
 const decFont = () => { prefs.fs = Math.max(14, prefs.fs - 1); store.set('fs', prefs.fs); afterFontChange(); };
 
 /* ---------- 阅读设置（唯一一套）：字号 · 字体 · 底色 · 文字 ----------
@@ -1921,44 +2003,42 @@ function closeAaSheet(instant) {
   });
 }
 
-/* ---------- 简繁转换（OpenCC 自托管，懒加载；仅显示层，不改底本数据）---------- */
-let _conv = null;
-function loadOpenCC() {
-  if (_conv) return Promise.resolve(_conv);
-  return new Promise((resolve) => {
-    const s = document.createElement('script');
-    s.src = '/js/opencc.js?v=20260616-ai-v2';
-    s.onload = () => {
-      try {
-        const c = OpenCC.Converter({ from: 'cn', to: 'tw' });
-        _conv = (t) => c(t).replace(/唸/g, '念');   // 佛教保留"念佛"，不作"唸"
-      } catch (e) { _conv = (t) => t; }
-      resolve(_conv);
-    };
-    s.onerror = () => { _conv = (t) => t; resolve(_conv); };
-    document.head.appendChild(s);
-  });
+/* ---------- 简繁转换（trad.js：OpenCC + 文言校正，懒加载；仅显示层，不改底本数据）----------
+   开着繁体时由 trad.js 盯住整页，后插进来的标题、目录、弹卡、提示、回答一并转换，
+   各处渲染代码只管出简体，不必各自记得补一次转换。 */
+const tradOn = () => !!(window.WenchaoTrad && window.WenchaoTrad.isOn());
+// 文本节点的简体原文：存划线摘句、送朗读和翻译都用它，与当下显示的是简是繁无关
+const srcText = (n) => (window.WenchaoTrad ? window.WenchaoTrad.srcOf(n) : n.nodeValue);
+function elSrcText(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let s = '', n;
+  while ((n = w.nextNode())) s += srcText(n);
+  return s;
 }
-function tradify(root) {                 // 把元素内文本节点 简→繁（不碰标签/属性）
-  if (!_conv || !root) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.nodeValue && /[一-鿿]/.test(n.nodeValue)
-      && !(n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)))
-      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-  });
-  const ns = []; let n; while ((n = w.nextNode())) ns.push(n);
-  ns.forEach((t) => { t.nodeValue = _conv(t.nodeValue); });
+let _tradReady = null;
+function startTrad() {
+  if (!_tradReady) {
+    _tradReady = loadScript('/js/trad.js?v=' + V_TRAD).then((ok) => {
+      if (!ok) { _tradReady = null; return false; }
+      window.WenchaoTrad.onChange((roots) => {     // 正文换了字，挂在上面的划线要重铺
+        const rd = $('#reader');
+        if (roots.some((r) => r.contains(rd) || rd.contains(r))) applyMarks();
+      });
+      return true;
+    });
+  }
+  return _tradReady.then((ok) => (ok && prefs.trad ? window.WenchaoTrad.on() : ok));
 }
-function maybeTradify(el) { if (prefs.trad && _conv && el) tradify(el); }
 function setTrad(on) {
   stopRead();     // 简繁切换会改写文本节点，正读着的 Range 会失效 → 先停
   prefs.trad = on; store.set('trad', on); applyPrefs();
   if (on) {
-    loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
-  } else {
-    // 从简体源重渲染（无损还原）；目录树没建过就别在这儿建，留给首次开抽屉
-    route(); if (treeDone) renderTree($('#nav-search').value);
-  }
+    startTrad().then((ok) => {
+      if (ok) return;
+      prefs.trad = false; store.set('trad', false); applyPrefs();
+      toast('繁体字库没有载入，请检查网络后再试');
+    });
+  } else if (window.WenchaoTrad) window.WenchaoTrad.off();
 }
 
 /* ---------- AI 助读 ---------- */
@@ -2020,7 +2100,7 @@ function aiWelcome() {
   div.innerHTML =
     '<p class="aw-greet">南无阿弥陀佛</p>' +
     '<p class="aw-lead">心有所惑，皆可来问。</p>' +
-    '<p>无论念佛、信愿、因果、家庭，还是病苦、临终大事，我都会依《印光法师文钞》原文为您解答，并附出处可查。</p>' +
+    '<p>念佛、信愿、因果、家庭，或是病苦、临终大事，都可以问。AI 检索文钞作答，并附出处可查。</p>' +
     '<p class="aw-hint">点上方常见问题，或在下方直接问。</p>';
   aiLog.appendChild(div);
 }
@@ -2031,11 +2111,10 @@ function renderBot(rec) {
   const div = document.createElement('div');
   div.className = 'ai-msg bot';
   div.innerHTML = aiFormat(rec.c, rec.p);
-  maybeTradify(div);
   wireCites(div, rec.p);
   aiLog.appendChild(div);
   appendVerify(div, rec.v);
-  aiFeedback(div, rec.q, rec.c, rec.p);
+  aiFeedback(div, rec.q, rec.c, rec.p, rec.v);
   return div;
 }
 // 启动：有留存会话则恢复（含上下文与可点出处），否则显示欢迎语
@@ -2079,7 +2158,6 @@ async function aiAsk(q) {
   const paint = () => {                       // 边流式边排版（Markdown + 角标）
     const d = ensureDiv();
     d.innerHTML = aiFormat(full, passages);
-    maybeTradify(d);
     wireCites(d, passages);
     aiLog.scrollTop = aiLog.scrollHeight;
   };
@@ -2141,7 +2219,7 @@ async function aiAsk(q) {
   aiHistory.push({ role: 'assistant', content: full });
   if (full !== '（无回复）') {
     appendVerify(ensureDiv(), verify);
-    aiFeedback(ensureDiv(), q, full, passages);
+    aiFeedback(ensureDiv(), q, full, passages, verify);
     aiSession.push({ r: 'u', c: q });
     aiSession.push({ r: 'b', c: full, p: passages || [], q, v: verify });
     saveSession();
@@ -2149,20 +2227,16 @@ async function aiAsk(q) {
 }
 // appendVerify（核验徽标落地）、copyText/execCopy（复制）、FB_ICON（图标集）已移至共享内核 ai-core.js。
 // 把一问一答制成可转发的图（复用 share.js 的卡片/二维码/系统分享）
-function aiShare(question, reply, passages) {
+function aiShare(question, reply, passages, verify) {
   if (!(window.WenchaoShare && window.WenchaoShare.aiCard)) { copyText(reply); return; }
-  // 仅去引用角标与加粗符；保留小标题/序号/要点，供分享卡按结构排版
-  const body = (reply || '')
-    .replace(/\[\d{1,2}\]/g, '').replace(/\*\*/g, '')
-    .replace(/\n{3,}/g, '\n\n').trim();
   // 二维码直达独立 AI 页 /ask/；AI 问答卡见 share.js 的 drawAICard
   const base = (CFG.shareBase || location.origin).replace(/\/$/, '');
-  window.WenchaoShare.aiCard(question, body, base + '/ask/');
+  window.WenchaoShare.aiCard(question, reply, base + '/ask/', passages, verify);
 }
 // 朗读用纯文本 + 佛门读音替换（PRON/speakable）已并入共享内核 ai-core.js 的 localPron，阅读器与 AI 降级共用一张表。
 // AI 回答朗读：高清(服务端 CosyVoice2) 优先、失败自动降级本机；逻辑集中在共享内核 aiSpeakToggle。
 const aiSpeak = (reply, btn) => aiSpeakToggle(CFG.aiEndpoint || '/api/ai', reply, btn, { speak: FB_ICON.speak, stop: FB_ICON.stop });
-function aiFeedback(el, question, reply, passages) {
+function aiFeedback(el, question, reply, passages, verify) {
   const bar = document.createElement('div');
   bar.className = 'ai-fb';
   bar.innerHTML =
@@ -2174,7 +2248,7 @@ function aiFeedback(el, question, reply, passages) {
     '<button class="ai-fb-btn" data-v="down" type="button" title="需更正" aria-label="需更正">' + FB_ICON.down + '</button>';
   el.appendChild(bar);
   bar.querySelector('.ai-speak').onclick = function () { aiSpeak(reply, this); };
-  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages); };
+  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages, verify); };
   const cp = bar.querySelector('.ai-copy');
   cp.onclick = () => {
     copyText(reply);
@@ -2452,7 +2526,7 @@ async function boot() {
     })
     .catch(() => { books = []; flat = []; $('#nav-stats').textContent = '目录载入失败'; });
   await route();
-  if (prefs.trad) loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
+  if (prefs.trad) startTrad();
   /* 离线 APP 里内容已随包出厂、由原生按「覆盖层→出厂内容」取，再套一层 Service Worker
      只会和它抢着应答同一批请求，还可能把增量更新前的旧内容缓存住。故 APP 内不注册。 */
   if (!isOfflineApp && 'serviceWorker' in navigator

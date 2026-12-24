@@ -10,11 +10,18 @@
   var CFG = window.WENCHAO_CONFIG || {};
   var MAX = CFG.shareMaxChars || 800;
   var SERIF = '"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",serif';
+  var KAI = '"LXGW WenKai GB Screen","Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif';
   // CJK 避头尾：不可行首 / 不可行尾 字符
   var FORBID_START = '。，、；：！？）」』】》〕…·.,!?;:)]}％%”’';
   var FORBID_END = '（「『【《〔“‘([{';
 
-  var picked = null;     // { text, id, title, pIndex }
+  // 卡上由程序补写的字（篇名、书名、标签）随读者当下的简繁；所选正文取自页面，本就是当下所见
+  function T(s) {
+    var t = window.WenchaoTrad;
+    return t && t.isOn && t.isOn() ? t.conv(s) : s;
+  }
+
+  var picked = null;     // { parts, id, title, book, pIndex }
   var lastUrl = '', lastText = '';
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -36,11 +43,45 @@
     base = base.replace(/[#?].*$/, '').replace(/\/+$/, '');
     return base + '/a/' + encodeURIComponent(id) + '/' + (p != null ? '?p=' + p : '');
   }
-  // 选区起点所在段落是「原文」还是「白话」（白话为今译，分享时须注明，避免误作大师原话）
-  function paraKindOf(node) {
-    var el = node && (node.nodeType === 1 ? node : node.parentElement);
-    var p = el && el.closest ? el.closest('p.p-orig, p.p-trans') : null;
-    return p ? (p.classList.contains('p-trans') ? 'trans' : 'orig') : '';
+  /* 把选区拆成「原文」「白话」两份：对照模式下一拖就连着两层，
+     混成一段印在卡上，今译便冒充了大师原话。故逐段认清是哪一层再归拢，
+     只取看得见的段落，注释角标（上标数字）不带。 */
+  function partsOf(range) {
+    var body = $('.art-body', reader());
+    var got = { orig: [], trans: [] };
+    if (!body) return [];
+    var ps = body.querySelectorAll('p.p-orig, p.p-trans');
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (!range.intersectsNode(p) || !p.getClientRects().length) continue;
+      var r = document.createRange();
+      r.selectNodeContents(p);
+      if (r.compareBoundaryPoints(Range.START_TO_START, range) < 0) r.setStart(range.startContainer, range.startOffset);
+      if (r.compareBoundaryPoints(Range.END_TO_END, range) > 0) r.setEnd(range.endContainer, range.endOffset);
+      var frag = r.cloneContents();
+      frag.querySelectorAll('sup.note-ref').forEach(function (n) { n.remove(); });
+      var t = frag.textContent.replace(/\s+/g, ' ').trim();
+      if (clen(t)) got[p.classList.contains('p-trans') ? 'trans' : 'orig'].push(t);
+    }
+    return [{ kind: 'orig', text: got.orig.join('\n') }, { kind: 'trans', text: got.trans.join('\n') }]
+      .filter(function (x) { return x.text; });
+  }
+  function partsLen(parts) { return parts.reduce(function (n, x) { return n + clen(x.text); }, 0); }
+  // 超长时按先原文后白话的次序截到 MAX 字
+  function clipParts(parts) {
+    var left = MAX, out = [];
+    for (var i = 0; i < parts.length && left > 0; i++) {
+      var n = clen(parts[i].text);
+      out.push({ kind: parts[i].kind, text: n > left ? sliceByChars(parts[i].text, left) + '…' : parts[i].text });
+      left -= n;
+    }
+    return out;
+  }
+  // 复制用文字：两层都有时各标其名，只有一层时由落款注明
+  function partsText(parts, src) {
+    var two = parts.length > 1;
+    return parts.map(function (x) { return (two ? T(x.kind === 'trans' ? '【白话今译】' : '【原文】') + '\n' : '') + x.text; }).join('\n\n') +
+      (src ? '\n——' + src : '');
   }
   // 选区起点所在段落在 .art-body 内的序号（深链定位用，与 app.js scrollToPara 同口径）
   function paraIndexOf(node) {
@@ -91,9 +132,7 @@
     // 复制：选段文字 + 出处落款（与法布施卡同口径），供摘抄笔记；轻反馈后自动收条
     $('.sb-copy', bar).addEventListener('click', function () {
       if (!picked) return;
-      var text = picked.text.replace(/[ \t]+/g, ' ').trim();
-      var src = srcOf(picked);
-      copyText(text + (src ? '\n——' + src : ''), $('span', this));
+      copyText(partsText(picked.parts, srcOf(picked)), $('span', this));
       // 轻反馈显示完再收：清选区（防指针一动操作条又弹回）并收条
       setTimeout(function () {
         try { window.getSelection().removeAllRanges(); } catch (e) {}
@@ -141,17 +180,19 @@
     if (!text || !clen(text)) { hideBar(); return; }
     var body = $('.art-body', reader());
     if (!body || !body.contains(sel.anchorNode) || !body.contains(sel.focusNode)) { hideBar(); return; }
-    var n = clen(text);
+    var range = sel.getRangeAt(0).cloneRange();   // 供「划线」用：点按钮时活动选区可能已收起
+    var parts = partsOf(range);
+    if (!parts.length) { hideBar(); return; }     // 只选到标签、出处行，没有正文
+    var n = partsLen(parts);
     var pIndex = paraIndexOf(sel.anchorNode);
     var key = selectionKey(id, pIndex, text);
     if (key === lastSelKey && bar && !bar.hidden) return;
     lastSelKey = key;
     var meta = window.__wcShare || {};
     picked = {
-      text: text, id: id,
+      parts: parts, id: id,
       title: meta.title || curTitle(), book: meta.book || '',
-      pIndex: pIndex, kind: paraKindOf(sel.anchorNode),
-      range: sel.getRangeAt(0).cloneRange(),   // 供「划线」用：点按钮时活动选区可能已收起
+      pIndex: pIndex, range: range,
     };
     ensureBar();
     barCount.textContent = n > MAX ? '仅取前 ' + MAX + ' 字分享' : '';   // 极简：平时不显字数，仅超限时轻提示
@@ -206,82 +247,113 @@
   }
   function closeModal() { if (modal) modal.hidden = true; }
 
-  // 出处落款：原文段只标《书名》篇名；白话段在书名后注明「白话文」（书名已含「白话」则不重复），
-  // 避免今译被误作大师原话。复制与分享卡共用同一口径。
+  // 复制的落款：含原文的标《书名》篇名；全是白话的在书名后注明「白话文」（书名已含「白话」则不重复），
+  // 避免今译被误作大师原话。
   function srcOf(p) {
+    var onlyTrans = p.parts.length === 1 && p.parts[0].kind === 'trans';
     var book = p.book ? '《' + p.book + '》' : '';
-    if (book && p.kind === 'trans' && !/白话/.test(p.book)) book += '白话文';
+    if (book && onlyTrans && !/白话/.test(p.book)) book += '白话文';
     var src = book + (book && p.title ? '·' : '') + (p.title || '');
-    if (!book && p.kind === 'trans') src += '（白话）';
-    return src;
+    if (!book && onlyTrans) src += '（白话）';
+    return T(src);
   }
 
   async function openCard() {
     if (!picked) return;
-    var text = picked.text.replace(/[ \t]+/g, ' ').trim();
-    await showCard(text, srcOf(picked), shareUrl(picked.id, picked.pIndex), picked.title);
+    await showCard(picked, shareUrl(picked.id, picked.pIndex));
     hideBar();
   }
 
-  /* 通用「制作分享卡」入口：选段分享与 AI 问答分享共用同一套绘制/二维码/系统分享。
-   * text 支持多段（\n 分段，首行缩进）；src 为落款；url 进二维码；title 仅作保存文件名。 */
-  async function showCard(text, src, url, title) {
+  /* 制作分享卡。p：{ parts:[{kind:'orig'|'trans', text}], title 篇名, book 书名 }；url 进二维码。
+     选段分享与篇末「分享本篇」共用。 */
+  async function showCard(p, url) {
     ensureModal();
-    text = String(text || '').trim();
-    if (clen(text) > MAX) text = sliceByChars(text, MAX) + '…';
+    var parts = clipParts(p.parts);
     picked = picked || {};
-    if (title) picked.title = title;
-    lastText = text + (src ? '\n——' + src : '');
+    picked.title = p.title;               // 存图文件名用
+    lastText = partsText(parts, srcOf({ parts: parts, title: p.title, book: p.book }));
     lastUrl = url || (CFG.shareBase || location.origin);
     modal.hidden = false;
     modalImg.removeAttribute('src');
-    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
-    await ensureQR();
-    var canvas = drawCard(text, src, lastUrl);
-    modalImg.src = canvas.toDataURL('image/png');
+    var all = parts.map(function (x) { return x.text; }).join('') + T('原文白话今译扫码恭读' + p.title + p.book) + '《》——…';
+    await Promise.all([needFonts(all), ensureQR()]);
+    modalImg.src = drawCard(parts, T(p.title || '印光法师文钞'), p.book ? T('《' + p.book + '》') : '', lastUrl).toDataURL('image/png');
   }
 
-  /* AI 问答卡：问/答分区 + 顶部一行来源说明 + 二维码。与选段卡分开，避免把 AI 整理误作文钞原文。 */
-  async function showAICard(question, answer, url) {
+  /* 网络字体是切片按需载入的：页面上没出现过的字，画布直接写会落到系统字体，
+     同一张卡上忽宋忽黑。故先按这张卡要用的字把切片取齐；弱网最多等 4 秒，照样出卡。 */
+  function needFonts(text) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var jobs = Promise.all(['400 40px "Noto Serif SC"', '600 40px "Noto Serif SC"', '40px "LXGW WenKai GB Screen"']
+      .map(function (f) { return document.fonts.load(f, text).catch(function () {}); }));
+    return Promise.race([jobs, new Promise(function (ok) { setTimeout(ok, 4000); })]);
+  }
+
+  /* AI 问答卡：问/答分区 + 来源说明 + 出处清单 + 二维码。与选段卡分开，避免把 AI 整理误作文钞原文。
+     answer 是带 [n] 角标的原始回答，passages 是检索到的段落，verify 是后端的引用自检结果。
+     角标保留为〔n〕并在卡末列出对应篇名；加粗符去掉，小标题/序号/要点留给排版用。 */
+  async function showAICard(question, answer, url, passages, verify) {
     ensureModal();
-    question = String(question || '').trim();
-    answer = String(answer || '').trim();
-    if (clen(answer) > MAX) answer = sliceByChars(answer, MAX) + '…';
+    passages = passages || [];
+    question = T(String(question || '').trim());
+    var used = {}, warn = !!(verify && verify.cited && !verify.faithful);
+    answer = T(String(answer || '').replace(/\*\*/g, '').replace(/\[(\d{1,2})\]/g, function (m, n) {
+      if (!passages[n - 1]) return '';
+      used[+n] = 1; return '〔' + (+n) + '〕';
+    }).replace(/\n{3,}/g, '\n\n').trim());
+    var refs = Object.keys(used).map(Number).sort(function (a, b) { return a - b; })
+      .map(function (n) { return { n: n, t: T(passages[n - 1].title || '') }; });
+    if (clen(answer) > MAX) {
+      answer = sliceByChars(answer, MAX) + '…';
+      refs = refs.filter(function (x) { return answer.indexOf('〔' + x.n + '〕') >= 0; });
+    }
     picked = picked || {}; picked.title = '问文钞';
-    lastText = '问：' + question + '\n\n' + answer;
+    lastText = T('问：') + question + '\n\n' + answer +
+      (refs.length ? '\n\n' + T('出处') + '\n' + refs.map(function (x) { return '〔' + x.n + '〕《' + x.t + '》'; }).join('\n') : '') +
+      '\n\n' + T(AI_NOTE) + (warn ? '\n' + T(AI_WARN) : '');
     lastUrl = url || (CFG.shareBase || location.origin);
     modal.hidden = false;
     modalImg.removeAttribute('src');
-    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
-    await ensureQR();
-    var canvas = drawAICard(question, answer, lastUrl);
-    modalImg.src = canvas.toDataURL('image/png');
+    await Promise.all([needFonts(lastText + T('问答文钞本文由 AI 基于《印光法师文钞》检索整理扫码进入「」')), ensureQR()]);
+    modalImg.src = drawAICard(question, answer, lastUrl, refs, warn).toDataURL('image/png');
   }
 
-  // 暴露给 app.js / ask.js：选段卡(card) 与 AI 问答卡(aiCard)
+  // 暴露给 app.js / ask.js：文钞选段卡(card) 与 AI 问答卡(aiCard)
   window.WenchaoShare = { card: showCard, aiCard: showAICard };
 
-  /* ---------- 画「法布施卡」：素纸细框 + 所选文字 + 出处落款 + 二维码 ----------
-     极简三段式：正文（宽行距）· 落款行（右对齐出处）· 中缝短线下二维码。
-     不加品牌抬头、不加印章，纯内容排版。 */
-  function drawCard(text, src, url) {
+  /* ---------- 画「法布施卡」：素纸细框 + 原文 / 白话今译分区 + 出处 + 二维码 ----------
+     原文用宋体、白话用楷体并各挂小标签，与阅读器里的分层一致，谁是大师原话一眼分明。
+     不加品牌抬头、不加印章；署名只到篇名与书名——集中有他人所作的序跋，不一概署大师。 */
+  function drawCard(parts, title, book, url) {
     var W = 1080, M = 104, TW = W - M * 2, FI = 40;   // 宽 / 文字边距 / 界栏内框
-    var paper = '#f6f1e6', ink = '#322a1e', ink2 = '#6d5f49', ink3 = '#a3937a',
-        line = '#ddd2b8';
-    var bodyFS = 41, LH = Math.round(bodyFS * 1.95), paraGap = Math.round(bodyFS * 0.7);
-    var srcFS = 29, qrS = 156, topPad = 116, capFS = 25;
+    var paper = '#f6f1e6', ink = '#322a1e', ink2 = '#6d5f49', line = '#ddd2b8', cin = '#b03a26';
+    var tagFS = 28, qrS = 176, gapTag = 34, gapPart = 58;
+    var total = partsLen(parts), two = parts.length > 1;
+    var big = total <= 90 ? 54 : total <= 220 ? 48 : 42;     // 字少则大，像一页书；字多则收着
 
     var probe = document.createElement('canvas').getContext('2d');
-    probe.font = bodyFS + 'px ' + SERIF;
-    var lines = layout(probe, text, TW, bodyFS);
-    var nGap = 0; for (var k = 0; k < lines.length; k++) if (lines[k].newPara) nGap++;
+    var y = 112, items = [];
+    parts.forEach(function (p, i) {
+      var tr = p.kind === 'trans';
+      var fs = tr && two ? Math.max(34, Math.round(big * 0.8)) : big;
+      var lh = Math.round(fs * (tr ? 1.82 : 1.9)), pg = Math.round(fs * 0.55);
+      probe.font = fs + 'px ' + (tr ? KAI : SERIF);
+      var it = { tr: tr, fs: fs, lh: lh, pg: pg, lines: layout(probe, p.text, TW, fs, true), rule: 0 };
+      if (i) { it.rule = y + gapPart - 14; y += gapPart * 2 - 20; }
+      it.tagY = y + tagFS; y = it.tagY + gapTag;
+      it.top = y;
+      y += it.lines.length * lh + it.lines.filter(function (l) { return l.newPara; }).length * pg;
+      items.push(it);
+    });
 
-    var bodyH = lines.length * LH + nGap * paraGap;
-    var srcBase = topPad + bodyH + 52 + srcFS;          // 落款基线
-    var divY = srcBase + 52;                            // 中缝短线
-    var qy = divY + 36;                                 // 二维码顶
-    var capBase = qy + qrS + 30 + capFS;
-    var H = Math.round(capBase + 66);
+    // 底部一行：左二维码，右篇名（至多两行）与书名
+    var RW = TW - qrS - 44;
+    probe.font = '600 36px ' + SERIF;
+    var tl = layout(probe, title, RW, 36, false).map(function (l) { return l.t; });
+    if (tl.length > 2) tl = [tl[0], ellipsize(probe, tl.slice(1).join(''), RW)];
+    var foot = y + 64;
+    var H = Math.round(Math.max(foot + qrS + 108, 1180));    // 短句也留足一页的天地
+    foot = H - 108 - qrS;
     var DPR = Math.min(window.devicePixelRatio || 1, H > 4200 ? 1.5 : 2);
 
     var canvas = document.createElement('canvas');
@@ -289,31 +361,32 @@
     var ctx = canvas.getContext('2d');
     ctx.scale(DPR, DPR);
     ctx.textBaseline = 'alphabetic';
-
     ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
-    // 极淡单线界栏（素简之质感，非装饰）
-    ctx.strokeStyle = line; ctx.lineWidth = 1;
+    ctx.strokeStyle = line; ctx.lineWidth = 1;               // 极淡单线界栏
     ctx.strokeRect(FI, FI, W - FI * 2, H - FI * 2);
 
-    // 正文（左对齐，每段首行缩进二字，段间留白；折行已避头尾）
-    ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = bodyFS + 'px ' + SERIF;
-    var y = topPad + bodyFS;
-    for (var i = 0; i < lines.length; i++) {
-      if (lines[i].newPara) y += paraGap;
-      ctx.fillText(lines[i].t, M + (lines[i].first ? bodyFS * 2 : 0), y);
-      y += LH;
-    }
+    items.forEach(function (it) {
+      if (it.rule) { ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(M, it.rule); ctx.lineTo(W - M, it.rule); ctx.stroke(); }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = it.tr ? ink2 : cin; ctx.font = tagFS + 'px ' + SERIF;
+      ctx.fillText(T(it.tr ? '白话今译' : '原文'), M, it.tagY);
+      ctx.fillStyle = ink; ctx.font = it.fs + 'px ' + (it.tr ? KAI : SERIF);
+      var ly = it.top + it.fs;
+      it.lines.forEach(function (l) {
+        if (l.newPara) ly += it.pg;
+        ctx.fillText(l.t, M + (l.first ? it.fs * 2 : 0), ly);
+        ly += it.lh;
+      });
+    });
 
-    // 落款：右对齐一行出处
-    ctx.textAlign = 'right'; ctx.fillStyle = ink2; ctx.font = srcFS + 'px ' + SERIF;
-    ctx.fillText(ellipsize(ctx, '——' + (src || '印光法师文钞'), TW), W - M, srcBase);
-
-    // 中缝短线 + 二维码（居中）+ 一行极简说明
-    ctx.strokeStyle = line; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 44, divY); ctx.lineTo(W / 2 + 44, divY); ctx.stroke();
-    drawQR(ctx, url, (W - qrS) / 2, qy, qrS);
-    ctx.textAlign = 'center'; ctx.fillStyle = ink3; ctx.font = capFS + 'px ' + SERIF;
-    ctx.fillText('扫码恭读原文', W / 2, capBase);
+    drawQR(ctx, url, M, foot, qrS);
+    ctx.textAlign = 'right';
+    var by = foot + qrS - 6;
+    ctx.fillStyle = ink2; ctx.font = '26px ' + SERIF;
+    ctx.fillText(T('扫码恭读原文'), W - M, by); by -= 46;
+    if (book) { ctx.font = '29px ' + SERIF; ctx.fillText(ellipsize(ctx, book, RW), W - M, by); by -= 50; }
+    ctx.fillStyle = ink; ctx.font = '600 36px ' + SERIF;
+    for (var i = tl.length - 1; i >= 0; i--) { ctx.fillText(tl[i], W - M, by); by -= 50; }
     return canvas;
   }
 
@@ -354,11 +427,13 @@
     return out;
   }
 
+  var AI_NOTE = '回答由 AI 整理，不是大师亲答，请仔细核对《文钞》出处';   // 与问文钞页底的说明同一句
+  var AI_WARN = '部分引用请核对原文';                       // 与回答下方的核验提示同一句
   /* 画「AI 问答卡」：顶部品牌 +「本文由 AI 基于《印光法师文钞》检索整理」一行；问/答分区，
    * 答案保留小标题/序号/要点的层次以便阅读；底部二维码「扫码进入「问文钞」」。 */
-  function drawAICard(question, answer, url) {
+  function drawAICard(question, answer, url, refs, warn) {
     var W = 1080, M = 100, TW = W - M * 2, FI = 44;
-    var paper = '#f6f1e6', ink = '#322a1e', ink2 = '#6d5f49', ink3 = '#a3937a', line = '#d9cdb2', cin = '#b03a26';
+    var paper = '#f6f1e6', ink = '#322a1e', ink2 = '#6d5f49', line = '#d9cdb2', cin = '#b03a26';
     var brandFS = 56, subFS = 27, bodyFS = 40, tagFS = 30, capFS = 28, qrS = 196;
     var qLH = Math.round(bodyFS * 1.55), aLH = Math.round(bodyFS * 1.85);
     var tagW = 48, tagGap = 22, colX = M + tagW + tagGap, colW = TW - (tagW + tagGap);
@@ -367,7 +442,7 @@
 
     var probe = document.createElement('canvas').getContext('2d');
     probe.font = bodyFS + 'px ' + SERIF;
-    var qLines = layout(probe, question, colW, bodyFS);
+    var qLines = layout(probe, question, colW, bodyFS, false);
 
     // 答区结构化预排版（求高）
     var blocks = parseAnswerBlocks(answer), items = [], aH = 0;
@@ -375,7 +450,7 @@
       var blk = blocks[b], gap = b === 0 ? 0 : (blk.t === 'h' ? hGap : bGap);
       var wide = blk.t === 'num' ? colW - numIndent : (blk.t === 'li' ? colW - liIndent : colW);
       probe.font = (blk.t === 'h' ? '500 ' : '') + bodyFS + 'px ' + SERIF;
-      var it = { t: blk.t, n: blk.n, lines: layout(probe, blk.s, wide, bodyFS), gap: gap };
+      var it = { t: blk.t, n: blk.n, lines: layout(probe, blk.s, wide, bodyFS, false), gap: gap };
       aH += gap + it.lines.length * aLH;
       items.push(it);
     }
@@ -386,8 +461,14 @@
     var qBaseY = topDivY + 34 + bodyFS;
     var midDivY = qBaseY + (qLines.length - 1) * qLH + 34;
     var aTop = midDivY + 30;
-    var aEndY = aTop + aH;
-    var botDivY = aEndY + 34;
+    // 出处清单与说明：图片离了站点就点不开角标，来源须随图带走
+    var refFS = 27, refLH = 44, refLines = [];
+    probe.font = refFS + 'px ' + SERIF;
+    refs.forEach(function (x) { refLines.push(ellipsize(probe, '〔' + x.n + '〕《' + x.t + '》', colW)); });
+    var refTop = aTop + aH + 26;
+    var refH = refLines.length ? 26 + refLH * (refLines.length + 1) : 0;
+    var noteY = refTop + refH + 30 + subFS;
+    var botDivY = noteY + (warn ? 42 : 0) + 34;
     var qrY = botDivY + 34;
     var capY = qrY + qrS + 34 + capFS;
     var H = Math.round(capY + 64);
@@ -405,14 +486,14 @@
 
     // 顶部：品牌 + 单行来源说明
     ctx.textAlign = 'center'; ctx.fillStyle = cin; ctx.font = '600 ' + brandFS + 'px ' + SERIF;
-    ctx.fillText('问文钞', W / 2, brandY);
-    ctx.fillStyle = ink3; ctx.font = subFS + 'px ' + SERIF;
-    ctx.fillText('本文由 AI 基于《印光法师文钞》检索整理', W / 2, subY);
+    ctx.fillText(T('问文钞'), W / 2, brandY);
+    ctx.fillStyle = ink2; ctx.font = subFS + 'px ' + SERIF;
+    ctx.fillText(T('本文由 AI 基于《印光法师文钞》检索整理'), W / 2, subY);
     ctx.strokeStyle = line; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(W / 2 - 110, topDivY); ctx.lineTo(W / 2 + 110, topDivY); ctx.stroke();
 
     // 问区
-    drawTag(ctx, '问', cin, M, qBaseY - bodyFS + 4, tagW, tagFS);
+    drawTag(ctx, T('问'), cin, M, qBaseY - bodyFS + 4, tagW, tagFS);
     ctx.textAlign = 'left'; ctx.fillStyle = ink; ctx.font = '500 ' + bodyFS + 'px ' + SERIF;
     for (var i = 0; i < qLines.length; i++) ctx.fillText(qLines[i].t, colX, qBaseY + i * qLH);
 
@@ -445,17 +526,28 @@
       }
     }
 
+    if (refLines.length) {
+      ctx.strokeStyle = '#e6dcc5'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(colX, refTop); ctx.lineTo(W - M, refTop); ctx.stroke();
+      ctx.fillStyle = ink2; ctx.font = refFS + 'px ' + SERIF; ctx.textAlign = 'left';
+      ctx.fillText(T('出处'), colX, refTop + 26 + refFS);
+      for (var q = 0; q < refLines.length; q++) ctx.fillText(refLines[q], colX, refTop + 26 + refFS + refLH * (q + 1));
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = ink2; ctx.font = subFS + 'px ' + SERIF;
+    ctx.fillText(T(AI_NOTE), W / 2, noteY);
+    if (warn) { ctx.fillStyle = cin; ctx.fillText(T(AI_WARN), W / 2, noteY + 42); }
+
     // 底分隔 + 二维码 + 说明
     ctx.strokeStyle = line; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(W / 2 - 110, botDivY); ctx.lineTo(W / 2 + 110, botDivY); ctx.stroke();
     drawQR(ctx, url, (W - qrS) / 2, qrY, qrS);
     ctx.textAlign = 'center'; ctx.fillStyle = ink2; ctx.font = capFS + 'px ' + SERIF;
-    ctx.fillText('扫码进入「问文钞」', W / 2, capY);
+    ctx.fillText(T('扫码进入「问文钞」'), W / 2, capY);
     return canvas;
   }
 
-  // 折行：保留段落（\n）、首行缩进、避头尾（行首禁标点、行尾禁开括号）
-  function layout(ctx, text, maxW, fs) {
+  // 折行：保留段落（\n）、首行缩进（indent 为真时）、避头尾（行首禁标点、行尾禁开括号）
+  function layout(ctx, text, maxW, fs, indent) {
     var out = [], paras = text.split('\n');
     for (var p = 0; p < paras.length; p++) {
       var s = paras[p].trim();
@@ -463,7 +555,7 @@
       var ln = '', lineNo = 0, np = out.length > 0;   // np：非首段，其首行加段距
       for (var i = 0; i < s.length; i++) {
         var ch = s[i];
-        var avail = maxW - (lineNo === 0 ? fs * 2 : 0);
+        var avail = maxW - (indent && lineNo === 0 ? fs * 2 : 0);
         if (ln && ctx.measureText(ln + ch).width > avail) {
           if (FORBID_START.indexOf(ch) >= 0) {
             ln += ch;                                  // 行首禁则：标点悬挂行尾

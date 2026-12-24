@@ -13,7 +13,12 @@
 <meta property="og:url" content="https://wenchao.foyue.org/t/jiesha/">
 <meta property="og:site_name" content="印光法师文钞">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wenchao.foyue.org/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="印光法师文钞 · 文白对照">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wenchao.foyue.org/img/og.png">
 <meta name="twitter:title" content="戒杀护生 · 印光法师文钞">
 <meta name="twitter:description" content="戒杀放生、茹素护生——长养慈心、消解宿世冤业。 印光法师文钞中论及「戒杀护生」的篇章精选，共 120 篇，文白对照。">
 <meta name="theme-color" content="#f6f1e6">
@@ -27,8 +32,21 @@
 <!-- 字体走同源自托管（与首页/文章页同一套 css/fonts.css）。原先此处是 Google Fonts +
      jsdelivr 双外链：大陆常被阻断、render-blocking，且开了 Cloudflare Fonts 后会被改写成
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<script>
+(function () {
+  try {
+    var g = function (k, d) { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? d : v; };
+    var th = g('theme', window.__wcNative ? 'paper' : 'auto');
+    if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    var c = { paper: '#f6f1e6', plain: '#e8e7e3', night: '#171310' };
+    document.documentElement.dataset.theme = th === 'paper' ? '' : th;
+    document.documentElement.style.setProperty('--fs', g('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', c[th] || c.paper);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=20261224-trad">
+<link rel="stylesheet" href="css/app.css?v=20261224-trad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://wenchao.foyue.org/t/"},{"@type":"ListItem","position":3,"name":"戒杀护生","item":"https://wenchao.foyue.org/t/jiesha/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"戒杀护生 · 印光法师文钞","url":"https://wenchao.foyue.org/t/jiesha/","description":"戒杀放生、茹素护生——长养慈心、消解宿世冤业。","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 </head>
@@ -38,7 +56,7 @@
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   </a>
   <a class="topbar-title" href="/">印光法师文钞</a>
-  <span class="icon-btn" aria-hidden="true"></span>
+  <button class="icon-btn" type="button" data-aa aria-label="阅读设置"><span class="mb-aa-g">Aa</span></button>
 </header>
 <main class="reader">
   <div class="reader-inner">
@@ -50,136 +68,138 @@
       <div class="rule"></div>
     </header>
     <div class="vol-index">
-      <h2 class="vi-juan">三编 · 下册</h2>
-      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）</a>
-      <a class="vi-link" href="/a/sb2-238/">劝戒杀放生文序</a>
-      <a class="vi-link" href="/a/sb2-307/">江慎修先生放生杀生现报录莲池大师戒杀放生文合编题辞</a>
-      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/sb2-326/">赎迁西湖放生鱼募缘疏</a>
-      <a class="vi-link" href="/a/sb2-215/">复卓智立居士书七</a>
-      <a class="vi-link" href="/a/sb2-026/">复温光熹居士书二</a>
-      <a class="vi-link" href="/a/sb2-189/">复周群铮居士书</a>
-      <a class="vi-link" href="/a/sb2-202/">复崔益荣居士书二</a>
-      <a class="vi-link" href="/a/sb2-345/">答卓智立居士问</a>
-      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一</a>
-      <a class="vi-link" href="/a/sb2-057/">复李吉人居士书</a>
-      <a class="vi-link" href="/a/sb2-070/">复王砚生居士书二</a>
-      <a class="vi-link" href="/a/sb2-075/">复荣柏云居士书</a>
-      <a class="vi-link" href="/a/sb2-083/">复唯佛居士书</a>
-      <a class="vi-link" href="/a/sb2-119/">复典蕴居士书</a>
-      <a class="vi-link" href="/a/sb2-207/">复崔益荣居士书七</a>
-      <a class="vi-link" href="/a/sb2-074/">复周陈慧净居士书</a>
-      <a class="vi-link" href="/a/sb2-097/">复章道生居士书一</a>
-      <a class="vi-link" href="/a/sb2-318/">江浙战后开示法语</a>
-      <a class="vi-link" href="/a/sb2-367/">德育启蒙</a>
+      <a class="vi-link" href="/a/zg2-158/">普劝戒杀吃素挽回劫运说<span class="vi-line">甚矣，世人习为残忍，事事以杀生为礼，而不知其非也。</span></a>
+      <p class="vi-note">「子则缺唇」是引旧书的说法，不合今日医学。</p>
+      <a class="vi-link" href="/a/zg1-185/">南浔极乐寺重修放生池疏<span class="vi-line">戒杀放生之事，浅而易见。</span></a>
+      <a class="vi-link" href="/a/sb2-005/">复振鹤居士书一<span class="vi-line">汝既发心皈依，今为汝取法名为慧迈。</span></a>
+      <a class="vi-link" href="/a/zg1-186/">金陵三汊河法云寺放生池疏<span class="vi-line">金陵为文献之邦，素称佛国。</span></a>
+      <a class="vi-link" href="/a/sb2-238/">劝戒杀放生文序<span class="vi-line">甚矣，杀生食肉之情事惨，而贻祸深且远也。</span></a>
+      <a class="vi-link" href="/a/xb2-046/">放生杀生现报录戒杀放生各文合编序（民十八年）<span class="vi-line">凡有血气者，必有知觉。</span></a>
+      <a class="vi-link" href="/a/zg2-046/">江慎修先生放生杀生现报录序<span class="vi-line">江慎修先生者，乃前清一代之经学大家，婺源明道潜修之隐君子也。</span></a>
+      <a class="vi-link" href="/a/zg2-155/">普劝爱惜物命同用清明素皂以减杀业说<span class="vi-line">甚矣近世天灾人祸之频数，而人民死亡之多且惨也。</span></a>
+      <a class="vi-link" href="/a/xb2-087/">灵岩山寺下院放生池附设放生会缘起碑记（民二十五年）<span class="vi-line">天地之大德曰生，人民之大本曰善。</span></a>
+      <a class="vi-link" href="/a/xb2-079/">天台山国清寺创开放生池碑记（民二十三年）<span class="vi-line">大觉世尊，至而漠然置之也（与前碑文全同，故略）。</span></a>
+      <details class="vi-more"><summary>更多篇目 · 110 篇</summary>
       <h2 class="vi-juan">嘉言录</h2>
-      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要</a>
-      <a class="vi-link" href="/a/jy-030/">附</a>
-      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由</a>
-      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道</a>
-      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法</a>
-      <a class="vi-link" href="/a/jy-026/">乙、论家庭教育</a>
-      <h2 class="vi-juan">白话精选读本</h2>
-      <a class="vi-link" href="/a/jx-068/">68、南浔极乐寺重修放生池疏</a>
-      <a class="vi-link" href="/a/jx-093/">93、普劝戒杀吃素挽回劫运说</a>
-      <a class="vi-link" href="/a/jx-090/">90、南京素食同缘社开示法语 （黄忏华，龚慧云）谨记</a>
-      <a class="vi-link" href="/a/jx-067/">67、挽回劫运护国救民正本清源论</a>
-      <a class="vi-link" href="/a/jx-081/">81、为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/jx-051/">51、一函遍复</a>
-      <a class="vi-link" href="/a/jx-078/">78、因果为儒释圣教之根本说</a>
-      <a class="vi-link" href="/a/jx-050/">50、复周孟由昆弟书</a>
+      <a class="vi-link" href="/a/jy-021/">丙、释劫运之由<span class="vi-line">娑婆之苦，说不能尽。</span></a>
+      <a class="vi-link" href="/a/jy-022/">丁、示戒杀之要<span class="vi-line">天地之大德曰生，如来之大道曰慈。</span></a>
+      <a class="vi-link" href="/a/jy-027/">丙、劝处家宏法<span class="vi-line">如来说法，恒顺众生。</span></a>
+      <a class="vi-link" href="/a/jy-028/">丁、勖居尘学道<span class="vi-line">念佛，固贵专一。然居士上有父母，下有妻室。</span></a>
+      <a class="vi-link" href="/a/jy-030/">附<span class="vi-line">示柴也愚书（此一书，《文钞》中无有，因世人多疑迷悟生佛及圣狂等义，故附录于此，以释群疑。</span></a>
       <h2 class="vi-juan">增广文钞 · 上册</h2>
-      <a class="vi-link" href="/a/zg1-185/">南浔极乐寺重修放生池疏</a>
-      <a class="vi-link" href="/a/zg1-186/">金陵三汊河法云寺放生池疏</a>
-      <a class="vi-link" href="/a/zg1-164/">与泉州大同放生会书</a>
-      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论</a>
-      <a class="vi-link" href="/a/zg1-193/">杭州石经山弥陀寺募修葺殿堂寮舍并浚放生池疏</a>
-      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书</a>
-      <a class="vi-link" href="/a/zg1-172/">复冯不疚居士书</a>
-      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书</a>
-      <a class="vi-link" href="/a/zg1-203/">南京三汊河法云寺募铸幽冥大钟疏</a>
-      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书</a>
-      <h2 class="vi-juan">印光法师答念佛600问</h2>
-      <a class="vi-link" href="/a/q600-403/">403、熟读《南浔放生池疏》及《文钞》中诸戒杀文字就能戒杀吃素吗？</a>
-      <a class="vi-link" href="/a/q600-401/">401、念佛行人为什么要力戒杀业？为什么说食肉吃素一关实为吾人升沉、天下治乱之本？</a>
-      <a class="vi-link" href="/a/q600-211/">211、以放生款赈灾是错因果吗？</a>
-      <a class="vi-link" href="/a/q600-405/">405、吃素之人可以喝牛奶吗？为什么说食肉即是用钱买祸？</a>
-      <a class="vi-link" href="/a/q600-402/">402、念佛之人如何吃素？为什么切戒在家杀生？</a>
-      <a class="vi-link" href="/a/q600-406/">406、不能常吃素有何方便方法？动物油及肉汤能食吗？</a>
-      <a class="vi-link" href="/a/q600-599/">599、佛弟子为什么不可妄学济公吃肉？</a>
-      <a class="vi-link" href="/a/q600-173/">173、什么人能作真念佛人？怎样做才是真念佛人？</a>
-      <a class="vi-link" href="/a/q600-203/">203、印祖是如何劝念佛人深信因果，求生极乐的？</a>
-      <a class="vi-link" href="/a/q600-509/">509、为什么丧事杀诸生命以祭其灵、宴其宾，皆是以落井下石为孝，比杀亲为更可怜悯？</a>
-      <a class="vi-link" href="/a/q600-612/">612、如何升华对儿孙的爱？</a>
-      <a class="vi-link" href="/a/q600-426/">426、欲为佛弟子，怎样行持才可不愧佛心之名？</a>
-      <a class="vi-link" href="/a/q600-485/">485、如何治疗怨业病？</a>
-      <a class="vi-link" href="/a/q600-137/">137、念佛对护国息灾的意义是什么？</a>
-      <a class="vi-link" href="/a/q600-407/">407、印祖为什么提倡食素人宜多吃面食？吃素人如何保养？</a>
-      <h2 class="vi-juan">续编 · 下册</h2>
-      <a class="vi-link" href="/a/xb2-046/">放生杀生现报录戒杀放生各文合编序（民十八年）</a>
-      <a class="vi-link" href="/a/xb2-087/">灵岩山寺下院放生池附设放生会缘起碑记（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-078/">中国济生会苏州分会捐放生池园永为灵岩山寺下院功德碑记（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-056/">法云寺放生征信录序（民二十一年）</a>
-      <a class="vi-link" href="/a/xb2-090/">常熟莲华庵放生池碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-079/">天台山国清寺创开放生池碑记（民二十三年）</a>
-      <a class="vi-link" href="/a/xb2-034/">卫生集序（民二十年）</a>
-      <a class="vi-link" href="/a/xb2-065/">物犹如此序（民二十五年）</a>
-      <a class="vi-link" href="/a/xb2-083/">南京三汊河创建法云寺缘起碑记（民二十二年）</a>
-      <a class="vi-link" href="/a/xb2-174/">吃素念佛修净业人，须平时事事多与净行相合，乃可往生</a>
-      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）</a>
+      <a class="vi-link" href="/a/zg1-164/">与泉州大同放生会书<span class="vi-line">放生一事，以提倡戒杀护生为本。</span></a>
+      <a class="vi-link" href="/a/zg1-169/">庐山青莲寺结社念佛宣言书<span class="vi-line">大觉世尊，愍诸众生，迷背自心，轮回六道，久经长劫，莫之能出。</span></a>
+      <a class="vi-link" href="/a/zg1-171/">复周孟由昆弟书<span class="vi-line">汝母年高，于净土一法，未能认真修持。</span></a>
+      <a class="vi-link" href="/a/zg1-172/">复冯不疚居士书<span class="vi-line">若欲化人，必须自己实行，人自生信。</span></a>
+      <a class="vi-link" href="/a/zg1-173/">复马舜卿居士书<span class="vi-line">接手书，知居士乐道之心，极为真切，至于誉不慧处，未免失于俗派。</span></a>
+      <a class="vi-link" href="/a/zg1-184/">挽回劫运护国救民正本清源论<span class="vi-line">道德仁义，乃吾人本具之性德。</span></a>
+      <a class="vi-link" href="/a/zg1-193/">杭州石经山弥陀寺募修葺殿堂寮舍并浚放生池疏<span class="vi-line">天下名胜之宣传宇宙者，必先有其地，而后得其人，则其名始著。</span></a>
+      <a class="vi-link" href="/a/zg1-203/">南京三汊河法云寺募铸幽冥大钟疏<span class="vi-line">娑婆世界，以音声作佛事，丛林法器，唯大钟为第一。</span></a>
       <h2 class="vi-juan">增广文钞 · 下册</h2>
-      <a class="vi-link" href="/a/zg2-158/">普劝戒杀吃素挽回劫运说</a>
-      <a class="vi-link" href="/a/zg2-155/">普劝爱惜物命同用清明素皂以减杀业说</a>
-      <a class="vi-link" href="/a/zg2-196/">昭文古会杀生致祭辩讹（即安徽黟县祭昭明太子之会）</a>
-      <a class="vi-link" href="/a/zg2-121/">乌程周梦坡居士夫人诞期放生碑记</a>
-      <a class="vi-link" href="/a/zg2-061/">新昌大佛寺修筑放生池募缘序</a>
-      <a class="vi-link" href="/a/zg2-169/">慈悲镜发隐</a>
-      <a class="vi-link" href="/a/zg2-046/">江慎修先生放生杀生现报录序</a>
-      <a class="vi-link" href="/a/zg2-178/">宁波功德林蔬食处开办广告</a>
-      <a class="vi-link" href="/a/zg2-058/">以大乘入楞伽经断食肉品诫神勿享肉食序（代安徽黟县卢智睿居士作）</a>
-      <a class="vi-link" href="/a/zg2-190/">为在家弟子略说三归五戒十善义</a>
-      <a class="vi-link" href="/a/zg2-012/">重刻安士全书序二</a>
-      <a class="vi-link" href="/a/zg2-084/">佛川敦本学校缘起序</a>
-      <a class="vi-link" href="/a/zg2-122/">循陔小筑发隐记</a>
-      <a class="vi-link" href="/a/zg2-047/">厦门流通佛经缘起序</a>
-      <a class="vi-link" href="/a/zg2-081/">台湾佛教会缘起序</a>
-      <a class="vi-link" href="/a/zg2-153/">味精能挽劫运说</a>
-      <a class="vi-link" href="/a/zg2-157/">因果为儒释圣教之根本说</a>
-      <a class="vi-link" href="/a/zg2-015/">法华入疏序</a>
-      <a class="vi-link" href="/a/zg2-135/">岳运生居士往生记</a>
-      <a class="vi-link" href="/a/zg2-156/">息灾卫生豫说</a>
-      <a class="vi-link" href="/a/zg2-160/">康母往生纪念册发隐（为康寄遥作）</a>
-      <a class="vi-link" href="/a/zg2-174/">常斋会题词并缘起</a>
-      <h2 class="vi-juan">三编 · 上册</h2>
-      <a class="vi-link" href="/a/sb1-167/">复罗智声居士书一</a>
-      <a class="vi-link" href="/a/sb1-406/">复蔡契诚居士书五</a>
-      <a class="vi-link" href="/a/sb1-361/">复琳圃居士书</a>
-      <a class="vi-link" href="/a/sb1-377/">复卓智立居士书三</a>
-      <a class="vi-link" href="/a/sb1-418/">复邬崇音居士书</a>
-      <a class="vi-link" href="/a/sb1-385/">复周寿超居士书</a>
-      <a class="vi-link" href="/a/sb1-336/">复陈士牧居士书三</a>
-      <a class="vi-link" href="/a/sb1-199/">复周子秀居士书</a>
-      <a class="vi-link" href="/a/sb1-353/">复方子藩居士书</a>
-      <a class="vi-link" href="/a/sb1-390/">复陈莲英女居士书</a>
-      <a class="vi-link" href="/a/sb1-128/">复章以铨居士书一</a>
-      <a class="vi-link" href="/a/sb1-183/">复陈飞青居士书三</a>
-      <a class="vi-link" href="/a/sb1-063/">复丁福保居士书十一</a>
-      <h2 class="vi-juan">三编补</h2>
-      <a class="vi-link" href="/a/sbu-049/">复骆季和居士函</a>
-      <a class="vi-link" href="/a/sbu-156/">新建鼓山涌泉寺放生园碑记</a>
-      <a class="vi-link" href="/a/sbu-022/">复许止净居士书一</a>
-      <a class="vi-link" href="/a/sbu-063/">复念佛居士书三</a>
-      <a class="vi-link" href="/a/sbu-175/">怡山放生池围墙落成回向偈</a>
-      <a class="vi-link" href="/a/sbu-027/">复江易园居士书四</a>
-      <a class="vi-link" href="/a/sbu-106/">复（顾显微，黄涵之）书</a>
+      <a class="vi-link" href="/a/zg2-012/">重刻安士全书序二<span class="vi-line">淫杀二业，乃一切众生生死根本。</span></a>
+      <a class="vi-link" href="/a/zg2-015/">法华入疏序<span class="vi-line">如来一代所说大小权实，偏圆顿渐，种种法门，无非随机施教，对病发药。</span></a>
+      <a class="vi-link" href="/a/zg2-047/">厦门流通佛经缘起序<span class="vi-line">如来说法，各随机宜。</span></a>
+      <a class="vi-link" href="/a/zg2-058/">以大乘入楞伽经断食肉品诫神勿享肉食序（代安徽黟县卢智睿居士作）<span class="vi-line">谨按佛说，一切众生，皆有佛性。</span></a>
+      <a class="vi-link" href="/a/zg2-061/">新昌大佛寺修筑放生池募缘序<span class="vi-line">儒者以忠恕胞与为怀，必须推己及人，以至于物，方有实际。</span></a>
+      <a class="vi-link" href="/a/zg2-081/">台湾佛教会缘起序<span class="vi-line">佛教者，一切诸法，一切诸教之大本也。</span></a>
+      <a class="vi-link" href="/a/zg2-084/">佛川敦本学校缘起序<span class="vi-line">儒释二教，其迹似异，其本原同。</span></a>
+      <a class="vi-link" href="/a/zg2-121/">乌程周梦坡居士夫人诞期放生碑记<span class="vi-line">一切众生，一念心性，与三世诸佛，了无二致。</span></a>
+      <a class="vi-link" href="/a/zg2-122/">循陔小筑发隐记<span class="vi-line">孝之为道，其大无外。</span></a>
+      <a class="vi-link" href="/a/zg2-135/">岳运生居士往生记<span class="vi-line">一切众生，皆有佛性，皆堪作佛，但由迷悖自性，以致轮回生死，无有了期。</span></a>
+      <a class="vi-link" href="/a/zg2-153/">味精能挽劫运说<span class="vi-line">饮食于人，关系甚大。</span></a>
+      <a class="vi-link" href="/a/zg2-156/">息灾卫生豫说<span class="vi-line">凡事豫则立，不豫则废。</span></a>
+      <a class="vi-link" href="/a/zg2-157/">因果为儒释圣教之根本说<span class="vi-line">因果报应者，世出世间圣人，平治天下，度脱众生之大权也。</span></a>
+      <a class="vi-link" href="/a/zg2-160/">康母往生纪念册发隐（为康寄遥作）<span class="vi-line">父母之恩，毕世莫酬。</span></a>
+      <a class="vi-link" href="/a/zg2-169/">慈悲镜发隐<span class="vi-line">近世杀劫之惨，振古未闻，推究其由，皆因食肉之所酿成，是食肉为杀劫之因。</span></a>
+      <a class="vi-link" href="/a/zg2-174/">常斋会题词并缘起<span class="vi-line">众生心性，与佛同俦，由善恶业，报分人畜。</span></a>
+      <a class="vi-link" href="/a/zg2-178/">宁波功德林蔬食处开办广告<span class="vi-line">一切众生，皆有佛性。</span></a>
+      <a class="vi-link" href="/a/zg2-190/">为在家弟子略说三归五戒十善义<span class="vi-line">悲哉众生，从无始来，轮回六道，流转四生。</span></a>
+      <a class="vi-link" href="/a/zg2-196/">昭文古会杀生致祭辩讹（即安徽黟县祭昭明太子之会）<span class="vi-line">世俗迷惑，以恶为善，以造业为修福者，多多也。</span></a>
       <h2 class="vi-juan">续编 · 上册</h2>
-      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）</a>
-      <a class="vi-link" href="/a/xb1-146/">复念佛居士书</a>
-      <a class="vi-link" href="/a/xb1-119/">复愚僧居士书</a>
-      <a class="vi-link" href="/a/xb1-052/">复鲍衡士居士书（民国二十年）</a>
-      <a class="vi-link" href="/a/xb1-005/">一函遍复</a>
-      <a class="vi-link" href="/a/xb1-084/">介绍用三星素皂书（民国十八年）</a>
-      <a class="vi-link" href="/a/xb1-111/">复陈慧和居士书（二）（民国十八年）</a>
+      <a class="vi-link" href="/a/xb1-005/">一函遍复<span class="vi-line">（语虽拙朴，义本佛经。</span></a>
+      <a class="vi-link" href="/a/xb1-052/">复鲍衡士居士书（民国二十年）<span class="vi-line">重重灾病，总由宿业深，而现行不谨所致。</span></a>
+      <a class="vi-link" href="/a/xb1-084/">介绍用三星素皂书（民国十八年）<span class="vi-line">近世杀劫之惨，千古未闻，推原其故，多由杀生食肉而致。</span></a>
+      <a class="vi-link" href="/a/xb1-111/">复陈慧和居士书（二）（民国十八年）<span class="vi-line">由慧洪转来手书，知宿因有在，一闻佛法，即生正信。</span></a>
+      <a class="vi-link" href="/a/xb1-119/">复愚僧居士书<span class="vi-line">放生一事，原为感发同人戒杀护生之心，实行自己恻隐不忍之念而已。</span></a>
+      <a class="vi-link" href="/a/xb1-122/">复战德克居士书（二）（民国二十六年）<span class="vi-line">十九人皈依法名，另纸书之。</span></a>
+      <a class="vi-link" href="/a/xb1-146/">复念佛居士书<span class="vi-line">（即正编文钞所载之永嘉某居士。</span></a>
+      <h2 class="vi-juan">续编 · 下册</h2>
+      <a class="vi-link" href="/a/xb2-034/">卫生集序（民二十年）<span class="vi-line">天地间完全一团太和元气。</span></a>
+      <a class="vi-link" href="/a/xb2-056/">法云寺放生征信录序（民二十一年）<span class="vi-line">旷观古今，治时少而乱时多，纵令大治，亦不过百数十年而已，其故何哉。</span></a>
+      <a class="vi-link" href="/a/xb2-065/">物犹如此序（民二十五年）<span class="vi-line">一切众生，皆有佛性，皆当作佛。</span></a>
+      <a class="vi-link" href="/a/xb2-067/">祭祖用素序（民二十五年）<span class="vi-line">食肉一事，大是怪事，但以习行既久，不知其非，反以为礼。</span></a>
+      <a class="vi-link" href="/a/xb2-078/">中国济生会苏州分会捐放生池园永为灵岩山寺下院功德碑记（民二十五年）<span class="vi-line">大觉世尊，为三界大师，四生慈父，视一切众生，犹如一子。</span></a>
+      <a class="vi-link" href="/a/xb2-083/">南京三汊河创建法云寺缘起碑记（民二十二年）<span class="vi-line">如来为一大事因缘故，出现于世。</span></a>
+      <a class="vi-link" href="/a/xb2-090/">常熟莲华庵放生池碑记（民二十三年）<span class="vi-line">乾为大父，坤为大母，民吾同胞，物吾与也，此儒者民物一视之素志也。</span></a>
+      <a class="vi-link" href="/a/xb2-174/">吃素念佛修净业人，须平时事事多与净行相合，乃可往生<span class="vi-line">曹亚伯居士，湖北阳新人。</span></a>
+      <h2 class="vi-juan">三编 · 上册</h2>
+      <a class="vi-link" href="/a/sb1-063/">复丁福保居士书十一<span class="vi-line">前所惠佛学指南，甚有益于学佛者，及不信因果不信佛法者。</span></a>
+      <a class="vi-link" href="/a/sb1-128/">复章以铨居士书一<span class="vi-line">今为汝取法名为慧全。</span></a>
+      <a class="vi-link" href="/a/sb1-133/">复周善昌居士书一<span class="vi-line">陈永誉来信，谓汝少孤，近因母逝，感身世无常，欲报亲恩，吃素念佛。</span></a>
+      <a class="vi-link" href="/a/sb1-167/">复罗智声居士书一<span class="vi-line">手书具悉。放生之款，用于放生之各种零费，只期自己无有他用，固无所碍。</span></a>
+      <a class="vi-link" href="/a/sb1-183/">复陈飞青居士书三<span class="vi-line">接手书备悉。既必欲以粥饭庸僧为师，虽有高明者亦不肯转求，是殆宿世有缘之所致。</span></a>
+      <a class="vi-link" href="/a/sb1-199/">复周子秀居士书<span class="vi-line">接手书，不胜感愧。</span></a>
+      <a class="vi-link" href="/a/sb1-275/">复方耀廷居士书三<span class="vi-line">净土五经寄到，不久当有歧路指归寄来。</span></a>
+      <a class="vi-link" href="/a/sb1-336/">复陈士牧居士书三<span class="vi-line">接手书备悉。今之同室操戈，生民涂炭，皆由彼有权力者，宿世只知培福，不知求生净土。</span></a>
+      <a class="vi-link" href="/a/sb1-353/">复方子藩居士书<span class="vi-line">令姨丈染腥红，当是用心过度。</span></a>
+      <a class="vi-link" href="/a/sb1-361/">复琳圃居士书<span class="vi-line">遗传之病，亦宿业所感。</span></a>
+      <a class="vi-link" href="/a/sb1-377/">复卓智立居士书三<span class="vi-line">接手书，知某某夭殇，不禁长叹。</span></a>
+      <a class="vi-link" href="/a/sb1-384/">复师康居士书<span class="vi-line">光年时已过，应酬日多。</span></a>
+      <a class="vi-link" href="/a/sb1-385/">复周寿超居士书<span class="vi-line">汝何不明道理，一至于此。</span></a>
+      <a class="vi-link" href="/a/sb1-390/">复陈莲英女居士书<span class="vi-line">念佛法门，如如意宝珠，能随人意，雨一切宝。</span></a>
+      <a class="vi-link" href="/a/sb1-391/">复沈授人居士书<span class="vi-line">接手书，知修持精勤，注意洁敬，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/sb1-405/">复蔡契诚居士书四<span class="vi-line">接手书，并邮票二十元，不谬，祈放心。</span></a>
+      <a class="vi-link" href="/a/sb1-406/">复蔡契诚居士书五<span class="vi-line">去年十月到南京，适值友人魏梅荪王幼农等，买放生道场地，议甫成。</span></a>
+      <a class="vi-link" href="/a/sb1-418/">复邬崇音居士书<span class="vi-line">前三日接到歧路指归二本，见后附之徽章，颇不谓然。</span></a>
+      <h2 class="vi-juan">三编 · 下册</h2>
+      <a class="vi-link" href="/a/sb2-022/">复马宗道居士书一<span class="vi-line">接手书，知道念日纯，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-026/">复温光熹居士书二<span class="vi-line">汝禀备悉。汝之穷妄想，打得很光明宏大。</span></a>
+      <a class="vi-link" href="/a/sb2-057/">复李吉人居士书<span class="vi-line">十五日接手书，以冗事无暇，故迟至今。</span></a>
+      <a class="vi-link" href="/a/sb2-070/">复王砚生居士书二<span class="vi-line">来函备悉。佛菩萨为度众生示生世间，在众生见之，则同有生死。</span></a>
+      <a class="vi-link" href="/a/sb2-074/">复周陈慧净居士书<span class="vi-line">接手书，知修持精进，誓愿广大，欣慰之至。</span></a>
+      <a class="vi-link" href="/a/sb2-075/">复荣柏云居士书<span class="vi-line">人生世间，数十年即成古人。</span></a>
+      <a class="vi-link" href="/a/sb2-083/">复唯佛居士书<span class="vi-line">所发之愿，甚真切。</span></a>
+      <a class="vi-link" href="/a/sb2-097/">复章道生居士书一<span class="vi-line">接手书，知发勇猛心，不胜欣慰。</span></a>
+      <a class="vi-link" href="/a/sb2-099/">复章道生居士书三<span class="vi-line">久未通函，不知近来修持若何，念念。</span></a>
+      <a class="vi-link" href="/a/sb2-117/">复净善居士书三<span class="vi-line">手书备悉。古云，大乱之后民易治。</span></a>
+      <a class="vi-link" href="/a/sb2-119/">复典蕴居士书<span class="vi-line">昨接汝父书，言去年光寄彼书二包，汝看之甚欢喜，亦欲与汝妻同皈依。</span></a>
+      <a class="vi-link" href="/a/sb2-141/">复袁德常居士书三<span class="vi-line">杨荫鸿发心护国挽劫，只教人戒杀吃素，不提念佛菩萨一句，可知于佛法，尚未具足正信。</span></a>
+      <a class="vi-link" href="/a/sb2-189/">复周群铮居士书<span class="vi-line">了清和尚，以手书见示，深感居士为法真心，爱我至意，而不知其为爱之之道，故不得不略陈梗概，以去疑…</span></a>
+      <a class="vi-link" href="/a/sb2-202/">复崔益荣居士书二<span class="vi-line">前接汝募铸钟之信，以冗忙不能即复。</span></a>
+      <a class="vi-link" href="/a/sb2-207/">复崔益荣居士书七<span class="vi-line">所祈作之文，已作好，名普劝戒杀吃素挽回劫运说。</span></a>
+      <a class="vi-link" href="/a/sb2-215/">复卓智立居士书七<span class="vi-line">光一向不喜照相。良以照相一事，皆为耗费信施。</span></a>
+      <a class="vi-link" href="/a/sb2-307/">江慎修先生放生杀生现报录莲池大师戒杀放生文合编题辞<span class="vi-line">黄山谷云，我肉众生肉，名殊体不殊。</span></a>
+      <a class="vi-link" href="/a/sb2-318/">江浙战后开示法语<span class="vi-line">现今江浙战事已息，而人民一时难以复原。</span></a>
+      <a class="vi-link" href="/a/sb2-321/">南京素食同缘社开示法语 （黄忏华，龚慧云）谨记<span class="vi-line">印光无知无识，少参少学。</span></a>
+      <a class="vi-link" href="/a/sb2-326/">赎迁西湖放生鱼募缘疏<span class="vi-line">凡在生死轮回之中，悉皆随业受生。</span></a>
+      <a class="vi-link" href="/a/sb2-345/">答卓智立居士问<span class="vi-line">问，净土法门，既能三根普被，利钝全收，我佛当日，何以不专谈净土，俾万法归一，一路同归，竟尔兼谈…</span></a>
+      <a class="vi-link" href="/a/sb2-365/">上海护国息灾法会法语（邓慧载记录）<span class="vi-line">自序（民二十五年）</span></a>
+      <a class="vi-link" href="/a/sb2-367/">德育启蒙<span class="vi-line">孝亲</span></a>
+      <h2 class="vi-juan">三编补</h2>
+      <a class="vi-link" href="/a/sbu-022/">复许止净居士书一<span class="vi-line">受戒一事，如在佛前受，但以志诚忏悔数日，即向佛白曰，我弟子某某，誓持优婆塞五戒，及菩萨十重四十…</span></a>
+      <a class="vi-link" href="/a/sbu-027/">复江易园居士书四<span class="vi-line">初三接有朋书，谓令严去世，阁下哀毁欠调，不能秉笔，命代为述，不禁戚伤不已。</span></a>
+      <a class="vi-link" href="/a/sbu-049/">复骆季和居士函<span class="vi-line">君子之于天下也，无适也，无莫也，义之与比。</span></a>
+      <a class="vi-link" href="/a/sbu-059/">示马士弘书<span class="vi-line">人生世间，当各尽其分。</span></a>
+      <a class="vi-link" href="/a/sbu-063/">复念佛居士书三<span class="vi-line">某君闻其书价甚大，若以千佛图征文石印卖重价，则于理不合。</span></a>
+      <a class="vi-link" href="/a/sbu-068/">复契如居士书<span class="vi-line">法名另纸书之，祈为转致。</span></a>
+      <a class="vi-link" href="/a/sbu-106/">复（顾显微，黄涵之）书<span class="vi-line">显微，涵之二居士钧鉴，杭湖鱼事，前日杭钟康侯已将呈稿及报寄来，令光作疏。</span></a>
+      <a class="vi-link" href="/a/sbu-156/">新建鼓山涌泉寺放生园碑记<span class="vi-line">天地之大德曰生，故万物并育而不相害。</span></a>
+      <a class="vi-link" href="/a/sbu-175/">怡山放生池围墙落成回向偈<span class="vi-line">近世之杀劫，振古所未有。</span></a>
+      <h2 class="vi-juan">印光法师答念佛600问</h2>
+      <a class="vi-link" href="/a/q600-137/">137、念佛对护国息灾的意义是什么？<span class="vi-line">人以恶感，天以灾应。护国息灾，以平时大家茹素念佛为好。愿力相接，则邪气消而正气长。人人存好心，…</span></a>
+      <a class="vi-link" href="/a/q600-173/">173、什么人能作真念佛人？怎样做才是真念佛人？<span class="vi-line">通宗通教之人，方能作真念佛人。而一无所知一无所能之人，但止口会说话，亦可为真念佛人。 念佛人须…</span></a>
+      <a class="vi-link" href="/a/q600-203/">203、印祖是如何劝念佛人深信因果，求生极乐的？<span class="vi-line">是以光每为一切人说，必须敦笃伦常，恪尽己分，闲邪存诚，克己复礼，诸恶莫作，众善奉行，戒杀茹素，…</span></a>
+      <a class="vi-link" href="/a/q600-401/">401、念佛行人为什么要力戒杀业？为什么说食肉吃素一关实为吾人升沉、天下治乱之本？<span class="vi-line">诸恶业中，唯杀最重。然则食肉吃素一关，实为吾人升沉、天下治乱之本。故念佛行人，当以戒杀吃素，以…</span></a>
+      <a class="vi-link" href="/a/q600-402/">402、念佛之人如何吃素？为什么切戒在家杀生？<span class="vi-line">当吃长素。如或不能，当持六斋，或十斋。切戒家中杀生也。若日日杀生，其家便成杀场，不吉祥也。</span></a>
+      <a class="vi-link" href="/a/q600-403/">403、熟读《南浔放生池疏》及《文钞》中诸戒杀文字就能戒杀吃素吗？<span class="vi-line">魏梅荪十年八月间见光，谓不能吃素，光令熟读《南浔放生疏》，至十月则长斋矣。次年，南京开法云放生…</span></a>
+      <a class="vi-link" href="/a/q600-405/">405、吃素之人可以喝牛奶吗？为什么说食肉即是用钱买祸？<span class="vi-line">牛乳取之于牛，虽不伤生害命，然亦有损于牛，故宜不食。食亦不涉犯戒之咎。 黄豆，豆油，补料最多，…</span></a>
+      <a class="vi-link" href="/a/q600-406/">406、不能常吃素有何方便方法？动物油及肉汤能食吗？<span class="vi-line">众生根性不一，能常素，则令其常素。否则，令持十斋、六斋，食肉边菜耳。此乃为不能吃常素之方便法，…</span></a>
+      <a class="vi-link" href="/a/q600-407/">407、印祖为什么提倡食素人宜多吃面食？吃素人如何保养？<span class="vi-line">若欲靠食物滋养，食素人宜多吃麦；食麦之力，大于米力，不止数倍。光吃了面食，则精神健壮，气力充足…</span></a>
+      <a class="vi-link" href="/a/q600-426/">426、欲为佛弟子，怎样行持才可不愧佛心之名？<span class="vi-line">为佛弟子，必须依教奉行。于家庭必须尽孝、尽悌，对朋友必须劝善规过，居心必以诚敬为主，作事必以慎…</span></a>
+      <a class="vi-link" href="/a/q600-485/">485、如何治疗怨业病？<span class="vi-line">凡属危险大病，多由宿世现生杀业而得。必须戒杀吃素，及复至诚念佛，及念观音，则必可速愈。除此治法…</span></a>
+      <a class="vi-link" href="/a/q600-599/">599、佛弟子为什么不可妄学济公吃肉？<span class="vi-line">凡佛菩萨现身，若示同凡夫，唯以道德教化人，绝不显神通。若显神通，便不能在世间住。唯现作颠狂者，…</span></a>
+      <a class="vi-link" href="/a/q600-612/">612、如何升华对儿孙的爱？<span class="vi-line">爱之以道，令彼诸恶莫作，众善奉行，戒杀护生，信愿念佛，则爱便为净业助行矣。</span></a>
+      </details>
     </div>
     <nav class="vol-others">
       <h3>其余专题</h3>
@@ -188,5 +208,6 @@
     </nav>
   </div>
 </main>
+<script src="/js/prefs.js?v=20261224-trad" defer></script>
 </body>
 </html>

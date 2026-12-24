@@ -19,11 +19,15 @@ import json
 import os
 import re
 import sys
+from difflib import SequenceMatcher
 
 import docx
 
-BASE = "/Users/bincai/Downloads/印光法师文钞word"
+from numbered_parallel import parse_numbered_parallel
+
 PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 底本 docx 目录：默认取仓库内的「印祖文钞/」，可用环境变量另指
+BASE = os.environ.get("WENCHAO_SOURCE_DIR", os.path.join(PROJ, "印祖文钞"))
 
 NOTE_RE = re.compile(r'^\[(\d+)\]\s*(.+)$', re.S)
 TRANSLATOR_RE = re.compile(r'^[一-鿿、，·\s]{2,28}(译|谨记|记|校审)$')
@@ -32,6 +36,89 @@ SUMMARY_RE = re.compile(r'^【提要】\s*(.*)$')
 
 def squash(s):
     return re.sub(r'[\s　]+', '', s)
+
+
+def likeness(o, t):
+    """白话 t 沿用原文 o 的比例（同字且同序）。对译通常过半，不相干的两段多在三成以下。"""
+    a, b = (re.sub(r'[^\u3400-\u9fff]', '', re.sub(r'（注\d+）', '', x)) for x in (o, t))
+    if not a or not b:
+        return 0.0
+    same = sum(m.size for m in SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+    return same / len(a)
+
+
+def layouts(ps):
+    """偶数段的两种排法：交替式（原白原白…）与对半式（前半原文后半白话）。"""
+    h = len(ps) // 2
+    return [list(zip(ps[0::2], ps[1::2])), list(zip(ps[:h], ps[h:]))]
+
+
+def best_layout(ps):
+    """两种排法中字面更相应的一种，及其平均相似度。"""
+    return max(((sum(likeness(o, t) for o, t in pr) / len(pr), i, pr)
+                for i, pr in enumerate(layouts(ps))), key=lambda x: (x[0], -x[1]))[::2]
+
+
+def pair_by_text(ps):
+    """整组文白相杂的段落 → [(原文, 白话), …]；认不准则返回 None。
+
+    虚词密度分不出的几类段落要靠它：偈颂、引经（白话与原文几乎同文，只加标点
+    书名号）、短段（白话里碰巧没有「的」「这」），以及略带白话的开示原文。"""
+    if len(ps) < 2 or len(ps) % 2:
+        return None
+    mean, pairs = best_layout(ps)
+    ok = mean >= 0.5 and all(
+        likeness(o, t) >= 0.4 and len(t) >= len(o) * 0.9 for o, t in pairs)
+    return pairs if ok else None
+
+
+def lay_out(ps, pattern):
+    """按人工核定的排法切分：H=标题（独立原文），O=原文，T=白话；连续 O…T… 为一对照块。"""
+    if len(ps) != len(pattern):
+        raise ValueError(f"排法 {pattern} 与段数 {len(ps)} 不符: {ps[0][:20]}")
+    out, os_, ts = [], [], []
+
+    def flush():
+        nonlocal os_, ts
+        if os_:
+            out.append({"os": os_, "ts": ts})
+        else:
+            out.extend({"t": t} for t in ts)
+        os_, ts = [], []
+
+    for x, k in zip(ps, pattern):
+        if k == "H" or (k == "O" and ts):
+            flush()
+        if k == "H":
+            out.append({"o": x})
+        elif k == "O":
+            os_.append(x)
+        else:
+            ts.append(x)
+    flush()
+    return out
+
+
+# 底本排法特殊、规则认不出的段落组：篇题 → {组首文字: 排法}，逐一对照 docx 核定
+_POEM = "HOOOOTTTT"
+LAYOUTS = {
+    "缘起": {
+        "印光大师文钞白话简短摘录": "HHOT", "2.纲要秘诀": "HOT", "3.真信切愿": "HOT",
+        "4.念佛方法": "HHOTHOT", "5.回向西方": "HHOT", "6.正行助行": "HOOTT",
+        "7.要肯服药": "HOT", "8.家即道场": "HOT", "附：何为真信切愿": "HHOOTT",
+        "切愿：": "HOT", "六字经行": "TT",
+    },
+    "赠太虚法师诗二首": {"其一": _POEM, "其二": _POEM, "附太虚法师和诗": "H" + _POEM},
+    # 白话段在底本里误标粗体
+    "杨椒山先生言行录序（民二十年）": {"则人心既转": "OT"},
+}
+
+
+def known_layout(title, ps):
+    for head, pattern in LAYOUTS.get(title, {}).items():
+        if ps[0].startswith(head):
+            return lay_out(ps, pattern)
+    return None
 
 
 # ---------------- 各册配置 ----------------
@@ -98,6 +185,10 @@ VOLUMES = {
         "skip_titles": set(),
         "marks_after_title": None,   # 无目次 H1，普通行标记从首个类别 H1 之后生效
         "plain_skip_titles": {"印光法师文钞三编补目次"},
+        # 六十七则，仅第十六至十八则留有粗体；按分则标题、空行、【注释】界定
+        "numbered_parallel": {
+            "上堂法语（居普陀山时代友作，六十七篇，出自原三编手抄本）": 67,
+        },
     },
 }
 
@@ -247,6 +338,23 @@ def parse_volume(vol):
             else:
                 anomalies.append(f"[{title}] 标题内嵌未识别行: {extra}")
 
+        expected_sections = cfg.get("numbered_parallel", {}).get(title)
+        if expected_sections:
+            segments = parse_numbered_parallel(
+                [paras[i].text for i in range(s + 1, e)
+                 if not in_skip(i) and not marker_kind(cfg, paras[i].text.strip())],
+                expected_sections)
+            part = cfg["front_part"]
+            for mi, mt in body_marks:
+                if mi < s:
+                    part = mt
+            articles.append({
+                "id": f"{art_no:03d}", "title": title, "translator": translator,
+                "summary": "", "part": part, "segments": segments, "_range": (s, e),
+            })
+            anomalies.append(f"[{title}] 按底本分则及空行配对: {expected_sections} 则")
+            continue
+
         # 无粗体文章（如三编补"序跋疏"以后、续编个别序）：底本以
         # 空行分组、组内前半原文后半白话。偶数组对半切分，并以"的"字
         # 密度验证后半确为白话；不合者整组按白话并记入报告。
@@ -260,7 +368,11 @@ def parse_volume(vol):
                 return False
             return para_bold(p2)
 
-        has_bold = any(content_bold(i) for i in range(s + 1, e))
+        # 只有个别小标题带粗体（如《临终舟楫》仅「碑 记」二字）的，仍按无粗体文章处理
+        chars = {True: 0, False: 0}
+        for i in range(s + 1, e):
+            chars[content_bold(i)] += len(paras[i].text.strip())
+        has_bold = chars[True] > 0.01 * chars[False]
         if not has_bold:
             segments = []
             groups, g = [], []
@@ -282,6 +394,13 @@ def parse_volume(vol):
                         g = []
                     groups.append(('note', int(m.group(1)), m.group(2).strip()))
                     continue
+                blocks = [[ln.strip() for ln in b.split("\n") if ln.strip()]
+                          for b in text.split("\n\n")]
+                if len(blocks) > 1 and all(len(b) == 2 for b in blocks):
+                    # 整篇挤在一个段落里、靠空行分块（三编《复陈飞青居士书一》）
+                    groups.extend(([g] if g else []) + blocks)
+                    g = []
+                    continue
                 g.append(text)
             if g:
                 groups.append(g)
@@ -301,19 +420,25 @@ def parse_volume(vol):
                 if isinstance(grp, tuple):
                     segments.append({"n": grp[1], "note": grp[2]})
                     continue
+                fixed = known_layout(title, grp)
+                if fixed:
+                    segments.extend(fixed)
+                    n_pair += 1
+                    continue
                 n = len(grp)
                 if n >= 2 and n % 2 == 0:
-                    ev, od = grp[0::2], grp[1::2]
-                    # 交替式（原白原白…）：奇数位显著更白话
-                    if score(od) >= 0.006 and score(od) > 2 * score(ev):
-                        for o, t in zip(ev, od):
-                            segments.append({"o": o, "t": t})
-                        n_pair += 1
-                        continue
-                    # 对半式（前半原文后半白话）
-                    h = n // 2
-                    if score(grp[h:]) >= 0.006 and score(grp[h:]) > 2 * score(grp[:h]):
-                        segments.append({"os": grp[:h], "ts": grp[h:]})
+                    # 先看字面对译；再看虚词密度（白话一侧显著更高）。两者都认不出才逐段归类
+                    pairs = pair_by_text(grp)
+                    if not pairs:
+                        cand = best_layout(grp)[1]
+                        od = [t for _, t in cand]
+                        if score(od) >= 0.006 and score(od) > 2 * score([o for o, _ in cand]):
+                            pairs = cand
+                    if pairs:
+                        if pairs == layouts(grp)[0]:
+                            segments.extend({"o": o, "t": t} for o, t in pairs)
+                        else:
+                            segments.append({"os": [o for o, _ in pairs], "ts": [t for _, t in pairs]})
                         n_pair += 1
                         continue
                 # 不成对：逐段归类——显式"译文："前缀与年月落款优先，
@@ -358,8 +483,8 @@ def parse_volume(vol):
                 for x in tbuf[k:]:
                     segments.append({"t": x})
             elif M:
-                for x in obuf:
-                    segments.append({"o": x})
+                fixed = known_layout(title, obuf)
+                segments.extend(fixed or [{"o": x} for x in obuf])
             else:
                 for x in tbuf:
                     segments.append({"t": x})
@@ -456,7 +581,7 @@ def parse_volume(vol):
             json_stream.append("【提要】" + a["summary"])
         for g in a["segments"]:
             if "n" in g:
-                json_stream.append(f"[{g['n']}]" + g["note"])
+                json_stream.append(("" if g.get("unnumbered") else f"[{g['n']}]") + g["note"])
             elif "os" in g:
                 json_stream.extend(g["os"])
                 json_stream.extend(g["ts"])

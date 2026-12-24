@@ -31,6 +31,9 @@ AUTHOR = "印光法师"
 # 首帧主题脚本：唯一出处是 site/index.html 里 THEME-INIT 那一段，main() 读出后带进各静态页
 THEME_INIT = ""
 THEME_INIT_RE = re.compile(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n", re.S)
+# 主题样式的载入脚本：同样以 site/index.html 为唯一出处，紧跟在 app.css 之后
+SKIN_CSS = ""
+SKIN_CSS_RE = re.compile(r"<!-- SKIN-CSS-START.*?<!-- SKIN-CSS-END -->\n", re.S)
 QNUM_RE = re.compile(r'^\d+[、.]')   # q600 题号正则，与 build_faq_schema.py 同口径
 
 
@@ -450,7 +453,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{h(name)} · 印光法师文钞">
 <meta name="twitter:description" content="{h(desc)}">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 {THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
@@ -463,7 +466,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
-{breadcrumb}
+{SKIN_CSS}{breadcrumb}
 {collection}
 </head>
 <body>
@@ -595,7 +598,7 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{h(title_full)}">
 <meta name="twitter:description" content="{h(desc)}">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 {THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
@@ -608,7 +611,7 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
-{ld}
+{SKIN_CSS}{ld}
 </head>"""
 
 
@@ -929,6 +932,8 @@ def sync_page_versions(css_link: str) -> list:
       r"|js/pwa\.js|js/offline\.js|config\.js)\?v=)[\w.-]+",
       lambda mm: mm.group(1) + ver, doc)
     out = THEME_INIT_RE.sub(lambda _m: THEME_INIT, out)
+    out = SKIN_CSS_RE.sub("", out)
+    out = re.sub(r'(<link rel="stylesheet" href="/?css/app\.css[^>]*>\n)', lambda mm: mm.group(1) + SKIN_CSS, out, count=1)
     if out != doc:
       fp.write_text(out, encoding="utf-8")
       synced.append(rel)
@@ -975,7 +980,7 @@ def prerender_home(index_html: str, books: list) -> str:
 
 
 def main() -> None:
-  global THEME_INIT
+  global THEME_INIT, SKIN_CSS
   books = json.loads((SITE / "data" / "books.json").read_text(encoding="utf-8"))
   items = flatten_books(books)
   TOPIC_INTROS.update(load_topic_intros())
@@ -984,6 +989,10 @@ def main() -> None:
   if not m:
     raise RuntimeError("site/index.html 缺 THEME-INIT 段")
   THEME_INIT = m.group(0)
+  m = SKIN_CSS_RE.search(index_html)
+  if not m:
+    raise RuntimeError("site/index.html 缺 SKIN-CSS 段")
+  SKIN_CSS = m.group(0)
   # 剥掉上次构建注入的首页预渲染内容，恢复空壳占位符（幂等；文章页模板始终从空壳出发）
   index_html = re.sub(r'(<main class="reader" id="reader">).*?(</main>)',
                       r"\1\2", index_html, count=1, flags=re.S)

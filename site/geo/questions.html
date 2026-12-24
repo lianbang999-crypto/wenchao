@@ -19,28 +19,34 @@
 <meta name="twitter:description" content="十个常见问题分组互链，全部链接指向主站原文与白话译文。">
 <meta name="twitter:image" content="https://wenchao.foyue.org/img/fx/13.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"念佛常见问题 · 印光法师文钞","url":"https://wenchao.foyue.org/geo/questions.html","inLanguage":"zh-Hans","isPartOf":{"@id":"https://wenchao.foyue.org/#website"}}</script>
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 <!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
      色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
 <script>
 (function (d) {
   try {
     var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
-    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
-    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
-    if (!C[s]) s = 'ci';
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
     if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
     d.dataset.skin = s;
     d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
     if (fo !== 'song') d.dataset.fo = fo;
     if (ft !== 'kai') d.dataset.ft = ft;
-    d.style.setProperty('--fs', get('fs', 20) + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+    d.style.setProperty('--fs', get('fs', s === 'yuan' ? 17 : 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
   } catch (e) {}
 })(document.documentElement);
 </script>
 <!-- THEME-INIT-END -->
-<link rel="stylesheet" href="/css/app.css?v=20261224-pick">
+<link rel="stylesheet" href="/css/app.css?v=20261224-yuan">
+<!-- SKIN-CSS-START 原版只用 app.css；选了磁青、雁笺、海山才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261224-yuan">');
+</script>
+<!-- SKIN-CSS-END -->
 </head>
 <body>
 <main class="reader doc" id="reader">

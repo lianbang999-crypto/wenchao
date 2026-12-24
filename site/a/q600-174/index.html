@@ -19,23 +19,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"174、一心念佛，能生不生，皆不作念，这样想对吗？ · 印光法师文钞","description":"胡说巴道，自误误人，害岂有极。千万不可依从，依之则往生无分。凡夫往生，全仗至心切念。彼一切付之无念，则何能感应道交。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/q600-174/","mainEntityOfPage":"https://wenchao.foyue.org/a/q600-174/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"印光法师答念佛600问","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"174、一心念佛，能生不生，皆不作念，这样想对吗？","item":"https://wenchao.foyue.org/a/q600-174/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"174、一心念佛，能生不生，皆不作念，这样想对吗？","acceptedAnswer":{"@type":"Answer","text":"胡说巴道，自误误人，害岂有极。千万不可依从，依之则往生无分。凡夫往生，全仗至心切念。彼一切付之无念，则何能感应道交。 至于化三所说：“一心念佛，誓愿往生极乐，能往生、不能往生，全都不起这些念头，即使不往生也好，这就是远离疑虑之心”，这是学习禅宗、教下的人说的大话。 你如果是法身大士，那么这个话，才是真实之义。然而法身大士想要利益凡夫，也不可说这种话。如果是博地凡夫，又求生西方，说这种话，就是胡说八道，自误误人，这种危害哪有完呢。千万不可以依从，依从了就无往生之分。 凡夫往生，全仗至心切念。他将一切都交给无念，如何能感应道交。感应道交，完全由至诚恳切的决定念。证得无念的人，可以说这样的话。没有证得无念却说这种话，都将成为苏东坡临终之误（苏轼临终希望往生西方，但却念不了佛，用不上力）。能不悲哀吗！能不痛心吗！"}}]}</script>
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f6f1e6">
 <!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
      色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
 <script>
 (function (d) {
   try {
     var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
-    var C = { ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
-    var s = get('skin', 'ci'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
-    if (!C[s]) s = 'ci';
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
     if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
     d.dataset.skin = s;
     d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
     if (fo !== 'song') d.dataset.fo = fo;
     if (ft !== 'kai') d.dataset.ft = ft;
-    d.style.setProperty('--fs', get('fs', 20) + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+    d.style.setProperty('--fs', get('fs', s === 'yuan' ? 17 : 20) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
   } catch (e) {}
 })(document.documentElement);
 </script>
@@ -51,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261224-pick">
-<link rel="stylesheet" href="css/app.css?v=20261224-pick">
+<link rel="stylesheet" href="css/fonts.css?v=20261224-yuan">
+<link rel="stylesheet" href="css/app.css?v=20261224-yuan">
+<!-- SKIN-CSS-START 原版只用 app.css；选了磁青、雁笺、海山才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261224-yuan">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -157,10 +163,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261224-pick"></script>
-<script src="js/pwa.js?v=20261224-pick" defer></script>
-<script src="js/offline.js?v=20261224-pick" defer></script>
-<script type="module" src="js/app.js?v=20261224-pick"></script>
-<script src="js/share.js?v=20261224-pick" defer></script>
+<script src="config.js?v=20261224-yuan"></script>
+<script src="js/pwa.js?v=20261224-yuan" defer></script>
+<script src="js/offline.js?v=20261224-yuan" defer></script>
+<script type="module" src="js/app.js?v=20261224-yuan"></script>
+<script src="js/share.js?v=20261224-yuan" defer></script>
 </body>
 </html>

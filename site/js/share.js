@@ -265,13 +265,14 @@
      读当前主题（html[data-skin]），取纸色、墨色、框线与篇首小画。
      卡片是印出去的纸，一律用纸色版，不随墨夜变暗。画取不到就不画，不影响出卡。 */
   var CARD_SKINS = {
+    yuan: { paper: '#f6f1e6', ink: '#322a1e', ink2: '#6d5f49', ink3: '#a3937a', line: '#ddd2b8', mid: '#e6dcc5', main: '#b03a26', acc: '#b03a26', aiLine: '#d9cdb2', frame: 0, art: null },   // 原版：素纸细框，不配画
     ci:  { paper: '#f8f6ef', ink: '#1f2428', ink2: '#4a555e', ink3: '#5f6a72', line: '#b9c2c6', mid: '#d5dadb', main: '#27435f', acc: '#a8321e', frame: 2, artW: 400 },
     yan: { paper: '#fbf8f0', ink: '#292521', ink2: '#5b5148', ink3: '#6c6157', line: '#dbb5a6', mid: '#ecdcd0', main: '#c25a48', acc: '#9f3426', frame: 2, artW: 640 },
     hai: { paper: '#f6f1e4', ink: '#26302f', ink2: '#4d5b58', ink3: '#5a6763', line: '#c3c9b4', mid: '#dadfcb', main: '#1f5f63', acc: '#ab4027', frame: 0, artW: 1000 },
   };
   function cardSkin() {
     var k = document.documentElement.dataset.skin;
-    var id = CARD_SKINS[k] ? k : 'ci';
+    var id = CARD_SKINS[k] ? k : 'yuan';
     var c = CARD_SKINS[id]; c.id = id;
     return c;
   }
@@ -288,12 +289,12 @@
   }
   function artH(skin) { return skin.art ? Math.round(skin.artW * skin.art.naturalHeight / skin.art.naturalWidth) : 0; }
   // 框：磁青、雁笺是「外粗内细」的文武栏，海山只一道细线
-  function drawFrame(ctx, skin, W, H, FI) {
+  function drawFrame(ctx, skin, W, H, FI, lw) {
     if (skin.frame) {
       ctx.strokeStyle = skin.main; ctx.lineWidth = 5; ctx.strokeRect(FI, FI, W - FI * 2, H - FI * 2);
       ctx.lineWidth = 1.5; ctx.strokeRect(FI + 10, FI + 10, W - FI * 2 - 20, H - FI * 2 - 20);
     } else {
-      ctx.strokeStyle = skin.line; ctx.lineWidth = 1.5; ctx.strokeRect(FI, FI, W - FI * 2, H - FI * 2);
+      ctx.strokeStyle = skin.line; ctx.lineWidth = lw || 1.5; ctx.strokeRect(FI, FI, W - FI * 2, H - FI * 2);
     }
   }
 
@@ -302,9 +303,10 @@
   function drawCard(text, src, url) {
     var W = 1080, M = 104, TW = W - M * 2, FI = 40;   // 宽 / 文字边距 / 界栏内框
     var sk = cardSkin(), paper = sk.paper, ink = sk.ink, ink2 = sk.ink2, ink3 = sk.ink3, line = sk.line;
-    var bodyFS = 44, LH = Math.round(bodyFS * 1.9), paraGap = Math.round(bodyFS * 0.7);
+    var old = sk.id === 'yuan';   // 原版的字级、行距、二维码大小照从前
+    var bodyFS = old ? 41 : 44, LH = Math.round(bodyFS * (old ? 1.95 : 1.9)), paraGap = Math.round(bodyFS * 0.7);
     var ah = artH(sk), artTop = sk.frame ? 84 : FI + 1;
-    var srcFS = 32, qrS = 176, topPad = ah ? artTop + ah + 44 : 116, capFS = 28;
+    var srcFS = old ? 29 : 32, qrS = old ? 156 : 176, topPad = ah ? artTop + ah + 44 : 116, capFS = old ? 25 : 28;
 
     var probe = document.createElement('canvas').getContext('2d');
     probe.font = bodyFS + 'px ' + SERIF;
@@ -327,7 +329,7 @@
 
     ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
     if (ah) ctx.drawImage(sk.art, (W - sk.artW) / 2, artTop, sk.artW, ah);
-    drawFrame(ctx, sk, W, H, FI);
+    drawFrame(ctx, sk, W, H, FI, old ? 1 : 0);
 
     // 正文（左对齐，每段首行缩进二字，段间留白；折行已避头尾）
     ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = bodyFS + 'px ' + SERIF;
@@ -391,8 +393,8 @@
   /* 画「AI 问答卡」：顶部品牌 +「本文由 AI 基于《印光法师文钞》检索整理」一行；问/答分区，
    * 答案保留小标题/序号/要点的层次以便阅读；底部二维码「扫码进入「问文钞」」。 */
   function drawAICard(question, answer, url) {
-    var W = 1080, M = 100, TW = W - M * 2, FI = 40;
-    var sk = cardSkin(), paper = sk.paper, ink = sk.ink, ink2 = sk.ink2, ink3 = sk.ink3, line = sk.line, cin = sk.main;
+    var W = 1080, M = 100, TW = W - M * 2;
+    var sk = cardSkin(), FI = sk.id === 'yuan' ? 44 : 40, paper = sk.paper, ink = sk.ink, ink2 = sk.ink2, ink3 = sk.ink3, line = sk.aiLine || sk.line, cin = sk.main;
     var ah = artH(sk), artTop = sk.frame ? 84 : FI + 1;
     var brandFS = 56, subFS = 27, bodyFS = 40, tagFS = 30, capFS = 28, qrS = 196;
     var qLH = Math.round(bodyFS * 1.55), aLH = Math.round(bodyFS * 1.85);
@@ -436,7 +438,7 @@
 
     ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
     if (ah) ctx.drawImage(sk.art, (W - sk.artW) / 2, artTop, sk.artW, ah);
-    drawFrame(ctx, sk, W, H, FI);
+    drawFrame(ctx, sk.aiLine ? { frame: 0, line: sk.aiLine } : sk, W, H, FI);
 
     // 顶部：品牌 + 单行来源说明
     ctx.textAlign = 'center'; ctx.fillStyle = cin; ctx.font = '600 ' + brandFS + 'px ' + SERIF;

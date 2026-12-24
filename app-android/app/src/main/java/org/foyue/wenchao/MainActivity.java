@@ -202,7 +202,7 @@ public class MainActivity extends Activity {
            不报错、不显示，代码看着执行了却什么也没发生。用默认实现即可让它们正常弹出。 */
         web.setWebChromeClient(new WebChromeClient());
 
-        bridge = new ChannelBridge(this, web, updater);
+        bridge = new NativeBridge(this, web, updater);
         web.addJavascriptInterface(bridge, NativeBridge.NAME);
     }
 

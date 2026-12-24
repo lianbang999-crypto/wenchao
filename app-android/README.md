@@ -22,22 +22,10 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 
 包名 `org.foyue.wenchao`（**发布后永不可改**）· minSdk 21 · 签名与 1.0.4 一致，老用户可直接覆盖安装。
 
-## 两个渠道
-
-包名、版本号、签名都相同，差别只在「怎么更新自己」：
-
-| 渠道 | 发到哪里 | 产物 | 更新方式 |
-|---|---|---|---|
-| `play` | Google Play | AAB | 由 Play 更新。不含下载安装包的代码，也不申请安装权限（Play 不允许应用自行更新） |
-| `web` | 官网下载 | APK | 应用内下载新版安装包 |
-
-渠道专属的代码在 `src/play/` 与 `src/web/`，其余都在 `src/main/`。
-两版若用同一把签名密钥，用户可以互相覆盖安装、收藏不丢；密钥不同则必须先卸载。
-
 ## 构建
 
 推到任何分支（main 除外）都会触发 `.github/workflows/android-app.yml`：打包、单元测试、
-核对两个包的内容，再在 Android 16 模拟器上走一遍。未签名的包在运行页面的 Artifacts 里。
+核对包的内容，再在 Android 16 模拟器上走一遍。未签名的包在运行页面的 Artifacts 里。
 它不签名、不发布，也不部署网站。
 
 在自己电脑上打包：
@@ -48,21 +36,17 @@ python3 scripts/build_app_assets.py
 
 # 2. 打包
 cd app-android
-./gradlew :app:testPlayDebugUnitTest :app:bundlePlayRelease :app:assembleWebRelease
+./gradlew :app:testDebugUnitTest :app:assembleRelease
 
 # 3. 签名（会在终端里问密码，不要把密码写进命令，命令会留在历史记录里）
 export PATH="$PATH:$ANDROID_HOME/build-tools/36.0.0"
-#    官网版 APK：先对齐再签名
-zipalign -p 4 app/build/outputs/apk/web/release/app-web-release-unsigned.apk aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
 apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
   --out wenchao-<版本>.apk aligned.apk
-#    Play 版 AAB
-jarsigner -keystore keystore/wenchao-upload.keystore \
-  -signedjar wenchao-<版本>.aab app/build/outputs/bundle/playRelease/app-play-release.aab wenchao
 ```
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
-官网版还要把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
+再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
 
 ## 代码结构
 
@@ -71,8 +55,7 @@ jarsigner -keystore keystore/wenchao-upload.keystore \
 | `MainActivity.java` | WebView 配置、AssetLoader 挂载、外链外跳、返回键、内核过旧的提示页 |
 | `AppContentHandler.java` | 内容取件：覆盖层 → 出厂内容 → SPA 回退三级查找，MIME 判定 |
 | `ContentUpdater.java` | 经文增量更新：比对清单、下载变动篇目、核对摘要、全部到齐才生效；装新版后清旧覆盖层 |
-| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、朗读、存图、网络状态 |
-| `src/web/…/ChannelBridge.java` | 官网版多出来的一件事：下载并安装新包 |
+| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、朗读、存图、网络状态 |
 | `web/` | 只在 APP 里用的页面与脚本：隐私政策、举报按钮、状态栏颜色 |
 | `smoke/` | 包内容核对与模拟器试跑，由 GitHub 执行 |
 | `scripts/build_app_assets.py` | 从 `site/` 挑出 APP 要用的部分同步进 assets，生成内容清单 |
@@ -92,7 +75,7 @@ jarsigner -keystore keystore/wenchao-upload.keystore \
 下次取数自动优先用新版。出厂内容始终留底，覆盖层删掉即复原。
 
 新增篇目与改过的篇目都会下。**只更新经文，不更新 js/css**：1.1.5 及之前连 js 也下发，
-但 index.html 不在其列，新脚本配旧页面可能对不上；Play 对应用自行换代码也管得很严。
+但 index.html 不在其列，新脚本配旧页面可能对不上。
 
 清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
 以前要人记得生成，2026-08-31 之后就没跟上。
@@ -101,8 +84,8 @@ jarsigner -keystore keystore/wenchao-upload.keystore \
 「小标题」一栏，更新了会丢标题，所以篇目停在 2026-08-31，只用来提示换新版。
 
 **外壳线（换包）**
-阅读器本身改版才需要。官网版：站点 `config.js` 的 `apkVersion` 一改并重新生成清单，
-APP 在「我的」页检查更新时就会提示下载安装。Play 版由商店更新。
+阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后
+APP 在「我的」页检查更新时就会提示下载安装，1.1.5 等旧版也一样。
 
 ## ⚠️ 签名密钥（keystore/ 目录，已 gitignore）
 
@@ -146,15 +129,13 @@ APP 在「我的」页检查更新时就会提示下载安装。Play 版由商�
 离线应用不再需要它，但**先别删**——已装 1.0.4 的用户升级前仍在走 TWA 路径。
 等这批用户基本升上来，再考虑清理。
 
-## Google Play 上架要点（2026 年 12 月查自官方说明，上架前以 Console 提示为准）
+## 只在官网分发
 
-- 目标 API 须为 36；新应用只收 AAB。
-- 2023-11-13 之后注册的**个人**开发者账号，要先做封闭测试（12 人以上、连续 14 天）才能申请正式版。
-- **签名密钥的选择只有一次机会**：创建应用后默认由 Google 生成密钥。想让官网版与 Play 版能互相覆盖，
-  须在发布到开放测试或正式版之前，改为提供自己的密钥。
-- 有 AI 生成内容，应用内必须能举报（已做）。商店图片若用 AI 制作，上传时要声明。
-- 隐私政策要有公开网址，应用内也要有入口（`web/app-privacy.html`，定稿后同时放到网站）。
-- 数据安全表单须与隐私政策一致：问题与反馈会发送并保存。
+2026-12-24 定：只放官网，不上 Google Play。以后若要上架，须另做一个不含「下载安装包」
+代码和安装权限的版本（Play 不允许应用自行更新），提交 b34b6347b 里有现成做法可参考。
+
+Google 正在推行安卓开发者验证：2027 年起会扩大到全球，经过认证的安卓手机可能只让装
+已登记开发者的应用。到时要在 Google 的开发者后台登记包名与签名，官网下载也受影响。
 
 ## 官网 APK 分发注意
 

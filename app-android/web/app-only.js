@@ -18,7 +18,7 @@
     new MutationObserver(syncBar).observe(meta, { attributes: true, attributeFilter: ['content'] });
   }
 
-  /* 「我的」页：加隐私政策入口（Google Play 要求应用内也能看到）；
+  /* 「我的」页：加隐私政策入口；
      去掉「下载整册」——经文已全部在安装包里，再下一遍没有意义。 */
   function patchMine() {
     var contact = document.getElementById('mine-contact');
@@ -35,9 +35,8 @@
     contact.parentNode.insertBefore(b, contact.nextSibling);
   }
 
-  /* 每条 AI 回答旁加「举报」。Google Play 要求能在应用内举报不当的 AI 内容，
-     原有的「需更正」只是个图标，说的也是对错，两者不是一回事。
-     走同一个反馈接口，note 里写明是举报，后台一看便知。 */
+  /* 每条 AI 回答旁加「举报」：原有的「需更正」只是个图标，说的是对错，
+     不当内容另要有个看得懂的地方说。走同一个反馈接口，note 里写明是举报。 */
   function reportOf(bar) {
     var msg = bar.closest('.ai-msg');
     if (!msg) return null;

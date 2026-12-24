@@ -24,8 +24,7 @@ import java.util.List;
  * 内容变了就在 APP 内补上，只有阅读器本身改版才换新包。
  *
  * <p>只更新经文数据，不更新 js/css。1.1.5 及之前连 js 也增量下发，有两个毛病：
- * index.html 不在其列，新 js 配旧页面可能对不上；而且应用能从商店之外换掉自己的代码，
- * Google Play 对此管得很严。阅读器代码从此一律随安装包走。
+ * index.html 不在其列，新 js 配旧页面可能对不上。阅读器代码从此一律随安装包走。
  *
  * <p>做法是「出厂内容 + 覆盖层」：APK 里的 assets 只读、永远是出厂那一版；
  * 下载到的新版篇目写进 filesDir/content/，由 {@link AppContentHandler} 优先取用。

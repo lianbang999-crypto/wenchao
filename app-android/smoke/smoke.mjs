@@ -1,11 +1,11 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs play|web|release <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release <截图目录>
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const what = process.argv[2] || 'play';
+const what = process.argv[2] || 'debug';
 const out = process.argv[3] || 'shots';
 mkdirSync(out, { recursive: true });
 const PKG = 'org.foyue.wenchao';
@@ -68,16 +68,14 @@ async function offline(on) {
   await sleep(3000);
 }
 
-for (const ch of ['play', 'web'].filter((c) => c === what)) {
-  console.log(`\n=== ${ch} 版 ===`);
-  adb('install', '-r', `${APKS}/${ch}/debug/app-${ch}-debug.apk`);
+if (what === 'debug') {
+  adb('install', '-r', `${APKS}/debug/app-debug.apk`);
   adb('shell', 'pm', 'clear', PKG);
   await offline(true);
   await launch();
-  shot(`${ch}-1-首页`);
+  shot(`1-首页`);
 
-  check('渠道', (await js('__wcNative.channel()')) === ch);
-  check('下载安装包的接口只在官网版', (await js('typeof __wcNative.installApk')) === (ch === 'web' ? 'function' : 'undefined'));
+  check('应用内更新的接口还在', (await js('typeof __wcNative.installApk')) === 'function');
   check('断网', (await js('__wcNative.isOnline()')) === false);
   check('首页篇数', /2586|\d{4}/.test(await js(`document.querySelector('.home h2').textContent`)), await js(`document.querySelector('.home h2').textContent`));
   const gap = await js('Math.round(screen.height*devicePixelRatio - innerHeight*devicePixelRatio)');
@@ -91,27 +89,27 @@ for (const ch of ['play', 'web'].filter((c) => c === what)) {
   await until(() => has('.art-body p'), '正文');
   const body = await js(`document.querySelector('.art-body').textContent.trim().length`);
   check('断网能读三编补新增的篇目', body > 50, `${await js(`document.querySelector('.art-title').textContent`)}，${body} 字`);
-  await sleep(800); shot(`${ch}-2-断网阅读`);
+  await sleep(800); shot(`2-断网阅读`);
 
   adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
   await until(() => has('.vol-card'), '返回首页');
   check('返回键回到首页，没有退出', front());
 
-  await click('.vol-card[data-vol="zg1"]'); await sleep(900); shot(`${ch}-3-目录`);
+  await click('.vol-card[data-vol="zg1"]'); await sleep(900); shot(`3-目录`);
   await launch();
   await js(`void (location.href='/a/jx-010/')`); await until(() => has('.art-body p'), '白话读本');
-  await sleep(1000); shot(`${ch}-4-对照`);
+  await sleep(1000); shot(`4-对照`);
 
   await js(`localStorage.setItem('wc.theme','"night"')`);
-  await launch(); shot(`${ch}-5-夜间`);
+  await launch(); shot(`5-夜间`);
   await js(`localStorage.removeItem('wc.theme')`);
 
   await launch(); await click('#btn-mine'); await until(() => has('#mine-privacy'), '隐私政策入口');
   check('不再显示「下载整册」', !(await has('#offline-open')));
-  await js('scrollTo(0,0)'); await sleep(600); shot(`${ch}-6-我的`);
+  await js('scrollTo(0,0)'); await sleep(600); shot(`6-我的`);
   await click('#mine-privacy');
   await until(() => js(`document.querySelector('h1')&&document.querySelector('h1').textContent==='隐私政策'`), '隐私政策页');
-  await sleep(600); shot(`${ch}-7-隐私政策`);
+  await sleep(600); shot(`7-隐私政策`);
   adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500);
   check('从隐私政策返回，没有退出', front());
 
@@ -121,7 +119,7 @@ for (const ch of ['play', 'web'].filter((c) => c === what)) {
   check('AI 回答旁有「举报」', true);
   await click('.ai-report'); await sleep(1500);
   check('断网时举报会说没送出', /未送出/.test(await js(`document.querySelector('.ai-report').textContent`)));
-  shot(`${ch}-8-问文钞`);
+  shot(`8-问文钞`);
   await js(`localStorage.removeItem('wc.aiSession')`);
 
   await launch();
@@ -133,8 +131,8 @@ for (const ch of ['play', 'web'].filter((c) => c === what)) {
 
 // 正式包经过 R8 裁剪，调试口也关了，只能看它开不开得起来
 if (what === 'release') {
-  console.log('\n=== Play 正式包（临时用测试签名装上，只为试开） ===');
-  const src = `${APKS}/play/release/app-play-release-unsigned.apk`, tmp = path.join(out, 'release-test.apk');
+  console.log('\n=== 正式包（临时用测试签名装上，只为试开） ===');
+  const src = `${APKS}/release/app-release-unsigned.apk`, tmp = path.join(out, 'release-test.apk');
   const ks = path.join(out, 'throwaway.keystore');      // 当场造一把，用完即弃，与真密钥无关
   execFileSync('keytool', ['-genkeypair', '-keystore', ks, '-storepass', 'android', '-alias', 't',
     '-keyalg', 'RSA', '-keysize', '2048', '-dname', 'CN=smoke test']);

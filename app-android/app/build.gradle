@@ -34,15 +34,6 @@ android {
         buildConfig true
     }
 
-    // 两个渠道，包名与版本号相同，差别只在「怎么更新自己」：
-    //   play —— Google Play 版。不含下载安装包的代码，也不申请安装权限
-    //   web  —— 官网下载版。可在应用内下载新版安装包
-    flavorDimensions = ['channel']
-    productFlavors {
-        play { dimension 'channel' }
-        web  { dimension 'channel' }
-    }
-
     buildTypes {
         release {
             minifyEnabled true

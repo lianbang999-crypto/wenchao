@@ -1,7 +1,7 @@
 name: Build Android app
 
 # 只打包和测试安卓应用，不部署网站、不签名、不发布，也不用任何密钥。
-# 产物是未签名的 AAB（Google Play 用）和 APK（官网用），在本次运行页面的 Artifacts 里下载，
+# 产物是未签名的 APK，在本次运行页面的 Artifacts 里下载，
 # 由持有密钥的人在自己电脑上签名。
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Unit tests
         working-directory: app-android
-        run: ./gradlew --no-daemon :app:testPlayDebugUnitTest
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
 
   build:
     runs-on: ubuntu-latest
@@ -44,19 +44,16 @@ jobs:
 
       - name: Build
         working-directory: app-android
-        run: |
-          ./gradlew --no-daemon :app:bundlePlayRelease :app:assemblePlayRelease \
-            :app:assembleWebRelease :app:assemblePlayDebug :app:assembleWebDebug
+        run: ./gradlew --no-daemon :app:assembleRelease :app:assembleDebug
 
-      - name: Check what each build contains
+      - name: Check the release build
         run: bash app-android/smoke/check_builds.sh
 
-      - name: Collect unsigned builds
+      - name: Collect the unsigned build
         working-directory: app-android/app/build/outputs
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          cp bundle/playRelease/*.aab "$RUNNER_TEMP/out/wenchao-play-unsigned.aab"
-          cp apk/web/release/*.apk "$RUNNER_TEMP/out/wenchao-web-unsigned.apk"
+          cp apk/release/app-release-unsigned.apk "$RUNNER_TEMP/out/wenchao-unsigned.apk"
           cd "$RUNNER_TEMP/out" && ls -l && sha256sum *
 
       - uses: actions/upload-artifact@v4
@@ -79,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [play, web, release]
+        what: [debug, release]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -88,8 +85,10 @@ jobs:
           path: app-android/app/build/outputs/apk
 
       - name: Start an Android 16 emulator
-        timeout-minutes: 15
+        timeout-minutes: 12
         run: |
+          # avdmanager 与 emulator 默认找的目录不同，不写明就会「找不到虚拟机」然后一直干等
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -99,8 +98,11 @@ jobs:
           echo no | "$SDK/avdmanager" create avd -n phone -k "$IMG" -d pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
-            'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          for i in $(seq 1 150); do
+            [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
+            sleep 2
+          done
+          tail -40 "$RUNNER_TEMP/emulator.log"; exit 1
 
       - name: Try the app on it
         timeout-minutes: 10

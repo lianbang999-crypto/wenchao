@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    FileProvider 对外开放的目录白名单。
-    分享卡图片先落到 cacheDir/share/，再经 FileProvider 交给微信等接收方。
-    官网版另有一份同名文件（src/web/res/xml），多一处安装包目录。
--->
+<!-- FileProvider 对外开放的目录白名单 -->
 <paths>
+    <!-- 下载好的新版安装包，交给系统安装器读取 -->
+    <cache-path path="apk/" name="apk" />
+    <!-- 分享卡图片：先落到 cacheDir/share/，再交给微信等接收方 -->
     <cache-path path="share/" name="share" />
 </paths>

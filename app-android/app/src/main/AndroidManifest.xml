@@ -11,7 +11,8 @@
     <!-- 问文钞、正文搜索、高清朗读、翻译、检查更新要联网；正文阅读全程不联网 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- REQUEST_INSTALL_PACKAGES 只有官网版需要，写在 src/web/AndroidManifest.xml -->
+    <!-- 「有新版直接更新」要唤起系统安装器 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Android 11 起应用默认看不见别的应用。不声明这条，系统朗读引擎可能连不上，
          断网时的「朗读」就没有声音 -->
@@ -43,7 +44,7 @@
             </intent-filter>
         </activity>
 
-        <!-- 分享卡图片（官网版还有新版安装包）要经 FileProvider 交给别的应用，不能直接递 file:// -->
+        <!-- 分享卡图片与下载好的新版安装包要经 FileProvider 交给别的应用，不能直接递 file:// -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -109,6 +109,8 @@ def convert_segments(src_segs, report, title):
         if 'os' in g:
             flush()
             seg = {'orig': list(g['os']), 'trans': list(g['ts']), 'notes': []}
+            if 'section' in g:
+                seg['_section'] = g['section']
             if g.get('head'):
                 seg['head'] = g['head']  # 编内类目小标题（嘉言录：论理事 / 论心性 …）
             if g.get('src'):
@@ -132,6 +134,18 @@ def convert_segments(src_segs, report, title):
             cur['trans'].append(g['t'])
             kind = 'trans'
     flush()
+
+    # 分则成篇的（三编补《上堂法语》）：同一则的几个对照块并为一段组，使注释与正文同组
+    merged = []
+    for seg in out:
+        if merged and '_section' in seg and merged[-1].get('_section') == seg['_section']:
+            for field in ('orig', 'trans', 'notes'):
+                merged[-1][field].extend(seg[field])
+        else:
+            merged.append(seg)
+    out = merged
+    for seg in out:
+        seg.pop('_section', None)
 
     # 注释编号查重（同篇多组注释会重号，前端按先到先得解析角标）
     ns = [n['n'] for s in out for n in s['notes']]

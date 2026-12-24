@@ -338,6 +338,51 @@ async function writeD1(env, chunks) {
   return n;
 }
 
+/* 只重建指定的几篇（/index?ids=sbu-191,sbu-192…）：改了个别篇目时用，不必整库 DROP 重建，
+ * 期间其余篇目照常可搜。每篇先向量化新切块，再删旧换新；新切块比旧的少时，多出来的旧向量一并删掉。
+ * 取不到文章或向量化失败的篇保持原样，记入 failed。 */
+async function indexByIds(env, wanted, known, headers) {
+  const ids = [...new Set(wanted)];
+  const unknown = ids.filter((id) => !known.has(id));
+  if (!ids.length || unknown.length || ids.length > INDEX_BATCH) {
+    return json({ ok: false, error: !ids.length ? 'no_ids' : unknown.length ? 'unknown_ids' : 'too_many_ids',
+      unknown, max: INDEX_BATCH }, 400, headers);
+  }
+  if (!(await ensureFts(env, false))) return json({ ok: false, error: 'd1_unavailable' }, 503, headers);
+  const done = [], failed = [];
+  let n = 0, lex = 0, removed = 0;
+  for (const id of ids) {
+    try {
+      const r = await fetch(`${SITE_BASE}/data/articles/${id}.json?t=${Date.now()}`);   // 带时间戳，免得拿到 CDN 里的旧版
+      if (!r.ok) throw new Error('article ' + r.status);
+      const chunks = chunksOf(await r.json());
+      if (!chunks.length) throw new Error('empty');
+      const vectors = [];
+      for (let i = 0; i < chunks.length; i += INDEX_EMBED_BATCH) {
+        const part = chunks.slice(i, i + INDEX_EMBED_BATCH);
+        const vecs = await embed(env, part.map((c) => c.text));
+        part.forEach((c, k) => vectors.push({
+          id: c.id, namespace: KB_NAMESPACE, values: vecs[k], metadata: { ...c.meta, text: c.text },
+        }));
+      }
+      const old = await env.DB.prepare('SELECT cid FROM chunks_fts WHERE aid = ?').bind(id).all();
+      const fresh = new Set(chunks.map((c) => c.id));
+      const stale = [...new Set(((old && old.results) || []).map((x) => x.cid))].filter((cid) => !fresh.has(cid));
+      for (let i = 0; i < vectors.length; i += INDEX_EMBED_BATCH) {
+        await env.VEC.upsert(vectors.slice(i, i + INDEX_EMBED_BATCH));
+      }
+      for (let i = 0; i < stale.length; i += 100) await env.VEC.deleteByIds(stale.slice(i, i + 100));
+      await env.DB.prepare('DELETE FROM chunks_fts WHERE aid = ?').bind(id).run();
+      const wrote = await writeD1(env, chunks);
+      n += vectors.length; lex += wrote; removed += stale.length;
+      if (wrote !== chunks.length) throw new Error(`lex ${wrote}/${chunks.length}`);
+      done.push(id);
+    } catch (e) { failed.push({ id, error: String((e && e.message) || e).slice(0, 120) }); }
+  }
+  return json({ ok: failed.length === 0, indexed: done, failed, chunks: n, lexIndexed: lex, staleRemoved: removed,
+    namespace: KB_NAMESPACE }, 200, headers);
+}
+
 async function handleIndex(req, env, url, headers) {
   const indexSecret = req.headers.get('X-Index-Secret') ||
     (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
@@ -353,6 +398,11 @@ async function handleIndex(req, env, url, headers) {
     for (const j of b.juans)
       for (const c of j.cats)
         for (const it of c.items) ids.push(it.id);
+
+  const only = url.searchParams.get('ids');
+  if (only !== null) {
+    return indexByIds(env, only.split(',').map((x) => x.trim()).filter(Boolean), new Set(ids), headers);
+  }
 
   // 只建 D1 词法索引、不重嵌入：向量库已就绪时用它补建全文索引，零嵌入调用（省额度，不动 Vectorize）
   const lexOnly = url.searchParams.get('lexOnly') === '1' || url.searchParams.get('mode') === 'lex';
@@ -1074,6 +1124,7 @@ async function handleHealth(env, headers) {
     topK: TOP_K,
     chunkChars: CHUNK_CHARS,
     indexBatch: INDEX_BATCH,
+    indexByIds: true,                     // 支持 /index?ids=… 只更新指定几篇（scripts/reindex.sh 的 ONLY 据此判断）
     vectors: kb,
   }, 200, headers);
 }

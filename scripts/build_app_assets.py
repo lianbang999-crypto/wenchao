@@ -168,12 +168,16 @@ def write_json(path, obj):
 
 
 def add_app_only_files():
-    """把 app-android/web/ 放进包里，并在有脚本的页面末尾挂上 app-only.js。"""
+    """把 app-android/web/ 放进包里，并在各页末尾挂上 app-only.js。"""
     for name in sorted(os.listdir(APP_WEB)):
         if name not in SKIP_NAMES:
             shutil.copy2(os.path.join(APP_WEB, name), os.path.join(ASSETS, name))
     tag = '<script src="/app-only.js" defer></script>\n</body>'
-    for page in ("index.html", os.path.join("ask", "index.html"), os.path.join("ying", "index.html")):
+    pages = ["index.html"]
+    for d in ("ask", "ying", "t", "v"):
+        for dirpath, _, names in os.walk(os.path.join(ASSETS, d)):
+            pages += [os.path.relpath(os.path.join(dirpath, n), ASSETS) for n in names if n.endswith(".html")]
+    for page in pages:
         p = os.path.join(ASSETS, page)
         html = io.open(p, encoding="utf-8").read()
         if html.count("</body>") != 1:

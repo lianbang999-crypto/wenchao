@@ -113,9 +113,9 @@ const shortJuan = (j) => j.replace(/^(增广)?印光法师文钞(续编|三编)?
    这张表与 index.html <head> 里的「首帧主题」内联脚本同口径，改一处要改两处。 */
 const PLAIN_COLOR = '#ebe9e4';
 const SKINS = {
-  ci:  { name: '磁青', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函（默认） */
-  yan: { name: '雁笺', paper: '#fbf8f0', night: '#1d1a18' },
-  hai: { name: '海山', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
+  ci:  { name: '磁青', sub: '线装书，泥金莲花', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函（默认） */
+  yan: { name: '雁笺', sub: '信笺红格，芦雁传书', paper: '#fbf8f0', night: '#1d1a18' },
+  hai: { name: '海山', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
 };
 if (!SKINS[prefs.skin]) prefs.skin = 'ci';
 
@@ -207,10 +207,11 @@ const touchStartNearEdge = (e, side) =>
   side === 'left' ? edgeStart < 32 : edgeStart > innerWidth - 32;
 
 /* ---------- 模态分层：背景 inert + 全局 Esc ----------
-   层序（高→低）：阅读设置 Aa > 注释/出处弹卡 > 分享弹层 > 抽屉。
+   层序（高→低）：首次选主题 > 阅读设置 Aa > 注释/出处弹卡 > 分享弹层 > 抽屉。
    inert 由「当前最高层」一次算清——开关任何层后调 syncInert 重算，
    嵌套（如 AI 抽屉里点角标开出处卡）也不会漏解。 */
 function topLayer() {
+  if (pickEl && !pickEl.hidden) return 'pick';
   if (aaSheet && !aaSheet.hidden) return 'aa';
   if (sheet && !sheet.hidden) return 'sheet';
   if (drawerL.classList.contains('open')) return 'L';
@@ -225,10 +226,13 @@ function syncInert() {
   // 宽屏常驻左栏平时可用；有弹层时同样锁住（遮罩本就盖着它）
   set(drawerL, !!top && top !== 'L');
   set(drawerR, !!top && top !== 'R');
-  set(sheet, top === 'aa');
+  set(sheet, top === 'aa' || top === 'pick');
+  // 底部「安装」横幅（pwa.js）压在一切之上，会盖住弹层末尾几行；有弹层时由 CSS 按此标记让它先避开
+  if (top) document.documentElement.dataset.layer = top; else delete document.documentElement.dataset.layer;
 }
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (pickEl && !pickEl.hidden) { closePicker(); return; }
   if (aaSheet && !aaSheet.hidden) { closeAaSheet(); return; }
   if (sheet && !sheet.hidden) { closeSheet(); return; }
   const sm = document.querySelector('.share-modal');   // 分享弹层归 share.js，Esc 代点遮罩
@@ -458,6 +462,7 @@ async function route() {
   closeDrawers();
   closeAaSheet(true);   // 弹层不跨页残留（切页即时收，不走退场）
   closeSheet(true);
+  closePicker(true); // 没作答就离开首页：只收起，下回到首页再问
   { const bm = $('#btn-mine'); if (bm) bm.classList.remove('on'); }   // 默认非「我的」态；renderMine 会再点亮
   // 影像陈列页：内容随静态页预渲染，app.js 不重绘，仅同步标题/繁体
   if (/^\/ying\/?$/.test(location.pathname)) {
@@ -473,7 +478,7 @@ async function route() {
   }
   const r = articleRoute();
   // 首页/「我的」要照着目录画；文章页不必——renderArticle 只在拼上下篇时才等目录
-  if (!r) { await booksReady; renderHome(); maybeTradify($('#reader')); return; }
+  if (!r) { await booksReady; renderHome(); maybeTradify($('#reader')); maybePickSkin(); return; }
   await renderArticle(r.id);
   maybeTradify($('#reader'));     // 繁体模式：正文渲染后转换
   // 分享二维码深链：?p=N 进入文白对照并定位到所引段落（便于对照原文/白话；不改用户保存的模式）
@@ -1944,6 +1949,58 @@ function closeAaSheet(instant) {
   });
 }
 
+/* ---------- 首次选主题 ----------
+   只在首页问，且只问一次：
+   · 从分享链接或搜索直接进某一篇的人先让他读文章，等他走到首页才出现；
+   · 选过（wc.skin 已有值，含在阅读设置里选的）或略过（wc.skinAsked）就不再出现；
+   · 首页内容照常先画好，这一层只是盖在上面——抓取的程序不弹，离线也能用（图没到只缺图，不碍选）。 */
+let pickEl = null;
+const isBot = /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
+function maybePickSkin() {
+  if (isBot || store.get('skin', null) || store.get('skinAsked', 0)) return;
+  const tone = resolveTheme() === 'night' ? 'night' : 'day';
+  if (!pickEl) {
+    pickEl = document.createElement('div');
+    pickEl.className = 'pick';
+    pickEl.hidden = true;
+    document.body.appendChild(pickEl);
+  }
+  pickEl.innerHTML =
+    `<div class="pick-panel" role="dialog" aria-modal="true" aria-labelledby="pick-h" aria-describedby="pick-p" tabindex="-1">` +
+      `<h2 id="pick-h">请选一款样子</h2>` +
+      `<p id="pick-p">点一下就用上，以后随时可换。</p>` +
+      `<div class="pick-list">` +
+      Object.entries(SKINS).map(([id, k]) =>
+        `<button class="pick-card" type="button" data-pick="${id}">` +
+          `<img src="/img/skin/${id}-pick-${tone}.webp" width="400" height="480" alt="" decoding="async">` +
+          `<span class="pick-t"><b>${k.name}</b><i>${k.sub}</i></span></button>`).join('') +
+      `</div>` +
+      `<button class="pick-skip" type="button">先不选，直接进站</button>` +
+    `</div>`;
+  pickEl.querySelectorAll('[data-pick]').forEach((b) => {
+    b.onclick = () => {
+      applySetting('skin', b.dataset.pick);
+      closePicker();
+      const msg = `已用「${SKINS[b.dataset.pick].name}」，可在「我的」里更换`;
+      toast(prefs.trad && _conv ? _conv(msg) : msg);
+    };
+  });
+  pickEl.querySelector('.pick-skip').onclick = () => closePicker();
+  maybeTradify(pickEl);
+  pickEl.hidden = false;
+  pickEl.scrollTop = 0;
+  syncInert();
+  pickEl.querySelector('.pick-panel').focus({ preventScroll: true });
+}
+/* keep=true：只收起，不算答过 */
+function closePicker(keep) {
+  if (!pickEl || pickEl.hidden) return;
+  pickEl.hidden = true;
+  if (!keep) store.set('skinAsked', 1);
+  syncInert();
+  if (!keep) $('#topbar-title').focus({ preventScroll: true });   // 焦点交还页首，读屏接着往下读
+}
+
 /* ---------- 简繁转换（OpenCC 自托管，懒加载；仅显示层，不改底本数据）---------- */
 let _conv = null;
 function loadOpenCC() {
@@ -1977,7 +2034,7 @@ function setTrad(on) {
   stopRead();     // 简繁切换会改写文本节点，正读着的 Range 会失效 → 先停
   prefs.trad = on; store.set('trad', on); applyPrefs();
   if (on) {
-    loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
+    loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); if (pickEl) tradify(pickEl); });
   } else {
     // 从简体源重渲染（无损还原）；目录树没建过就别在这儿建，留给首次开抽屉
     route(); if (treeDone) renderTree($('#nav-search').value);
@@ -2475,7 +2532,7 @@ async function boot() {
     })
     .catch(() => { books = []; flat = []; $('#nav-stats').textContent = '目录载入失败'; });
   await route();
-  if (prefs.trad) loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
+  if (prefs.trad) loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); if (pickEl) tradify(pickEl); });
   /* 离线 APP 里内容已随包出厂、由原生按「覆盖层→出厂内容」取，再套一层 Service Worker
      只会和它抢着应答同一批请求，还可能把增量更新前的旧内容缓存住。故 APP 内不注册。 */
   if (!isOfflineApp && 'serviceWorker' in navigator

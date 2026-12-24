@@ -110,6 +110,20 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$(ls -d "$ANDROID_HOME"/build-tools/36.* | tail -1):$PATH"
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"
 
+      # 截图缩小后印进日志：有的环境只看得到日志，下载不了 Artifacts
+      - name: Print small screenshots
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 - "$RUNNER_TEMP/shots" <<'PY'
+          import base64, glob, io, sys
+          from PIL import Image
+          for f in sorted(glob.glob(sys.argv[1] + '/*.png')):
+              im = Image.open(f).convert('RGB'); im.thumbnail((432, 960))
+              b = io.BytesIO(); im.save(b, 'JPEG', quality=60)
+              print('SHOT', f.rsplit('/', 1)[1], base64.b64encode(b.getvalue()).decode())
+          PY
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

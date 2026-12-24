@@ -98,46 +98,37 @@
   <button class="icon-btn" id="btn-ai" aria-label="打开AI助读">
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3c4.97 0 9 3.36 9 7.5 0 4.14-4.03 7.5-9 7.5-.98 0-1.92-.13-2.8-.37L5 19.5l1.04-3.05C4.18 15.1 3 12.93 3 10.5 3 6.36 7.03 3 12 3Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
+  <button class="icon-btn" id="btn-mine" aria-label="我的">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+  </button>
 </header>
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
 <!-- 左抽屉：目录树 -->
 <nav class="drawer drawer-left" id="drawer-left" aria-label="目录">
   <div class="drawer-head">
-    <span class="seal" aria-hidden="true">文钞</span>
+    <button class="seal seal-home" id="seal-home" type="button" aria-label="回到首页">文钞</button>
     <div class="drawer-head-text">
       <strong>文钞目录</strong>
       <small id="nav-stats"></small>
     </div>
   </div>
   <div class="nav-search">
-    <input type="search" id="nav-search" placeholder="搜索篇名…" autocomplete="off">
+    <input type="search" id="nav-search" placeholder="在文钞中搜索……" autocomplete="off">
   </div>
+  <nav class="nav-topics" aria-label="专题">
+    <span class="nav-topics-label">专题</span>
+    <a class="chip-btn" href="/t/nianfo/">念佛法门</a>
+    <a class="chip-btn" href="/t/xinyuan/">信愿往生</a>
+    <a class="chip-btn" href="/t/linzhong/">临终助念</a>
+    <a class="chip-btn" href="/t/yinguo/">因果报应</a>
+    <a class="chip-btn" href="/t/jiesha/">戒杀护生</a>
+    <a class="chip-btn" href="/t/dunlun/">家庭教育</a>
+    <a class="chip-btn" href="/t/chengjing/">持戒诚敬</a>
+    <a class="chip-btn" href="/t/guanyin/">观音感应</a>
+    <a class="chip-btn nav-topics-all" href="/t/">全部 »</a>
+  </nav>
   <div class="nav-tree" id="nav-tree" role="tree"></div>
-  <div class="drawer-foot">
-    <div class="pref-row">
-      <span>字号</span>
-      <span class="pref-btns">
-        <button class="chip-btn" id="font-dec" aria-label="减小字号">小</button>
-        <button class="chip-btn" id="font-inc" aria-label="增大字号">大</button>
-      </span>
-    </div>
-    <div class="pref-row">
-      <span>底色</span>
-      <span class="pref-btns">
-        <button class="chip-btn" id="theme-paper">纸色</button>
-        <button class="chip-btn" id="theme-plain">素白</button>
-        <button class="chip-btn" id="theme-night">墨夜</button>
-      </span>
-    </div>
-    <div class="pref-row">
-      <span>文字</span>
-      <span class="pref-btns">
-        <button class="chip-btn" id="cc-simp">简体</button>
-        <button class="chip-btn" id="cc-trad">繁体</button>
-      </span>
-    </div>
-  </div>
 </nav>
 
 <!-- 右抽屉：AI 助读 -->
@@ -162,7 +153,7 @@
   </div>
   <div class="ai-log" id="ai-log"></div>
   <form class="ai-input" id="ai-form">
-    <textarea id="ai-text" rows="1" placeholder="有困惑，问文钞…"></textarea>
+    <textarea id="ai-text" rows="1" placeholder="向文钞请益…"></textarea>
     <button type="submit" class="chip-btn ai-send">发送</button>
   </form>
   <p class="ai-disclaimer">回答仅供参考，请仔细核对《文钞》出处</p>
@@ -183,8 +174,8 @@
     <!-- 题词：传印长老敬题 -->
     <div class="tici">
       <figure>
-        <button type="button" class="tici-frame" data-full="/img/tici-lg.webp" data-cap="传印长老题《印光法师文钞》：凡欲于此有限人生，获得佛法最大限度真实利益者，不可不读《印光法师文钞》。切切！">
-          <img src="/img/tici.webp" alt="传印长老题《印光法师文钞》墨迹" width="667" height="1100" decoding="async">
+        <button type="button" class="tici-frame" data-full="/img/tici-lg.webp?v=2" data-cap="传印长老题《印光法师文钞》：凡欲于此有限人生，获得佛法最大限度真实利益者，不可不读《印光法师文钞》。切切！">
+          <img src="/img/tici.webp?v=2" alt="传印长老题《印光法师文钞》墨迹" width="632" height="1093" decoding="async">
         </button>
         <figcaption>
           <p class="tici-words">凡欲于此有限人生，获得佛法最大限度真实利益者，不可不读《印光法师文钞》。切切！</p>

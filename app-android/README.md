@@ -87,16 +87,18 @@ jarsigner -keystore keystore/wenchao-upload.keystore \
 
 **内容线（增量，不必重装）**
 经文勘误、白话修订这类改动，只涉及个别篇目。APP 拉
-`https://wenchao.foyue.org/app/content-manifest.json` 比对每篇摘要，
+`https://wenchao.foyue.org/app/content-manifest-v2.json` 比对每篇摘要，
 只下有变动的（一篇约 8KB），写进 `filesDir/content/` 作为覆盖层，
 下次取数自动优先用新版。出厂内容始终留底，覆盖层删掉即复原。
 
 新增篇目与改过的篇目都会下。**只更新经文，不更新 js/css**：1.1.5 及之前连 js 也下发，
 但 index.html 不在其列，新脚本配旧页面可能对不上；Play 对应用自行换代码也管得很严。
 
-⚠️ 清单要跟着内容走。改完 `site/data/` 后若没有重新生成清单，用户就收不到更新，
-新版 APP 还会因摘要对不上而更新失败（不会弄坏已有内容）。生成清单：
-`python3 scripts/build_app_assets.py --manifest`，再部署站点。
+清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
+以前要人记得生成，2026-08-31 之后就没跟上。
+
+`content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP：它们的阅读器认不得经文里新增的
+「小标题」一栏，更新了会丢标题，所以篇目停在 2026-08-31，只用来提示换新版。
 
 **外壳线（换包）**
 阅读器本身改版才需要。官网版：站点 `config.js` 的 `apkVersion` 一改并重新生成清单，

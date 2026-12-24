@@ -102,7 +102,7 @@ public class ContentUpdaterTest {
 
     private JSONObject online() throws Exception {
         JSONObject m = manifest("2026-12-24T00:00:00Z", "[目录2]", "jx-001", "旧", "jx-002", "改过", "sbu-191", "新增");
-        files.put("/app/content-manifest.json", m.toString());
+        files.put("/app/content-manifest-v2.json", m.toString());
         files.put("/data/books.json", "[目录2]");
         files.put("/data/articles/jx-002.json", "改过");
         files.put("/data/articles/sbu-191.json", "新增");

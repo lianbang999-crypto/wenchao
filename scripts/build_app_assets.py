@@ -23,7 +23,12 @@
 
 内容清单有两份，用于增量更新经文（内容改了不必换整包）：
   · assets/content-version.json  —— 随 APK 出厂，记录「这个包里的内容是哪一版」
-  · site/app/content-manifest.json —— 发到线上，APP 拿它比对，只下变动的篇目
+  · site/app/content-manifest-v2.json —— 发到线上，1.2.0 起的 APP 拿它比对，只下变动的篇目
+
+另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP。经文格式在 12 月多了
+「小标题」一栏（嘉言录），那时的阅读器认不得，更新了反而会丢标题，故其中的篇目摘要停在
+2026-08-31 不动，只同步 app 一栏，用来提示他们换新版安装包。
+以后经文格式若再有旧版认不得的改动，照此办理：另起 v3，v2 的篇目停住。
 
 用法：
   python3 scripts/build_app_assets.py              # 打包，不碰 site/
@@ -43,7 +48,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 ASSETS = os.path.join(ROOT, "app-android", "app", "src", "main", "assets")
 APP_WEB = os.path.join(ROOT, "app-android", "web")
-MANIFEST_OUT = os.path.join(SITE, "app", "content-manifest.json")
+MANIFEST_OUT = os.path.join(SITE, "app", "content-manifest-v2.json")
+MANIFEST_V1 = os.path.join(SITE, "app", "content-manifest.json")
 
 # 线上站点地址：APP 页面跑在本地域上，接口类的相对地址要改写成它才打得到后端
 SITE_ORIGIN = "https://wenchao.foyue.org"
@@ -129,9 +135,8 @@ def read_app_release():
 def build_manifest():
     """扫描篇 JSON 与目录，生成清单。版本号后半段取内容聚合摘要，内容没变则不变。
 
-    不含 js/css：1.1.5 及之前的 APP 见清单里有 assets 就会去下新 js，但它下不到新的
-    index.html，新脚本配旧页面可能对不上。清单里不再列出，老 APP 便只更新经文，
-    阅读器代码等用户装新版安装包时一起换。"""
+    只列经文，不列 js/css：index.html 不能增量更新，新脚本配旧页面可能对不上，
+    阅读器代码一律等用户装新版安装包时一起换。"""
     arts_dir = os.path.join(SITE, "data", "articles")
     articles = {}
     for name in sorted(os.listdir(arts_dir)):
@@ -187,6 +192,9 @@ def main():
 
     if "--manifest" in sys.argv:
         write_json(MANIFEST_OUT, manifest)
+        old = json.load(io.open(MANIFEST_V1, encoding="utf-8"))
+        old["app"] = manifest["app"]
+        write_json(MANIFEST_V1, old)
         print("线上比对清单：%s" % os.path.relpath(MANIFEST_OUT, ROOT))
         return
 

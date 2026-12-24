@@ -26,6 +26,11 @@ jobs:
           test -f site/index.html
           test -f site/data/books.json
 
+      # 安卓应用靠这份清单判断哪些经文要更新。以前要人记得手动生成，
+      # 2026-08-31 之后就没再跟上，应用里的读者收不到之后的勘误与新增篇目。
+      - name: Refresh the app content manifest
+        run: python3 scripts/build_app_assets.py --manifest
+
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -114,7 +114,7 @@ class ContentUpdater {
 
     JSONObject remoteManifest() throws IOException, JSONException {
         return new JSONObject(new String(
-                httpGetBytes(site + "/app/content-manifest.json"), "UTF-8"));
+                httpGetBytes(site + "/app/content-manifest-v2.json"), "UTF-8"));
     }
 
     /** 一份要下载的东西：站内相对路径，加上清单里登记的摘要。 */

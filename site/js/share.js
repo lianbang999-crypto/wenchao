@@ -303,10 +303,9 @@
   function drawCard(text, src, url) {
     var W = 1080, M = 104, TW = W - M * 2, FI = 40;   // 宽 / 文字边距 / 界栏内框
     var sk = cardSkin(), paper = sk.paper, ink = sk.ink, ink2 = sk.ink2, ink3 = sk.ink3, line = sk.line;
-    var old = sk.id === 'yuan';   // 原版的字级、行距、二维码大小照从前
-    var bodyFS = old ? 41 : 44, LH = Math.round(bodyFS * (old ? 1.95 : 1.9)), paraGap = Math.round(bodyFS * 0.7);
+    var bodyFS = 41, LH = Math.round(bodyFS * 1.95), paraGap = Math.round(bodyFS * 0.7);
     var ah = artH(sk), artTop = sk.frame ? 84 : FI + 1;
-    var srcFS = old ? 29 : 32, qrS = old ? 156 : 176, topPad = ah ? artTop + ah + 44 : 116, capFS = old ? 25 : 28;
+    var srcFS = 29, qrS = 156, topPad = ah ? artTop + ah + 44 : 116, capFS = 25;
 
     var probe = document.createElement('canvas').getContext('2d');
     probe.font = bodyFS + 'px ' + SERIF;
@@ -329,7 +328,7 @@
 
     ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
     if (ah) ctx.drawImage(sk.art, (W - sk.artW) / 2, artTop, sk.artW, ah);
-    drawFrame(ctx, sk, W, H, FI, old ? 1 : 0);
+    drawFrame(ctx, sk, W, H, FI, sk.aiLine ? 1 : 0);
 
     // 正文（左对齐，每段首行缩进二字，段间留白；折行已避头尾）
     ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = bodyFS + 'px ' + SERIF;

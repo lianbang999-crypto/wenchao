@@ -55,7 +55,7 @@ function defaultTheme() {
   return window.__wcNative ? 'paper' : 'auto';
 }
 const prefs = {
-  fs: 17,                                      // 读者没调过时：原版 17，另三款 20（见 defaultFs）
+  fs: store.get('fs', 17),                     // 四款同一个出厂字号
   theme: store.get('theme', defaultTheme()),   // 底色
   skin: store.get('skin', 'yuan'),             // 主题：yuan 原版 | ci 磁青书函 | yan 雁笺 | hai 海山一灯（与底色各管各的）
   // 原文 / 白话 各自的字体：song 宋 | kai 楷 | hei 黑。默认原文宋、白话楷（文白一眼分得开）
@@ -119,9 +119,6 @@ const SKINS = {
   hai: { name: '海山', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
 };
 if (!SKINS[prefs.skin]) prefs.skin = 'yuan';
-/* 字号的出厂值随主题走；读者自己调过（wc.fs 有值）就一律用他的，换主题也不动 */
-const defaultFs = () => (prefs.skin === 'yuan' ? 17 : 20);
-prefs.fs = store.get('fs', defaultFs());
 
 /* 另三款主题的样式（skins.css）：首帧由 <head> 里 SKIN-CSS 那段载入；读者中途改选，在这里补上或停用。
    版本串照抄本页 app.css 的，免得两处各改各的。用 media 而非 disabled 停用：预取时也要能先下载、不生效。 */
@@ -987,12 +984,6 @@ async function renderArticle(id) {
       ).join('')}</div>`
     : '';
 
-  // 宽屏「对照」分左右两栏：只有成对段落才分得开
-  const duoOK = canSeg && body.includes('class="para-pair"');
-  const syncDuo = () => {
-    const ab = reader.querySelector('.art-body');
-    reader.querySelector('.reader-inner').classList.toggle('duo', duoOK && ab.dataset.mode === 'both');
-  };
   reader.innerHTML = `<div class="reader-inner">
       ${modeBar}
       <header class="art-head">
@@ -1008,8 +999,6 @@ async function renderArticle(id) {
       ${srcLine}
       ${navHtml}
     </div>`;
-
-  syncDuo();
 
   // 供分享卡读取：书名（系列正名，去掉「 · 十编主题分类」等副标题）+ 篇名
   const _bk = books.find((b) => b.id === art.volume) || {};
@@ -1033,7 +1022,6 @@ async function renderArticle(id) {
       void ab.offsetWidth;                 // 强制回流，让动画能连点重放
       ab.classList.add('mode-swap');
       ab.dataset.mode = prefs.mode;
-      syncDuo();
       reader.querySelectorAll('.mode-bar .seg').forEach((x) =>
         x.classList.toggle('on', x === b));
       measureMax(); paintProgress();   // 可见段落变了，总高随之变 → 刷新高度缓存与进度条
@@ -1880,7 +1868,6 @@ function setSkin(v) {
   const done = () => {
     if (skinWant !== v) return true;      // 等的时候又改选了别的
     prefs.skin = v; store.set('skin', v);
-    prefs.fs = store.get('fs', defaultFs());
     afterFontChange();                    // 换主题会动行高 → 重测高度
     return true;
   };
@@ -2015,7 +2002,7 @@ function maybePickSkin() {
       `<div class="pick-list">` +
       Object.entries(SKINS).map(([id, k]) =>
         `<button class="pick-card" type="button" data-pick="${id}">` +
-          `<img src="/img/skin/${id}-pick-${tone}.webp" width="400" height="480" alt="" decoding="async">` +
+          `<img src="/img/skin/${id}-pick2-${tone}.webp" width="400" height="480" alt="" decoding="async">` +
           `<span class="pick-t"><b>${k.name}</b><i>${k.sub}</i></span></button>`).join('') +
       `</div>` +
       `<button class="pick-skip" type="button">先不选，直接进站</button>` +

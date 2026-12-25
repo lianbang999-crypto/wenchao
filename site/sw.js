@@ -14,9 +14,9 @@ const DL = 'wc-dl';
 const RECALL = ['/data/articles/zg2-223.json'];
 // 注：opencc.js(1.1MB)/qrcode.js(55KB) 是懒加载件，不进首装清单——运行时缓存优先会在首次使用后自动离线可用；
 // 塞进 SHELL 会让每个新访客装 SW 时白下 1.2MB，且 addAll 原子安装在弱网下更易整体失败。
-const SHELL = ['./', 'index.html', 'css/app.css?v=20261225-san', 'css/skins.css?v=20261225-san', 'js/app.js?v=20261225-san', 'js/ai-core.js', 'js/share.js?v=20261225-san', 'js/pwa.js?v=20261225-san', 'js/offline.js?v=20261225-san', 'config.js?v=20261225-san', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json',
-  // 首次选主题的四张小图（日间）：弱网也能马上看到。各主题的插画用到时才取，取过就留。
-  'img/skin/yuan-pick2-day.webp', 'img/skin/ci-pick2-day.webp', 'img/skin/yan-pick2-day.webp', 'img/skin/hai-pick2-day.webp'];
+const SHELL = ['./', 'index.html', 'css/app.css?v=20261225-hai', 'css/skins.css?v=20261225-hai', 'js/app.js?v=20261225-hai', 'js/ai-core.js', 'js/share.js?v=20261225-hai', 'js/pwa.js?v=20261225-hai', 'js/offline.js?v=20261225-hai', 'config.js?v=20261225-hai', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json',
+  // 首次选主题的两张小图（日间）：弱网也能马上看到。各主题的插画用到时才取，取过就留。
+  'img/skin/yuan-pick2-day.webp', 'img/skin/hai-pick2-day.webp'];
 
 /* 装好即等待，不抢先接管。
    原先 install 就 skipWaiting：用户正读着，新版本一到便强行换人并清掉旧缓存，

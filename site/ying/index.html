@@ -27,7 +27,7 @@
 (function (d) {
   try {
     var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
-    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], ci: ['#f8f6ef', '#15212e'], yan: ['#fbf8f0', '#1d1a18'], hai: ['#f6f1e4', '#101c26'] };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
     var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
     if (!C[s]) s = 'yuan';
     if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
@@ -43,12 +43,12 @@
 <!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css?v=20261225-san">
-<link rel="stylesheet" href="css/app.css?v=20261225-san">
-<!-- SKIN-CSS-START 原版只用 app.css；选了磁青、雁笺、海山才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+<link rel="stylesheet" href="css/fonts.css?v=20261225-hai">
+<link rel="stylesheet" href="css/app.css?v=20261225-hai">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
      build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
 <script>
-if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-san">');
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-hai">');
 </script>
 <!-- SKIN-CSS-END -->
 <style>
@@ -280,9 +280,9 @@ if (/^(ci|yan|hai)$/.test(document.documentElement.dataset.skin)) document.write
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261225-san"></script>
-<script type="module" src="js/app.js?v=20261225-san"></script>
-<script src="js/share.js?v=20261225-san" defer></script>
+<script src="config.js?v=20261225-hai"></script>
+<script type="module" src="js/app.js?v=20261225-hai"></script>
+<script src="js/share.js?v=20261225-hai" defer></script>
 <script>
 /* 影像灯箱：点击题词/法相放大查看，点任意处或 Esc 关闭 */
 (function () {

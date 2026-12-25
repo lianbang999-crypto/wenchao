@@ -55,9 +55,9 @@ function defaultTheme() {
   return window.__wcNative ? 'paper' : 'auto';
 }
 const prefs = {
-  fs: store.get('fs', 17),                     // 四款同一个出厂字号
+  fs: store.get('fs', 17),                     // 两款同一个出厂字号
   theme: store.get('theme', defaultTheme()),   // 底色
-  skin: store.get('skin', 'yuan'),             // 主题：yuan 原版 | ci 磁青书函 | yan 雁笺 | hai 海山一灯（与底色各管各的）
+  skin: store.get('skin', 'yuan'),             // 主题：yuan 原版 | hai 海山一灯（与底色各管各的）
   // 原文 / 白话 各自的字体：song 宋 | kai 楷 | hei 黑。默认原文宋、白话楷（文白一眼分得开）
   fontOrig: store.get('fontOrig', 'song'),
   fontTrans: store.get('fontTrans', 'kai'),
@@ -114,13 +114,11 @@ const shortJuan = (j) => j.replace(/^(增广)?印光法师文钞(续编|三编)?
 const PLAIN_COLOR = '#ebe9e4';
 const SKINS = {
   yuan: { name: '原版', sub: '原来的样子，宣纸墨字', paper: '#f6f1e6', night: '#171310', plain: '#e8e7e3' },   /* 默认，只用 app.css */
-  ci:  { name: '磁青', sub: '线装书，泥金莲花', paper: '#f8f6ef', night: '#15212e' },   /* 磁青书函 */
-  yan: { name: '雁笺', sub: '信笺红格，芦雁传书', paper: '#fbf8f0', night: '#1d1a18' },
-  hai: { name: '海山', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },   /* 海山一灯 */
+  hai: { name: '海山一灯', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },
 };
-if (!SKINS[prefs.skin]) prefs.skin = 'yuan';
+if (!SKINS[prefs.skin]) prefs.skin = 'yuan';   // 存着已收起的磁青（ci）、雁笺（yan）的读者也回到原版；字号、收藏、进度不动
 
-/* 另三款主题的样式（skins.css）：首帧由 <head> 里 SKIN-CSS 那段载入；读者中途改选，在这里补上或停用。
+/* 海山一灯的样式（skins.css）：首帧由 <head> 里 SKIN-CSS 那段载入；读者中途改选，在这里补上或停用。
    版本串照抄本页 app.css 的，免得两处各改各的。用 media 而非 disabled 停用：预取时也要能先下载、不生效。 */
 let skinCss = document.getElementById('skin-css');
 if (skinCss && !skinCss.sheet) { skinCss.remove(); skinCss = null; }   // 首帧没取到：当没载入过，再选时重取

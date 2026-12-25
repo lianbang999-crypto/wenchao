@@ -1,63 +1,18 @@
 /* ===================================================================
-   另三款主题：磁青 ci · 雁笺 yan · 海山 hai —— 以原版（app.css）为底
+   海山一灯 hai —— 以原版（app.css）为底的另一款主题
    -------------------------------------------------------------------
-   叠在 app.css 之上，读者选了其中一款才载入：
+   叠在 app.css 之上，读者选了海山才载入：
      首帧  各页 <head> 里 SKIN-CSS 那一小段（唯一出处 site/index.html）
      切换  app.js 的 loadSkinCss()
    规矩：版面、字体、字号、行距、按钮大小、操作一律照原版，这里只做三件事——
      1 换颜色（变量）  2 首页书名两侧与篇首加插画  3 书名换成传印长老题字
    所以这里不写 font-size / padding / margin / width 这类会挪动版面的属性；
-   插画都用绝对定位的伪元素，不占位。改原版的版面时，三款自动跟着变。
-   data-theme = 底色 '' 纸色 / plain 素白 / night 墨夜，每款各给一组颜色。
-   --cinnabar 是各款的主色（原版里它管选中、链接、按钮），--mark 只管「可点开的注释」与划线。
-   文字对比度：正文 ≥10，次要字 ≥6，最淡一级 ≥4.7（原版约 2.6，三款在这一点上加深）。
-   莲花、雁、山水只作插画，不当按钮或图标。
+   插画都用绝对定位的伪元素，不占位。改原版的版面时，海山自动跟着变。
+   data-theme = 底色 '' 纸色 / plain 素白 / night 墨夜，各给一组颜色。
+   --cinnabar 是主色（原版里它管选中、链接、按钮），--mark 只管「可点开的注释」与划线。
+   文字对比度：正文 ≥10，次要字 ≥6，最淡一级 ≥4.7（原版约 2.6，这一点上加深）。
+   山水寺院只作插画，不当按钮或图标。
    =================================================================== */
-/* 磁青 */
-:root {
-  --paper: #f8f6ef; --paper-2: #eef0ec; --paper-3: #e2e7e6;
-  --ink: #1f2428; --ink-2: #4a555e; --ink-3: #5f6a72; --line: #c9cfcf;
-  --cinnabar: #27435f; --cinnabar-soft: rgba(39,67,95,.12); --on-brand: #f8f6ef; --mark: #a8321e; --gold: #b48a3c;
-  --head-bg: linear-gradient(120deg,#27435f,#172b3f); --head-ink: #f7f1e0; --head-ink-2: #e3d3a5; --hero-ink: #e9d7a6;
-  --hero-m: url(/img/skin/ci-m2-day.webp); --hero-w: url(/img/skin/ci-w2-day.webp); --orn-img: url(/img/skin/ci-orn-day.webp);
-}
-html[data-theme="night"] {
-  --paper: #15212e; --paper-2: #1c2b3a; --paper-3: #26384a;
-  --ink: #ebdfc3; --ink-2: #c4b996; --ink-3: #a8a38c; --line: #34485b;
-  --cinnabar: #d9b869; --cinnabar-soft: rgba(217,184,105,.15); --on-brand: #15212e; --mark: #ee9274; --gold: #d9b869;
-  --head-bg: linear-gradient(120deg,#1d3246,#0f1c29); --head-ink: #f7f1e0; --head-ink-2: #e3d3a5; --hero-ink: #e9d7a6;
-  --hero-m: url(/img/skin/ci-m2-night.webp); --hero-w: url(/img/skin/ci-w2-night.webp); --orn-img: url(/img/skin/ci-orn-night.webp);
-}
-html[data-theme="plain"] {
-  --paper: #ebe9e4; --paper-2: #e0dfdb; --paper-3: #d7d6d1;
-  --ink: #2b2b2a; --ink-2: #4f4e4a; --ink-3: #5f5e5a; --line: #c4c3bd;
-  --cinnabar: #33383d; --cinnabar-soft: rgba(51,56,61,.12); --on-brand: #f3f2ee; --mark: #a83a28; --gold: #6b6a66;
-  --head-bg: #3d4145; --head-ink: #f3f2ee; --head-ink-2: #dcdad3; --hero-ink: #e4e1d8;
-  --hero-m: url(/img/skin/ci-m2-plain.webp); --hero-w: url(/img/skin/ci-w2-plain.webp); --orn-img: url(/img/skin/ci-orn-plain.webp);
-}
-/* 雁笺 */
-html[data-skin="yan"] {
-  --paper: #fbf8f0; --paper-2: #f5efe2; --paper-3: #ede4d2;
-  --ink: #292521; --ink-2: #5b5148; --ink-3: #6c6157; --line: #e0cfc0;
-  --cinnabar: #9f3426; --cinnabar-soft: rgba(159,52,38,.10); --on-brand: #fdf8ee; --mark: #35606f; --gold: #b98468;
-  --head-bg: linear-gradient(120deg,#a83a2b,#86281b); --head-ink: #fdf6e8; --head-ink-2: #fbe3cf; --hero-ink: #5b5148; --rule: rgba(194,90,72,.26);
-  --hero-m: url(/img/skin/yan-m2-day.webp); --hero-w: url(/img/skin/yan-w2-day.webp); --orn-img: url(/img/skin/yan-orn-day.webp);
-}
-html[data-skin="yan"][data-theme="night"] {
-  --paper: #1d1a18; --paper-2: #292421; --paper-3: #342d29;
-  --ink: #ecdfca; --ink-2: #c6b8a2; --ink-3: #a99c89; --line: #4b3d35;
-  --cinnabar: #e2907a; --cinnabar-soft: rgba(226,144,122,.15); --on-brand: #1d1a18; --mark: #93bcc6; --gold: #c99a7c;
-  --head-bg: linear-gradient(120deg,#4a2019,#2c1713); --head-ink: #fdf6e8; --head-ink-2: #fbe3cf; --hero-ink: #c6b8a2; --rule: rgba(210,110,88,.28);
-  --hero-m: url(/img/skin/yan-m2-night.webp); --hero-w: url(/img/skin/yan-w2-night.webp); --orn-img: url(/img/skin/yan-orn-night.webp);
-}
-html[data-skin="yan"][data-theme="plain"] {
-  --paper: #ebe9e4; --paper-2: #e0dfdb; --paper-3: #d7d6d1;
-  --ink: #2b2b2a; --ink-2: #4f4e4a; --ink-3: #5f5e5a; --line: #c4c3bd;
-  --cinnabar: #33383d; --cinnabar-soft: rgba(51,56,61,.12); --on-brand: #f3f2ee; --mark: #35606f; --gold: #6b6a66;
-  --head-bg: #3d4145; --head-ink: #f3f2ee; --head-ink-2: #dcdad3; --hero-ink: #4f4e4a; --rule: rgba(0,0,0,.15);
-  --hero-m: url(/img/skin/yan-m2-plain.webp); --hero-w: url(/img/skin/yan-w2-plain.webp); --orn-img: url(/img/skin/yan-orn-plain.webp);
-}
-/* 海山 */
 html[data-skin="hai"] {
   --paper: #f6f1e4; --paper-2: #ece9d9; --paper-3: #e0e2d2;
   --ink: #26302f; --ink-2: #4d5b58; --ink-3: #5a6763; --line: #cfd2bf;
@@ -91,8 +46,8 @@ sup.note-ref, .note-item .note-n, .sheet-body h4 .note-n { color: var(--mark); }
 ::highlight(wc-mark) { background-color: color-mix(in srgb, var(--mark) 14%, transparent); text-decoration-color: var(--mark); }
 .drawer-left .drawer-head { background: var(--head-bg); color: var(--head-ink); }
 .drawer-left .drawer-head-text small { color: var(--head-ink-2); }
-.aw-hint { color: var(--ink-2); }
-/* 主色作底时的字色：墨夜的主色是浅金、浅朱，字要换成深色 */
+html .aw-hint { color: var(--ink-2); }
+/* 主色作底时的字色：墨夜的主色是浅金，字要换成深色 */
 .rb-chip.on, .rb-play, .rb-play:hover, .chip-btn.ins-primary, .chip-btn.ins-primary:active, .sheet-goto, .sm-acts .sm-primary, .ai-cite:hover, .wc-update .wu-go { color: var(--on-brand); }
 
 /* ---------------- 首页：画在书名两侧，书名、小字、印章都在原版的位置 ---------------- */
@@ -104,22 +59,16 @@ sup.note-ref, .note-item .note-n, .sheet-body h4 .note-n { color: var(--mark); }
    原书名仍在（读屏、搜索照常），只是透明。要改回宋体书名：删掉「题字 开始」到「题字 结束」这一段。 */
 .home-hero .v-title { position: relative; color: transparent; }
 .home-hero .v-title::after { content: ""; position: absolute; inset: -6px -22px 4px; background: url(/img/skin/tizi.svg) center / auto 252px no-repeat; }
-html[data-skin="yan"][data-theme="night"] .home-hero .v-title::after, html[data-skin="hai"][data-theme="night"] .home-hero .v-title::after { background-image: url(/img/skin/tizi-gold.svg); }
+html[data-theme="night"] .home-hero .v-title::after { background-image: url(/img/skin/tizi-gold.svg); }
 /* ==== 题字 结束 ==== */
-/* 磁青：书名贴一张题签 */
-html[data-skin="ci"] .home-hero .v-title::before { content: ""; position: absolute; inset: -14px -10px -4px; background: #f7f1e0;
-  box-shadow: inset 0 0 0 3px #f7f1e0, inset 0 0 0 4px #2b3a47, 0 2px 10px rgba(0,0,0,.28); }
 
 /* ---------------- 篇首：标题上方原有的空处放一枚小画 ---------------- */
 .mode-bar + .art-head { position: relative; }
 .mode-bar + .art-head::before { content: ""; position: absolute; left: 50%; top: -8px; width: 124px; height: 38px; transform: translateX(-50%); background: var(--orn-img) center / contain no-repeat; pointer-events: none; }
-/* 雁笺：原文写在信笺的格线上（格距就是原版的行距） */
-html[data-skin="yan"] .p-orig { background: repeating-linear-gradient(transparent 0 calc(2.05em - 1px), var(--rule) calc(2.05em - 1px) 2.05em); }
 
 /* ---------------- 平板 / 桌面 ---------------- */
 @media (min-width: 450px) { .home-hero::before { background-image: var(--hero-w); } }
 @media (min-width: 760px) {
-  .home-hero::before { inset: -20px 0 12px; border-radius: 6px; }
-  /* 雁笺、海山的画与纸同色，两边淡出，不留切口 */
-  html[data-skin="yan"] .home-hero::before, html[data-skin="hai"] .home-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  /* 画与纸同色，两边淡出，不留切口 */
+  .home-hero::before { inset: -20px 0 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 }

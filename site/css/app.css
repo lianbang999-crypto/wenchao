@@ -1,7 +1,7 @@
 /* ===================================================================
    印光法师文钞 · 文白对照
    这一份就是「原版」（缺省）：宣纸为底，墨为字，朱砂一色作点睛。
-   另三款主题（磁青、雁笺、海山）在 skins.css，叠在这份之上；选了它们才载入。
+   另一款主题（海山一灯）在 skins.css，叠在这份之上；选了才载入。
    原文宋体、白话楷体。
    =================================================================== */
 
@@ -1156,13 +1156,13 @@ html[data-layer] #a2hs { display: none !important; }
   padding: calc(22px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); }
 .pick-panel h2 { margin: 0; font-size: 28px; line-height: 1.35; text-align: center; color: var(--ink); letter-spacing: .06em; }
 .pick-panel p { margin: 8px 0 20px; font-size: 18px; line-height: 1.6; text-align: center; color: var(--ink-2); }
-.pick-list { display: grid; gap: 10px; }
-.pick-card { display: flex; align-items: center; gap: 18px; width: 100%; box-sizing: border-box; padding: 8px; text-align: left; cursor: pointer;
+.pick-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }   /* 两款并排，好比较 */
+.pick-card { display: flex; flex-direction: column; gap: 12px; width: 100%; box-sizing: border-box; padding: 8px 8px 16px; text-align: center; cursor: pointer;
   background: var(--paper); border: 1.5px solid var(--brand); border-radius: 6px; color: var(--ink); font-family: var(--serif); }
-.pick-card img { flex: none; width: 100px; height: auto; aspect-ratio: 400 / 480; border-radius: 3px; background: var(--paper-2); }
+.pick-card img { flex: none; width: 100%; height: auto; aspect-ratio: 400 / 480; border-radius: 3px; background: var(--paper-2); }
 .pick-t { min-width: 0; }
-.pick-t b { display: block; font-size: 27px; line-height: 1.3; letter-spacing: .08em; }
-.pick-t i { display: block; margin-top: 6px; font-style: normal; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.pick-t b { display: block; font-size: 25px; line-height: 1.3; letter-spacing: .06em; }
+.pick-t i { display: block; margin-top: 6px; font-style: normal; font-size: 17px; line-height: 1.55; color: var(--ink-2); text-wrap: balance; }
 .pick-card:hover, .pick-card:active { background: var(--brand-soft); }
 .pick-card:focus-visible, .pick-skip:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .pick-skip { display: block; margin: 16px auto 0; min-height: 48px; padding: 10px 22px; border: 0; background: none; cursor: pointer;
@@ -1171,21 +1171,13 @@ html[data-layer] #a2hs { display: none !important; }
   .pick-panel { width: min(100%, 720px); padding: 36px 32px; }
   .pick-panel h2 { font-size: 34px; }
   .pick-panel p { font-size: 20px; margin-bottom: 30px; }
-  .pick-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .pick-card img { width: 140px; }
+  .pick-list { gap: 24px; }
+  .pick-card { padding: 12px 12px 20px; }
 }
-@media (min-width: 1000px) {
-  .pick-panel { width: min(100%, 1120px); }
-  .pick-list { grid-template-columns: repeat(4, 1fr); }
-  .pick-card { flex-direction: column; gap: 14px; padding: 12px 12px 18px; text-align: center; }
-  .pick-card img { width: 100%; }
-}
-/* 横放的手机：高度不够，图收小、两款一排 */
+/* 横放的手机：高度不够，图收小、放在字的左边 */
 @media (max-height: 480px) and (min-width: 560px) {
   .pick-panel { width: 100%; padding-block: 14px; }
   .pick-panel p { margin-bottom: 12px; }
-  .pick-list { grid-template-columns: repeat(2, 1fr); }
-  .pick-card { flex-direction: row; gap: 10px; text-align: left; padding: 8px; }
-  .pick-card img { width: 84px; }
-  .pick-t i { font-size: 15px; }
+  .pick-card { flex-direction: row; align-items: center; gap: 14px; text-align: left; padding: 8px; }
+  .pick-card img { width: 110px; }
 }

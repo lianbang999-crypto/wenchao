@@ -50,12 +50,12 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261225-fix">
-<link rel="stylesheet" href="css/app.css?v=20261225-fix">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
 <!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
      build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
 <script>
-if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix">');
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
 </script>
 <!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
@@ -182,7 +182,7 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【陀罗尼】</span>华译为总持，即总一切法，持无量义。原有四种，咒陀罗尼，不过是其中一种，但通常皆以咒为陀罗尼。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【三密】</span>身密、语密、意密。就佛界言：大日如来，为遍法界之身，故法界体相，为其身密，一切声音，为其语密，周遍之识大，为其意密。就众生言：手结印契为身密，口诵真言为语密，心观本尊之法相为意密。</p>
 <p class="note-item"><span class="note-n">[3]</span><span class="note-term">【蜾蠃】</span>寄生蜂的一种。亦名蒲卢。腰细，体青黑色，长约半寸，以泥土筑巢于树枝或壁上，捕捉螟蛉等害虫，为其幼虫的食物，古人误以为收养幼虫。汉扬雄《法言·学行》：“螟蛉之子殪而逢蜾蠃。”《文选·刘伶＜酒德颂＞》：“二豪侍侧，焉如蜾蠃之与螟蛉。”李善注引李轨曰：“蜾蠃，蜂虫也……蜂虫无子，取桑虫蔽而殪之，幽而养之，祝曰：‘类我。’久则化而成蜂虫矣。”</p>
-<p class="note-item"><span class="note-n">[4]</span><span class="note-term">【螟蛉】</span>出自《诗经·小雅·小宛》：“螟蛉有子，蜾赢负之。”螟蛉是一种绿色小虫，蜾赢是一种寄生蜂。蜾赢常捕捉螟蛉存放在窝里，产卵在它们身体里，卵孵化后就拿螟蛉作食物。古人误认为蜾赢不产子，喂养螟蛉为子，因此用“螟蛉”比喻义子。（古今说法不一，供参考。）</p>
+<p class="note-item"><span class="note-n">[4]</span><span class="note-term">【螟蛉】</span>出自《诗经·小雅·小宛》：“螟蛉有子，蜾蠃负之。”螟蛉是一种绿色小虫，蜾蠃是一种寄生蜂。蜾蠃常捕捉螟蛉存放在窝里，产卵在它们身体里，卵孵化后就拿螟蛉作食物。古人误认为蜾蠃不产子，喂养螟蛉为子，因此用“螟蛉”比喻义子。（古今说法不一，供参考。）</p>
 <p class="note-item"><span class="note-n">[5]</span><span class="note-term">【罗浮山】</span>广东惠州境内，为道教名山</p>
 <p class="note-item"><span class="note-n">[6]</span><span class="note-term">【浔阳】</span>江西省九江市的别称。因长江流经九江市北的一段称浔阳江，故称。</p>
 <p class="note-item"><span class="note-n">[7]</span><span class="note-term">【刺史】</span>古代官名。原为朝廷所派督察地方之官，后沿为地方官职名称。汉武帝时，分全国为十三部（州），部置刺史。成帝改称州牧，哀帝时复称刺史。魏晋于要州置都督兼领刺史，职权益重。顾炎武《日知录·隋以后刺史》：“汉之刺史犹今之巡按御史；魏晋以下之刺史，犹今之总督。”</p>
@@ -219,10 +219,10 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261225-fix"></script>
-<script src="js/pwa.js?v=20261225-fix" defer></script>
-<script src="js/offline.js?v=20261225-fix" defer></script>
-<script type="module" src="js/app.js?v=20261225-fix"></script>
-<script src="js/share.js?v=20261225-fix" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

@@ -50,12 +50,12 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261225-fix">
-<link rel="stylesheet" href="css/app.css?v=20261225-fix">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
 <!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
      build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
 <script>
-if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix">');
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
 </script>
 <!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
@@ -159,7 +159,7 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
     </article>
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【以众暴寡】</span>以人多势众的一帮去欺凌、迫害人少势弱的一方。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【子产畜鱼】</span>春秋时代郑国贤大夫，公孙侨，字子产。心地仁厚，孔子称赞他：“有仁爱之德古遗风，敬事长上，体恤百姓。”当时列国横争侵扰，而郑国能以保持内政稳定，民生安乐，首赖子产辅政有功。每当有人赠送活鱼给子产，子产从来不忍心，以享口腹，而使活生生的鱼受鼎俎烹割痛苦，总是命人把鱼畜养在池塘里，眼见鱼儿优游水中，浮沉其间，子产心胸畅适，不禁感叹地说：“得其所哉，得其所哉！”由此可见子产的仁德普及物类，不只是民吾同胞，事实已扩大到物类了。观察以上事迹，可知爱惜物命，放生善举，并不只佛教提倡，儒家圣贤君子，也是遵守奉行的。</p>
-<p class="note-item"><span class="note-n">[3]</span><span class="note-term">【简子放鸠】</span>我国最兴盛的朝代是周朝，出了很多贤人，当时五霸强七雄出，那个时候的诸候，每年的正月元旦那天都要捉很多斑鸠来饮酒食啖，当时列国的赵简子于元旦的时候，就把斑鸠鸟全部买下来放生，有人就谏正他说：你这样定期于元旦，只一天放生的办法不彻底。赵简子听人谏正很有道理，即时下了命令禁止捉斑鸠鸟，彻底严禁任何人杀害，并且奖励放生。</p>
+<p class="note-item"><span class="note-n">[3]</span><span class="note-term">【简子放鸠】</span>我国最兴盛的朝代是周朝，出了很多贤人，当时五霸强七雄出，那个时候的诸侯，每年的正月元旦那天都要捉很多斑鸠来饮酒食啖，当时列国的赵简子于元旦的时候，就把斑鸠鸟全部买下来放生，有人就谏正他说：你这样定期于元旦，只一天放生的办法不彻底。赵简子听人谏正很有道理，即时下了命令禁止捉斑鸠鸟，彻底严禁任何人杀害，并且奖励放生。</p>
 <p class="note-item"><span class="note-n">[4]</span><span class="note-term">【随侯济蛇】</span>随侯往齐国，路见一蛇，困于沙碛，首有血出，以杖挑放水中而去。后回至蛇所，蛇衔一珠向侯，侯不敢取。夜梦脚踏一蛇，惊觉，乃得双珠。</p>
 <p class="note-item"><span class="note-n">[5]</span><span class="note-term">【杨宝救雀】</span>杨宝幼时，见黄雀为枭搏坠地，复为蝼蚁所困，取而畜诸笥中，给以黄花，痊乃放去。夜梦黄衣童子拜谢，赠玉环四枚，曰：“我王母使者，荷君济命，愿君子孙洁白，位列三公，亦如此环矣。”后四世贵显。</p>
 <p class="note-item"><span class="note-n">[6]</span><span class="note-term">【民胞物与】</span>民为同胞，物为同类。泛指爱人和一切物类。宋·张载《西铭》：“民吾同胞，物吾与也。”</p>
@@ -176,10 +176,10 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261225-fix"></script>
-<script src="js/pwa.js?v=20261225-fix" defer></script>
-<script src="js/offline.js?v=20261225-fix" defer></script>
-<script type="module" src="js/app.js?v=20261225-fix"></script>
-<script src="js/share.js?v=20261225-fix" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

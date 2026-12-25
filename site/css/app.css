@@ -1145,8 +1145,9 @@ a, button, summary, [role="tab"], input, textarea { -webkit-tap-highlight-color:
 .doc h1 { font-size: 30px; line-height: 1.4; margin: 28px 0 16px; }
 .doc h2 { font-size: 22px; margin: 34px 0 10px; color: var(--brand); }
 .doc a { color: var(--brand); }
-/* 有弹层时，底部「安装」横幅先避开（标记见 app.js syncInert） */
-html[data-layer] #a2hs { display: none !important; }
+/* 有弹层、正在朗读、正在选字时，底部横幅先避开，别盖住底部的按钮
+   （标记见 app.js syncInert / startRead、share.js showBar） */
+html[data-layer] #a2hs, html[data-reading] #a2hs, html[data-picking] #a2hs { display: none !important; }
 
 /* ---------------- 首次选主题 ---------------- */
 .pick { position: fixed; inset: 0; z-index: 70; display: flex; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;

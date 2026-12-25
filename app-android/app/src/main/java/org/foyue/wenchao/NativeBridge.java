@@ -5,6 +5,7 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -21,12 +22,14 @@ import android.webkit.WebView;
 
 import androidx.core.content.FileProvider;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -36,7 +39,7 @@ import java.util.concurrent.Executors;
  * 页面与原生之间的桥。
  *
  * <p>页面本身是站点那套代码，在浏览器里跑什么样、在 APP 里就还是什么样；
- * 只有「查更新、装新包」这类事浏览器做不到，才经这里下沉到原生。
+ * 只有「查更新、装新包、朗读、存图」这类事浏览器做不到，才经这里下沉到原生。
  *
  * <p>所有耗时活儿都甩到后台线程，结果经 window.__wcCB(回调号, 结果) 送回页面——
  * JavascriptInterface 的方法是在 WebView 的 JS 线程上被调的，在里面等网络会直接卡死界面。
@@ -59,10 +62,10 @@ class NativeBridge {
     private TextToSpeech tts;
     private volatile boolean ttsReady = false;
 
-    NativeBridge(Activity act, WebView web) {
+    NativeBridge(Activity act, WebView web, ContentUpdater updater) {
         this.act = act;
         this.web = web;
-        this.updater = new ContentUpdater(act);
+        this.updater = updater;
         initTts();
     }
 
@@ -115,6 +118,21 @@ class NativeBridge {
     @JavascriptInterface
     public String appVersion() {
         return BuildConfig.VERSION_NAME;
+    }
+
+    /**
+     * 页面换底色（纸色、素色、夜间）时告诉原生，让状态栏与导航栏跟着换。
+     * 不做的话，夜间模式下屏幕上下会各留一条亮色。
+     */
+    @JavascriptInterface
+    public void setBarColor(final String hex) {
+        if (hex == null || !hex.matches("#[0-9a-fA-F]{6}")) return;
+        final int color = Color.parseColor(hex);
+        act.runOnUiThread(new Runnable() {
+            @Override public void run() {
+                if (act instanceof MainActivity) ((MainActivity) act).applyBarColor(color);
+            }
+        });
     }
 
     /** 当前内容版本（更新过就是更新后的）。 */
@@ -264,12 +282,6 @@ class NativeBridge {
         return out;
     }
 
-    /** 清单里的安装包地址可能是站内相对路径，补成绝对地址再交给页面。 */
-    private static String absUrl(String u) {
-        if (u == null || u.isEmpty()) return "";
-        return u.startsWith("http") ? u : "https://wenchao.foyue.org" + u;
-    }
-
     /** 文件名消毒：分享卡名字取自篇题，可能带路径分隔符等非法字符。 */
     private static String safeName(String name) {
         String s = (name == null || name.trim().isEmpty()) ? "文钞分享卡" : name.trim();
@@ -296,21 +308,12 @@ class NativeBridge {
                 try {
                     JSONObject local = updater.localManifest();
                     JSONObject remote = updater.remoteManifest();
-                    List<String> ids = updater.diff(local, remote);
-                    List<String> assets = updater.diffAssets(local, remote);
-                    boolean books = updater.booksChanged(local, remote);
+                    List<ContentUpdater.Item> items = updater.diff(local, remote);
                     r.put("ok", true);
-                    r.put("count", ids.size() + assets.size() + (books ? 1 : 0));
+                    r.put("count", items.size());
                     r.put("version", remote.optString("version", ""));
                     r.put("current", local.optString("version", ""));
-                    /* 外壳版本必须由服务端下发，不能让页面读本地 config.js——
-                       那份是随安装包出厂的，写着的正是自己的版本号，拿自己比自己
-                       永远为假，「检查更新」于是永远说已是最新（1.1.2 之前就是这个毛病）。 */
-                    JSONObject app = remote.optJSONObject("app");
-                    if (app != null) {
-                        r.put("appVersion", app.optString("version", ""));
-                        r.put("appUrl", absUrl(app.optString("url", "")));
-                    }
+                    addShellInfo(r, remote);
                 } catch (Exception e) {
                     put(r, "ok", false);
                     put(r, "error", friendly(e));
@@ -332,21 +335,19 @@ class NativeBridge {
                 try {
                     JSONObject local = updater.localManifest();
                     JSONObject remote = updater.remoteManifest();
-                    List<String> ids = updater.diff(local, remote);
-                    List<String> assets = updater.diffAssets(local, remote);
-                    boolean books = updater.booksChanged(local, remote);
-                    if (ids.isEmpty() && assets.isEmpty() && !books) {
+                    List<ContentUpdater.Item> items = updater.diff(local, remote);
+                    if (items.isEmpty()) {
                         put(r, "ok", true);
                         put(r, "count", 0);
                     } else {
-                        updater.apply(ids, books, assets, remote, new ContentUpdater.Progress() {
+                        updater.apply(items, remote, new ContentUpdater.Progress() {
                             @Override public void onProgress(int done, int total) {
                                 evalJs("window.__wcProgress&&window.__wcProgress("
                                         + done + "," + total + ")");
                             }
                         });
                         put(r, "ok", true);
-                        put(r, "count", ids.size() + assets.size() + (books ? 1 : 0));
+                        put(r, "count", items.size());
                         put(r, "version", remote.optString("version", ""));
                     }
                 } catch (Exception e) {
@@ -359,6 +360,20 @@ class NativeBridge {
     }
 
     /**
+     * 外壳版本必须由服务端下发，不能让页面读本地 config.js——那份是随安装包出厂的，
+     * 写着的正是自己的版本号，拿自己比自己永远为假，「检查更新」于是永远说已是最新
+     * （1.1.2 之前就是这个毛病）。
+     */
+    private static void addShellInfo(JSONObject result, JSONObject remoteManifest) throws Exception {
+        JSONObject app = remoteManifest.optJSONObject("app");
+        if (app == null) return;
+        String url = app.optString("url", "");
+        if (url.startsWith("/")) url = ContentUpdater.SITE + url;
+        result.put("appVersion", app.optString("version", ""));
+        result.put("appUrl", url);
+    }
+
+    /**
      * 下载新版安装包并唤起系统安装界面。
      * 安装本身由系统接管，成功与否这里管不着，只回报「有没有把包下下来、能不能拉起安装」。
      */
@@ -368,6 +383,13 @@ class NativeBridge {
             @Override public void run() {
                 JSONObject r = new JSONObject();
                 try {
+                    // 只收自家站点的安装包：这个方法页面里的脚本都能调，不能给什么地址就下什么
+                    if (url == null || !url.startsWith(ContentUpdater.SITE + "/")) {
+                        put(r, "ok", false);
+                        put(r, "error", "安装包地址不对");
+                        callback(cbId, r);
+                        return;
+                    }
                     // Android 8 起装包要用户单独授权「安装未知应用」，先把人送到那一页
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                             && !act.getPackageManager().canRequestPackageInstalls()) {
@@ -401,16 +423,15 @@ class NativeBridge {
     }
 
     private void downloadTo(String url, File target) throws Exception {
-        java.net.HttpURLConnection c =
-                (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(60000);      // 安装包 20MB 上下，读超时给宽些
         try {
             int code = c.getResponseCode();
             if (code != 200) throw new Exception("下载失败 HTTP " + code);
             int total = c.getContentLength();
-            java.io.InputStream in = c.getInputStream();
-            java.io.FileOutputStream out = new java.io.FileOutputStream(target);
+            InputStream in = c.getInputStream();
+            FileOutputStream out = new FileOutputStream(target);
             try {
                 byte[] buf = new byte[16384];
                 int n, got = 0;
@@ -473,13 +494,5 @@ class NativeBridge {
             return m != null && m.startsWith("HTTP ") ? "服务器无响应（" + m + "）" : "网络异常，请稍后再试";
         }
         return "更新失败，请稍后再试";
-    }
-
-    /** 未使用，留作扩展：把 id 列表回给页面时用。 */
-    @SuppressWarnings("unused")
-    private static JSONArray toArray(List<String> list) {
-        JSONArray a = new JSONArray();
-        for (String s : list) a.put(s);
-        return a;
     }
 }

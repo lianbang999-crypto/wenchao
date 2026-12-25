@@ -20,8 +20,8 @@ android {
         // 由 MainActivity 检出后给一页说明，而不是让人对着白屏猜。
         minSdk 21
         targetSdk 36
-        versionCode 11
-        versionName "1.1.5"
+        versionCode 12
+        versionName "1.2.0"
 
         resValue "string", "appName", "印光法师文钞"
         resValue "string", "launcherName", "印祖文钞"
@@ -60,5 +60,8 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'   // WebViewAssetLoader / WebViewCompat
-    implementation 'androidx.core:core:1.13.1'       // FileProvider
+    implementation 'androidx.core:core:1.13.1'       // FileProvider / 状态栏与安全区
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'      // 电脑上跑单测用；手机上由系统提供
 }

@@ -1,7 +1,7 @@
 # 印光文钞 · Android APP（离线阅读应用）
 
 自建 WebView 应用：**全部经文随安装包装进手机，断网也能读**。
-网络只在两处用到——检查更新、下载新版；正文阅读全程不联网。
+正文阅读全程不联网；问文钞、正文搜索、高清朗读、翻译、检查更新才要网络。
 
 ## 为什么不再是 TWA
 
@@ -15,7 +15,7 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 | | 1.0.4（TWA） | 1.1.0（离线） |
 |---|---|---|
 | 包体 | 2.5 MB | 20 MB |
-| 经文 | 0 篇，全靠联网 | 2565 篇随包出厂 |
+| 经文 | 0 篇，全靠联网 | 全部篇目随包出厂 |
 | 断网 | 打不开 | 照常读 |
 | 渲染 | Chrome / 系统 WebView | 系统 WebView |
 | 内容更新 | 站点改了即最新 | APP 内增量下载 |
@@ -24,25 +24,26 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 
 ## 构建
 
+推到任何分支（main 除外）都会触发 `.github/workflows/android-app.yml`：打包、单元测试、
+核对包的内容，再在 Android 16 模拟器上走一遍。未签名的包在运行页面的 Artifacts 里。
+它不签名、不发布，也不部署网站。
+
+在自己电脑上打包：
+
 ```bash
 # 1. 先把站点内容同步进 assets —— 漏了这步，装出来是个没有经文的空壳
 python3 scripts/build_app_assets.py
 
 # 2. 打包
 cd app-android
-./gradlew :app:assembleRelease
+./gradlew :app:testDebugUnitTest :app:assembleRelease
 
-# 3. 签名
-export PATH="$PATH:$ANDROID_HOME/build-tools/34.0.0"
-KP=$(grep '^密码' keystore/KEYSTORE-INFO.txt | awk '{print $2}')
-apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
-  --ks-pass "pass:$KP" --key-pass "pass:$KP" \
-  --out wenchao-<版本>.apk app/build/outputs/apk/release/app-release-unsigned.apk
-
-# 4. 发布：APK 拷进 site/app/，同步改 site/config.js 的 apkUrl 与 apkVersion
+# 3. 签名（密码在终端里输入；会核对证书与旧版是否同一把）
+bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走上面四步。
+发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
+再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
 
 ## 代码结构
 
@@ -50,8 +51,10 @@ apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
 |---|---|
 | `MainActivity.java` | WebView 配置、AssetLoader 挂载、外链外跳、返回键、内核过旧的提示页 |
 | `AppContentHandler.java` | 内容取件：覆盖层 → 出厂内容 → SPA 回退三级查找，MIME 判定 |
-| `ContentUpdater.java` | 内容增量更新：比对清单、下载变动篇目、原子落盘 |
-| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、网络状态 |
+| `ContentUpdater.java` | 经文增量更新：比对清单、下载变动篇目、核对摘要、全部到齐才生效；装新版后清旧覆盖层 |
+| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、朗读、存图、网络状态 |
+| `web/` | 只在 APP 里用的页面与脚本：隐私政策、举报按钮、状态栏颜色 |
+| `smoke/` | 包内容核对与模拟器试跑，由 GitHub 执行 |
 | `scripts/build_app_assets.py` | 从 `site/` 挑出 APP 要用的部分同步进 assets，生成内容清单 |
 
 内容挂在 `https://appassets.androidplatform.net` 这个本地域下（不走网络），
@@ -64,17 +67,22 @@ apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
 
 **内容线（增量，不必重装）**
 经文勘误、白话修订这类改动，只涉及个别篇目。APP 拉
-`https://wenchao.foyue.org/app/content-manifest.json` 比对每篇摘要，
+`https://wenchao.foyue.org/app/content-manifest-v2.json` 比对每篇摘要，
 只下有变动的（一篇约 8KB），写进 `filesDir/content/` 作为覆盖层，
 下次取数自动优先用新版。出厂内容始终留底，覆盖层删掉即复原。
 
-发布内容更新：改完 `site/data/`，跑一次 `build_app_assets.py`
-（它会重新生成 `site/app/content-manifest.json`），把站点部署上去即可。
-**不需要发新 APK。**
+新增篇目与改过的篇目都会下。**只更新经文，不更新 js/css**：1.1.5 及之前连 js 也下发，
+但 index.html 不在其列，新脚本配旧页面可能对不上。
+
+清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
+以前要人记得生成，2026-08-31 之后就没跟上。
+
+`content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP。它们的阅读器认不得经文里新增的
+「小标题」一栏，更新了会丢标题，所以嘉言录那几篇不下发，其余勘误照发，也用来提示换新版。
 
 **外壳线（换包）**
-阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，
-APP 在「我的」页比对出落后就提示下载安装。
+阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后
+APP 在「我的」页检查更新时就会提示下载安装，1.1.5 等旧版也一样。
 
 ## ⚠️ 签名密钥（keystore/ 目录，已 gitignore）
 
@@ -118,18 +126,13 @@ APP 在「我的」页比对出落后就提示下载安装。
 离线应用不再需要它，但**先别删**——已装 1.0.4 的用户升级前仍在走 TWA 路径。
 等这批用户基本升上来，再考虑清理。
 
-## Google Play 上架清单（个人开发者账号）
+## 只在官网分发
 
-1. **先想清楚**：个人账号的真实姓名+地址会公开显示在商店页（强制）
-2. 注册 Play Console（$25 一次性）→ 身份验证
-3. 创建应用 → 上传 AAB（`./gradlew :app:bundleRelease`）→ **开启 Play App Signing**
-4. 商店资料：名称「印光法师文钞」、简介、截图（手机 2+ 张）、512 图标（工程里 `store_icon.png`）、置于「图书与工具书」类
-5. **数据安全表单如实填**：
-   - 「问文钞」AI 问答会把用户提问发给第三方模型服务（DeepSeek 经自有 Worker 代理）→ 申报「收集用户生成内容 / 不与身份关联 / 用于应用功能」
-   - 收藏/划线/进度存本地 localStorage，不上传
-6. 隐私政策：需一个公开 URL（建议 `wenchao.foyue.org/privacy/`，内容照第 5 条如实写）
-7. 内容分级问卷 → 宗教内容如实选
-8. 新个人账号首次发生产版本前需**封闭测试**（人数/天数以 Console 实时提示为准）— 组织账号免此项
+2026-12-24 定：只放官网，不上 Google Play。以后若要上架，须另做一个不含「下载安装包」
+代码和安装权限的版本（Play 不允许应用自行更新），提交 b34b6347b 里有现成做法可参考。
+
+Google 正在推行安卓开发者验证：2027 年起会扩大到全球，经过认证的安卓手机可能只让装
+已登记开发者的应用。到时要在 Google 的开发者后台登记包名与签名，官网下载也受影响。
 
 ## 官网 APK 分发注意
 

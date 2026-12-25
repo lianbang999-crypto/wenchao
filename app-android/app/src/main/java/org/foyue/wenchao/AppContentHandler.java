@@ -24,7 +24,7 @@ import java.util.Map;
  *       filesDir/content/ 这一层「覆盖层」，那是更新时下载下来的新版篇目；
  *       没有才回落到出厂内容。用户因此不必为改几个字重装 27MB。</li>
  *   <li><b>SPA 回退</b>——阅读器用 pushState 把地址改成 /a/jx-001/，但站点里
- *       那 2565 个实体页没有打进包（46MB，占大头）。正常点击不会请求它们，
+ *       那 2500 多个实体页没有打进包（46MB，占大头）。正常点击不会请求它们，
  *       可一旦 APP 被系统回收后从该地址恢复，就会真的来取。这时兜到 index.html，
  *       由 app.js 自己解析地址还原到那一篇。</li>
  *   <li><b>目录补全</b>——/v/jy/ 这类地址要落到 /v/jy/index.html。</li>
@@ -65,7 +65,7 @@ class AppContentHandler implements WebViewAssetLoader.PathHandler {
 
     AppContentHandler(Context ctx) {
         this.assets = ctx.getAssets();
-        this.overlayDir = new File(ctx.getFilesDir(), "content");
+        this.overlayDir = new File(ctx.getFilesDir(), ContentUpdater.OVERLAY_DIR);
     }
 
     @Nullable
@@ -95,6 +95,16 @@ class AppContentHandler implements WebViewAssetLoader.PathHandler {
             if (home != null) return respond("index.html", home);
         }
         return null;   // 交回 WebView，按常规 404 处理
+    }
+
+    /** 这一份在本机有没有（覆盖层或出厂内容）。 */
+    boolean has(String path) {
+        File local = new File(overlayDir, path);
+        if (isInside(overlayDir, local) && local.isFile()) return true;
+        InputStream in = openAsset(path);
+        if (in == null) return false;
+        try { in.close(); } catch (IOException ignored) { }
+        return true;
     }
 
     /** 去掉前导斜杠；目录地址补 index.html。 */

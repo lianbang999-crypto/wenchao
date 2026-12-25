@@ -20,7 +20,10 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 | 渲染 | Chrome / 系统 WebView | 系统 WebView |
 | 内容更新 | 站点改了即最新 | APP 内增量下载 |
 
-包名 `org.foyue.wenchao`（**发布后永不可改**）· minSdk 21 · 签名与 1.0.4 一致，老用户可直接覆盖安装。
+包名 `org.foyue.wenchao.reader`（**发布后永不可改**）· minSdk 21 · 桌面名「印光文钞」。
+
+1.1.5 及之前是另一个应用（包名 `org.foyue.wenchao`，桌面名「印祖文钞」）。它的签名密钥 2026-12-25 确认遗失，
+系统不许换密钥覆盖更新，只能从 2.0.0 起换包名当成新应用发，两个可以同时装着。
 
 ## 构建
 
@@ -39,13 +42,27 @@ cd app-android
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 
 # 3. 签名：在存有密钥的电脑上，用运行页面 Artifacts 里的 wenchao-sign-kit（内容见 sign-kit/）
-#    密码在终端里输入；会核对证书与旧版是否同一把
+#    第一次会产生密钥并备份两份；密码在终端里输入。release-cert.txt 有了之后只认那一把
 bash 簽名.sh
 ```
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
 再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
-部署时 `check_release.sh` 会核对这个包是不是原密钥签的，不是就停下不部署。
+部署时 `check_release.sh` 会照 `release-cert.txt` 核对是不是上线那把密钥签的，不是就停下不部署。
+第一次发 2.0.0 时，把签好的包的证书 SHA-256 写进 `app-android/release-cert.txt`（公开指纹，不是密钥）。
+
+## 从旧应用搬收藏过来
+
+旧应用没有导出功能，也不可能重新签名后装回读者手机上。用的是它出厂就有的「检查更新」：
+
+1. 旧应用照 `site/app/content-manifest.json` 取 `js/offline.js` 与 `js/old-app-move.js` 两个文件（不换安装包）。
+   `offline.js` 开头几行认出旧应用（有 `__wcNative`、没有 `setBarColor`）才载入搬家页。
+2. 搬家页把收藏、划线、进度、设置编成 `foyue-wenchao://move/1?…` 链接，经系统交给新应用；东西多就分几份。
+   旧应用里的一样都不删。问文钞对话与译文缓存不搬。
+3. 新应用 `Incoming.java` 先存成文件，读者点「搬进来」才由 `web/move-in.js` 并入，只添不减，重复搬也不会变两份。
+
+`smoke.mjs move` 用官网原签名的旧安装包把这一路走完，含没装新版就按、半路被关、重复搬、分几份搬。
+**模拟器通过不等于读者手机上可用**：真手机试过之前，不要对读者说能搬，也不要请人移除旧版。
 
 ## 代码结构
 
@@ -55,6 +72,7 @@ bash 簽名.sh
 | `AppContentHandler.java` | 内容取件：覆盖层 → 出厂内容 → SPA 回退三级查找，MIME 判定 |
 | `ContentUpdater.java` | 经文增量更新：比对清单、下载变动篇目、核对摘要、全部到齐才生效；装新版后清旧覆盖层 |
 | `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、朗读、存图、网络状态 |
+| `Incoming.java` | 收下旧应用交来的收藏、划线、进度，读者点头前先存着 |
 | `web/` | 只在 APP 里用的页面与脚本：隐私政策、举报按钮、状态栏颜色 |
 | `smoke/` | 包内容核对与模拟器试跑，由 GitHub 执行 |
 | `scripts/build_app_assets.py` | 从 `site/` 挑出 APP 要用的部分同步进 assets，生成内容清单 |
@@ -79,22 +97,17 @@ bash 簽名.sh
 清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
 以前要人记得生成，2026-08-31 之后就没跟上。
 
-`content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP。它们的阅读器认不得经文里新增的
-「小标题」一栏，更新了会丢标题，所以嘉言录那几篇不下发，其余勘误照发，也用来提示换新版。
-也不再列 js/css：旧版会照着去下网站当前的脚本，配上旧页面就混在一起了。
+`content-manifest.json`（没有 v2）留给 1.1.5 及之前的旧应用，只用来把搬家页送过去，经文停在它们出厂时的样子。
 
 **外壳线（换包）**
 阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后
-APP 在「我的」页检查更新时就会提示下载安装，1.1.5 等旧版也一样。
+APP 在「我的」页检查更新时就会提示下载安装。
 
-## ⚠️ 签名密钥（keystore/ 目录，已 gitignore）
+## ⚠️ 签名密钥（绝不进仓库，也不进聊天）
 
-`keystore/wenchao-upload.keystore` + `KEYSTORE-INFO.txt`（含密码）。
+由使用者在自己的电脑上用 `sign-kit/簽名.sh` 产生，放在「文鈔密鑰」文件夹，另备份两份，密码抄在纸上。
 
-**丢失 = 这个 APP 永远无法再更新**，只能换包名重新上架、已装用户全部流失。
-立即备份到至少两处（密码管理器 + 加密网盘）。密码与文件分开存。
-
-指纹：`E6:09:86:0C:AE:98:35:78:4E:B4:93:38:00:15:E8:5B:1E:90:C4:43:9E:C2:3C:2E:23:65:37:2F:C1:AF:2A:97`
+**丢失 = 2.0.0 起的应用也永远无法再更新**，只能再换一次包名、再请读者搬一次。旧应用那把就是这么丢的。
 
 ## WebView 缺失的 Web 能力（踩过的坑，别再当浏览器写）
 

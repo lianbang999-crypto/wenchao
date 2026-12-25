@@ -73,13 +73,16 @@ const front = (pkg = PKG) => adb('shell', 'dumpsys activity activities | grep -i
 let ws, seq = 0;
 const waiting = new Map();
 async function attach() {
-  if (ws) try { ws.close(); } catch { /* 旧连接 */ }
-  const pid = await until(() => adb('shell', `pidof ${PKG} || true`), '应用进程');
-  adb('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
-  const page = await until(async () => (await (await fetch('http://127.0.0.1:9222/json')).json())
-    .find((p) => p.type === 'page'), '调试口');
-  ws = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+  if (ws) { try { ws.close(); } catch { /* 旧连接 */ } await sleep(400); }
+  // 应用刚回前台、上一条连接刚断时，调试口会先拒一两次
+  ws = await until(async () => {
+    const pid = adb('shell', `pidof ${PKG} || true`);
+    adb('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
+    const page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((p) => p.type === 'page');
+    const w = new WebSocket(page.webSocketDebuggerUrl);
+    await new Promise((ok, no) => { w.onopen = ok; w.onerror = () => no(new Error('接不上')); });
+    return w;
+  }, PKG + ' 的调试口');
   ws.onmessage = (m) => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d); waiting.delete(d.id); };
 }
 // userGesture：没有真人点按的跳转，WebView 会当成网页自作主张，按返回时直接略过那一页
@@ -232,7 +235,13 @@ async function tapSystem(re, what, ms = 40000) {
 }
 const press = (box, text) => js(`(()=>{const b=[...document.querySelectorAll('${box} button')].find((b)=>b.textContent.includes('${text}'));if(!b)return false;b.click();return true})()`);
 const textOf = (sel) => js(`(document.querySelector('${sel}')||{}).textContent||''`);
-const kept = async () => JSON.parse(await js(`JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter((k)=>/^wc\.(bookmarks|hl\.|progress|fs|theme|fontTrans|lastRead)/.test(k)).sort().map((k)=>[k,JSON.parse(localStorage[k])])))`));
+const kept = async () => JSON.parse(await js(`(()=>{const o={};Object.keys(localStorage).filter((k)=>/^wc\.(bookmarks|hl\.|progress|fs|theme|fontTrans|lastRead)/.test(k)).sort().forEach((k)=>{o[k]=JSON.parse(localStorage[k])});return JSON.stringify(o)})()`));
+// 「我的」页与正文各拍一张，搬之前与搬之后对着看
+async function pictures(prefix) {
+  await js(`(()=>{const b=document.querySelector('.pick:not([hidden]) .pick-skip');if(b)b.click()})()`);
+  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(2500); shot(prefix + '正文');
+  await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await js('scrollTo(0,0)'); await sleep(900); shot(prefix + '我的');
+}
 const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
 const sorted = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o);
 // 回到已经开着的应用，不重启它
@@ -278,6 +287,8 @@ if (what === 'move') {
   const mine = await kept();
   console.log('旧版里存着：', JSON.stringify(mine));
   check('旧版里确有收藏、划线、进度、字号、底色', ['wc.bookmarks', 'wc.hl.zg1-056', 'wc.progress', 'wc.fs', 'wc.theme'].every((k) => k in mine));
+  await pictures('a1-搬之前旧版');
+  const mine0 = mine; Object.assign(mine0, await kept());      // 看图时进度可能又走了一点，以最后的为准
 
   if (live) {
     await launch(OLD); await click('#btn-mine'); await until(() => has('#chk-update'), '检查更新');
@@ -331,8 +342,14 @@ if (what === 'move') {
   check('收藏、划线、进度、字号、底色都过来了，一样没差', same(got, mine), same(got, mine) ? '' : JSON.stringify(got));
   check('底色是墨夜、字号是 21', (await js(`document.documentElement.dataset.theme`)) === 'night' && (await js(`getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()`)) === '21px');
 
+  console.log('搬之前（旧版）：', JSON.stringify(mine)); console.log('搬之后（新版）：', JSON.stringify(got));
+  await js(`(()=>{const b=[...document.querySelectorAll('#mv-sheet button')].find((b)=>b.textContent==='开始阅读');if(b)b.click()})()`);
+  await pictures('a2-搬之后新版');
+  await js(`localStorage.setItem('wc.progress', ${JSON.stringify(JSON.stringify(mine['wc.progress']))})`);   // 看图时进度走了，拨回来好比对
+
   // 重复搬
-  await back(OLD); check('旧版里一样没少', same(await kept(), mine));
+  await back(OLD); const left = await kept(); console.log('搬之后（旧版）：', JSON.stringify(left));
+  check('旧版里一样没少', same(left, mine));
   if (!(await has('.mv'))) { await until(() => has('.mv-bar .mv-open'), '旧版底部提示'); shot('m7-旧版提示条'); await click('.mv-bar .mv-open'); await sleep(500); }
   await press('.mv', '搬'); await handed(); await press('#mv-sheet', '搬进来');
   await until(async () => /^搬好了/.test((await textOf('#mv-sheet')).trim()), '第二次搬好'); await sleep(900); shot('m8-搬好了');

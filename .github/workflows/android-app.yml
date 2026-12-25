@@ -76,7 +76,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [debug, release]
+        include:
+          - { what: debug, api: 36 }
+          - { what: release, api: 36 }
+          - { what: upgrade, api: 36 }
+          - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -84,7 +88,7 @@ jobs:
           name: wenchao-test-apks
           path: app-android/app/build/outputs/apk
 
-      - name: Start an Android 16 emulator
+      - name: Start the emulator
         timeout-minutes: 12
         run: |
           # avdmanager 与 emulator 默认找的目录不同，不写明就会「找不到虚拟机」然后一直干等
@@ -93,7 +97,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
-          IMG='system-images;android-36;google_apis;x86_64'
+          IMG='system-images;android-${{ matrix.api }};google_apis;x86_64'
           (yes || true) | "$SDK/sdkmanager" --install emulator platform-tools "$IMG" > /dev/null
           echo no | "$SDK/avdmanager" create avd -n phone -k "$IMG" -d pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim \

@@ -44,6 +44,7 @@ bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
 再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
+部署时 `check_release.sh` 会核对这个包是不是原密钥签的，不是就停下不部署。
 
 ## 代码结构
 
@@ -79,6 +80,7 @@ bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
 
 `content-manifest.json`（没有 v2）留给 1.1.5 及之前的 APP。它们的阅读器认不得经文里新增的
 「小标题」一栏，更新了会丢标题，所以嘉言录那几篇不下发，其余勘误照发，也用来提示换新版。
+也不再列 js/css：旧版会照着去下网站当前的脚本，配上旧页面就混在一起了。
 
 **外壳线（换包）**
 阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后

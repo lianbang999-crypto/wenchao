@@ -28,7 +28,8 @@
 另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP，同样在部署时更新，但有两处不同：
   · 用了新格式的篇目不列新摘要。12 月起嘉言录的段落多了「小标题」（head）一栏，
     那时的阅读器认不得，更新了反而会丢标题。这几篇等用户换新版安装包时一起换。
-  · 其中的 assets（js/css）停在 2026-08-31 不动：旧版会照着它下新脚本，却下不到新的 index.html。
+  · 不带 assets（js/css）。旧版会照着它去下「网站当前」的 app.js、app.css，却下不到新的
+    index.html 与 trad.js，装出一个新旧混搭的阅读器（2026-12 实测：繁体点了没反应）。
 
 用法：
   python3 scripts/build_app_assets.py              # 打包，不碰 site/
@@ -178,6 +179,7 @@ def manifest_for_old_apps(manifest):
             old["articles"][art_id] = digest
     for key in ("version", "generated", "count", "books", "app"):
         old[key] = manifest[key]
+    old.pop("assets", None)
     print("旧版清单：%d 篇格式较新，不下发" % held)
     return old
 
@@ -193,6 +195,17 @@ def add_app_only_files():
     for name in sorted(os.listdir(APP_WEB)):
         if name not in SKIP_NAMES:
             shutil.copy2(os.path.join(APP_WEB, name), os.path.join(ASSETS, name))
+    # 隐私页也跟着读者选的主题与底色：首帧脚本与样式照抄首页那一段
+    index = io.open(os.path.join(ASSETS, "index.html"), encoding="utf-8").read()
+    head = re.search(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n", index, re.S)
+    skin = re.search(r"<!-- SKIN-CSS-START.*?<!-- SKIN-CSS-END -->\n", index, re.S)
+    link = '<link rel="stylesheet" href="/css/app.css">\n'
+    p = os.path.join(ASSETS, "app-privacy.html")
+    html = io.open(p, encoding="utf-8").read()
+    if not head or not skin or html.count(link) != 1:
+        sys.exit("隐私页接不上主题：index.html 或 app-privacy.html 的结构变了")
+    with io.open(p, "w", encoding="utf-8") as f:
+        f.write(html.replace(link, head.group(0) + link + skin.group(0)))
     tag = '<script src="/app-only.js" defer></script>\n</body>'
     pages = ["index.html"]
     for d in ("ask", "ying", "t", "v"):

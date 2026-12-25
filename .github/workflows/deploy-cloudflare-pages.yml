@@ -26,6 +26,10 @@ jobs:
           test -f site/index.html
           test -f site/data/books.json
 
+      # 给读者下载的安装包必须是原密钥签过的，不对就不部署
+      - name: Verify the app package
+        run: bash app-android/check_release.sh
+
       # 安卓应用靠这份清单判断哪些经文要更新。以前要人记得手动生成，
       # 2026-08-31 之后就没再跟上，应用里的读者收不到之后的勘误与新增篇目。
       - name: Refresh the app content manifest

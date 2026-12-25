@@ -125,7 +125,13 @@
   }
   setTimeout(autoCheck, 5000);                            // 等人先看到正文
 
-  function patch() { patchMine(); patchAnswers(); }
+  /* 首次选主题的那一屏，网站上写「直接进站」，应用里说不通 */
+  function patchPick() {
+    var b = document.querySelector('.pick-skip');
+    if (b && b.textContent === '先不选，直接进站') b.textContent = '先不选，直接阅读';
+  }
+
+  function patch() { patchMine(); patchAnswers(); patchPick(); }
   patch();
   var queued = false;
   new MutationObserver(function () {

@@ -85,13 +85,13 @@
 
   /* ---------- 画面 ---------- */
   var css = '.mv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;background:var(--paper,#f6f1e6);color:var(--ink,#322a1e);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:var(--serif,serif)}' +
-    '.mv-in{max-width:30rem;margin:0 auto;padding:36px 22px 40px;box-sizing:border-box}' +
+    '.mv-in{max-width:30rem;margin:0 auto;padding:52px 22px 40px;box-sizing:border-box}' +
     '.mv h2{font-size:24px;line-height:1.4;margin:0 0 10px}.mv p{font-size:17px;line-height:1.75;margin:0 0 14px}' +
     '.mv-step{border:1px solid var(--line,#d9cdb2);border-radius:12px;padding:16px;margin:0 0 14px}' +
     '.mv-step b{display:block;font-size:19px;margin-bottom:4px}.mv-step p{font-size:16px;margin:0 0 12px;color:var(--ink-2,#5b4f3c)}.mv-step p:last-child{margin:0}' +
     '.mv button{font-family:inherit;font-size:18px;min-height:50px;width:100%;border-radius:999px;border:1px solid var(--cinnabar,#b03a26);background:var(--cinnabar,#b03a26);color:#f8f3e8;cursor:pointer}' +
     '.mv button:disabled{opacity:.55}.mv .mv-no{background:none;border:0;color:var(--ink-2,#5b4f3c);text-decoration:underline}' +
-    '.mv .mv-say{font-size:16px;margin:10px 0 0;color:var(--cinnabar,#b03a26)}.mv .mv-say:empty{display:none}' +
+    '.mv .mv-step .mv-say{font-size:16px;margin:12px 0 0;color:var(--cinnabar,#b03a26)}.mv .mv-step .mv-say:empty{display:none}' +
     '.mv-bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:2147481000;display:flex;align-items:center;background:var(--paper-2,#efe7d5);color:var(--ink,#322a1e);border:1px solid var(--cinnabar,#b03a26);border-radius:14px;padding:10px 8px 10px 14px;font:16px/1.5 var(--serif,serif);box-shadow:0 6px 24px rgba(0,0,0,.18)}' +
     '.mv-bar span{flex:1}.mv-bar button{font:inherit;min-height:44px;border-radius:999px;border:0;background:var(--cinnabar,#b03a26);color:#f8f3e8;padding:0 16px;margin-left:8px}.mv-bar .mv-x{background:none;color:inherit;padding:0 12px;margin-left:0}';
   function addCss() {
@@ -180,6 +180,11 @@
     b.onclick = open;
     r.parentNode.insertBefore(b, r);
   }
+  // 装好新版回来，上一回「没有找到新版」的话就不必再挂着
+  document.addEventListener('visibilitychange', function () {
+    var e = document.getElementById('mv-s2');
+    if (document.visibilityState === 'visible' && e && /没有找到新版/.test(e.textContent)) say('mv-s2', '');
+  });
   function start() {
     row();
     new MutationObserver(row).observe(document.body, { childList: true, subtree: true });

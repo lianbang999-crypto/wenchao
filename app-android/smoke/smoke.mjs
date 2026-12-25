@@ -70,16 +70,17 @@ async function newThings(prefix) {
 }
 const front = (pkg = PKG) => adb('shell', 'dumpsys activity activities | grep -iE "(topResumed|mResumed)Activity" || true').includes(pkg + '/');
 
-let ws, seq = 0;
+let ws, seq = 0, port = 9222;
 const waiting = new Map();
 async function attach() {
   if (ws) { try { ws.close(); } catch { /* 旧连接 */ } await sleep(400); }
   // 应用刚回前台、上一条连接刚断时，调试口会先拒一两次
   ws = await until(async () => {
     const pid = adb('shell', `pidof ${PKG} || true`);
-    adb('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
-    const page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((p) => p.type === 'page');
-    const w = new WebSocket(page.webSocketDebuggerUrl);
+    port++;      // 每回换一个口：沿用旧口，会接到上一个应用留着的连接
+    adb('forward', `tcp:${port}`, `localabstract:webview_devtools_remote_${pid}`);
+    const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page');
+    const w = new WebSocket(page.webSocketDebuggerUrl.replace(/:\d+\//, `:${port}/`));
     await new Promise((ok, no) => { w.onopen = ok; w.onerror = () => no(new Error('接不上')); });
     return w;
   }, PKG + ' 的调试口');

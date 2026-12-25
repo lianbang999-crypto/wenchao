@@ -1,3 +1,7 @@
+/* 旧版安卓应用（1.1.x，没有 setBarColor 这个接口）里：载入搬家页，见 old-app-move.js。网站与新应用不走这里。 */
+if (window.__wcNative && !window.__wcNative.setBarColor) {
+  (function () { var s = document.createElement('script'); s.src = '/js/old-app-move.js'; document.head.appendChild(s); })();
+}
 /* 整册离线下载。
    把整册 / 全集的 data/articles/{id}.json 预存进独立缓存 wc-dl；
    断网时 sw.js 的「网络失败 → caches.match」会自动跨 cache 命中，无需改 app.js。

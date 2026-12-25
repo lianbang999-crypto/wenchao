@@ -59,6 +59,7 @@ jobs:
           kit="$RUNNER_TEMP/kit"; mkdir -p "$kit"
           ver="$(sed -n 's/.*versionName "\(.*\)"/\1/p' app-android/app/build.gradle)"
           cp app-android/sign-kit/* "$kit/"
+          [ ! -f app-android/release-cert.txt ] || cp app-android/release-cert.txt "$kit/"
           cp "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/lib/apksigner.jar" "$kit/"
           cp app-android/app/build/outputs/apk/release/app-release-unsigned.apk "$kit/wenchao-$ver-未簽名.apk"
           cd "$kit" && ls -l && sha256sum *
@@ -86,7 +87,9 @@ jobs:
         include:
           - { what: debug, api: 36 }
           - { what: release, api: 36 }
-          - { what: upgrade, api: 36 }
+          - { what: move, api: 36 }
+          - { what: move, api: 28, live: '1', from: '1.1.3' }
+          - { what: move, api: 28, live: '1' }   # 连「检查更新、下载、安装」都照真的走
           - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
@@ -113,7 +116,7 @@ jobs:
           (yes || true) | "$SDK/sdkmanager" --install emulator platform-tools "$IMG" > /dev/null
           echo no | "$SDK/avdmanager" create avd -n phone -k "$IMG" -d pixel_6
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim \
-            -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+            -no-snapshot -writable-system -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           for i in $(seq 1 150); do
             [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
             sleep 2
@@ -121,10 +124,14 @@ jobs:
           tail -40 "$RUNNER_TEMP/emulator.log"; exit 1
 
       - name: Try the app on it
-        timeout-minutes: 10
+        timeout-minutes: 14
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$(ls -d "$ANDROID_HOME"/build-tools/36.* | tail -1):$PATH"
-          export KIT="$RUNNER_TEMP/kit"
+          export KIT="$RUNNER_TEMP/kit" LIVE="${{ matrix.live }}" OLD_VER="${{ matrix.from }}"
+          if [ -n "$LIVE" ]; then
+            sudo sysctl -q net.ipv4.ip_unprivileged_port_start=443
+            python3 scripts/build_app_assets.py --manifest
+          fi
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"
 
       # 截图缩小后印进日志：有的环境只看得到日志，下载不了 Artifacts
@@ -144,7 +151,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wenchao-smoke-${{ matrix.what }}
+          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.from }}
           path: |
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/emulator.log

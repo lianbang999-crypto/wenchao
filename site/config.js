@@ -17,7 +17,7 @@ window.WENCHAO_CONFIG = {
      留空则不显示该行，只引导浏览器原生安装（PWA / 添加到主屏）。
      文件名带版本号，更新时换新文件并改此处，不会撞长缓存。
      日后若迁到对象存储，把这里换成完整 URL 即可，其余不动。 */
-  apkUrl: '/app/wenchao-1.2.0.apk',
+  apkUrl: '/app/wenchao-2.0.0.apk',
 
   /* 最新安装包版本号，与 app-android/app/build.gradle 的 versionName 保持一致。
      APP 内会拿自己的版本（启动地址带的 ?app=x.y.z）与此比对，
@@ -29,5 +29,5 @@ window.WENCHAO_CONFIG = {
   /* 莲宝：佛乐的另一个安卓应用，文钞也在其中。「我的」页列在文钞应用之后，底部横条荐的也是它。 */
   lotusUrl: 'https://lotus.foyue.org',
 
-  apkVersion: '1.2.0',
+  apkVersion: '2.0.0',
 };

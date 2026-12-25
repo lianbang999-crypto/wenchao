@@ -105,9 +105,27 @@ public class MainActivity extends Activity {
         root.addView(splash, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        // 从「最近任务」回来时系统会把上次的意图再给一遍，那份早收过了
+        boolean again = savedInstanceState != null
+                || (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (!again) incoming().save(getIntent());
+
         setContentView(root);
         configureWebView();
         web.loadUrl(START_URL);
+    }
+
+    /** 应用已经开着时，旧版交来的东西从这里进来。 */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (incoming().save(intent) && web != null) {
+            web.evaluateJavascript("window.__wcIncoming&&window.__wcIncoming()", null);
+        }
+    }
+
+    private Incoming incoming() {
+        return new Incoming(getFilesDir());
     }
 
     /**

@@ -15,16 +15,18 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "org.foyue.wenchao"
+        // 1.1.5 及之前是 org.foyue.wenchao，那把签名密钥已遗失，系统不许换密钥覆盖更新，
+        // 只能换包名当成新应用发。这个包名与新密钥从此不可再换。旧版的东西怎么搬过来见 README。
+        applicationId "org.foyue.wenchao.reader"
         // 保持 21：不主动放弃老机器。内核太旧跑不动阅读器的情况，
         // 由 MainActivity 检出后给一页说明，而不是让人对着白屏猜。
         minSdk 21
         targetSdk 36
-        versionCode 12
-        versionName "1.2.0"
+        versionCode 20
+        versionName "2.0.0"
 
         resValue "string", "appName", "印光法师文钞"
-        resValue "string", "launcherName", "印祖文钞"
+        resValue "string", "launcherName", "印光文钞"
         resValue "color", "backgroundColor", "#FCFAF6"
     }
 

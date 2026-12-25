@@ -20,6 +20,8 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- 旧版应用：看它还在不在，好请读者把收藏搬过来 -->
+        <package android:name="org.foyue.wenchao" />
     </queries>
 
     <application
@@ -41,6 +43,12 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 旧版应用交来的收藏、划线、进度。刻意不写 BROWSABLE：浏览器里的网页唤不起它 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="foyue-wenchao" android:host="move" />
             </intent-filter>
         </activity>
 

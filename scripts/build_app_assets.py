@@ -25,11 +25,11 @@
   · assets/content-version.json  —— 随 APK 出厂，记录「这个包里的内容是哪一版」
   · site/app/content-manifest-v2.json —— 发到线上，1.2.0 起的 APP 拿它比对，只下变动的篇目
 
-另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP，同样在部署时更新，但有两处不同：
-  · 用了新格式的篇目不列新摘要。12 月起嘉言录的段落多了「小标题」（head）一栏，
-    那时的阅读器认不得，更新了反而会丢标题。这几篇等用户换新版安装包时一起换。
-  · 不带 assets（js/css）。旧版会照着它去下「网站当前」的 app.js、app.css，却下不到新的
-    index.html 与 trad.js，装出一个新旧混搭的阅读器（2026-12 实测：繁体点了没反应）。
+另有一份 site/app/content-manifest.json 留给 1.1.5 及之前的 APP（包名 org.foyue.wenchao，签名密钥已遗失，
+不能再覆盖更新）。它只做一件事：请读者搬到新应用。故
+  · 经文摘要停在 1.1.5 出厂时的样子，不让旧版下载几百篇旧阅读器认不全的新内容；
+  · assets 只列 js/offline.js 与 js/old-app-move.js 两个文件，旧版按「立即更新」就取到搬家页；
+  · app.version 停在 1.1.5（免得旧版另出一行「下载新版」、装完找不到收藏），url 指向新应用，供搬家页取用。
 
 用法：
   python3 scripts/build_app_assets.py              # 打包，不碰 site/
@@ -61,7 +61,7 @@ DIRS = ["data", "font", "img", "css", "js", "v", "t", "ask", "ying"]
 FILES = ["index.html", "config.js", "manifest.webmanifest",
          "icon.svg", "apple-touch-icon.png", "favicon.ico", "404.html"]
 # 即便在上述目录里也要剔除的
-SKIP_NAMES = {".DS_Store", "sw.js"}
+SKIP_NAMES = {".DS_Store", "sw.js", "old-app-move.js"}   # 后者只给 1.1.x 旧应用用
 
 # 追加到 config.js 末尾：把相对的接口地址改成绝对，并留下环境标记。
 # 用追加而非改写原有行——原文怎么写都不影响这里，升级站点配置不会打架。
@@ -162,25 +162,18 @@ def build_manifest():
     }
 
 
-# 1.1.5 及之前的阅读器认得的段落栏目
-OLD_SEGMENT_KEYS = {"orig", "trans", "notes", "src", "srcId"}
+# 旧应用取得到、也只取得到的两个文件
+OLD_APP_FILES = ["js/offline.js", "js/old-app-move.js"]
 
 
 def manifest_for_old_apps(manifest):
     """给 1.1.5 及之前的 APP 用的清单，规则见文件开头。"""
     old = json.load(io.open(MANIFEST_V1, encoding="utf-8"))
-    held = 0
-    for art_id, digest in manifest["articles"].items():
-        path = os.path.join(SITE, "data", "articles", art_id + ".json")
-        segments = json.load(io.open(path, encoding="utf-8")).get("segments", [])
-        if any(set(seg) - OLD_SEGMENT_KEYS for seg in segments):
-            held += 1
-        else:
-            old["articles"][art_id] = digest
-    for key in ("version", "generated", "count", "books", "app"):
-        old[key] = manifest[key]
-    old.pop("assets", None)
-    print("旧版清单：%d 篇格式较新，不下发" % held)
+    old["assets"] = {p: sha(os.path.join(SITE, p)) for p in OLD_APP_FILES}
+    digest = hashlib.sha1("".join(old["assets"].values()).encode()).hexdigest()[:8]
+    old["version"] = "%s-m%s" % (old["version"].split("-m")[0], digest)
+    old["generated"] = manifest["generated"]
+    old["app"] = {"version": "1.1.5", "url": manifest["app"]["url"]}
     return old
 
 
@@ -237,10 +230,11 @@ def add_app_only_files():
     for page in pages:
         p = os.path.join(ASSETS, page)
         html = io.open(p, encoding="utf-8").read()
-        if html.count("</body>") != 1:
+        if html.count("</body>") != 1 or html.count("<head>") != 1:
             sys.exit("挂不上 app-only.js，页面结构变了：" + page)
         with io.open(p, "w", encoding="utf-8") as f:
-            f.write(html.replace("</body>", tag))
+            # move-in.js 要赶在一切脚本之前：搬进来的底色、字号，首帧就用得上
+            f.write(html.replace("<head>", '<head>\n<script src="/move-in.js"></script>', 1).replace("</body>", tag))
 
 
 def main():

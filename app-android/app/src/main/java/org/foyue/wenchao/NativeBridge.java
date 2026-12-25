@@ -210,12 +210,12 @@ class NativeBridge {
                     byte[] png = decodeDataUrl(dataUrl);
                     String file = safeName(name) + ".png";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        // Android 10 起走 MediaStore，落在「图片/印祖文钞」下，不需要任何权限
+                        // Android 10 起走 MediaStore，落在「图片/印光文钞」下，不需要任何权限
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.Images.Media.DISPLAY_NAME, file);
                         cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
                         cv.put(MediaStore.Images.Media.RELATIVE_PATH,
-                                Environment.DIRECTORY_PICTURES + "/印祖文钞");
+                                Environment.DIRECTORY_PICTURES + "/印光文钞");
                         ContentResolver cr = act.getContentResolver();
                         Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
                         if (uri == null) throw new Exception("相册不可写");
@@ -292,6 +292,47 @@ class NativeBridge {
     private static String shortMsg(Exception e) {
         String m = e.getMessage();
         return (m == null || m.isEmpty()) ? e.getClass().getSimpleName() : m;
+    }
+
+    // —— 从旧版应用搬家（页面那边见 web/move-in.js）——
+
+    private static final String OLD_APP = "org.foyue.wenchao";
+
+    /** 旧版交来、还没处理的几份，JSON 数组。 */
+    @JavascriptInterface
+    public String incoming() {
+        return new Incoming(act.getFilesDir()).all().toString();
+    }
+
+    /** 处理完了，清掉。names 形如 "批次.第几份,…"，"*" 是全部。 */
+    @JavascriptInterface
+    public void clearIncoming(String names) {
+        new Incoming(act.getFilesDir()).clear(names);
+    }
+
+    /** 手机里旧版应用的版本号；没有就是空字串。 */
+    @JavascriptInterface
+    public String oldAppVersion() {
+        try {
+            String v = act.getPackageManager().getPackageInfo(OLD_APP, 0).versionName;
+            return v == null ? "" : v;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    @JavascriptInterface
+    public void openOldApp() {
+        start(act.getPackageManager().getLaunchIntentForPackage(OLD_APP));
+    }
+
+    private void start(final Intent i) {
+        if (i == null) return;
+        act.runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try { act.startActivity(i); } catch (Exception ignored) { }
+            }
+        });
     }
 
     // —— 异步的重活 ——

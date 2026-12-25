@@ -64,17 +64,13 @@ const AI_ENDPOINT = CFG.aiEndpoint || '/api/ai';
 const speakToggle = (reply, btn) => aiSpeakToggle(AI_ENDPOINT, reply, btn, { speak: FB_ICON.speak, stop: FB_ICON.stop });
 
 /* ---------- 分享：二维码直达本 /ask/ 页（带问题，扫码即重问） ---------- */
-function aiShare(question, reply, passages) {
+function aiShare(question, reply, passages, verify) {
   if (!(window.WenchaoShare && window.WenchaoShare.aiCard)) { copyText(reply); return; }
-  // 仅去引用角标与加粗符；保留小标题/序号/要点，供分享卡按结构排版
-  const body = (reply || '')
-    .replace(/\[\d{1,2}\]/g, '').replace(/\*\*/g, '')
-    .replace(/\n{3,}/g, '\n\n').trim();
-  window.WenchaoShare.aiCard(question, body, SHARE_BASE + '/ask/');
+  window.WenchaoShare.aiCard(question, reply, SHARE_BASE + '/ask/', passages, verify);
 }
 
 /* ---------- 反馈条 ---------- */
-function aiFeedback(el, question, reply, passages) {
+function aiFeedback(el, question, reply, passages, verify) {
   const bar = document.createElement('div');
   bar.className = 'ai-fb';
   bar.innerHTML =
@@ -86,7 +82,7 @@ function aiFeedback(el, question, reply, passages) {
     '<button class="ai-fb-btn" data-v="down" type="button" title="需更正" aria-label="需更正">' + FB_ICON.down + '</button>';
   el.appendChild(bar);
   bar.querySelector('.ai-speak').onclick = function () { speakToggle(reply, this); };
-  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages); };
+  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages, verify); };
   const cp = bar.querySelector('.ai-copy');
   cp.onclick = () => {
     copyText(reply);
@@ -112,7 +108,7 @@ function renderBot(rec) {
   wireCites(div, rec.p);
   aiLog.appendChild(div);
   appendVerify(div, rec.v);
-  aiFeedback(div, rec.q, rec.c, rec.p);
+  aiFeedback(div, rec.q, rec.c, rec.p, rec.v);
   return div;
 }
 function aiInit() {
@@ -198,7 +194,7 @@ async function aiAsk(q) {
   aiHistory.push({ role: 'assistant', content: full });
   if (full !== '（无回复）') {
     appendVerify(ensureDiv(), verify);
-    aiFeedback(ensureDiv(), q, full, passages);
+    aiFeedback(ensureDiv(), q, full, passages, verify);
     aiSession.push({ r: 'u', c: q });
     aiSession.push({ r: 'b', c: full, p: passages || [], q, v: verify });
     saveSession();

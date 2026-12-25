@@ -34,6 +34,19 @@ THEME_INIT_RE = re.compile(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n",
 # 主题样式的载入脚本：同样以 site/index.html 为唯一出处，紧跟在 app.css 之后
 SKIN_CSS = ""
 SKIN_CSS_RE = re.compile(r"<!-- SKIN-CSS-START.*?<!-- SKIN-CSS-END -->\n", re.S)
+# 分册页、专题页没有 app.js，选了繁体的读者靠这一小段转换；404、问文钞、隐私、geo 各页里是手抄的同一段
+TRAD_INIT = """<!-- 选了繁体的读者，这一页也转繁体（trad.js 按不可变缓存发出，改了内容要一并改版本；与 app.js 的 V_TRAD 同值） -->
+<script>
+try {
+  if (JSON.parse(localStorage.getItem('wc.trad'))) {
+    var s = document.createElement('script');
+    s.src = '/js/trad.js?v=20261225-1';
+    s.onload = function () { window.WenchaoTrad.on(); };
+    document.body.appendChild(s);
+  }
+} catch (e) {}
+</script>
+"""
 QNUM_RE = re.compile(r'^\d+[、.]')   # q600 题号正则，与 build_faq_schema.py 同口径
 
 
@@ -494,7 +507,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
     </nav>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 
@@ -731,7 +744,7 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
     </nav>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 
@@ -786,7 +799,7 @@ def topic_index_html(meta: dict, css_link: str) -> str:
     </div>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 

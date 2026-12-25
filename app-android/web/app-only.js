@@ -114,6 +114,7 @@
   window.__wcOfferUpdate = offerUpdate;                   // 试跑脚本要用
   function autoCheck() {
     try {
+      if (document.querySelector('.pick:not([hidden])')) return;   // 正在选主题，别叠上来，下次再查
       if (!document.getElementById('btn-mine') || !window.__wcCall || !N.isOnline()) return;
       if (Date.now() - (+localStorage.getItem(CHECK_KEY) || 0) < EVERY) return;
     } catch (e) { return; }

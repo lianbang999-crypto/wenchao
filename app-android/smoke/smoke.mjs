@@ -58,12 +58,18 @@ function js(expression) {
 const has = (sel) => js(`!!document.querySelector(${JSON.stringify(sel)})`);
 const click = (sel) => js(`document.querySelector(${JSON.stringify(sel)}).click()`);
 // 首页先有一份写死的目录（a.vol-card），脚本跑起来才换成按钮；等到按钮才算真的就绪
+let asked = false;
 async function launch() {
   adb('shell', 'am', 'force-stop', PKG);
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
   await attach();
   await until(() => has('button.vol-card'), '首页目录', 60000);
   await sleep(1200);
+  // 首次打开会先问选哪款主题；设置存盘要几秒，紧接着重启时可能再问一次
+  if (await has('.pick:not([hidden]) .pick-skip')) {
+    if (!asked) { asked = true; await sleep(2500); shot('0-选主题'); }
+    await click('.pick-skip'); await sleep(600);
+  }
 }
 async function offline(on) {
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', on ? 'enable' : 'disable');
@@ -106,7 +112,10 @@ if (what === 'debug') {
   // 重新载入，不重启应用：设置存盘要几秒，立刻杀进程会丢
   await js('void location.reload()'); await sleep(5000); shot(`5-夜间`);
   check('夜间模式底色', (await js(`document.querySelector('meta[name=theme-color]').content`)) === '#171310');
-  await js(`localStorage.removeItem('wc.theme')`);
+  await js(`localStorage.removeItem('wc.theme'); localStorage.setItem('wc.skin','"hai"'); void (location.href='/')`);
+  await until(() => js(`document.documentElement.dataset.skin==='hai'`), '海山一灯主题'); await sleep(4000); shot(`5b-海山一灯`);
+  check('分享图的画法随包带着', (await js(`fetch('/js/poster.js').then(r=>r.status)`)) === 200);
+  await js(`localStorage.removeItem('wc.skin')`);
 
   await launch(); await click('#btn-mine'); await until(() => has('#mine-privacy'), '隐私政策入口');
   check('不再显示「下载整册」', !(await has('#offline-open')));

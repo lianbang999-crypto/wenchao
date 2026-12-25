@@ -12,13 +12,16 @@
   .vol-tag { border: 1px solid var(--cinnabar); }
 }
 @supports not (width: min(1px, 2px)) {                          /* Chrome 79 之前 */
-  .drawer { width: 86vw; max-width: 340px; }
+  .drawer-left { width: 86vw; max-width: 340px; }
   .sm-panel { max-width: 92vw; }
   .pick-panel { width: 100%; max-width: 720px; }
 }
 @supports not (inset: 0) {                                      /* Chrome 87 之前，多半也没有 flex 的 gap（84） */
   .home-hero .v-sub { margin-right: 22px; }
   .home-hero .seal { margin-left: 22px; }
+  .drawer-head > * + * { margin-left: 12px; }
+  .nav-topics > * + * { margin-left: 14px; }
+  .drawer summary .tri { margin-right: 8px; }
   .vol-card > * + *, .set-row > * + *, .set-line > * + * { margin-left: 10px; }
   .rb-set > * + * { margin-left: 12px; }
   .rb-chips > * { margin: 3px 6px 3px 0; }

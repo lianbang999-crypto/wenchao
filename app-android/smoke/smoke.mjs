@@ -224,15 +224,6 @@ if (what === 'upgrade') {
   let why = '';
   try { execFileSync('adb', ['install', '-r', newApk], { stdio: 'pipe' }); } catch (e) { why = String(e.stderr) + String(e.stdout); }
   check('换了密钥的新包盖不上线上旧版', /UPDATE_INCOMPATIBLE|signatures do not match/.test(why), (why.match(/INSTALL_[A-Z_]+/) || [''])[0]);
-  // 搬家备案（万一原密钥找不回）：线上旧版的页面能不能把一大段资料用链接交给另一个应用
-  await launch();
-  for (const n of [2000, 100000, 300000]) {
-    adb('logcat', '-c');
-    await js(`void (location.href='sms:10086?body='+'a'.repeat(${n}))`); await sleep(3500);
-    console.log(`旧版交出 ${n} 字：`, front() ? '没有离开旧版' : '已交到另一个应用',
-      (adb('logcat', '-d').match(/START u0 \{act=android.intent.action.VIEW[^\n]{0,160}|TransactionTooLarge[^\n]{0,80}/) || [''])[0]);
-    await launch();
-  }
   adb('uninstall', PKG);
 
   adb('install', oldApk);
@@ -279,7 +270,9 @@ if (what === 'old') {
   await launch();
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`));
   shot('o0-选主题'); await skipPick(); await sleep(800); shot('o1-首页');
-  await click('#btn-nav'); await sleep(900); shot('o1b-目录'); await launch();
+  await click('#btn-nav'); await sleep(900); shot('o1b-目录');
+  await js(`void (location.href='/ask/')`); await sleep(2500); shot('o1c-问文钞'); await launch();
+  check('没有东西把页面撑宽', await js('document.documentElement.scrollWidth <= innerWidth && Math.abs(innerWidth - screen.width) < 2'), await js('innerWidth+"/"+screen.width'));
   await newThings('o2-');
 }
 

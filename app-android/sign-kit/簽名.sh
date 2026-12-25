@@ -30,7 +30,8 @@ echo "    有"
 echo "3/4 找密鑰 wenchao-upload.keystore（可能要一兩分鐘）"
 KS="${KEYSTORE:-}"
 if [ -z "$KS" ]; then
-  KS="$( { mdfind -name wenchao-upload.keystore 2>/dev/null; find "$HOME" -name wenchao-upload.keystore -type f 2>/dev/null; } | head -1)"
+  KS="$(mdfind -name wenchao-upload.keystore 2>/dev/null | head -1)"
+  [ -n "$KS" ] || KS="$(find "$HOME" -name wenchao-upload.keystore -type f 2>/dev/null | head -1)"
 fi
 if [ -z "$KS" ] || [ ! -f "$KS" ]; then
   echo "    沒找到。如果你知道它在哪裡，把那個檔案拖進這個視窗再按 Enter；不知道就直接按 Enter。"

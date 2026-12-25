@@ -40,7 +40,7 @@ TRAD_INIT = """<!-- 选了繁体的读者，这一页也转繁体（trad.js 按�
 try {
   if (JSON.parse(localStorage.getItem('wc.trad'))) {
     var s = document.createElement('script');
-    s.src = '/js/trad.js?v=20261225-1';
+    s.src = '/js/trad.js?v=20261225-2';
     s.onload = function () { window.WenchaoTrad.on(); };
     document.body.appendChild(s);
   }

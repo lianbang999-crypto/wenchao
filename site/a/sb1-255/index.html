@@ -50,12 +50,12 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261225-fix">
-<link rel="stylesheet" href="css/app.css?v=20261225-fix">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
 <!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
      build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
 <script>
-if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix">');
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
 </script>
 <!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
@@ -149,7 +149,7 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
 <div class="para-pair"><p class="p-orig">近来废经废伦，杀父杀母之风，皆由辟因果之学说而来。今则视尧舜禹汤文武周孔，通不如洋人。又何必顾畏固执者之攻击，而不敢说其症结。以致听者犹不知愈病之真诀，岂不大可怜哉。</p><p class="p-trans">近来废儒经、废伦常，杀父、杀母的风气，都是由辟驳因果的学说而来。如今则视古圣人尧、舜、禹、汤，周文王、周武王、周公、孔子，全都不如洋人。又何必顾虑畏惧那些固执之人的攻击，而不敢说明其症结所在。以致听者仍旧不知道治病的真正秘诀，岂不是很可怜吗？</p></div>
 <div class="para-pair"><p class="p-orig">德森师于八月初八离苏，经江西几处瞻观（九江，庐山，吉安），至廿五始到赣。其母尚健。</p><p class="p-trans">德森法师在八月初八离开苏州，经过江西几个地方瞻观（九江，庐山，吉安），到了二十五日，才到赣州。他母亲还健在。</p></div>
 <div class="para-pair"><p class="p-orig">寿量寺观音殿已成，可以安僧行道矣。大约十月半前，可以返苏。许止净近亦来报国。待德森师回，光当出关，仍住报国。明年九华志出后，再定行止。</p><p class="p-trans">寿量寺观音殿已经落成，可以安僧行道了。大约在十月十五之前，可以返回苏州。许止净近来也来到了报国寺。等德森法师回来，我就会出关，仍会住在报国寺。明年《九华山志》出版后，再决定行踪。</p></div>
-<div class="para-pair"><p class="p-orig">今寄净土五经二包，念佛恳辞十包，憨山年谱一包，远公文钞一包，坐花志果十包，安士全书三包，观音颂三包，净业指南五包，人生指津五包，饬终津梁一包，了凡四训一包，嘉言录三包，共四十五包。以助教民之至意。（九月二十一日）</p><p class="p-trans">今寄《净土五经》二包，《念佛恳辞》十包，《憨山年谱》一包，《远公文钞》一包，《坐花志果》十包，《安土全书》三包，《观音颂》三包，《净业指南》五包，《人生指津》五包，《饬终津梁》一包，《了凡四训》一包，《嘉言录》三包，一共四十五包。来助你教化人民的至诚之意。（九月二十一日）</p></div>
+<div class="para-pair"><p class="p-orig">今寄净土五经二包，念佛恳辞十包，憨山年谱一包，远公文钞一包，坐花志果十包，安士全书三包，观音颂三包，净业指南五包，人生指津五包，饬终津梁一包，了凡四训一包，嘉言录三包，共四十五包。以助教民之至意。（九月二十一日）</p><p class="p-trans">今寄《净土五经》二包，《念佛恳辞》十包，《憨山年谱》一包，《远公文钞》一包，《坐花志果》十包，《安士全书》三包，《观音颂》三包，《净业指南》五包，《人生指津》五包，《饬终津梁》一包，《了凡四训》一包，《嘉言录》三包，一共四十五包。来助你教化人民的至诚之意。（九月二十一日）</p></div>
     </article>
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【党同伐异】</span>与自己观点相同的就袒护，与自己观点不同就加以攻击。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【症结】</span>比喻事物疑难所在或难于解决的关键。</p>
@@ -166,10 +166,10 @@ if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261225-fix"></script>
-<script src="js/pwa.js?v=20261225-fix" defer></script>
-<script src="js/offline.js?v=20261225-fix" defer></script>
-<script type="module" src="js/app.js?v=20261225-fix"></script>
-<script src="js/share.js?v=20261225-fix" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ import { aiFormat, citationExcerpt, aiSpeakToggle, aiSpeakStop, verifyBadgeHTML,
   FB_ICON, citeHover, copyText, appendVerify, localPron } from './ai-core.js';
 
 const $ = (s) => document.querySelector(s);
-const V_TRAD = '20261225-1';     // trad.js / t2s.js 的版本：两者按不可变缓存发出，改了内容就要改这里
+const V_TRAD = '20261225-2';     // trad.js / t2s.js 的版本：两者按不可变缓存发出，改了内容就要改这里
 function loadScript(src) {
   return new Promise((resolve) => {
     const s = document.createElement('script');

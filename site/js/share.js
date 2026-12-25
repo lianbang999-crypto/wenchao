@@ -9,7 +9,7 @@
   'use strict';
   var CFG = window.WENCHAO_CONFIG || {};
   var MAX = CFG.shareMaxChars || 800;
-  var V = '20261225-1';     // poster.js 的版本：按不可变缓存发出，改了内容就要改这里和 sw.js
+  var V = '20261225-2';     // poster.js 的版本：按不可变缓存发出，改了内容就要改这里和 sw.js
 
   // 卡上由程序补写的字（篇名、书名、标签）随读者当下的简繁；所选正文取自页面，本就是当下所见
   function T(s) {

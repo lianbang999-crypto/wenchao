@@ -1,7 +1,7 @@
 name: Build Android app
 
 # 只打包和测试安卓应用，不部署网站、不签名、不发布，也不用任何密钥。
-# 产物是未签名的 APK，在本次运行页面的 Artifacts 里下载，
+# 产物是「签名包」wenchao-sign-kit，在本次运行页面的 Artifacts 里下载，
 # 由持有密钥的人在自己电脑上签名。
 on:
   push:
@@ -49,18 +49,21 @@ jobs:
       - name: Check the release build
         run: bash app-android/smoke/check_builds.sh
 
-      - name: Collect the unsigned build
-        working-directory: app-android/app/build/outputs
+      # 签名包：未签名的安装包、签名工具、说明。持有密钥的人下载后在自己电脑上签
+      - name: Pack the signing kit
         run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          cp apk/release/app-release-unsigned.apk "$RUNNER_TEMP/out/wenchao-unsigned.apk"
-          cd "$RUNNER_TEMP/out" && ls -l && sha256sum *
+          kit="$RUNNER_TEMP/kit"; mkdir -p "$kit"
+          ver="$(sed -n 's/.*versionName "\(.*\)"/\1/p' app-android/app/build.gradle)"
+          cp app-android/sign-kit/* "$kit/"
+          cp "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/lib/apksigner.jar" "$kit/"
+          cp app-android/app/build/outputs/apk/release/app-release-unsigned.apk "$kit/wenchao-$ver-未簽名.apk"
+          cd "$kit" && ls -l && sha256sum *
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wenchao-unsigned
-          path: ${{ runner.temp }}/out
-          retention-days: 14
+          name: wenchao-sign-kit
+          path: ${{ runner.temp }}/kit
+          retention-days: 90
 
       # 模拟器试跑用的安装包，留一天即可
       - uses: actions/upload-artifact@v4
@@ -88,6 +91,11 @@ jobs:
           name: wenchao-test-apks
           path: app-android/app/build/outputs/apk
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: wenchao-sign-kit
+          path: ${{ runner.temp }}/kit
+
       - name: Start the emulator
         timeout-minutes: 12
         run: |
@@ -112,6 +120,7 @@ jobs:
         timeout-minutes: 10
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$(ls -d "$ANDROID_HOME"/build-tools/36.* | tail -1):$PATH"
+          export KIT="$RUNNER_TEMP/kit"
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"
 
       # 截图缩小后印进日志：有的环境只看得到日志，下载不了 Artifacts

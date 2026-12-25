@@ -784,8 +784,7 @@ function installSectionHtml() {
               <div class="set-note">当前是应用内置浏览器，无法直接下载。请复制网址到 Chrome 等浏览器打开本页再下载。</div>`;
     } else if (apkRow) {
       rows = apkRow
-        + `<div class="set-note">印祖文钞约 21 MB，全部经文都在包里，断网也能读；已装旧版的直接安装即可，收藏、划线都在。
-             下载后若提示「未知来源」，请选择允许安装。莲宝是佛乐的另一个应用，念佛、读文钞、听经、记手账都在其中。</div>`;
+        + `<div class="set-note">印祖文钞约 21 MB，全部经文都在包里，断网也能读；已装旧版的直接安装即可，收藏、划线都在。下载后若提示「未知来源」，请选择允许安装。莲宝是佛乐的另一个应用，念佛、读文钞、听经、记手账都在其中。</div>`;
     } else {
       rows = `<div class="set-row"><span class="set-k">安装到手机</span></div>
               <div class="set-note">在浏览器菜单里选「安装应用」或「添加到主屏幕」。</div>`;

@@ -10,6 +10,9 @@ fail() { echo "::error::$1"; bad=1; }
 "$BT/aapt2" dump badging "$apk" | grep -E "^package|targetSdk|uses-permission"
 "$BT/aapt2" dump permissions "$apk" | grep -q REQUEST_INSTALL_PACKAGES || fail "缺少安装权限，应用内更新会失灵"
 
+"$BT/zipalign" -c 4 "$apk" || fail "安装包没有对齐，签名后装不上新系统"
+[ "$(stat -c %s "$apk")" -lt 26000000 ] || fail "安装包太大，Cloudflare Pages 单个文件上限 25 MiB"
+
 d=$(mktemp -d)
 unzip -qo "$apk" 'classes*.dex' -d "$d"
 "$BT/dexdump" "$d"/classes*.dex > "$d/all.txt"

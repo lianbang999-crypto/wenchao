@@ -190,10 +190,33 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
 
 
+def sides(m):
+    """inset: a b c d → top/right/bottom/left，两种写法画出来一样。"""
+    v = m.group(1).split()
+    v = [v[0], v[1] if len(v) > 1 else v[0], v[2] if len(v) > 2 else v[0], v[3] if len(v) > 3 else (v[1] if len(v) > 1 else v[0])]
+    return "top: %s; right: %s; bottom: %s; left: %s" % tuple(v)
+
+
+def support_old_webviews():
+    """旧手机的系统 WebView（没有 Google Play 就不会更新）认不得 inset、min()、color-mix，
+    弹层会塌成一团、插画不见。inset 直接换写法，其余由 old-webview.css 补替代；新机上样子不变。"""
+    paths = [os.path.join(ASSETS, "css", n) for n in ("app.css", "skins.css")]
+    paths += [os.path.join(dp, n) for dp, _, ns in os.walk(ASSETS) for n in ns if n.endswith(".html")]
+    for p in paths:
+        src = io.open(p, encoding="utf-8").read()
+        out = re.sub(r"(?<![-\w])inset: *([^;{}()]+)(?=[;}])", sides, src)
+        out = re.sub(r"(?<![-\w])height: 100dvh", "height: 100vh; height: 100dvh", out)
+        if p.endswith("app.css"):
+            out += io.open(os.path.join(APP_WEB, "old-webview.css"), encoding="utf-8").read()
+        if out != src:
+            with io.open(p, "w", encoding="utf-8") as f:
+                f.write(out)
+
+
 def add_app_only_files():
     """把 app-android/web/ 放进包里，并在各页末尾挂上 app-only.js。"""
     for name in sorted(os.listdir(APP_WEB)):
-        if name not in SKIP_NAMES:
+        if name not in SKIP_NAMES and name != "old-webview.css":
             shutil.copy2(os.path.join(APP_WEB, name), os.path.join(ASSETS, name))
     # 隐私页也跟着读者选的主题与底色：首帧脚本与样式照抄首页那一段
     index = io.open(os.path.join(ASSETS, "index.html"), encoding="utf-8").read()
@@ -279,6 +302,7 @@ def main():
         f.write(CONFIG_PATCH)
 
     add_app_only_files()
+    support_old_webviews()
 
     # 出厂内容清单（随 APK 走）
     write_json(os.path.join(ASSETS, "content-version.json"), manifest)

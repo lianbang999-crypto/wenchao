@@ -25,7 +25,7 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 ## 构建
 
 推到任何分支（main 除外）都会触发 `.github/workflows/android-app.yml`：打包、单元测试、
-核对包的内容，再在 Android 16 模拟器上走一遍。未签名的包在运行页面的 Artifacts 里。
+核对包的内容，再在 Android 16 模拟器上走一遍。签名包 `wenchao-sign-kit`（未签名的安装包、签名工具、说明）在运行页面的 Artifacts 里。
 它不签名、不发布，也不部署网站。
 
 在自己电脑上打包：
@@ -38,8 +38,9 @@ python3 scripts/build_app_assets.py
 cd app-android
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 
-# 3. 签名（密码在终端里输入；会核对证书与旧版是否同一把）
-bash sign.sh app/build/outputs/apk/release/app-release-unsigned.apk
+# 3. 签名：在存有密钥的电脑上，用运行页面 Artifacts 里的 wenchao-sign-kit（内容见 sign-kit/）
+#    密码在终端里输入；会核对证书与旧版是否同一把
+bash 簽名.sh
 ```
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。

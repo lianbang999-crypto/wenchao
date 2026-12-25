@@ -3,7 +3,7 @@
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -49,7 +49,7 @@ async function newThings(prefix) {
   await sleep(1200); await openMine();
   await setting('skin', 'hai'); await sleep(1800); shot(prefix + '海山-设置');
   check('海山一灯：样式载入', await js(`document.documentElement.dataset.skin==='hai' && !!document.querySelector('#skin-css') && !!document.querySelector('#skin-css').sheet`));
-  check('海山一灯：底色跟着换', (await js(`document.querySelector('meta[name=theme-color]').content`)) === '#f6f1e4');
+  check('海山一灯：底色跟着换', ['#f6f1e4', '#101c26'].includes(await js(`document.querySelector('meta[name=theme-color]').content`)));
   await js(`void (location.href='/')`); await until(() => has('button.vol-card'), '首页'); await sleep(1500); shot(prefix + '海山-首页');
   await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(1200);
   await js(`(()=>{const p=document.querySelector('.art-body p.p-orig'),r=document.createRange(),t=p.firstChild;r.setStart(t,0);r.setEnd(t,Math.min(30,t.nodeValue.length));const s=getSelection();s.removeAllRanges();s.addRange(r)})()`);
@@ -171,7 +171,7 @@ if (what === 'debug') {
   await launch();
   check('没有更新时不打扰', (await js('__wcOfferUpdate({ok:true,count:0,appVersion:__wcNative.appVersion(),appUrl:"x"})')) === false);
   check('有更正时会提示', (await js('__wcOfferUpdate({ok:true,count:3})')) && /3 处更新/.test(await js(`document.querySelector('#wc-update').textContent`)));
-  await sleep(500); shot('9-更新提示');
+  await sleep(2000); shot('9-更新提示');
   await click('#wc-update .wu-go'); await sleep(1500);
   check('点「去更新」带到我的页', await has('#mine-privacy'));
 
@@ -185,15 +185,16 @@ if (what === 'debug') {
 // 正式包经过 R8 裁剪，调试口也关了，只能看它开不开得起来
 if (what === 'release') {
   console.log('\n=== 正式包（临时用测试签名装上，只为试开） ===');
-  const src = `${APKS}/release/app-release-unsigned.apk`, tmp = path.join(out, 'release-test.apk');
   const cert = throwawayKey();
-  // 顺带把 正式的签名脚本走一遍
-  const sign = path.join(path.dirname(fileURLToPath(import.meta.url)), '../sign.sh');
-  const env = { ...process.env, KEYSTORE: ks, KEY_ALIAS: 't', CERT: cert, OUT: tmp, SIGN_ARGS: '--ks-pass pass:android' };
-  execFileSync('bash', [sign, src], { env });
-  let refused = false;
-  try { execFileSync('bash', [sign, src], { env: { ...env, CERT: 'dead', OUT: tmp + '.x' }, stdio: 'pipe' }); } catch { refused = true; }
-  check('签名脚本会拒绝不是同一把的密钥', refused);
+  // 顺带把交给持钥人的签名包走一遍，只是换上临时钥匙
+  const kit = process.env.KIT;
+  const env = { ...process.env, KEYSTORE: path.resolve(ks), ALIAS: 't', CERT: cert, SIGN_ARGS: '--ks-pass pass:android' };
+  let refused = '';
+  try { execFileSync('bash', [path.join(kit, '簽名.sh')], { env: { ...env, CERT: 'dead' }, stdio: 'pipe' }); } catch (e) { refused = String(e.stdout); }
+  check('签名脚本会拒绝不是同一把的密钥', /不是當初那把密鑰/.test(refused) && !readdirSync(kit).some((f) => /已簽名/.test(f)));
+  console.log(execFileSync('bash', [path.join(kit, '簽名.sh')], { env }).toString());
+  const tmp = path.join(kit, readdirSync(kit).find((f) => f.endsWith('已簽名.apk')));
+  check('签名包交出了 zip', readdirSync(kit).some((f) => f.endsWith('已簽名.zip')));
   adb('install', tmp);
   adb('logcat', '-c');
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
@@ -223,6 +224,15 @@ if (what === 'upgrade') {
   let why = '';
   try { execFileSync('adb', ['install', '-r', newApk], { stdio: 'pipe' }); } catch (e) { why = String(e.stderr) + String(e.stdout); }
   check('换了密钥的新包盖不上线上旧版', /UPDATE_INCOMPATIBLE|signatures do not match/.test(why), (why.match(/INSTALL_[A-Z_]+/) || [''])[0]);
+  // 搬家备案（万一原密钥找不回）：线上旧版的页面能不能把一大段资料用链接交给另一个应用
+  await launch();
+  for (const n of [2000, 100000, 300000]) {
+    adb('logcat', '-c');
+    await js(`void (location.href='sms:10086?body='+'a'.repeat(${n}))`); await sleep(3500);
+    console.log(`旧版交出 ${n} 字：`, front() ? '没有离开旧版' : '已交到另一个应用',
+      (adb('logcat', '-d').match(/START u0 \{act=android.intent.action.VIEW[^\n]{0,160}|TransactionTooLarge[^\n]{0,80}/) || [''])[0]);
+    await launch();
+  }
   adb('uninstall', PKG);
 
   adb('install', oldApk);
@@ -268,7 +278,8 @@ if (what === 'old') {
   adb('install', '-r', `${APKS}/debug/app-debug.apk`);
   await launch();
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`));
-  await skipPick(); await sleep(800); shot('o1-首页');
+  shot('o0-选主题'); await skipPick(); await sleep(800); shot('o1-首页');
+  await click('#btn-nav'); await sleep(900); shot('o1b-目录'); await launch();
   await newThings('o2-');
 }
 

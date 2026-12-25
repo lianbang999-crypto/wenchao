@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"543、《感应篇汇编》等五本书有什么特点？","item":"https://wenchao.foyue.org/a/q600-543/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"543、《感应篇汇编》等五本书有什么特点？","acceptedAnswer":{"@type":"Answer","text":"《感应篇汇编》，其论议虽不及《安士全书》之十分透彻，然于诸善书中，未见及者，况能过乎？余五书，《佛学捷径》，《佛学基础》，《佛学起信编》，《佛学指南》，《六道轮回录》，皆以由浅入深，由因果而至于了生死，无机不被，无法不摄。深者见深，自可断惑证真；浅者见浅，亦堪消灾增福。法无定相，损益在人。 又因为阁下您很关切民生，那么肯定想要探究祸福的由来，以及善恶结果的原因。一来开拓自己的心胸，二来化导朋友同人。所以我将自己所存的《感应篇汇编》一部，《佛学捷径》，《佛学基础》，《佛学起信编》，《佛学指南》，《六道轮回录》各一本，随信寄给您。希望您在闲暇无事的时候阅读。那么诚意正心，穷理尽性，超凡入圣，了生脱死的大道，就会自然得于心中了。 《安士全书》，是天下古今善书之首。刘镇华省长曾经请去四百部结缘，应当已经送给您看过了。除此外，《感应篇汇编》，就属第一了。这本书中的论议虽然不像《安士全书》那样透彻，然而在诸多善书当中，还没有见过赶得上这本书的，更谈不上超过了。 其余五本书，都是由浅入深，由因果而到最后的了生脱死。没有根机不覆盖，没有一法不包摄。根机深的人从中见到深妙，自然可以断惑证真；根机浅的人从中见到浅显，也可以消灾增福。 佛法没有固定之相，得损害，还是得利益，全在于个人。有志于自己永劫常存之大事的人，应当不会认为我多事啊！"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -138,10 +164,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

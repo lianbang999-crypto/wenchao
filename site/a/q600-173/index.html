@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"173、什么人能作真念佛人？怎样做才是真念佛人？","item":"https://wenchao.foyue.org/a/q600-173/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"173、什么人能作真念佛人？怎样做才是真念佛人？","acceptedAnswer":{"@type":"Answer","text":"通宗通教之人，方能作真念佛人。而一无所知一无所能之人，但止口会说话，亦可为真念佛人。 念佛人须知行住坐卧食语，无非自利利他之时。如是念佛之菩提心就会更为殊胜。其次须从诸恶莫作，众善奉行，吃素戒杀做起；须心心念念，对治自己习气毛病；须恭敬至诚，字字句句，心里念得清清楚楚，口里念得清清楚楚；须将好体面的心完全放下。果能如是，方可谓为真念佛人。 一句佛号，包括一切大藏教义，毫无遗漏。通宗通教的人，才能作真念佛人。另外一无所知，一无所能，只是口会说话的人，也可成为真念佛人。除开这两种人，则能否成为真念佛人，都在于自己努力与否，及是否依教罢了。 随自意三昧，是上中下三种根器的众生都可以修持的行门。念佛人虽然不专门以修行随自意三昧为主，但也不可不知。知道了其中的道理，那么念佛的菩提心就会更殊胜。因为了解了随自意三昧，就知道自己行、住、坐、卧、吃饭、说话等各种时候，全都是自利利他的时候。然而还是必须从诸恶莫作，众善奉行，吃素戒杀做起，才算是真正的念佛人啊。 佛堂日课，即依现在所订规矩，切实修持。然不可一向专在事相上用功。必须心心念念，对治自己习气毛病。能如是者，方为真念佛人。否则，如水泡石头，绝无心得。 念佛之人，当恭敬至诚，字字句句，心里念得清清楚楚，口里念得清清楚楚。果能如是，纵不能完全了无妄念，然亦不至过甚。多有只图快图多，胡口滑读，故无效也。若能摄心，方可谓为真念佛人。 人各有所好，好空名者，必不注重实益。汝庶祖母，虽有数十年之修持，仍然一个俗汉，其于往生，恐难之又难矣。然此亦可为念佛人作顶门一针。必须将好体面的心，完全放下，方是真念佛人。"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -143,10 +169,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

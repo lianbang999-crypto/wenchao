@@ -28,6 +28,25 @@ TOPIC_INTROS_FILE = ROOT / "scripts" / "topic_intros.json"
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://wenchao.foyue.org").rstrip("/")
 SITE_NAME = "印光法师文钞"
 AUTHOR = "印光法师"
+# 首帧主题脚本：唯一出处是 site/index.html 里 THEME-INIT 那一段，main() 读出后带进各静态页
+THEME_INIT = ""
+THEME_INIT_RE = re.compile(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n", re.S)
+# 主题样式的载入脚本：同样以 site/index.html 为唯一出处，紧跟在 app.css 之后
+SKIN_CSS = ""
+SKIN_CSS_RE = re.compile(r"<!-- SKIN-CSS-START.*?<!-- SKIN-CSS-END -->\n", re.S)
+# 分册页、专题页没有 app.js，选了繁体的读者靠这一小段转换；404、问文钞、隐私、geo 各页里是手抄的同一段
+TRAD_INIT = """<!-- 选了繁体的读者，这一页也转繁体（trad.js 按不可变缓存发出，改了内容要一并改版本；与 app.js 的 V_TRAD 同值） -->
+<script>
+try {
+  if (JSON.parse(localStorage.getItem('wc.trad'))) {
+    var s = document.createElement('script');
+    s.src = '/js/trad.js?v=20261225-2';
+    s.onload = function () { window.WenchaoTrad.on(); };
+    document.body.appendChild(s);
+  }
+} catch (e) {}
+</script>
+"""
 QNUM_RE = re.compile(r'^\d+[、.]')   # q600 题号正则，与 build_faq_schema.py 同口径
 
 
@@ -448,7 +467,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
 <meta name="twitter:title" content="{h(name)} · 印光法师文钞">
 <meta name="twitter:description" content="{h(desc)}">
 <meta name="theme-color" content="#f6f1e6">
-<link rel="manifest" href="/manifest.webmanifest">
+{THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -460,7 +479,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
-{breadcrumb}
+{SKIN_CSS}{breadcrumb}
 {collection}
 </head>
 <body>
@@ -488,7 +507,7 @@ def volume_page_html(vol: dict, css_link: str, all_vols: list[tuple]) -> str:
     </nav>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 
@@ -593,7 +612,7 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
 <meta name="twitter:title" content="{h(title_full)}">
 <meta name="twitter:description" content="{h(desc)}">
 <meta name="theme-color" content="#f6f1e6">
-<link rel="manifest" href="/manifest.webmanifest">
+{THEME_INIT}<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -605,7 +624,7 @@ def _hub_head(title_full: str, desc: str, url: str, css_link: str, *ld_blocks: s
      每页 277KB 的内联 @font-face 表。字族名（Noto Serif SC / LXGW WenKai GB Screen）一致。 -->
 <link rel="stylesheet" href="{h(css_link.replace('app.css', 'fonts.css'))}">
 <link rel="stylesheet" href="{h(css_link)}">
-{ld}
+{SKIN_CSS}{ld}
 </head>"""
 
 
@@ -725,7 +744,7 @@ def topic_page_html(topic: dict, rows_items: list[dict], css_link: str) -> str:
     </nav>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 
@@ -780,7 +799,7 @@ def topic_index_html(meta: dict, css_link: str) -> str:
     </div>
   </div>
 </main>
-</body>
+{TRAD_INIT}</body>
 </html>
 """
 
@@ -914,7 +933,7 @@ def sync_page_versions(css_link: str) -> list:
     return []
   ver = m.group(1)
   synced = []
-  for rel in ("ying/index.html", "ask/index.html"):
+  for rel in ("ying/index.html", "ask/index.html", "404.html", "privacy.html", "geo/index.html", "geo/questions.html"):
     fp = SITE / rel
     if not fp.exists():
       continue
@@ -925,6 +944,9 @@ def sync_page_versions(css_link: str) -> list:
       r"((?:css/app\.css|css/fonts\.css|js/app\.js|js/share\.js|js/ask\.js"
       r"|js/pwa\.js|js/offline\.js|config\.js)\?v=)[\w.-]+",
       lambda mm: mm.group(1) + ver, doc)
+    out = THEME_INIT_RE.sub(lambda _m: THEME_INIT, out)
+    out = SKIN_CSS_RE.sub("", out)
+    out = re.sub(r'(<link rel="stylesheet" href="/?css/app\.css[^>]*>\n)', lambda mm: mm.group(1) + SKIN_CSS, out, count=1)
     if out != doc:
       fp.write_text(out, encoding="utf-8")
       synced.append(rel)
@@ -954,7 +976,7 @@ def prerender_home(index_html: str, books: list) -> str:
     total += count
     tag = f'<span class="vol-tag">{starter[vol["id"]]}</span>' if vol["id"] in starter else ""
     cards.append(
-      f'<a class="vol-card" href="/v/{h(vol["id"])}/">'
+      f'<a class="vol-card" data-vol="{h(vol["id"])}" href="/v/{h(vol["id"])}/">'
       f'<span class="vol-name">{h(vol["name"])}</span>{tag}'
       f'<span class="vol-group">{h(vol.get("group", ""))}</span>'
       f'<span class="vol-count">{count} 篇</span></a>'
@@ -971,10 +993,19 @@ def prerender_home(index_html: str, books: list) -> str:
 
 
 def main() -> None:
+  global THEME_INIT, SKIN_CSS
   books = json.loads((SITE / "data" / "books.json").read_text(encoding="utf-8"))
   items = flatten_books(books)
   TOPIC_INTROS.update(load_topic_intros())
   index_html = (SITE / "index.html").read_text(encoding="utf-8")
+  m = THEME_INIT_RE.search(index_html)
+  if not m:
+    raise RuntimeError("site/index.html 缺 THEME-INIT 段")
+  THEME_INIT = m.group(0)
+  m = SKIN_CSS_RE.search(index_html)
+  if not m:
+    raise RuntimeError("site/index.html 缺 SKIN-CSS 段")
+  SKIN_CSS = m.group(0)
   # 剥掉上次构建注入的首页预渲染内容，恢复空壳占位符（幂等；文章页模板始终从空壳出发）
   index_html = re.sub(r'(<main class="reader" id="reader">).*?(</main>)',
                       r"\1\2", index_html, count=1, flags=re.S)

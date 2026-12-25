@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"34、复永嘉某居士书九","item":"https://wenchao.foyue.org/a/jx-034/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"34、复永嘉某居士书九","acceptedAnswer":{"@type":"Answer","text":"谈专修净业的利益 来信中所说，颇合善导大师专修之说，又契合我们平庸低劣的根机，很是欢喜。 众生的习气各有所偏重。愚者偏于平庸低劣，智者偏于趾高气扬。假如愚者安守愚钝，不杂乱地用心，专精修持净业，这一生一定能获往生，所谓他的愚钝反而成就了他，是别人比不上的。如果智者不以他的智慧自以为是，仍然从事于仗佛慈力、求生净土一门，这就是大智慧了。 假如依仗自己的见解，藐视净土。就会从劫至劫沉沦恶道，打算再去追随今天的愚夫，都是不可能的了。 那些深通性宗、相宗、禅宗、教下的人，我确实非常喜爱他们，也很仰慕他们，但是不敢依从他们。为什么呢？这是因为打水的短绳子不能从深井里提水，小纸片不能包大东西的缘故啊。 并不是说一切人都应该效仿我的所作所为。假如有和我一样卑劣的人，又想去学习大通家的行为，打算妙悟自心，掀翻教海，恐怕他大通家做不成，反倒会被那些老实念佛，往生西方的愚夫愚妇所怜悯。那不是弄巧翻成大拙，腾空反坠深渊吗？一句话概括，看看自己的根器如何吧！ 我们只要安于本分，守持愚行，任由全世界的人都去作大通家，使佛法大大阐明于世间，众生全都得到度脱而已。还有比这更痛快的事吗？师寿那里，祈望也将这些话告诉她。弘一法师打算居住到偏僻的深山，可以说是诚信真修的人啊！非常欣慰！"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -145,10 +171,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

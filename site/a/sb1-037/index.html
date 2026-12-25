@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"上段执政书 · 印光法师文钞","description":"夙钦盛德，灼具正知。现国主之身，行如来之事。护持佛法，功德难量。逖听下风，莫名欢赞。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/sb1-037/","mainEntityOfPage":"https://wenchao.foyue.org/a/sb1-037/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"三编 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"三编 · 上册","item":"https://wenchao.foyue.org/v/sb1/"},{"@type":"ListItem","position":3,"name":"上段执政书","item":"https://wenchao.foyue.org/a/sb1-037/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -118,7 +144,7 @@
       <div class="rule"></div>
     </header>
     <article class="art-body" data-mode="both">
-<div class="para-pair"><p class="p-orig">夙钦盛德，灼具正知。现国主之身，行如来之事。护持佛法，功德难量。逖听下风，莫名欢赞。</p><p class="p-trans">早就钦敬您崇高的品德，灼然具有正知正见。现国主之身，行如来之事。护持佛法，功德难量。我们早已远远听闻您的的德风，非常欢喜赞叹。</p></div>
+<div class="para-pair"><p class="p-orig">夙钦盛德，灼具正知。现国主之身，行如来之事。护持佛法，功德难量。逖听下风，莫名欢赞。</p><p class="p-trans">早就钦敬您崇高的品德，灼然具有正知正见。现国主之身，行如来之事。护持佛法，功德难量。我们早已远远听闻您的德风，非常欢喜赞叹。</p></div>
 <div class="para-pair"><p class="p-orig">乃闻近日内务部将应薛京兆尹之请，颁布寺产登记条例。山野愚见，窃谓不可。夫苛法扰民，仁者不为。</p><p class="p-trans">听闻近日内务部将要应京兆尹薛笃弼的请求，颁布《寺产登记条例》。我们山野愚僧的见解，认为绝对不可以。苛刻的律法扰乱人民，是仁德者所不为的事。</p></div>
 <div class="para-pair"><p class="p-orig">况寺庙财产，所以供养三宝，实为众生福田，尤非寻常可比。民国十年修正管理寺庙条例文中，明载与普通人民受同等保护。既曰同等，岂宜别订苛条。</p><p class="p-trans">何况寺庙财产，所用来供养三宝，实在是众生的福田，尤其不是寻常的资财可比的。民国十年(1921年)，《修正管理寺庙条例》文中，明文记载佛教与普通人民受同等保护。既然说是同等，哪里适宜另外制订苛刻的条例呢？</p></div>
 <div class="para-pair"><p class="p-orig">且以宗教言之，似亦不应稍有歧视。乃今所拟登记条例，专属寺产，而不及教会财产，甚非所以示政令之大公也。</p><p class="p-trans">而且以各大宗教来说，似乎也不应该稍有歧视。而如今所拟定的《登记条例》，专门指寺庙财产，而不涉及教会财产，也不是显示政令公正的适宜举动。</p></div>
@@ -151,10 +177,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

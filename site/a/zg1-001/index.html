@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"前言 · 印光法师文钞","description":"本印光法师文钞白话，来自印光法师文钞翻译群，微信公众号为:印光法师文钞白话（ygfswcbh）。我们不是高僧、法师，更不是大善知识，我们只是一些普通的莲友，通身业力，知见未开，自惭于深蒙佛恩而无以报偿，空有匹夫之愚诚却无由担荷如来家业，终日惭惶，唯有老实念佛，谨遵祖诲，以期临终往生西方畅佛本怀而已…","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg1-001/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg1-001/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"},{"@type":"ListItem","position":3,"name":"前言","item":"https://wenchao.foyue.org/a/zg1-001/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -122,7 +148,7 @@
 <p class="p-trans">三宝弟子</p>
 <p class="p-trans">2015年3月</p>
 <p class="p-trans">简要说明</p>
-<p class="p-trans">《印光法师文钞》是对净土宗，从慧远祖师到彻悟祖师十二位祖师，净土思想的全面系统的总结。是对历代不同法门高僧大德，弘扬净土法门思想的全面系统的概括。依文钞而修行，就是依佛经而修行。就是依净宗祖师而修行。就是在与古人同行。文钞是佛学词典，文钞是百科全书，文钞是百干万高僧大德著书之心经，文钞就是印祖留给我们的文字舍利，光照千古。读文钞，就是参加西方极乐世界莲池海会。《印光法师文钞》对于净土行人来说何其重要，然而《文钞》是文言文，成书于民国时期，距今已有时日，读起来有一定困难。通过不懈的努力，现在《印光法师文钞》白话整理完成。奉献给有缘人。</p>
+<p class="p-trans">《印光法师文钞》是对净土宗，从慧远祖师到彻悟祖师十二位祖师，净土思想的全面系统的总结。是对历代不同法门高僧大德，弘扬净土法门思想的全面系统的概括。依文钞而修行，就是依佛经而修行。就是依净宗祖师而修行。就是在与古人同行。文钞是佛学词典，文钞是百科全书，文钞是百千万高僧大德著书之心经，文钞就是印祖留给我们的文字舍利，光照千古。读文钞，就是参加西方极乐世界莲池海会。《印光法师文钞》对于净土行人来说何其重要，然而《文钞》是文言文，成书于民国时期，距今已有时日，读起来有一定困难。通过不懈的努力，现在《印光法师文钞》白话整理完成。奉献给有缘人。</p>
 <p class="p-trans">本《印光法师文钞》白话，由几位师兄共同校对整理。白话的来源有圆涛法师翻译的《印光法师嘉言录》及八篇论文，曾琦云居士翻译的《印光大师文钞菁华录》，慕藏居士翻译的《印光大师文钞摘录》白话。之后绝大部分是如诚法师的翻译，几位师兄进行校对润色。</p>
 <p class="p-trans">印光法师文钞白话</p>
 <p class="p-trans">2025年7月</p>
@@ -139,10 +165,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

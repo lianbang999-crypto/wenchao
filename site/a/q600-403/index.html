@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"403、熟读《南浔放生池疏》及《文钞》中诸戒杀文字就能戒杀吃素吗？","item":"https://wenchao.foyue.org/a/q600-403/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"403、熟读《南浔放生池疏》及《文钞》中诸戒杀文字就能戒杀吃素吗？","acceptedAnswer":{"@type":"Answer","text":"魏梅荪十年八月间见光，谓不能吃素，光令熟读《南浔放生疏》，至十月则长斋矣。次年，南京开法云放生道场，实梅荪主持之力居多。 有人若一二次读则不可，须读了又读，读了又读方可。或当由浅至深，由粗至细，渐次行之，即可做到戒杀吃素。 民国十年，往扬州，绕道到南京，望王幼农。彼留住一日，因会一未晤面之友刘圆照。圆照请其友魏荪梅来，系翰林，又系富家，故其嗜好独重。彼云我也信佛法，也肯念佛，师《文钞》也看过，就是不能吃素。光云，富贵难学道，然欲吃素，我也有法子。彼云有甚么法子。光云，请将光《南浔放生疏》熟读，决定就能吃素矣。若一二次读则不可，须读了又读，读了又读方可。此十年八月十二日话。至十月彼六十生辰，恐杀生，躲到金山过生日，回来即长斋矣。次年即发心开放生道场。彼不能吃素者一知其所以然，便即直下顿除嗜好。汝友若能熟读此疏及光《文钞》中诸戒杀文字，当亦有所不忍。不但不敢买活的杀，亦将并死者亦不忍下咽矣。 世人不肯发心戒杀，每以力不能戒之事作难，此系阻人胜进之邪见。吾人依佛教行，当由浅至深，由粗至细，若最初即以充义至尽之事自拟，便为自贼。又阁下见地甚高，唯于吃素一事，今始清净，而夫人佣妇，皆不能随喜，则其平日开导之事，殆未之行，否则断不能相感格也。魏梅荪十年八月间见光，谓不能吃素，光令熟读《南浔放生疏》，至十月则长斋矣。次年，南京开法云放生道场，实梅荪主持之力居多。邓璞君一家并佣人皆吃素，日三时通到佛堂念佛，烟酒不入其门。方慧渊女士，由其兄寄光《文钞》，遂发心念佛，家中小孩仆婢均吃素。其夫初不甚信，今亦日吃两餐素，夜饭稍用点荤，然家中绝不杀生。彼略通文字之妇，尚有如此化导之力。阁下若志在利益眷属，常与谈说食肉之祸，当可渐渐顺从，决不至长相背戾也。"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -137,10 +163,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

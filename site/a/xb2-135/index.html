@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"临终三大要（民十九年） · 印光法师文钞","description":"世间最可惨者，莫甚于死，而且举世之人，无一能幸免者，以故有心欲自利利人者，不可不早为之计虑也。实则死之一字，原是假名，以宿生所感一期之报尽，故舍此身躯，复受别种身躯耳。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-135/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-135/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"临终三大要（民十九年）","item":"https://wenchao.foyue.org/a/xb2-135/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -130,7 +156,7 @@
 <div class="para-pair"><p class="p-orig">以此培自己之净因，启同人之信向，久而久之，何难相习成风乎哉。今为一一条陈，庶不至临时无所适从耳。</p><p class="p-trans">以此来培植自己的净因，启发大众的信心皈向，久而久之，何难相互学习而成为风气呢？现在我就三要来逐条说明，这样才能不至于在大家遇到病人临终时不知该怎么办。</p></div>
 <div class="para-pair"><p class="p-orig">第一，善巧开导安慰，令生正信者。切劝病人，放下一切，一心念佛。如有应交代事，速令交代。交代后，便置之度外，即作我今将随佛往生佛国，世间所有富乐眷属种种尘境，皆为障碍，致受祸害，以故不应生一念系恋之心。</p><p class="p-trans">第一，善巧开导安慰，使临终人生起正信。恳切地劝导病人，放下一切，一心念佛。如果有应该交代的后事，就赶快让他交代。交代之后，就告诉他把这些事情置之度外，立即开始劝说他作“我现在将要随阿弥陀佛往生佛国”的观想，世间所有富贵、快乐、眷属，种种尘境，都是障碍，导致自己遭受祸害，所以不应生起一念系恋的心。</p></div>
 <div class="para-pair"><p class="p-orig">须知自己一念真性，本无有死。所言死者，乃舍此身而又受别种之身耳。若不念佛，则随善恶业力，复受生于善恶道中（善道，即人，天。恶道，即畜生，饿鬼，地狱。修罗，则亦名善道，亦名恶道，以彼修因感果，均皆善恶夹杂故也）。</p><p class="p-trans">必须知道自己的一念真性，本没有死。所说的死，是指舍弃这个身躯，而又再去受另一身躯罢了。如果不念佛，就会随着善恶业力，又在善恶道中受生（善道，就是人道，天道；恶道，就是畜生道，饿鬼道，地狱道；阿修罗道，既可称为善道，也可称为恶道，因为这一道的众生修因感果，全都是善恶夹杂的缘故）。</p></div>
-<div class="para-pair"><p class="p-orig">若当临命终时，一心念南无阿弥陀佛，以此志诚念佛之心，必定感佛大发慈悲，亲垂接引，令得往生。</p><p class="p-trans">如果正当临命终时，一心念“南无阿弥陀佛”，以这个志诚念佛的心，必定能感应阿弥陀佛大发慈悲，亲垂接引，使自己得以住生。</p></div>
+<div class="para-pair"><p class="p-orig">若当临命终时，一心念南无阿弥陀佛，以此志诚念佛之心，必定感佛大发慈悲，亲垂接引，令得往生。</p><p class="p-trans">如果正当临命终时，一心念“南无阿弥陀佛”，以这个志诚念佛的心，必定能感应阿弥陀佛大发慈悲，亲垂接引，使自己得以往生。</p></div>
 <div class="para-pair"><p class="p-orig">且莫疑我系业力凡夫，何能以少时念佛，便可出离生死，往生西方。当知佛大慈悲，即十恶五逆之极重罪人，临终地狱之相已现，若有善知识教以念佛，或念十声，或止一声，亦得蒙佛接引，往生西方。此种人念此几句，尚得往生，又何得以业力重，念佛数少，而生疑乎。</p><p class="p-trans">千万不要怀疑我是业力凡夫，怎么能凭这么少的一点时间来念佛，就可以出离生死，往生西方呢？应当知道阿弥陀佛大慈大悲，即使是十恶五逆的极重罪人，临终地狱相已经现前，如果这时有善知识教他念佛，或者念十声，或者只念一声，也可以蒙阿弥陀佛接引，往生西方。这种人念这么几句，尚且得以往生，我们又怎么可以因为自己的业力重，念佛的数量少，而生起怀疑呢？</p></div>
 <div class="para-pair"><p class="p-orig">须知吾人本具真性，与佛无二，但以惑业深重，不得受用。今既归命于佛，如子就父，乃是还我本有家乡，岂是分外之事。</p><p class="p-trans">必须知道我们本具的真性，与佛没有二样，但因为惑业深重，不能得到受用。现今既然归命于佛，如同儿子亲近依靠父亲，乃是返回我本有的家乡，哪里是分外的事呢？</p></div>
 <div class="para-pair"><p class="p-orig">又佛昔发愿，若有众生，闻我名号，志心信乐，乃至十念，若不生者，不取正觉。以故一切众生，临终发志诚心，念佛求生西方者，无一不垂慈接引也。</p><p class="p-trans">还有，阿弥陀佛在过去因地时曾经发愿：“若有众生，闻我名号，志心信乐，乃至十念，若不生者，不取正觉。”（《无量寿佛经》中佛发四十八大愿之第十八愿，临终接引愿。）所以，一切众生，只要临终发志诚心，念佛求生西方，阿弥陀佛没有一个不垂慈接引的。</p></div>
@@ -156,7 +182,7 @@
 <div class="para-pair"><p class="p-orig">第三，切戒搬动哭泣，以防误事者。病人将终之时，正是凡，圣，人，鬼分判之际，一发千钧，要紧之极。只可以佛号，开导彼之神识，断断不可洗澡，换衣，或移寝处。</p><p class="p-trans">第三，千万不要搬动病人的身体，在旁边哭泣，以防误事。病人将要命终的时候，正是凡、圣、人、鬼分判之际，一发千钧，非常紧要！这时只能用佛号，开导他的神识，绝对不可以洗澡、换衣，或移动寝处。</p></div>
 <div class="para-pair"><p class="p-orig">任彼如何坐卧，只可顺彼之势，不可稍有移动。亦不可对之生悲感相，或至哭泣。以此时身不自主，一动则手足身体，均受拗折扭挒之痛，痛则瞋心生，而佛念息。随瞋心去，多堕毒类，可怖之至。</p><p class="p-trans">不管病人如何坐卧，只可以随顺他的姿势，不可稍有移动。也不可对他表露悲伤的样子，甚至哭泣。因为这个时候，病人的身体不能自主，如果一触动他的手足身体，就都会受到拗、折、扭、挒的疼痛，一疼痛，瞋心就会生起，而佛念就止息了。随瞋心而去，大多堕入毒蛇猛兽一类，可怕到了极点。</p></div>
 <div class="para-pair"><p class="p-orig">若见悲痛哭泣，则情爱心生，佛念便息矣。随情爱心去，以致生生世世，不得解脱。此时，所最得益者，莫过于一心念佛。所最贻害者，莫过于妄动哭泣。若或妄动哭泣，致生瞋恨，及情爱心，则欲生西方，万无有一矣。</p><p class="p-trans">如果病人见到眷属悲痛哭泣，就会生起情爱心，念佛的心念就息止了。随着情爱心而去，将造成他生生世世在六道中轮回，不得解脱。这个时候，最能利益病人的，莫过于一心念佛。最能贻害病人的，莫过于胡乱触动、搬动，哭泣。如果胡乱触动、搬动，哭泣，导致病人生瞋恨心或情爱心，那么想要往生西方，一万个中也没有一个啊！</p></div>
-<div class="para-pair"><p class="p-orig">又人之将死，热气自下至上者，为超升相。自上至下者，为堕落相。故有顶圣，眼天生，人心，饿鬼腹，畜生膝盖离，地狱脚板出之说。</p><p class="p-trans">还有，人将死之时，热气从下往上走的，是超升相。从上往下走的，是堕落相。所以有“顶圣，眼天生，人心，恶鬼腹，畜生膝盖离，地狱脚板出”的说法。</p></div>
+<div class="para-pair"><p class="p-orig">又人之将死，热气自下至上者，为超升相。自上至下者，为堕落相。故有顶圣，眼天生，人心，饿鬼腹，畜生膝盖离，地狱脚板出之说。</p><p class="p-trans">还有，人将死之时，热气从下往上走的，是超升相。从上往下走的，是堕落相。所以有“顶圣，眼天生，人心，饿鬼腹，畜生膝盖离，地狱脚板出”的说法。</p></div>
 <div class="para-pair"><p class="p-orig">然果大家至诚助念，自可直下往生西方。切不可屡屡探之，以致神识未离，因此或有刺激，心生烦痛，致不得往生。此之罪过，实为无量无边，愿诸亲友，各各恳切念佛，不须探彼热气，后冷于何处也。</p><p class="p-trans">尽管如此，大家果真都至诚助念，自然可以直下往生西方。千万不可以屡屡探试亡者的身体，以致他的神识还没有离开，或许因感受刺激，使他心生烦恼疼痛，导致不得往生。这种罪过，实在是无量无边，祈愿诸位亲友，各各都要恳切念佛，绝对不要探试亡者的热气，最后冷在什么地方。</p></div>
 <div class="para-pair"><p class="p-orig">为人子者，于此留心，乃为真孝。若依世间种种俗情，即是不惜推亲以下苦海，为邀一般无知无识者，群相称赞其能尽孝也。此孝与罗刹女之爱，正同。</p><p class="p-trans">当儿女的人，在这些地方留心，才是真孝。如果依照世间的种种俗情去做，就是不惜推父母下苦海，只是为了求得一般无知无识的人，群起称赞自己能够尽孝。这样的孝与罗刹女的爱，正好相同。</p></div>
 <div class="para-pair"><p class="p-orig">经云，罗刹女食人，曰，我爱汝，故食汝。彼无知之人之行孝也，令亲失乐而得苦，岂不与罗刹女之爱人相同乎。</p><p class="p-trans">经中说：“罗刹女食人，曰，我爱汝，故食汝。”那些无知之人的行孝，令父母失去安乐而得到痛苦，难道不是与罗刹女爱人的方式相同吗？</p></div>
@@ -183,10 +209,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

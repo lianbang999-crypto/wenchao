@@ -5,7 +5,7 @@
      文字勘误下次打开即见（stale-while-revalidate）。
    - HTML / books.json：网络优先、写穿缓存，离线回退——目录与页面壳始终最新。
    - config.js：恒取网络（no-store），离线才回缓存。 */
-const VER = 'wc-v77';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
+const VER = 'wc-v83';   // v43 曾被已回滚的 07-12 重设计短暂占用，跳过避免缓存名撞车
 // 用户主动"下载整册"的离线缓存：与外壳版本解耦，升版时不清除（见 activate）。
 // 取数失败时 caches.match 会自动跨 cache 命中这里。
 const DL = 'wc-dl';
@@ -14,7 +14,9 @@ const DL = 'wc-dl';
 const RECALL = ['/data/articles/zg2-223.json'];
 // 注：opencc.js(1.1MB)/qrcode.js(55KB) 是懒加载件，不进首装清单——运行时缓存优先会在首次使用后自动离线可用；
 // 塞进 SHELL 会让每个新访客装 SW 时白下 1.2MB，且 addAll 原子安装在弱网下更易整体失败。
-const SHELL = ['./', 'index.html', 'css/app.css?v=20261214-jyhead', 'js/app.js?v=20261214-jyhead', 'js/ai-core.js', 'js/share.js?v=20261214-jyhead', 'js/pwa.js?v=20261214-jyhead', 'js/offline.js?v=20261214-jyhead', 'config.js?v=20261214-jyhead', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json'];
+const SHELL = ['./', 'index.html', 'css/app.css?v=20261225-fix2', 'css/skins.css?v=20261225-fix2', 'js/app.js?v=20261225-fix2', 'js/ai-core.js', 'js/share.js?v=20261225-fix2', 'js/poster.js?v=20261225-2', 'js/pwa.js?v=20261225-fix2', 'js/offline.js?v=20261225-fix2', 'config.js?v=20261225-fix2', 'icon.svg', 'manifest.webmanifest', 'img/icons/icon-192.png', 'img/icons/maskable-192.png', 'apple-touch-icon.png', 'data/books.json',
+  // 首次选主题的两张小图（日间）：弱网也能马上看到。各主题的插画用到时才取，取过就留。
+  'img/skin/yuan-pick2-day.webp', 'img/skin/hai-pick2-day.webp'];
 
 /* 装好即等待，不抢先接管。
    原先 install 就 skipWaiting：用户正读着，新版本一到便强行换人并清掉旧缓存，
@@ -96,6 +98,12 @@ async function networkFirst(req) {
        预缓存形同虚设。这里只处理 HTML 与 books.json，不涉及 ?v= 版本串资源。 */
     const hit = await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
+    /* 站内点开的文章只留下了篇 JSON，没有存过 /a/{id}/ 这张网页；离线刷新就成了浏览器的
+       「无法连接」。给它首页的外壳：app.js 会照地址把缓存里的正文画出来，没存过的也有句话。 */
+    if (req.mode === 'navigate' && /^\/a\/[\w-]+\/?$/.test(new URL(req.url).pathname)) {
+      const shell = await caches.match('./');
+      if (shell) return shell;
+    }
     throw err;
   }
 }

@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"得助念失助念之损益比较 · 印光法师文钞","description":"刘晓愚居士，名景烈，江西赣县人。少年留学东瀛，与蔡公松坡等同学。光复后，曾任第一届国会议员。民六七年间，任职方司司长。从堂兄好愚居士，名景熙者，乃赣州大绅，素尚佛学。故居士少时，对法门亦肯护持。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-173/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-173/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"得助念失助念之损益比较","item":"https://wenchao.foyue.org/a/xb2-173/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -143,7 +169,7 @@
 <div class="para-pair"><p class="p-orig">如此向有信心修持之人，若临终得如法助念，往生瑞相，当不在刘居士之下。但因机缘所碍，全失助念之益，致平日之信心，现生不得受用，只作未来得度因缘，殊为可惜。</p><p class="p-trans">像这样一向有信心的修持人，如果临终得到如法助念，往生瑞相，应当不在刘居士之下。但是因为机缘的障碍，完全失去了助念的利益，所以导致平日的信心，现生得不到受用，只能作未来得度的因缘了，实在可惜！</p></div>
 <div class="para-pair"><p class="p-orig">以此比较，确知临终助念之关系，实为重要。虽然，功不虚弃，果无浪得。世无无因之果，亦无无果之因。刘居士之如斯善利，当由宿种今熟，故得善缘眷属而为成就。</p><p class="p-trans">通过这两个实例的比较，我们就能确切地了解到，临终助念的关系，的确非常重要。尽管如此，但是人们修持的功夫不会白白被丢弃，果报也不会平白无故地得到。世间没有无因之果，也没有无果之因。像刘居士这样的善利，应当是由于宿世净因的种子在今世成熟，所以才得到善缘眷属来成就他。</p></div>
 <div class="para-pair"><p class="p-orig">李居士之如此差失，谅由宿世破人胜事，致感得种种不如法之时节因缘，而作障难。且今生信奉三宝之一切善行，决定可作未来得度之因，毫无疑义。但究不如当生了脱为直捷。</p><p class="p-trans">像李居士这样的差失，想必也是由于宿世曾经破坏他人往生的胜事，所以才导致感应到种种不如法的时节因缘，来作为障难。而且毫无疑义，她今生信奉三宝的一切善行，肯定也能够成为未来得度的因。但是终究不如当生了脱更为直捷。</p></div>
-<div class="para-pair"><p class="p-orig">故老人常云，利人即是利己，害人甚于害己。愿有志生西之缁素同人，一举一动，注意因果。必使步步头头，悉令成就往生胜缘，为切要耳。</p><p class="p-trans">所以老人常说：“利人即是利己，害人甚于害已。”希望有志往生西方的出家、在家修行人，一举一动，都要注意因果。一定要使自己的每一项行为，都让它来成就往生的胜缘，这是最迫切重要的。</p></div>
+<div class="para-pair"><p class="p-orig">故老人常云，利人即是利己，害人甚于害己。愿有志生西之缁素同人，一举一动，注意因果。必使步步头头，悉令成就往生胜缘，为切要耳。</p><p class="p-trans">所以老人常说：“利人即是利己，害人甚于害己。”希望有志往生西方的出家、在家修行人，一举一动，都要注意因果。一定要使自己的每一项行为，都让它来成就往生的胜缘，这是最迫切重要的。</p></div>
     </article>
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【刘景烈】</span>江西赣州人。南浔铁路坐班总理。中国第三批留日陆军游学生，于1901年左右东渡日本，1904年9月毕业。1912年2月，前江西谘议局议员刘景烈被选为江西临时议会议长。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【蔡松坡】</span>即蔡锷（1882-1916）。湖南邵阳人，字松坡。参加武昌起义。袁世凯称帝后，率先通电讨袁，宣告独立，并组成护国军。</p>
@@ -164,10 +190,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

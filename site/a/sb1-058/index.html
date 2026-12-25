@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复丁福保居士书六 · 印光法师文钞","description":"昨接手教，及八朝全诗，感谢不既。窃念印光北鄙庸僧，于佛道法，了无所得。纵有谈说，多分狂妄，不见罪责，已属大幸。何堪过誉如是之甚，感极愧极。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/sb1-058/","mainEntityOfPage":"https://wenchao.foyue.org/a/sb1-058/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"三编 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"三编 · 上册","item":"https://wenchao.foyue.org/v/sb1/"},{"@type":"ListItem","position":3,"name":"复丁福保居士书六","item":"https://wenchao.foyue.org/a/sb1-058/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -147,7 +173,7 @@
 <p class="note-item"><span class="note-n">[5]</span><span class="note-term">【觉明妙行菩萨】</span>《西方确指》中说：某人做法扶乩。西方极乐世界的觉明妙行菩萨前来，说出了往生极乐世界的方法。</p>
 <p class="note-item"><span class="note-n">[6]</span><span class="note-term">【王鼎】</span>（1768-1842）字定九，号省涯，陕西蒲城县西街达仁巷人。中国近代民主革命序幕时期政治家、著称于世的爱国名相。生于清乾隆三十三年（1768年）卒于道光二十二年四月晦日（1842年6月8日）深夜，终年七十五岁。王鼎是清代著名抗英名相，嘉庆和道光皇帝的老师。最后决心以“尸谏回天听”。1842年6月8日深夜，怀惴“条约不可轻许，恶例不可轻开，穆不可任，林不可弃也”的遗疏，自缢于圆明圆，享年74岁。他扶乩之事，未查到资料。</p>
 <p class="note-item"><span class="note-n">[7]</span><span class="note-term">【圭臬】</span>1.土圭和水臬。古代测日影、正四时和测度土地的仪器。2.比喻把某些言论或事当成自己的准则。</p>
-<p class="note-item"><span class="note-n">[8]</span><span class="note-term">【纪文达之论扶乩】</span>《阅微草堂笔记》：“姚安公未第时，遇扶乩者，问有无功名。判曰：前程万里。又问登第当在何年，判曰：登第却须候一万年。意谓或当由别途进身。及癸已万寿科登第，方悟万年之说。后官云南姚安府知府，乞养归，遂未再出。并前程万里之说亦验。大抵幻术多手法捷巧，惟扶乩一事，则确有所凭附。然皆灵鬼之能文者耳。所称某神某仙，固属假托，即自称某代某人者，叩以本集中诗文，亦多云年远忘记，不能答也。其扶乩之人，遇能书者则书工，遇能诗者则诗工，遇全不能诗能书者，则虽成篇而迟钝。余稍能诗而不能书，从兄坦居，能书而不能诗。余扶乩则诗敏捷而书潦草，坦居扶乩则书清整而诗浅率。余与坦居，实皆未容心。盖亦借人之精神，始能运动。所谓鬼不自灵，待人而灵也。蓍龟本枯草朽甲，而能知吉凶，亦待人而灵耳。”</p>
+<p class="note-item"><span class="note-n">[8]</span><span class="note-term">【纪文达之论扶乩】</span>《阅微草堂笔记》：“姚安公未第时，遇扶乩者，问有无功名。判曰：前程万里。又问登第当在何年，判曰：登第却须候一万年。意谓或当由别途进身。及癸巳万寿科登第，方悟万年之说。后官云南姚安府知府，乞养归，遂未再出。并前程万里之说亦验。大抵幻术多手法捷巧，惟扶乩一事，则确有所凭附。然皆灵鬼之能文者耳。所称某神某仙，固属假托，即自称某代某人者，叩以本集中诗文，亦多云年远忘记，不能答也。其扶乩之人，遇能书者则书工，遇能诗者则诗工，遇全不能诗能书者，则虽成篇而迟钝。余稍能诗而不能书，从兄坦居，能书而不能诗。余扶乩则诗敏捷而书潦草，坦居扶乩则书清整而诗浅率。余与坦居，实皆未容心。盖亦借人之精神，始能运动。所谓鬼不自灵，待人而灵也。蓍龟本枯草朽甲，而能知吉凶，亦待人而灵耳。”</p>
 <p class="note-item"><span class="note-n">[9]</span><span class="note-term">【知进而不知退】</span>《周易·乾》：“亢之为言也，知进而不知退，知存而不知亡，知得而不知丧。其唯圣人乎？知进退存亡而不失其正者，其唯圣人乎！”</p>
 <p class="note-item"><span class="note-n">[10]</span><span class="note-term">【执中】</span>谓持中庸之道，无过与不及。《书·大禹谟》：“维精维一，允执厥中。”</p>
 <p class="note-item"><span class="note-n">[11]</span><span class="note-term">【贯一】</span>统贯于某一个基本观念。语本《论语·里仁》：“吾道一以贯之。”</p>
@@ -167,10 +193,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

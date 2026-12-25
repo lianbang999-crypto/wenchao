@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"24、与某居士书（代了余师作）","item":"https://wenchao.foyue.org/a/jx-024/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"24、与某居士书（代了余师作）","acceptedAnswer":{"@type":"Answer","text":"谈唯求临终往生净土，则与佛誓愿相契相合 你二月份来普陀山，一转眼半年过去了。纵然有一百年的寿命，也是一弹指就会过去。这一口气还在，就应当寻求将来的出路。不要等到临终之时，后悔也来不及了。 每每想到《四十二章经》中说：人身难得，中国难生，佛法难遇，信心难生。很庆幸这四者全都具备，就应当加倍努力。如同登上宝山，一定要得到摩尼宝珠。 实在因为在凡夫地没有断除惑业，生死不了，难免堕落。所以如来极力劝导众生发真实信心，以及迫切愿心，持佛名号，求生净土。 应当以供养三宝，一生守戒，一切所作的种种功德，不求来生的人天福报，不求现世的长寿康宁，唯求临终往生净土。这样就与佛的誓愿相契入相附合，感应道交，一定满你所愿。 如人堕入大海，有船来救，如果肯上船，就即刻登上彼岸。求人天福，不求往生，就象是不肯上船，难免沉溺生死大海。佛陀想要使你超凡入圣，你却愿意得到有漏的福报。福报一尽永堕三途。就象用无价的摩尼宝珠，用来弹射黄雀。所得的少，所失掉的多。真是太可惜了！应该警觉反省啊！ 应当知道念佛往生这一法，是一切众生速出生死的第一要道，实在是一切诸佛，速成正觉的最上法门。不可以因为简单方便容易行持，就等闲视之。必须以勤恳志心，才能成办。 至于修持的方法轨则，《龙舒净土文》中有具体记载。又有《安士全书》，具体记载了念佛往生的法则，以及随事修持，积累功德，居于尘俗，学修法道，管理家庭，教育子女，济世善民，种种法则，都达到了奥妙的极点。可以说是，贯通儒释于不二之门，冠居古今而无双。一切出家在家的男女，都堪能永远作为借鉴学习啊！"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -143,10 +169,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

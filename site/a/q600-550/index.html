@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"550、《净土圣贤录》是一本什么书？","item":"https://wenchao.foyue.org/a/q600-550/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"550、《净土圣贤录》是一本什么书？","acceptedAnswer":{"@type":"Answer","text":"《净土圣贤录》辑录往生净土诸传近千余人。首弥陀，以示立此法门之教主。次观音、势至、文殊、普贤等，以示阐此法门之圣众。次往生比丘僧、尼、王臣、士庶、女人、物类，以示往生净土之四众。其间若圣若凡，若智若愚，同入如来大誓愿海，以渐证夫常寂光乐。观此，知净土法门，犹如大海，普纳众流，亦如太虚，遍含万象。尽法界众生，无一人不摄其中，尽法界诸法，皆由此得其实际。以其为如来一代时教之特别法门，三世诸佛之总持要道故也。 清朝乾隆年间，彭际清居士，命他的侄子彭希涑，辑录往生净土各位圣贤的传记。居于首位的是阿弥陀佛，显示建立这个法门的教主。其次是观世音、大势至、文殊、普贤等诸大菩萨，以显示阐扬这个法门的圣众。再次，是往生的比丘僧、比丘尼、国王大臣、士人庶民、女人、动物，以显示往生净土的四众弟子。一共五百多人，名为《净土圣贤录》，这就是初编。 这些人中，不论是圣是凡、是智是愚，同入如来大誓愿海，来渐渐证得常寂光土的法乐。看了这部书，就知道净土法门，犹如大海，普纳一切河流，也如太虚，包含所有万象。尽法界众生，没有一个人不收摄在其中；尽法界一切法，都经过净土法门才能得到实际。因为这是如来一代时教的特别法门，三世诸佛的总持要道的缘故。 到了道光末年，莲归居士胡珽，辑录乾隆之后往生的人，有一百几十人，名为《净土圣贤录续编》。咸丰、同治年间，兵劫战火弥漫，由于提倡净土法门的人少，所以往生的圣贤也有所减少而稍显寂寥。 近来世道人心，愈趋愈下。凡是具备为政眼光、存有救世悲心的人，无不提倡因果报应，信愿念佛的方法。具有正知正见的人，无不如草随风倒一般地跟从。所以几十年来，又辑录了二百多人，名为《净土圣贤录三编》。这部书稿是由德森法师所编辑，现今已经排版完毕，所以我才为这部书叙述了缘起。"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -138,10 +164,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

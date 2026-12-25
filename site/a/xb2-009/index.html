@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"净土十要序（民十九年） · 印光法师文钞","description":"如来一代所说一切法门，虽则大，小，顿，渐不同，权，实，偏，圆各异，无非令一切众生，就路还家，复本心性而已。然此诸法，皆须自力修持，断惑证真，了生脱死，绝无他力摄持，令其决于现生入圣超凡，成就所愿也。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-009/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-009/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"净土十要序（民十九年）","item":"https://wenchao.foyue.org/a/xb2-009/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -123,7 +149,7 @@
 <div class="para-pair"><p class="p-orig">是知净土法门，广大无外，如天普盖，似地均擎，统摄群机，了无遗物。诚可谓十方三世一切诸佛，上成佛道，下化众生，成始成终之总持法门。三根普被，利钝全收。</p><p class="p-trans">所以知道净土法门，广大得没有一个法门不包含在内，如天空普遍覆盖一切，像大地擎举着万物，统摄一切根机，完全没有遗漏的众生。实在可以说是十方三世一切诸佛，上成佛道，下化众生，从初始到最终的总持法门。上中下三根普被，利钝全收。</p></div>
 <div class="para-pair"><p class="p-orig">上之则等觉菩萨，不能超出其外。下之则逆恶凡夫，亦可预入其中。畅如来出世之本怀，开众生归元之正路。故得九界同归，十方共赞，千经俱阐，万论均宣也。</p><p class="p-trans">向上来说，那么等觉菩萨不能超出净土法门之外；向下来说，那么五逆十恶的凡夫也可以加入净土法门之中。畅达如来出世的本怀，开启众生归元（回归自性）的正路。所以才得九法界同归，十方佛共赞，千部经全都阐扬，万部论全都宣说啊！</p></div>
 <div class="para-pair"><p class="p-orig">而况时值末法，人根陋劣，舍此别修，不但具缚凡夫，莫由出离生死，即十地圣人，亦难圆满菩提。</p><p class="p-trans">何况现今时值末法，人根陋劣，舍弃这个净土法门而去修其他的法门，不但具缚凡夫，没有办法出离生死轮回，即使是已证十地的圣人，也很难圆满菩提。</p></div>
-<div class="para-pair"><p class="p-orig">以故文殊，普贤，马鸣，龙树，远公，智者，清凉，永明，悉皆发金刚心，为之宏赞。以期六道三乘，同得横超三界，复本心性也。</p><p class="p-trans">所以文殊菩萨、普贤菩萨、马鸣菩萨、龙树菩萨、慧远祖师（净土宗初祖）、智者大师（即智顗大师，天台宗四祖）、清凉国师（华严宗四祖）、永明延寿大师（禅宗法眼宗三祖、净土宗六祖）等诸大菩萨、祖师，全都发金刚心，宏扬赞叹净土法门。以期六道众生（天、人、阿修罗、地狱、恶鬼、畜生）、三乘（声闻、缘觉、菩萨）圣者，同得横超三界，恢复本来的心性。</p></div>
+<div class="para-pair"><p class="p-orig">以故文殊，普贤，马鸣，龙树，远公，智者，清凉，永明，悉皆发金刚心，为之宏赞。以期六道三乘，同得横超三界，复本心性也。</p><p class="p-trans">所以文殊菩萨、普贤菩萨、马鸣菩萨、龙树菩萨、慧远祖师（净土宗初祖）、智者大师（即智顗大师，天台宗四祖）、清凉国师（华严宗四祖）、永明延寿大师（禅宗法眼宗三祖、净土宗六祖）等诸大菩萨、祖师，全都发金刚心，宏扬赞叹净土法门。以期六道众生（天、人、阿修罗、地狱、饿鬼、畜生）、三乘（声闻、缘觉、菩萨）圣者，同得横超三界，恢复本来的心性。</p></div>
 <div class="para-pair"><p class="p-orig">竺震著述，多难胜数。蕅益大师，选其最契时机者九种，并自所著之弥陀要解，名为净土十要。欲学者由此具识如来度生之要，与一法普摄一切诸法之所以然。</p><p class="p-trans">古印度与中国对这个法门的著述，多得难以胜数。蕅益大师（法名智旭，字蕅益，净土宗九祖），选取其中最契合时代、众生根机的九种著述，并加上自己所著的《弥陀要解》，合成一书，名为《净土十要》。想使学习的人，由此全都认识到如来度化众生的要道，与一法门普摄一切法门的所以然。</p></div>
 <div class="para-pair"><p class="p-orig">大师逝后，其门人成时，欲遍界流通，恐文言繁长，卷帙博大，费巨而难广布。遂节略字句，于各要叙述意致，加以评点，实煞费苦心。</p><p class="p-trans">大师往生后，他的门人成时大师，想要广泛流通这本书，担心文词繁长，卷册博大，造成费用太大而难以广泛流布。于是就删减字句，还对每篇要文叙述主旨，并加以评点，的确是煞费苦心。</p></div>
 <div class="para-pair"><p class="p-orig">惜其自恃智能圆照，随阅随节，不加复勘，即行付刊，致文多隐晦，兼有口气错乱，词不达意之处。</p><p class="p-trans">可惜他自恃智慧能力圆照无障，随读随删，不再重新校勘，就拿去刊印，致使文中有多处语义隐晦、口气错乱、词不达意的地方。</p></div>
@@ -146,10 +172,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

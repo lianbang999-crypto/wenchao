@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复江易园居士书 · 印光法师文钞","description":"接手书，知贵地净土法门，由阁下提倡，得以大行，慰甚。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg1-083/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg1-083/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"},{"@type":"ListItem","position":3,"name":"复江易园居士书","item":"https://wenchao.foyue.org/a/zg1-083/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -121,7 +147,7 @@
 <div class="para-pair"><p class="p-orig">接手书，知贵地净土法门，由阁下提倡，得以大行，慰甚。</p><p class="p-trans">接到你的信，知道你所在的地方由于你的提倡，净土法门得以盛行，非常欣慰。</p></div>
 <div class="para-pair"><p class="p-orig">光徒张虚名，毫无实德，但愿有益于人，即属虚张声势，其损在我，而人或得益，亦所乐为。</p><p class="p-trans">我徒有虚名，毫无真实德行，只希望能够利益于他人。即使是虚张声势的事情，受损害的是我自己，只要其他人从中或能得到利益，那么也是我乐意做的。</p></div>
 <div class="para-pair"><p class="p-orig">如谈梅口酸，想崖足战，虽无实事，人起斯心。亦非无益。</p><p class="p-trans">就像谈到梅子，口里就会发酸，想到悬崖，脚底就会打战，虽然没有见到实际的事和物，而听到的人却会生起相应的心念。也不是没有利益。</p></div>
-<div class="para-pair"><p class="p-orig">至于阁下拟以慈觉故事，直令光惭愧无地耳。光愿再寄二十包文钞，以期送有缘，并留图书馆以长供阅览。</p><p class="p-trans">至于你把我比拟为慈觉大师，这真是令我惭愧的无地自容。我想再寄二十包文钞，以期送给有缘人，并留在图书馆以便长期提供阅览。</p></div>
+<div class="para-pair"><p class="p-orig">至于阁下拟以慈觉故事，直令光惭愧无地耳。光愿再寄二十包文钞，以期送有缘，并留图书馆以长供阅览。</p><p class="p-trans">至于你把我比拟为慈觉大师，这真是令我惭愧得无地自容。我想再寄二十包文钞，以期送给有缘人，并留在图书馆以便长期提供阅览。</p></div>
 <div class="para-pair"><p class="p-orig">又今之提倡佛学，须注重于净土法门，及因果报应。并令入社之人，各各戒杀护生，各各善教儿女。</p><p class="p-trans">另外，现在提倡佛学，必须注重于净土法门，以及因果报应。并令进入莲社的人，各各都要戒杀护生，各各都要教育好儿女。</p></div>
 <div class="para-pair"><p class="p-orig">国之荒乱，由乏贤人，其源由家无善教而始。而家庭之教，母教更为要紧，故教女比教子关系更大也。</p><p class="p-trans">国家的荒乱，是由于缺乏贤能之人，这个源头是由于家庭没有好的教育开始的。而家庭的教育，母教更为重要，所以教育女儿比教育儿子的关系更大。</p></div>
 <div class="para-pair"><p class="p-orig">有贤女，则有贤妻，贤母矣。人少有贤母，长有贤妻，欲不为贤人，不可得也，此正本清源图太平之良策也。愿阁下于提倡佛学时，谆谆以此告之，庶佛法世间法皆振兴也。</p><p class="p-trans">有了贤慧的女子，就有了贤妻、贤母了。一个人小时候有贤良的母亲，长大了有贤慧的妻子，想要不成为贤能之人，这是不可能的，这是正本清源，图谋太平的良策。愿你在提倡佛学之时，真诚恳切地反复以此来劝告大家，使得佛法、世间法，都能够得以振兴啊。</p></div>
@@ -145,10 +171,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

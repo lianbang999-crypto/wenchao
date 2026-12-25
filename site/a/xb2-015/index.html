@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"饬终津梁序（民国十九年） · 印光法师文钞","description":"人同此心，心同此理。生佛不二，凡圣一如。佛由究竟悟此心故，彻证涅槃。众生由究竟迷此心故，长轮生死。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-015/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-015/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"饬终津梁序（民国十九年）","item":"https://wenchao.foyue.org/a/xb2-015/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -119,7 +145,7 @@
     </header>
     <article class="art-body" data-mode="both">
 <div class="para-pair"><p class="p-orig">人同此心，心同此理。生佛不二，凡圣一如。佛由究竟悟此心故，彻证涅槃。众生由究竟迷此心故，长轮生死。</p><p class="p-trans">人同此心，心同此理。众生与佛没有差别，凡夫圣者一如。佛陀由于究竟觉悟此心的缘故，彻证涅槃；众生由于究竟迷惑此心的缘故，长劫轮回生死之中。</p></div>
-<div class="para-pair"><p class="p-orig">缅想从无始来，我等众生，与释迦世尊，同为凡夫，同受生死之剧苦。世尊以能自振拔，具大雄猛力，精修戒定慧。遂致三惑全断，二死永亡，安住三德秘藏，普度九界群萌。论其时劫，则尽刹尘而莫算。论其法门，则罄海墨而难书。</p><p class="p-trans">遥想从无始劫来，我等众生，与释迦世尊，同为凡夫，同受生死轮回的剧苦。世尊因为能够自我振奋精神、拔除烦恼，具有大雄猛力，精进勤修戒定慧。以致三惑（见思惑、尘沙惑、无明惑）完全断除，二死（分段生死、变易生死）永远消亡，安住在三德（法身德、解脱德、般若德）秘藏中，普度九法界（天、人、阿修罗、地狱、恶鬼、畜生、声闻、缘觉、菩萨）中的众生。从世尊修行的时间劫数来论，那么就是竭尽刹尘数劫，也不能算清；从世尊所宣说的修持法门来论，那么就是竭尽如大海那么多的墨水，也难以写尽。</p></div>
+<div class="para-pair"><p class="p-orig">缅想从无始来，我等众生，与释迦世尊，同为凡夫，同受生死之剧苦。世尊以能自振拔，具大雄猛力，精修戒定慧。遂致三惑全断，二死永亡，安住三德秘藏，普度九界群萌。论其时劫，则尽刹尘而莫算。论其法门，则罄海墨而难书。</p><p class="p-trans">遥想从无始劫来，我等众生，与释迦世尊，同为凡夫，同受生死轮回的剧苦。世尊因为能够自我振奋精神、拔除烦恼，具有大雄猛力，精进勤修戒定慧。以致三惑（见思惑、尘沙惑、无明惑）完全断除，二死（分段生死、变易生死）永远消亡，安住在三德（法身德、解脱德、般若德）秘藏中，普度九法界（天、人、阿修罗、地狱、饿鬼、畜生、声闻、缘觉、菩萨）中的众生。从世尊修行的时间劫数来论，那么就是竭尽刹尘数劫，也不能算清；从世尊所宣说的修持法门来论，那么就是竭尽如大海那么多的墨水，也难以写尽。</p></div>
 <div class="para-pair"><p class="p-orig">于此时劫，布此法化，我等众生，岂无闻法修行，欲证此心之一世。但以烦惑深厚，无力断除，再一受生，又复迷失。</p><p class="p-trans">世尊在这个时劫，流布这些佛法教化，我等众生，难道没有闻法修行，想要在这一生就证悟此心的愿望吗？但因为烦恼惑业深厚，无力断除，再一投胎转生，就又迷失本性了。</p></div>
 <div class="para-pair"><p class="p-orig">兼以未遇仗佛慈力，即生往生之法。或修此法，由自力薄弱，无人辅助。或自力充足，临终被眷属多方破坏。因兹久经长劫，轮回生死。纵蒙佛化，依旧徒具与佛无二之心，而不能得与佛同证真常之果。上孤佛化，下负己灵。</p><p class="p-trans">又加上没有遇到仗佛慈力，当生往生的净土法门；或者已经修习了这个净土法门，但由于自己的力量薄弱，临终没有人辅助；或者自己的力量充足，临终被眷属多方面加以破坏。因此久经长劫，轮回生死。纵然承蒙佛陀的教化，依旧是徒然具有与佛无二无别的心性，却不能得到与佛同证真常的大果。向上辜负了佛陀的教化，向下辜负了自己的性灵。</p></div>
 <div class="para-pair"><p class="p-orig">每一思及，五内如焚。今者幸闻如来悲愍末劫众生，无力断惑，特开一信愿念佛求生净土法门，俾一切若圣若凡，同于现生，往生西方。</p><p class="p-trans">每每想到这里，五脏就像着了火一样。现今，有幸听闻到如来悲愍末劫众生，因无力断惑，而特别开启的一个信愿念佛、求生净土的法门，使得一切圣者凡夫，同在现生，往生西方。</p></div>
@@ -145,10 +171,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"95、明管东溟先生劝人积阴德文","item":"https://wenchao.foyue.org/a/jx-095/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"95、明管东溟先生劝人积阴德文","acceptedAnswer":{"@type":"Answer","text":"（管东溟先生，名志道，字登之，是江苏太仓人。学人称为“东溟先生”。生于嘉靖十四年（公元1535年），卒于万历三十五（公元1608年），享年七十三岁。） 北宋司马光曾经说过：积蓄金钱留给子孙，子孙未必能够守持。积藏书籍留给子孙，子孙未必能够去读。不如在冥冥之中积累阴德，这是万世传家的宝训啊！这个意义出自孔圣人赞叹《易经》的话。《周易·坤·文言》中说：“积善之家，必有余庆”。对善而说积累，这是不崇尚阳德，而崇尚阴德啊！对庆而说余，说明福泽不仅在自己一身，还能留给子孙！必定全家都崇尚奉行阴德，然后才可以称之为积善之家。也必定是自身先得到本应得到的福泽，然后子孙才能受到他留下的福泽。所以遗留下来的福泽容易明白，而本应得到的福泽，却难以知晓啊！ 《尚书》中说：享尽天年。又说：实行德政，来祈求上天延长自己王朝的统治命运。这可以用来说明本应得到的福泽吗？这还是没有说尽啊！应当用佛家和道家的因果之说，参合《易传》来说明。道家说：积修功行的人，天上官曹除去他的幽冥户籍，升到仙籍，以至最后入无极大道。佛家说：修习净业的人，临终时往生西方极乐世界，以至于最后成无上正觉。这都是说本应得到的福泽啊！这个意义隐含在“余庆”这二字当中，而儒家学人未能觉察罢了。 有宋朝大儒，兴起理学之文。以忠、孝、节、义的法度来维系末世教化。这对于万代后世确实有无穷无尽的恩德。而对于“余庆”（因果）的道理却遗漏不察。于是廓然扫尽天堂、地狱，以及过去、现在、未来三世的修因证果的道理。（指谤佛） 程颢、程颐、朱熹等理学家说：一位君子，如果是有所求而行善，那么他所做的善事必定不真。何必要谈到因果呢？他们勉励君子的意图可说是至善至美。以我来观察君子以及小人的心，无所求而作善事的人，太少了啊！君子作善事，大多也是为了名誉声望，如果不通彻十方三世的因果道理，必定不足以涤除他贪图名声的习性劣根；小人作恶事，大多也是为了利益，如果不用罪"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -175,10 +201,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

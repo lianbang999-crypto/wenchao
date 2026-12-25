@@ -7,6 +7,16 @@ import { aiFormat, citationExcerpt, aiSpeakToggle, aiSpeakStop, verifyBadgeHTML,
   FB_ICON, citeHover, copyText, appendVerify, localPron } from './ai-core.js';
 
 const $ = (s) => document.querySelector(s);
+const V_TRAD = '20261225-2';     // trad.js / t2s.js 的版本：两者按不可变缓存发出，改了内容就要改这里
+function loadScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => { s.remove(); resolve(false); };
+    document.head.appendChild(s);
+  });
+}
 const CFG = window.WENCHAO_CONFIG || {};
 
 /* ---------- 外语翻译：先决定这台机器要不要这枚键 ----------
@@ -55,8 +65,9 @@ function defaultTheme() {
   return window.__wcNative ? 'paper' : 'auto';
 }
 const prefs = {
-  fs: store.get('fs', 17),
-  theme: store.get('theme', defaultTheme()),
+  fs: store.get('fs', 17),                     // 两款同一个出厂字号
+  theme: store.get('theme', defaultTheme()),   // 底色
+  skin: store.get('skin', 'yuan'),             // 主题：yuan 原版 | hai 海山一灯（与底色各管各的）
   // 原文 / 白话 各自的字体：song 宋 | kai 楷 | hei 黑。默认原文宋、白话楷（文白一眼分得开）
   fontOrig: store.get('fontOrig', 'song'),
   fontTrans: store.get('fontTrans', 'kai'),
@@ -108,12 +119,37 @@ function goMine() {
 /* 卷名缩写：「增广印光法师文钞卷第一」→「卷第一」 */
 const shortJuan = (j) => j.replace(/^(增广)?印光法师文钞(续编|三编)?/, '') || j;
 
-/* 底色主题表：id → { data-theme 属性值, 浏览器 UI 主题色 } */
-const THEMES = {
-  paper: { attr: '',      color: '#f6f1e6' },  /* 纸色（默认） */
-  plain: { attr: 'plain', color: '#e8e7e3' },  /* 素白 · 墨水屏 */
-  night: { attr: 'night', color: '#171310' },  /* 墨夜 */
+/* 主题 × 底色 → 浏览器 UI 色。底色 id → data-theme：paper 为空串（缺省），其余同名。
+   这张表与 index.html <head> 里的「首帧主题」内联脚本同口径，改一处要改两处。 */
+const PLAIN_COLOR = '#ebe9e4';
+const SKINS = {
+  yuan: { name: '原版', sub: '原来的样子，宣纸墨字', paper: '#f6f1e6', night: '#171310', plain: '#e8e7e3' },   /* 默认，只用 app.css */
+  hai: { name: '海山一灯', sub: '青绿山水，海边寺院', paper: '#f6f1e4', night: '#101c26' },
 };
+if (!SKINS[prefs.skin]) prefs.skin = 'yuan';   // 存着已收起的磁青（ci）、雁笺（yan）的读者也回到原版；字号、收藏、进度不动
+
+/* 海山一灯的样式（skins.css）：首帧由 <head> 里 SKIN-CSS 那段载入；读者中途改选，在这里补上或停用。
+   版本串照抄本页 app.css 的，免得两处各改各的。用 media 而非 disabled 停用：预取时也要能先下载、不生效。 */
+let skinCss = document.getElementById('skin-css');
+if (skinCss && !skinCss.sheet) { skinCss.remove(); skinCss = null; }   // 首帧没取到：当没载入过，再选时重取
+let skinCssReady = skinCss ? Promise.resolve() : null;
+function loadSkinCss() {
+  if (skinCssReady) return skinCssReady;
+  const app = document.querySelector('link[href*="css/app.css"]');
+  const ver = app ? (app.getAttribute('href').split('?')[1] || '') : '';
+  skinCss = document.createElement('link');
+  skinCss.rel = 'stylesheet';
+  skinCss.id = 'skin-css';
+  skinCss.media = 'not all';
+  skinCssReady = new Promise((resolve, reject) => {
+    skinCss.onload = resolve;
+    skinCss.onerror = () => { skinCss.remove(); skinCss = null; skinCssReady = null; reject(new Error('主题样式载入失败')); };
+  });
+  skinCss.href = '/css/skins.css' + (ver ? '?' + ver : '');
+  // 紧跟 app.css：页内自带的样式（问文钞、瞻礼页）仍排在它后面，与首帧载入时次序一致
+  if (app) app.after(skinCss); else document.head.appendChild(skinCss);
+  return skinCssReady;
+}
 
 // auto 底色解析：跟随系统深浅色 → 墨夜/纸色
 const sysDark = matchMedia('(prefers-color-scheme: dark)');
@@ -122,13 +158,17 @@ sysDark.addEventListener('change', () => { if (prefs.theme === 'auto') applyPref
 
 function applyPrefs() {
   document.documentElement.style.setProperty('--fs', prefs.fs + 'px');
-  const t = THEMES[resolveTheme()] || THEMES.paper;
+  const t = resolveTheme();
+  const skin = SKINS[prefs.skin];
   const de = document.documentElement;
-  de.dataset.theme = t.attr;
+  de.dataset.skin = prefs.skin;
+  if (skinCss) skinCss.media = prefs.skin === 'yuan' ? 'not all' : 'all';
+  de.dataset.theme = t === 'night' || t === 'plain' ? t : '';
   // 默认值不写属性，让 :root 的默认变量生效（少一层覆盖，也便于排查）
   if (prefs.fontOrig !== 'song') de.dataset.fo = prefs.fontOrig; else delete de.dataset.fo;
   if (prefs.fontTrans !== 'kai') de.dataset.ft = prefs.fontTrans; else delete de.dataset.ft;
-  document.querySelector('meta[name=theme-color]').setAttribute('content', t.color);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',
+    t === 'plain' ? skin.plain || PLAIN_COLOR : t === 'night' ? skin.night : skin.paper);
   syncSettings();   // 同步所有已渲染设置组（Aa 面板 /「我的」页）的选中态
 }
 
@@ -200,10 +240,11 @@ const touchStartNearEdge = (e, side) =>
   side === 'left' ? edgeStart < 32 : edgeStart > innerWidth - 32;
 
 /* ---------- 模态分层：背景 inert + 全局 Esc ----------
-   层序（高→低）：阅读设置 Aa > 注释/出处弹卡 > 分享弹层 > 抽屉。
+   层序（高→低）：首次选主题 > 阅读设置 Aa > 注释/出处弹卡 > 分享弹层 > 抽屉。
    inert 由「当前最高层」一次算清——开关任何层后调 syncInert 重算，
    嵌套（如 AI 抽屉里点角标开出处卡）也不会漏解。 */
 function topLayer() {
+  if (pickEl && !pickEl.hidden) return 'pick';
   if (aaSheet && !aaSheet.hidden) return 'aa';
   if (sheet && !sheet.hidden) return 'sheet';
   if (drawerL.classList.contains('open')) return 'L';
@@ -218,10 +259,13 @@ function syncInert() {
   // 宽屏常驻左栏平时可用；有弹层时同样锁住（遮罩本就盖着它）
   set(drawerL, !!top && top !== 'L');
   set(drawerR, !!top && top !== 'R');
-  set(sheet, top === 'aa');
+  set(sheet, top === 'aa' || top === 'pick');
+  // 底部「安装」横幅（pwa.js）压在一切之上，会盖住弹层末尾几行；有弹层时由 CSS 按此标记让它先避开
+  if (top) document.documentElement.dataset.layer = top; else delete document.documentElement.dataset.layer;
 }
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (pickEl && !pickEl.hidden) { closePicker(); return; }
   if (aaSheet && !aaSheet.hidden) { closeAaSheet(); return; }
   if (sheet && !sheet.hidden) { closeSheet(); return; }
   const sm = document.querySelector('.share-modal');   // 分享弹层归 share.js，Esc 代点遮罩
@@ -273,13 +317,36 @@ function nativeOffline() {
   } catch (e) { return false; }
 }
 
-async function fullSearch(kw) {
+/* 搜索词认繁体：正文是简体，读者打「往生淨土」要能搜到「往生净土」。
+   字表首次用到搜索框时才载入；没载到就照原样搜，不拦人。
+   返回依次可试的写法，篇名与正文同一套口径。 */
+let _t2s = null;
+function loadT2S() {
+  if (!_t2s) _t2s = loadScript('/js/t2s.js?v=' + V_TRAD).then((ok) => { if (!ok) _t2s = null; return ok; });
+  return _t2s;
+}
+const kwVariants = (kw) => (window.WenchaoT2S ? window.WenchaoT2S.variants(kw) : [kw]);
+const titleHit = (title, kws) => kws.some((k) => title.includes(k));
+async function searchBody(q) {
+  const res = await fetch(CFG.aiEndpoint.replace(/\/$/, '') + '/search', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ q }),
+  });
+  if (!res.ok) throw new Error('search ' + res.status);
+  return res.json();
+}
+
+async function fullSearch(raw) {
+  let kw = raw;
   const tree = $('#nav-tree');
   tree.innerHTML = '<p class="nav-empty">正在搜索…</p>';
+  await loadT2S();
+  const kws = kwVariants(raw);
+  kw = kws[0];
   const hits = [];
   const seen = new Set();
   for (const it of flat) {                 // 篇名匹配：本地过滤已加载目录，无需请求
-    if (!it.title.includes(kw)) continue;
+    if (!titleHit(it.title, kws)) continue;
     seen.add(it.id);
     hits.push({ id: it.id, t: it.title, v: it.volName || '', snip: '' });
     if (hits.length >= 100) break;
@@ -290,12 +357,12 @@ async function fullSearch(kw) {
       bodyFailed = true;
     } else {
       try {
-        const res = await fetch(CFG.aiEndpoint.replace(/\/$/, '') + '/search', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ q: kw }),
-        });
-        if (!res.ok) throw new Error('search ' + res.status);
-        const data = await res.json();
+        let data = await searchBody(kw);
+        // 头一种写法没有，再试别的（多半用不上：绝大多数词只有一种写法）
+        for (let i = 1; i < kws.length && data.ready !== false && !(data.hits || []).length; i++) {
+          data = await searchBody(kws[i]);
+          if ((data.hits || []).length) kw = kws[i];
+        }
         if (data.ready === false) indexEmpty = true;   // 后端正文索引未建（lexRows=0）
         for (const h of (data.hits || [])) {
           if (seen.has(h.i) || hits.length >= 100) continue;
@@ -314,7 +381,7 @@ async function fullSearch(kw) {
       ? (nativeOffline()
           ? '当前没有网络，正文检索用不了，只能按篇名搜。<br>正文已在本机，照常翻阅不受影响。'
           : '正文全文搜索暂不可用，请检查网络（也可只按篇名搜）')
-      : '没有找到「' + esc(kw) + '」';
+      : '没有找到「' + esc(raw) + '」';
   tree.innerHTML = hits.length
     ? `<p class="search-count">共找到 ${hits.length}${hits.length >= 100 ? '+' : ''} 篇</p>` +
       hits.map((h) => `
@@ -368,20 +435,19 @@ function ensureTree() {
   treeDone = true;
   renderTree();
   highlightNav();
-  maybeTradify($('#nav-tree'));   // 繁体模式下晚建的树也要跟着转
 }
 function renderTree(filter) {
   const tree = $('#nav-tree');
   if (filter) {
     const kw = filter.trim();
-    const hits = flat.filter((it) => it.title.includes(kw)).slice(0, 80);
+    const kws = kwVariants(kw);
+    const hits = flat.filter((it) => titleHit(it.title, kws)).slice(0, 80);
     tree.innerHTML =
       `<button class="ft-btn" id="ft-go">全文搜索「${esc(kw)}」</button>` +
       (hits.length
         ? hits.map((it) => navItemHtml(it, true)).join('')
         : '<p class="nav-empty">无此篇名，可试全文搜索</p>');
     bindNavItems(tree);
-    maybeTradify(tree);
     $("#ft-go").onclick = () => fullSearch(kw);
     return;
   }
@@ -402,7 +468,6 @@ function renderTree(filter) {
     return `<details class="nav-vol" data-vol="${vol.id}"><summary><span class="tri"></span>${esc(vol.name)}<span class="count">${count}篇</span></summary>${juans}</details>`;
   }).join('');
   bindNavItems(tree);
-  maybeTradify(tree);
 }
 // 目录显示用篇名：去掉卷首长标题尾部的编者注「（附录于后）」，正文页仍用全名
 const navTitle = (t) => t.replace(/（附录于后）$/, '');
@@ -427,7 +492,11 @@ function highlightNav() {
   const volEl = $(`.nav-vol[data-vol="${current.volume}"]`);
   if (volEl) volEl.open = true;
 }
-$('#nav-search').addEventListener('input', (e) => renderTree(e.target.value));
+$('#nav-search').addEventListener('input', (e) => {
+  renderTree(e.target.value);
+  // 字表头一回载到时，用框里现有的字再筛一次
+  if (!window.WenchaoT2S) loadT2S().then((ok) => { const v = $('#nav-search').value; if (ok && v) renderTree(v); });
+});
 
 /* ---------- 路由 ---------- */
 window.addEventListener('popstate', route);
@@ -451,28 +520,26 @@ async function route() {
   closeDrawers();
   closeAaSheet(true);   // 弹层不跨页残留（切页即时收，不走退场）
   closeSheet(true);
+  closePicker(true); // 没作答就离开首页：只收起，下回到首页再问
   { const bm = $('#btn-mine'); if (bm) bm.classList.remove('on'); }   // 默认非「我的」态；renderMine 会再点亮
   // 影像陈列页：内容随静态页预渲染，app.js 不重绘，仅同步标题/繁体
   if (/^\/ying\/?$/.test(location.pathname)) {
     current = null;
     $('#topbar-title').textContent = '印祖法相';
     $('#ai-context').textContent = '基于印光法师文钞全集';
-    maybeTradify($('#reader'));
     return;
   }
   // 「我的」页（hash 路由，仅在非文章路径下命中）
   if (location.hash === '#me' && !/^\/a\//.test(location.pathname)) {
-    await booksReady; renderMine(); maybeTradify($('#reader')); return;
+    await booksReady; renderMine(); return;
   }
   const r = articleRoute();
   // 首页/「我的」要照着目录画；文章页不必——renderArticle 只在拼上下篇时才等目录
-  if (!r) { await booksReady; renderHome(); maybeTradify($('#reader')); return; }
+  if (!r) { await booksReady; renderHome(); maybePickSkin(); return; }
   await renderArticle(r.id);
-  maybeTradify($('#reader'));     // 繁体模式：正文渲染后转换
   // 分享二维码深链：?p=N 进入文白对照并定位到所引段落（便于对照原文/白话；不改用户保存的模式）
   if (r.p !== null && r.p !== undefined && r.p !== '') {
-    const ab = document.querySelector('#reader .art-body');
-    if (ab && ab.querySelector('.p-trans')) ab.dataset.mode = 'both';
+    showBothHere();
     scrollToPara(+r.p);
   }
 }
@@ -598,7 +665,7 @@ function renderMine() {
         <div class="set-card">
           <button class="set-line" id="mine-aa">
             <span class="set-k">阅读设置</span>
-            <span class="set-v">字号 · 字体 · 底色 · 简繁</span></button>
+            <span class="set-v">主题 · 字号 · 底色</span></button>
           <div class="set-row"><span class="set-k">整册离线</span><span class="set-c">
             <button class="chip-btn" id="offline-open">下载整册</button></span></div>
           ${updateRowHtml()}
@@ -776,7 +843,8 @@ async function loadArticle(id) {
   return a;
 }
 
-/* 在原文段中为本篇注释词条加下划点标（只标每词首次出现） */
+/* 在原文段中为本篇注释词条加下划点标（只标每词首次出现）。
+   用 span 而非 button：button 是行内块，词后的逗号、句号会被折到下一行行首。 */
 function markTerms(text, terms, seen) {
   let html = esc(text);
   for (const t of terms) {
@@ -785,7 +853,7 @@ function markTerms(text, terms, seen) {
     if (i === -1) continue;
     seen.add(t.term);
     html = html.slice(0, i) +
-      `<button class="term" data-note="${t.key}">${t.term}</button>` +
+      `<span class="term" role="button" tabindex="0" data-note="${t.key}">${t.term}</span>` +
       html.slice(i + t.term.length);
   }
   return html;
@@ -802,6 +870,80 @@ function segSrcHtml(seg) {
   return seg.srcId
     ? `<button class="seg-src linked" data-go="${seg.srcId}">${esc(seg.src)}</button>`
     : `<div class="seg-src">${esc(seg.src)}</div>`;
+}
+
+/* 改字号、换字体、切原文/白话/对照之后，仍停在刚才读的那一处。
+   先记下顶栏之下第一块可见文字、以及视线落在它的几成处；重排后把同一处放回原位。
+   那一段若因切层而隐去，就落到与它相配的另一层段落上。 */
+let _place = null;
+const readTop = () => ($('#topbar') ? $('#topbar').offsetHeight : 52) + 10;
+function notePlace() {
+  if (!current || scrollY < 8) { _place = null; return null; }
+  // 连着点几下「大」「小」：落点没动过就沿用头一次记下的，免得一次次取整越走越偏
+  if (_place && _place.id === current.id && Math.abs(scrollY - _place.y) < 2 && _place.el.isConnected && _place.el.offsetParent) return _place;
+  const top = readTop();
+  const els = $('#reader').querySelectorAll('.reader-inner > :not(.art-body):not(.mode-bar), .art-body p, .art-body h3, .art-body .seg-src');
+  for (const el of els) {
+    if (el.offsetParent === null) continue;
+    const r = el.getBoundingClientRect();
+    if (r.bottom <= top || !r.height) continue;
+    _place = { id: current.id, el, d: Math.max(0, r.top - top), f: r.top < top ? (top - r.top) / r.height : 0, y: scrollY };
+    return _place;
+  }
+  return (_place = null);
+}
+// 隐去的段落 → 同一对里的另一层；不成对的分块按次序的比例去找
+function counterpart(el) {
+  const same = el.classList.contains('p-orig') ? 'p-orig' : 'p-trans';
+  const other = same === 'p-orig' ? 'p-trans' : 'p-orig';
+  const pair = el.closest('.para-pair');
+  if (pair) return pair.querySelector('.' + other);
+  // 不成对的分块：先一串原文、后一串白话，中间至多隔一个块标签
+  const run = (from, cls, dir) => {
+    const out = [];
+    for (let x = from; x; x = x[dir]) {
+      if (x.classList.contains(cls)) out.push(x);
+      else if (out.length || !(x.classList.contains(same) || x.classList.contains('block-label'))) break;
+    }
+    return out;
+  };
+  const before = run(el.previousElementSibling, same, 'previousElementSibling').length;
+  const after = run(el.nextElementSibling, same, 'nextElementSibling').length;
+  const dir = same === 'p-orig' ? 'nextElementSibling' : 'previousElementSibling';
+  const list = run(el[dir], other, dir);
+  if (!list.length) return null;
+  if (dir === 'previousElementSibling') list.reverse();
+  return list[Math.min(list.length - 1, Math.floor((before + .5) / (before + after + 1) * list.length))];
+}
+function backToPlace(pl) {
+  if (!pl || !current || pl.id !== current.id) return;
+  let el = pl.el;
+  if (el.isConnected && el.offsetParent === null) el = counterpart(el) || el;
+  if (!el.isConnected || el.offsetParent === null) return;
+  const r = el.getBoundingClientRect();
+  scrollTo(0, Math.max(0, scrollY + r.top - readTop() - pl.d + pl.f * r.height));
+  pl.y = scrollY;
+  lastNavY = scrollY;                  // 这不是读者在滚，别因此收起顶栏
+}
+function keepPlace(change) {
+  const pl = notePlace();
+  change();
+  measureMax(); backToPlace(pl); paintProgress();
+  // 新字体晚到会再排一次：读者没动过，就再对一次
+  if (pl && document.fonts && document.fonts.status !== 'loaded') {
+    const y = scrollY;
+    fontsReady().then(() => {
+      if (_place === pl && Math.abs(scrollY - y) < 4) { measureMax(); backToPlace(pl); paintProgress(); }
+    });
+  }
+}
+// 只为眼前这一处显示对照（扫码进来、搜索命中在隐去的一层），不改读者存下的习惯
+function showBothHere() {
+  const ab = $('#reader .art-body');
+  if (!ab || ab.dataset.mode === 'both' || !ab.querySelector('.p-trans')) return false;
+  ab.dataset.mode = 'both';
+  document.querySelectorAll('#reader .mode-bar .seg').forEach((x) => x.classList.toggle('on', x.dataset.m === 'both'));
+  return true;
 }
 
 async function renderArticle(id) {
@@ -979,14 +1121,15 @@ async function renderArticle(id) {
       prefs.mode = b.dataset.m;
       store.set('mode', prefs.mode);
       const ab = reader.querySelector('.art-body');
-      // display:none 切不出过渡，靠一次短促淡出淡入把整段文字的跳变糊过去
-      ab.classList.remove('mode-swap');
-      void ab.offsetWidth;                 // 强制回流，让动画能连点重放
-      ab.classList.add('mode-swap');
-      ab.dataset.mode = prefs.mode;
-      reader.querySelectorAll('.mode-bar .seg').forEach((x) =>
-        x.classList.toggle('on', x === b));
-      measureMax(); paintProgress();   // 可见段落变了，总高随之变 → 刷新高度缓存与进度条
+      keepPlace(() => {                    // 可见段落变了，总高随之变 → 仍停在原处
+        // display:none 切不出过渡，靠一次短促淡出淡入把整段文字的跳变糊过去
+        ab.classList.remove('mode-swap');
+        void ab.offsetWidth;               // 强制回流，让动画能连点重放
+        ab.classList.add('mode-swap');
+        ab.dataset.mode = prefs.mode;
+        reader.querySelectorAll('.mode-bar .seg').forEach((x) =>
+          x.classList.toggle('on', x === b));
+      });
       if (wasReading) startRead();     // 听着切层 → 换层后从当前位置接着读（读你所看）
     };
   });
@@ -999,6 +1142,9 @@ async function renderArticle(id) {
     b.onclick = () => {
       const n = allNotes.find((x) => x.key === b.dataset.note);
       if (n) openSheet(n);
+    };
+    b.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
     };
   });
   // 行内角标弹卡（按编号取首个匹配）
@@ -1022,6 +1168,12 @@ async function renderArticle(id) {
   if (pendingFind) {
     anchorEl = markInRoot(reader.querySelector('.reader-inner'), pendingFind);
     pendingFind = '';
+    // 头一处命中可能在隐去的那一层（只看白话、词在原文里）：先找看得见的，都看不见就开对照
+    if (anchorEl && anchorEl.offsetParent === null) {
+      const seen = [...reader.querySelectorAll('mark.find-hit')].find((m) => m.offsetParent !== null);
+      if (seen) anchorEl = seen;
+      else if (showBothHere()) toast('这个词在原文里，已换成对照');
+    }
   } else {
     const saved = progress[id];
     if (saved && saved.pct > 0.02) restorePct = saved.pct;
@@ -1210,7 +1362,7 @@ function addHighlightFromSelection(range) {
     const whole = document.createRange(); whole.selectNodeContents(el);
     const s = r.compareBoundaryPoints(Range.START_TO_START, whole) <= 0 ? 0 : offsetIn(el, r.startContainer, r.startOffset);
     const e = r.compareBoundaryPoints(Range.END_TO_END, whole) >= 0 ? el.textContent.length : offsetIn(el, r.endContainer, r.endOffset);
-    if (e > s) add.push({ p, s, e, t: el.textContent.slice(s, Math.min(e, s + 40)) });
+    if (e > s) add.push({ p, s, e, t: elSrcText(el).slice(s, Math.min(e, s + 40)) });
   });
   if (!add.length) return false;
   setHls(current.id, mergeHls([...getHls(current.id), ...add]));
@@ -1271,6 +1423,7 @@ const READ = {
   rate: store.get('ttsRate', 0.95),
   voice: store.get('ttsVoice', 'charles'),    // 「声音」四选一：charles/david/anna=高清，local=本机嗓音（音质概念并入声音）
   sleep: 'off', sleepAt: 0,                   // 定时：off | 15 | 30 | 'chapter'（会话内，不持久化）
+  dud: 0, dudFrom: 0,                         // 连着几句没有出声、从哪一句起（见 localDone）
   degraded: false,                            // 高清故障临时降级本机；换声音/重开朗读时重试高清
 };
 // 读哪层不再单设开关（旧 ttsLayer/ttsAuto 键弃用）：「读你所看」——正文停在原文读原文，
@@ -1365,7 +1518,7 @@ function buildUnits(layer) {
       acceptNode: (n) => (n.nodeValue && !(n.parentElement && n.parentElement.closest('sup.note-ref')))
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
     });
-    let n; while ((n = w.nextNode())) { const v = n.nodeValue; for (let i = 0; i < v.length; i++) { map.push([n, i]); s += v[i]; } }
+    let n; while ((n = w.nextNode())) { const v = srcText(n); for (let i = 0; i < v.length; i++) { map.push([n, i]); s += v[i]; } }
     const push = (a, b) => {
       let ai = a; while (ai < b && /\s/.test(s[ai])) ai++;
       let bi = b - 1; while (bi > ai && /\s/.test(s[bi])) bi--;
@@ -1508,22 +1661,43 @@ async function autoNext(next) {
   history.pushState(null, '', articleHref(next.id));
   await route();        // route 会停掉本篇朗读并渲染下一篇
   scrollTo(0, 0);       // 连播从篇首读起，不受该篇旧续读位置影响
-  startRead();
+  startRead(true);
+}
+/* 本机嗓音念完（或报错）一句：正常就接下一句。
+   没有可用嗓音的设备上，每句都会立刻报错或立刻「念完」，若照样往下接，几秒就把
+   整部书翻过去，读到哪也被改乱。故连着三句没有出声就停下，并回到停的地方。 */
+const DUD_MAX = 3;
+function localDone(token, t0, u, failed) {
+  if (!isCurrent(token)) return;
+  const silent = failed || (Date.now() - t0 < 120 && u.text.length > 3);
+  if (!silent) READ.dud = 0;
+  else {
+    if (!READ.dud) READ.dudFrom = READ.idx;
+    if (++READ.dud >= DUD_MAX) {
+      const back = READ.units[Math.min(READ.dudFrom, READ.idx)];
+      stopRead();
+      if (back) scrollUnit(back);
+      toast(nativeIsOnline() ? '现在没有声音可用，朗读已停在这里，请稍后再试' : '没有网络，也没有本机声音，朗读已停在这里');
+      return;
+    }
+  }
+  speakIdx(READ.idx + 1);
 }
 // 本机引擎：speechSynthesis 逐句合成（免费·离线可用）
 function playLocal(u, token) {
   if (!synthOK()) { toast('本设备不支持本机朗读'); stopRead(); return; }
+  const t0 = Date.now();
   // APP 内交给系统 TTS。读完与出错都往下接一句，行为对齐下面 onend/onerror 那两条。
   if (nativeTts()) {
     nativeCall('ttsSpeak', localPron(u.text), READ.rate)
-      .then(() => { if (isCurrent(token)) speakIdx(READ.idx + 1); });
+      .then(() => localDone(token, t0, u));
     return;
   }
   const utt = new SpeechSynthesisUtterance(localPron(u.text));
   utt.lang = 'zh-CN'; utt.rate = READ.rate;
   const v = pickVoice(); if (v) utt.voice = v;
-  utt.onend = () => { if (isCurrent(token)) speakIdx(READ.idx + 1); };
-  utt.onerror = () => { if (isCurrent(token)) speakIdx(READ.idx + 1); };
+  utt.onend = () => localDone(token, t0, u);
+  utt.onerror = () => localDone(token, t0, u, true);
   try { window.speechSynthesis.speak(utt); } catch (e) {}
 }
 // 高清引擎：优先用预取好的音频 → <audio> 播放，同时预取下一句以消除句间停顿；失败自动降级本机
@@ -1543,7 +1717,7 @@ async function playCloud(i, token) {
   setLoading(false);
   if (!isCurrent(token)) return;         // 期间被切走/暂停/停止 → 丢弃
   a.src = url; a.playbackRate = READ.rate;
-  a.onended = () => { if (isCurrent(token)) speakIdx(READ.idx + 1); };
+  a.onended = () => { READ.dud = 0; if (isCurrent(token)) speakIdx(READ.idx + 1); };
   a.onerror = () => { if (isCurrent(token)) { noteFallback(); READ.degraded = true; playLocal(u, token); } };
   a.play().catch(() => {});
   if (i + 1 < READ.units.length) fetchUnitAudio(i + 1).catch(() => {});   // 预取下一句
@@ -1567,8 +1741,9 @@ function readStartIndex() {
   const i = units.findIndex((u) => { const r = u.range.getBoundingClientRect(); return r.height && r.bottom > top; });
   return i >= 0 ? i : 0;
 }
-function startRead() {
+function startRead(auto) {     // auto＝连播接上来的，「没出声」的次数接着数
   if (!current) return;
+  if (auto !== true) READ.dud = 0;
   if (READ.sleepAt && Date.now() >= READ.sleepAt) { READ.sleep = 'off'; READ.sleepAt = 0; }   // 过期定时清零，防重开即停
   READ.units = buildUnits(readLayer());   // 读你所看：不切换页面显示
   if (!READ.units.length) return;
@@ -1582,6 +1757,7 @@ function startRead() {
   READ.on = true; READ.paused = false;
   if (speakBtn) speakBtn.classList.add('on');
   ensureReadBar().hidden = false;
+  document.documentElement.dataset.reading = '';   // 底部横幅让位给朗读条（样式见 app.css）
   syncBar();
   setupMediaSession(); syncMediaState();
   if (from > 0) toast(hadSel ? '从选中处开始朗读' : '从当前位置开始朗读');
@@ -1593,6 +1769,7 @@ function stopRead() {
   if (_audio) _audio.removeAttribute('src');
   clearHL();
   if (speakBtn) speakBtn.classList.remove('on');
+  delete document.documentElement.dataset.reading;
   if (READ.bar) { READ.bar.hidden = true; const p = READ.bar.querySelector('.rb-panel'); if (p) p.hidden = true; const m = READ.bar.querySelector('.rb-more'); if (m) m.classList.remove('on'); }
   syncMediaState();
 }
@@ -1732,7 +1909,7 @@ async function toggleTranslate(btn) {
   if (!paras.length) { toast('本篇没有可翻译的正文'); return; }
 
   // 断网时先说清楚，别让人对着转圈等一场空。本机已缓存过的仍照常展开。
-  const anyCached = paras.some((p) => trCacheGet((p.textContent || '').trim()));
+  const anyCached = paras.some((p) => trCacheGet(elSrcText(p).trim()));
   if (!anyCached && !nativeIsOnline()) { toast('翻译需要联网'); return; }
 
   trOn = true; trBusy = true;
@@ -1749,7 +1926,7 @@ async function toggleTranslate(btn) {
   let failed = 0;
   for (let i = 0; i < paras.length; i++) {
     if (token !== trToken) return;                 // 已被收起或切篇
-    const src = (paras[i].textContent || '').trim();
+    const src = elSrcText(paras[i]).trim();
     if (!src) continue;
 
     let tr = trCacheGet(src);
@@ -1790,12 +1967,13 @@ function nativeIsOnline() {
 }
 
 /* ---------- 偏好控件 ---------- */
-// 调字号/换字体后正文重排、总高变化 → 刷新高度缓存与进度条（续读落点不动，仅让进度条即时准确）
-const afterFontChange = () => { applyPrefs(); measureMax(); paintProgress(); };
-const incFont = () => { prefs.fs = Math.min(24, prefs.fs + 1); store.set('fs', prefs.fs); afterFontChange(); };
+// 调字号/换字体/换主题后正文重排、总高变化 → 停在原处，并刷新高度缓存与进度条
+const afterFontChange = () => keepPlace(applyPrefs);
+const maxFs = () => (prefs.skin === 'yuan' ? 24 : 28);
+const incFont = () => { prefs.fs = Math.max(prefs.fs, Math.min(maxFs(), prefs.fs + 1)); store.set('fs', prefs.fs); afterFontChange(); };
 const decFont = () => { prefs.fs = Math.max(14, prefs.fs - 1); store.set('fs', prefs.fs); afterFontChange(); };
 
-/* ---------- 阅读设置（唯一一套）：字号 · 字体 · 底色 · 文字 ----------
+/* ---------- 阅读设置（唯一一套）：字号 · 字体 · 主题 · 底色 · 文字 ----------
    同一份渲染两处落位：文章页「Aa」底部弹卡（正文就在后面，所见即所得）
    与「我的」页平铺卡片。data-set/data-v 驱动，不用 id——两处并存不打架。 */
 function settingsRowsHtml() {
@@ -1810,6 +1988,8 @@ function settingsRowsHtml() {
       chip('fo', 'song', '宋') + chip('fo', 'kai', '楷') + chip('fo', 'hei', '黑') + `</span></div>` +
     `<div class="rb-set"><span class="rb-set-k">白话</span><span class="rb-chips">` +
       chip('ft', 'song', '宋') + chip('ft', 'kai', '楷') + chip('ft', 'hei', '黑') + `</span></div>` +
+    `<div class="rb-set"><span class="rb-set-k">主题</span><span class="rb-chips">` +
+      Object.keys(SKINS).map((k) => chip('skin', k, SKINS[k].name)).join('') + `</span></div>` +
     `<div class="rb-set"><span class="rb-set-k">底色</span><span class="rb-chips">` +
       chip('theme', 'auto', '自动', ' aria-label="底色跟随系统"') +
       chip('theme', 'paper', '纸色') + chip('theme', 'plain', '素白') + chip('theme', 'night', '墨夜') + `</span></div>` +
@@ -1817,11 +1997,25 @@ function settingsRowsHtml() {
       chip('trad', '0', '简体') + chip('trad', '1', '繁体') + `</span></div>`
   );
 }
+/* 换主题：样式没到就先等它到，免得半新半旧；取不到就留在原来那款，并告诉读者 */
+let skinWant = '';
+function setSkin(v) {
+  skinWant = v;
+  const done = () => {
+    if (skinWant !== v) return true;      // 等的时候又改选了别的
+    prefs.skin = v; store.set('skin', v);
+    afterFontChange();                    // 换主题会动行高 → 重测高度
+    return true;
+  };
+  if (v === 'yuan' || (skinCss && skinCss.sheet)) return Promise.resolve(done());
+  return loadSkinCss().then(done, () => { toast('这款没有载入成功，请联网后再试'); return false; });
+}
 function applySetting(k, v) {
   if (k === 'fs') { (v === '+' ? incFont : decFont)(); return; }   // afterFontChange → applyPrefs → syncSettings
   if (k === 'fo') { prefs.fontOrig = v; store.set('fontOrig', v); afterFontChange(); return; }
   if (k === 'ft') { prefs.fontTrans = v; store.set('fontTrans', v); afterFontChange(); return; }
   if (k === 'theme') { prefs.theme = v; store.set('theme', v); applyPrefs(); return; }
+  if (k === 'skin') { setSkin(v); return; }
   if (k === 'trad') { setTrad(v === '1'); }                        // setTrad 内部 applyPrefs
 }
 function wireSettings(root) {
@@ -1831,7 +2025,7 @@ function wireSettings(root) {
 }
 // 所有已渲染设置组一起同步选中态（applyPrefs 每次调用；不在页的组安全跳过）
 function syncSettings() {
-  const on = { fo: prefs.fontOrig, ft: prefs.fontTrans, theme: prefs.theme, trad: prefs.trad ? '1' : '0' };
+  const on = { fo: prefs.fontOrig, ft: prefs.fontTrans, theme: prefs.theme, skin: prefs.skin, trad: prefs.trad ? '1' : '0' };
   document.querySelectorAll('[data-set]').forEach((b) => {
     const k = b.dataset.set;
     if (k !== 'fs') b.classList.toggle('on', on[k] === b.dataset.v);
@@ -1921,44 +2115,96 @@ function closeAaSheet(instant) {
   });
 }
 
-/* ---------- 简繁转换（OpenCC 自托管，懒加载；仅显示层，不改底本数据）---------- */
-let _conv = null;
-function loadOpenCC() {
-  if (_conv) return Promise.resolve(_conv);
-  return new Promise((resolve) => {
-    const s = document.createElement('script');
-    s.src = '/js/opencc.js?v=20260616-ai-v2';
-    s.onload = () => {
-      try {
-        const c = OpenCC.Converter({ from: 'cn', to: 'tw' });
-        _conv = (t) => c(t).replace(/唸/g, '念');   // 佛教保留"念佛"，不作"唸"
-      } catch (e) { _conv = (t) => t; }
-      resolve(_conv);
+/* ---------- 首次选主题 ----------
+   只在首页问，且只问一次：
+   · 从分享链接或搜索直接进某一篇的人先让他读文章，等他走到首页才出现；
+   · 选过（wc.skin 已有值，含在阅读设置里选的）或略过（wc.skinAsked）就不再出现；
+   · 首页内容照常先画好，这一层只是盖在上面——抓取的程序不弹，离线也能用（图没到只缺图，不碍选）。 */
+let pickEl = null;
+const isBot = /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
+function maybePickSkin() {
+  if (isBot || store.get('skin', null) || store.get('skinAsked', 0)) return;
+  const tone = resolveTheme() === 'night' ? 'night' : 'day';
+  if (!pickEl) {
+    pickEl = document.createElement('div');
+    pickEl.className = 'pick';
+    pickEl.hidden = true;
+    document.body.appendChild(pickEl);
+  }
+  pickEl.innerHTML =
+    `<div class="pick-panel" role="dialog" aria-modal="true" aria-labelledby="pick-h" aria-describedby="pick-p" tabindex="-1">` +
+      `<h2 id="pick-h">请选一款样子</h2>` +
+      `<p id="pick-p">点一下就用上，以后随时可换。</p>` +
+      `<div class="pick-list">` +
+      Object.entries(SKINS).map(([id, k]) =>
+        `<button class="pick-card" type="button" data-pick="${id}">` +
+          `<img src="/img/skin/${id}-pick2-${tone}.webp" width="400" height="480" alt="" decoding="async">` +
+          `<span class="pick-t"><b>${k.name}</b><i>${k.sub}</i></span></button>`).join('') +
+      `</div>` +
+      `<button class="pick-skip" type="button">先不选，直接进站</button>` +
+    `</div>`;
+  pickEl.querySelectorAll('[data-pick]').forEach((b) => {
+    b.onclick = () => {
+      setSkin(b.dataset.pick).then((ok) => {
+        if (!ok) return;                 // 没载入成功：留在这一页，可再点或另选
+        closePicker();
+        const msg = `已用「${SKINS[b.dataset.pick].name}」，可在「我的」里更换`;
+        toast(msg);
+      });
     };
-    s.onerror = () => { _conv = (t) => t; resolve(_conv); };
-    document.head.appendChild(s);
   });
+  pickEl.querySelector('.pick-skip').onclick = () => closePicker();
+  pickEl.hidden = false;
+  loadSkinCss().catch(() => {});   // 先取来备用，点了就换
+  pickEl.scrollTop = 0;
+  syncInert();
+  pickEl.querySelector('.pick-panel').focus({ preventScroll: true });
 }
-function tradify(root) {                 // 把元素内文本节点 简→繁（不碰标签/属性）
-  if (!_conv || !root) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.nodeValue && /[一-鿿]/.test(n.nodeValue)
-      && !(n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)))
-      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-  });
-  const ns = []; let n; while ((n = w.nextNode())) ns.push(n);
-  ns.forEach((t) => { t.nodeValue = _conv(t.nodeValue); });
+/* keep=true：只收起，不算答过 */
+function closePicker(keep) {
+  if (!pickEl || pickEl.hidden) return;
+  pickEl.hidden = true;
+  if (!keep) store.set('skinAsked', 1);
+  syncInert();
+  if (!keep) $('#topbar-title').focus({ preventScroll: true });   // 焦点交还页首，读屏接着往下读
 }
-function maybeTradify(el) { if (prefs.trad && _conv && el) tradify(el); }
+
+/* ---------- 简繁转换（trad.js：OpenCC + 文言校正，懒加载；仅显示层，不改底本数据）----------
+   开着繁体时由 trad.js 盯住整页，后插进来的标题、目录、弹卡、提示、回答一并转换，
+   各处渲染代码只管出简体，不必各自记得补一次转换。 */
+const tradOn = () => !!(window.WenchaoTrad && window.WenchaoTrad.isOn());
+// 文本节点的简体原文：存划线摘句、送朗读和翻译都用它，与当下显示的是简是繁无关
+const srcText = (n) => (window.WenchaoTrad ? window.WenchaoTrad.srcOf(n) : n.nodeValue);
+function elSrcText(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let s = '', n;
+  while ((n = w.nextNode())) s += srcText(n);
+  return s;
+}
+let _tradReady = null;
+function startTrad() {
+  if (!_tradReady) {
+    _tradReady = loadScript('/js/trad.js?v=' + V_TRAD).then((ok) => {
+      if (!ok) { _tradReady = null; return false; }
+      window.WenchaoTrad.onChange((roots) => {     // 正文换了字，挂在上面的划线要重铺
+        const rd = $('#reader');
+        if (roots.some((r) => r.contains(rd) || rd.contains(r))) applyMarks();
+      });
+      return true;
+    });
+  }
+  return _tradReady.then((ok) => (ok && prefs.trad ? window.WenchaoTrad.on() : ok));
+}
 function setTrad(on) {
   stopRead();     // 简繁切换会改写文本节点，正读着的 Range 会失效 → 先停
   prefs.trad = on; store.set('trad', on); applyPrefs();
   if (on) {
-    loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
-  } else {
-    // 从简体源重渲染（无损还原）；目录树没建过就别在这儿建，留给首次开抽屉
-    route(); if (treeDone) renderTree($('#nav-search').value);
-  }
+    startTrad().then((ok) => {
+      if (ok) return;
+      prefs.trad = false; store.set('trad', false); applyPrefs();
+      toast('繁体字库没有载入，请检查网络后再试');
+    });
+  } else if (window.WenchaoTrad) window.WenchaoTrad.off();
 }
 
 /* ---------- AI 助读 ---------- */
@@ -2031,11 +2277,10 @@ function renderBot(rec) {
   const div = document.createElement('div');
   div.className = 'ai-msg bot';
   div.innerHTML = aiFormat(rec.c, rec.p);
-  maybeTradify(div);
   wireCites(div, rec.p);
   aiLog.appendChild(div);
   appendVerify(div, rec.v);
-  aiFeedback(div, rec.q, rec.c, rec.p);
+  aiFeedback(div, rec.q, rec.c, rec.p, rec.v);
   return div;
 }
 // 启动：有留存会话则恢复（含上下文与可点出处），否则显示欢迎语
@@ -2079,7 +2324,6 @@ async function aiAsk(q) {
   const paint = () => {                       // 边流式边排版（Markdown + 角标）
     const d = ensureDiv();
     d.innerHTML = aiFormat(full, passages);
-    maybeTradify(d);
     wireCites(d, passages);
     aiLog.scrollTop = aiLog.scrollHeight;
   };
@@ -2141,7 +2385,7 @@ async function aiAsk(q) {
   aiHistory.push({ role: 'assistant', content: full });
   if (full !== '（无回复）') {
     appendVerify(ensureDiv(), verify);
-    aiFeedback(ensureDiv(), q, full, passages);
+    aiFeedback(ensureDiv(), q, full, passages, verify);
     aiSession.push({ r: 'u', c: q });
     aiSession.push({ r: 'b', c: full, p: passages || [], q, v: verify });
     saveSession();
@@ -2149,20 +2393,16 @@ async function aiAsk(q) {
 }
 // appendVerify（核验徽标落地）、copyText/execCopy（复制）、FB_ICON（图标集）已移至共享内核 ai-core.js。
 // 把一问一答制成可转发的图（复用 share.js 的卡片/二维码/系统分享）
-function aiShare(question, reply, passages) {
+function aiShare(question, reply, passages, verify) {
   if (!(window.WenchaoShare && window.WenchaoShare.aiCard)) { copyText(reply); return; }
-  // 仅去引用角标与加粗符；保留小标题/序号/要点，供分享卡按结构排版
-  const body = (reply || '')
-    .replace(/\[\d{1,2}\]/g, '').replace(/\*\*/g, '')
-    .replace(/\n{3,}/g, '\n\n').trim();
   // 二维码直达独立 AI 页 /ask/；AI 问答卡见 share.js 的 drawAICard
   const base = (CFG.shareBase || location.origin).replace(/\/$/, '');
-  window.WenchaoShare.aiCard(question, body, base + '/ask/');
+  window.WenchaoShare.aiCard(question, reply, base + '/ask/', passages, verify);
 }
 // 朗读用纯文本 + 佛门读音替换（PRON/speakable）已并入共享内核 ai-core.js 的 localPron，阅读器与 AI 降级共用一张表。
 // AI 回答朗读：高清(服务端 CosyVoice2) 优先、失败自动降级本机；逻辑集中在共享内核 aiSpeakToggle。
 const aiSpeak = (reply, btn) => aiSpeakToggle(CFG.aiEndpoint || '/api/ai', reply, btn, { speak: FB_ICON.speak, stop: FB_ICON.stop });
-function aiFeedback(el, question, reply, passages) {
+function aiFeedback(el, question, reply, passages, verify) {
   const bar = document.createElement('div');
   bar.className = 'ai-fb';
   bar.innerHTML =
@@ -2174,7 +2414,7 @@ function aiFeedback(el, question, reply, passages) {
     '<button class="ai-fb-btn" data-v="down" type="button" title="需更正" aria-label="需更正">' + FB_ICON.down + '</button>';
   el.appendChild(bar);
   bar.querySelector('.ai-speak').onclick = function () { aiSpeak(reply, this); };
-  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages); };
+  bar.querySelector('.ai-share').onclick = function () { aiShare(question, reply, passages, verify); };
   const cp = bar.querySelector('.ai-copy');
   cp.onclick = () => {
     copyText(reply);
@@ -2452,7 +2692,7 @@ async function boot() {
     })
     .catch(() => { books = []; flat = []; $('#nav-stats').textContent = '目录载入失败'; });
   await route();
-  if (prefs.trad) loadOpenCC().then(() => { tradify($('#reader')); tradify($('#nav-tree')); tradify($('#ai-log')); });
+  if (prefs.trad) startTrad();
   /* 离线 APP 里内容已随包出厂、由原生按「覆盖层→出厂内容」取，再套一层 Service Worker
      只会和它抢着应答同一批请求，还可能把增量更新前的旧内容缓存住。故 APP 内不注册。 */
   if (!isOfflineApp && 'serviceWorker' in navigator

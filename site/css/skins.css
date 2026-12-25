@@ -1,0 +1,74 @@
+/* ===================================================================
+   海山一灯 hai —— 以原版（app.css）为底的另一款主题
+   -------------------------------------------------------------------
+   叠在 app.css 之上，读者选了海山才载入：
+     首帧  各页 <head> 里 SKIN-CSS 那一小段（唯一出处 site/index.html）
+     切换  app.js 的 loadSkinCss()
+   规矩：版面、字体、字号、行距、按钮大小、操作一律照原版，这里只做三件事——
+     1 换颜色（变量）  2 首页书名两侧与篇首加插画  3 书名换成传印长老题字
+   所以这里不写 font-size / padding / margin / width 这类会挪动版面的属性；
+   插画都用绝对定位的伪元素，不占位。改原版的版面时，海山自动跟着变。
+   data-theme = 底色 '' 纸色 / plain 素白 / night 墨夜，各给一组颜色。
+   --cinnabar 是主色（原版里它管选中、链接、按钮），--mark 只管「可点开的注释」与划线。
+   文字对比度：正文 ≥10，次要字 ≥6，最淡一级 ≥4.7（原版约 2.6，这一点上加深）。
+   山水寺院只作插画，不当按钮或图标。
+   =================================================================== */
+html[data-skin="hai"] {
+  --paper: #f6f1e4; --paper-2: #ece9d9; --paper-3: #e0e2d2;
+  --ink: #26302f; --ink-2: #4d5b58; --ink-3: #5a6763; --line: #cfd2bf;
+  --cinnabar: #1f5f63; --cinnabar-soft: rgba(31,95,99,.12); --on-brand: #f8f4e8; --mark: #ab4027; --gold: #d5603a;
+  --head-bg: linear-gradient(120deg,#23686b,#174448); --head-ink: #f8f4e8; --head-ink-2: #e6e4c8; --hero-ink: #4d5b58;
+  --hero-m: url(/img/skin/hai-m2-day.webp); --hero-w: url(/img/skin/hai-w2-day.webp); --orn-img: url(/img/skin/hai-orn-day.webp);
+}
+html[data-skin="hai"][data-theme="night"] {
+  --paper: #101c26; --paper-2: #182733; --paper-3: #213442;
+  --ink: #e6dfcb; --ink-2: #b7bfb4; --ink-3: #98a49f; --line: #2c404d;
+  --cinnabar: #f0bf62; --cinnabar-soft: rgba(240,191,98,.15); --on-brand: #101c26; --mark: #f09a78; --gold: #ffc861;
+  --head-bg: linear-gradient(120deg,#16343f,#0c1820); --head-ink: #f8f4e8; --head-ink-2: #e6e4c8; --hero-ink: #b7bfb4;
+  --hero-m: url(/img/skin/hai-m2-night.webp); --hero-w: url(/img/skin/hai-w2-night.webp); --orn-img: url(/img/skin/hai-orn-night.webp);
+}
+html[data-skin="hai"][data-theme="plain"] {
+  --paper: #ebe9e4; --paper-2: #e0dfdb; --paper-3: #d7d6d1;
+  --ink: #2b2b2a; --ink-2: #4f4e4a; --ink-3: #5f5e5a; --line: #c4c3bd;
+  --cinnabar: #33383d; --cinnabar-soft: rgba(51,56,61,.12); --on-brand: #f3f2ee; --mark: #a83a28; --gold: #6b6a66;
+  --head-bg: #3d4145; --head-ink: #f3f2ee; --head-ink-2: #dcdad3; --hero-ink: #4f4e4a;
+  --hero-m: url(/img/skin/hai-m2-plain.webp); --hero-w: url(/img/skin/hai-w2-plain.webp); --orn-img: url(/img/skin/hai-orn-plain.webp);
+}
+
+/* ---------------- 颜色 ---------------- */
+body { background-image: none; }
+.seal { background: #b23a24; box-shadow: inset 0 0 0 1.5px rgba(246,241,230,.5), inset 0 0 0 3px #b23a24; }
+.seal-home:hover { box-shadow: inset 0 0 0 1.5px rgba(246,241,230,.5), inset 0 0 0 3px #b23a24, 0 3px 12px rgba(20,28,40,.24); }
+.read-progress, .art-head .rule { background: var(--gold); }
+.term { border-bottom-color: var(--mark); }
+.term:active { background: color-mix(in srgb, var(--mark) 14%, transparent); }
+sup.note-ref, .note-item .note-n, .sheet-body h4 .note-n { color: var(--mark); }
+::highlight(wc-mark) { background-color: color-mix(in srgb, var(--mark) 14%, transparent); text-decoration-color: var(--mark); }
+.drawer-left .drawer-head { background: var(--head-bg); color: var(--head-ink); }
+.drawer-left .drawer-head-text small { color: var(--head-ink-2); }
+html .aw-hint { color: var(--ink-2); }
+/* 主色作底时的字色：墨夜的主色是浅金，字要换成深色 */
+.rb-chip.on, .rb-play, .rb-play:hover, .chip-btn.ins-primary, .chip-btn.ins-primary:active, .sheet-goto, .sm-acts .sm-primary, .ai-cite:hover, .wc-update .wu-go { color: var(--on-brand); }
+
+/* ---------------- 首页：画在书名两侧，书名、小字、印章都在原版的位置 ---------------- */
+.home-hero { position: relative; isolation: isolate; }
+.home-hero::before { content: ""; position: absolute; z-index: -1; inset: -40px -22px 12px; background: var(--hero-m) center 62% / cover no-repeat; }
+.home-hero .v-sub { color: var(--hero-ink); }
+/* ==== 题字 开始 ====================================================
+   书名取自传印长老题词里的「印光法師文鈔」六字，按原顺序排成直行，盖在原书名的位置上。
+   原书名仍在（读屏、搜索照常），只是透明。要改回宋体书名：删掉「题字 开始」到「题字 结束」这一段。 */
+.home-hero .v-title { position: relative; color: transparent; }
+.home-hero .v-title::after { content: ""; position: absolute; inset: -6px -22px 4px; background: url(/img/skin/tizi.svg) center / auto 252px no-repeat; }
+html[data-theme="night"] .home-hero .v-title::after { background-image: url(/img/skin/tizi-gold.svg); }
+/* ==== 题字 结束 ==== */
+
+/* ---------------- 篇首：标题上方原有的空处放一枚小画 ---------------- */
+.mode-bar + .art-head { position: relative; }
+.mode-bar + .art-head::before { content: ""; position: absolute; left: 50%; top: -8px; width: 124px; height: 38px; transform: translateX(-50%); background: var(--orn-img) center / contain no-repeat; pointer-events: none; }
+
+/* ---------------- 平板 / 桌面 ---------------- */
+@media (min-width: 450px) { .home-hero::before { background-image: var(--hero-w); } }
+@media (min-width: 760px) {
+  /* 画与纸同色，两边淡出，不留切口 */
+  .home-hero::before { inset: -20px 0 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+}

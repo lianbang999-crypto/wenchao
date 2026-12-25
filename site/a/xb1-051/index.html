@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复胡奉尘居士书（民国二十年　又名师远） · 印光法师文钞","description":"学佛之人，当具远见。若只知目前三尺地，则无往而不途穷路尽也。吾国二十年，互相残杀，究竟谁是贼，谁不是贼。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb1-051/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb1-051/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 上册","item":"https://wenchao.foyue.org/v/xb1/"},{"@type":"ListItem","position":3,"name":"复胡奉尘居士书（民国二十年　又名师远）","item":"https://wenchao.foyue.org/a/xb1-051/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -136,7 +162,7 @@
 <div class="para-pair"><p class="p-orig">吾人纵不敢高攀于庞，彭二林之芳规，可以自守。又何必设此种极危险之计画，而必欲得之也。</p><p class="p-trans">我们纵然不敢高攀庞居士、彭二林的芳规，但可以自我守持。又何必用这种极其危险的计划，而一定想要生个儿子呢？</p></div>
 <div class="para-pair"><p class="p-orig">或曰，汝如此说，过于不近人情，忍令祖先坟墓，无人拜扫奉祀耶。则曰，与其娶妾，而被人讥以暗昧，则何如到育婴堂，抱一个庞厚福态的为子，为两全其美。彼无人养，我养之为子，即救彼之命。亦可代我奉事先人，亦令彼之先人，不至痛其子孙之填沟壑也。此义举也，人以为螟蛉，螟蛉有何愧哉。</p><p class="p-trans">你或许说：你这样说，过于不近人情，忍心让自己祖先的坟墓，无人礼拜打扫、祭祀供奉吗？那么我告诉你：与其娶妾，而被人讥讽有不可告人之事，不如到育婴堂，抱养一个庞厚脸有福相的孩子当儿子，是两全其美的办法。他没有人养活，我抚养他为儿子，就是救了他的命。他也可以代我奉事拜祭先人，也让他的先人，不至于悲痛其子孙填入沟壑（而死）啊！这种行为是义举，他人认为这只是螟蛉义子，可是收养螟蛉义子有什么羞愧的呢？</p></div>
     </article>
-    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【螟蛉】</span>出自《诗经·小雅·小宛》：“螟蛉有子，蜾赢负之。”螟蛉是一种绿色小虫，蜾蠃是一种寄生蜂。蜾蠃常捕捉螟蛉存放在窝里，产卵在它们身体里，卵孵化后就拿螟蛉作食物。古人误认为蜾蠃不产子，喂养螟蛉为子，因此用“螟蛉”比喻义子。</p></section>
+    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【螟蛉】</span>出自《诗经·小雅·小宛》：“螟蛉有子，蜾蠃负之。”螟蛉是一种绿色小虫，蜾蠃是一种寄生蜂。蜾蠃常捕捉螟蛉存放在窝里，产卵在它们身体里，卵孵化后就拿螟蛉作食物。古人误认为蜾蠃不产子，喂养螟蛉为子，因此用“螟蛉”比喻义子。</p></section>
     <p class="art-source">本篇出自 <a href="/v/xb1/">续编 · 上册</a> · 卷上 · 书</p>
     <nav class="art-nav"><a href="/a/xb1-050/"><small>上一篇</small>复习怀辛居士书（民国二十年）</a><a href="/a/xb1-052/"><small>下一篇</small>复鲍衡士居士书（民国二十年）</a></nav>
   </div>
@@ -149,10 +175,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

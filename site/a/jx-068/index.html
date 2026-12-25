@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"68、南浔极乐寺重修放生池疏","item":"https://wenchao.foyue.org/a/jx-068/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"68、南浔极乐寺重修放生池疏","acceptedAnswer":{"@type":"Answer","text":"讲戒杀放生之理，答戒杀放生之疑 戒杀放生的事情，浅而易见。戒杀放生的道理，深而难明。如果不明白其中的道理，纵然能够行放生之事，他的内心却决定不能够至诚恳切地生起恻隐爱护之情。这样他所得的福田利益，也会随着他的心量而变得微少浅薄了。倘若遇到不知道戒杀放生道理的人来阻碍诽谤，就有可能会被他人所改变，而一腔的善心也会随即消灭，确实有这样的情况啊。 所以我才不嫌啰嗦，说了这么多，来申明其中的义理。期望使动物们一同沾沐佛法慈恩，人们也都能为自己培植福德。以恳切的仁慈之心，灭除自己和他人的杀生业报。一起创造康乐长寿的国度，都可以颐养天年。同时也祈愿以此功德，回向西方极乐世界。这样就永出轮回，高超三界了。成为阿弥陀佛的弟子，作清净大海众菩萨们的朋友啊！希望读到这篇文章的人能多多注意！ 原本水中陆地的一切众生的一念心性，直下与三世诸佛，无二无别。只是因为宿世恶业力，障蔽了妙明真心，不能够显现，沦落而成为畜生类。于是他们的智能和见识都非常低下，除了追求食物和逃避死亡之外，一无所知。 譬如大宝铜镜，经久长劫蒙上尘垢。不但毫无光明，就是宝镜铜体，也不能显现了，就成了废品破烂。忽然遇到有智慧的人，知道了这个宝镜具有照天照地的无边光明。于是每天揩磨擦拭，先是露出了镜子本身，继续打磨，则渐渐变得光亮。等到打磨得完美了，就完全显现出照遍天地的光明。没有智慧的人，这时候才觉得铜镜的宝贵，把它视为无价之宝。 应该知道这个光明，是铜镜自己本来就有的，不是从磨擦得到的。虽然是自己本具，倘若没有揩磨擦拭的助缘，从久远劫到久远劫，也没有发光的一天啊！一切人天六道众生的心性，都是如此。由于被无始以来的惑业所障蔽，不能够显发本具的妙明自性。迷惑背离真性本心，造作种种生死业。 大觉世尊，知道一切众生一念心性，与佛同等。因此根据众生的不同根机，采用各种办法来演说最合适的法门。让众生都修习戒定慧之道，以期断除无明惑业，而恢复"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -127,7 +153,7 @@
 <div class="para-pair"><p class="p-orig">须知此光，镜本自具，非从磨得。虽复自具，倘无磨砻之缘，从劫至劫，亦无发光之日。一切人天六道众生心性，悉皆如是。由无始来，惑业障蔽，不能显发本具妙明。迷背真性，造生死业。</p><p class="p-trans">应该知道这个光明，是铜镜自己本来就有的，不是从磨擦得到的。虽然是自己本具，倘若没有揩磨擦拭的助缘，从久远劫到久远劫，也没有发光的一天啊！一切人天六道众生的心性，都是如此。由于被无始以来的惑业所障蔽，不能够显发本具的妙明自性。迷惑背离真性本心，造作种种生死业。</p></div>
 <div class="para-pair"><p class="p-orig">大觉世尊，知诸众生一念心性，与佛同俦。因兹种种方便，随机说法。普令修习戒定慧道，以期断惑业而复本有，圆福慧以证法身。</p><p class="p-trans">大觉世尊，知道一切众生一念心性，与佛同等。因此根据众生的不同根机，采用各种办法来演说最合适的法门。让众生都修习戒定慧之道，以期断除无明惑业，而恢复本有光明佛性，得到圆满福慧并证得法身。</p></div>
 <div class="para-pair"><p class="p-orig">又令世人发慈悲心，戒杀放生。良以我与一切众生，皆在轮回之中。从无始来展转相生，展转相杀。彼固各各皆为我之父母，兄弟，姊妹，儿女，我亦各各皆为彼之父母，兄弟，姊妹，儿女。彼固频频由恶业力，或于人中，或于异类，受我杀戮。我亦频频由恶业力，或于人中，或于异类，受彼杀戮。</p><p class="p-trans">又令世人发慈悲心，戒杀放生。是因为自己与一切众生，都未出离轮回。从无始以来，一直辗转于轮回之中，时而互相生养，时而互相杀害。在这一过程中，众生肯定都做过我的父母、兄弟、姊妹、儿女，我也分别做过它们的父母、兄弟、姊妹、儿女。众生固然由于恶业的牵引，经常投生为人或畜生并受到我的杀害。我也同样由于恶业的牵引，经常投生为人或畜生而受到众生的杀害。</p></div>
-<div class="para-pair"><p class="p-orig">久经长劫，相生相杀，了无底止。凡夫不知，如来洞见。不思则已，思之则不胜惭愧悲悯矣。</p><p class="p-trans">久经长劫，相生相杀，没有终止。（这种情形）凡夫不知道，而佛陀看的很清楚。不去想也就罢了，想到了就实在惭愧而悲悯啊！</p></div>
+<div class="para-pair"><p class="p-orig">久经长劫，相生相杀，了无底止。凡夫不知，如来洞见。不思则已，思之则不胜惭愧悲悯矣。</p><p class="p-trans">久经长劫，相生相杀，没有终止。（这种情形）凡夫不知道，而佛陀看得很清楚。不去想也就罢了，想到了就实在惭愧而悲悯啊！</p></div>
 <div class="para-pair"><p class="p-orig">我今幸承宿世福善，生于人道。固宜解怨释结，戒杀放生。令彼一切有生命者，各得其所。又为念佛回向净土，令得度脱。纵彼业重，未能即生，我当仗此慈善功德，决祈临终往生西方。既往生已，即得超凡入圣，了生脱死，永出轮回，渐证佛果矣。</p><p class="p-trans">我们现在幸运的承着过去世的福报善根，生在人道。固然要解开怨结，戒杀放生。令一切有生命的众生，各得其所。又为它们念佛回向净土，得到度脱。纵然它们的业力太重，不能即刻往生极乐，我们应当仗此慈善的功德，决定祈求它们临终往生西方。而往生之后，就可以超凡入圣，了生脱死，永出轮回，渐证佛果啊！</p></div>
 <div class="para-pair"><p class="p-orig">且爱物放生，古圣先贤，皆行此事。故书有鸟兽鱼鳖咸若之文，而文王泽及枯骨，况有知觉之物哉。至于简子放鸠，子产畜鱼，随侯济蛇，杨宝救雀。此固圣贤一视同仁之心，尚不知其蠢动含灵，皆具佛性。展转升沉，互为怨亲，及将来决定成佛等义。</p><p class="p-trans">而且爱护动物放生，古圣先贤，都做过这样的事。所以《尚书》中有“鸟兽鱼鳖咸若”（鸟兽鱼鳖等动物都能顺其天性而快乐的生活）的话，而周文王的恩泽施及路边的枯骨，何况是有知觉的动物呢？至于赵简子在正月元旦放斑鸠，禁止捕捉；孔子的弟子子产将别人送来的鱼，畜养起来，不忍宰杀；随侯在路上遇到蛇被困而加以救济；杨宝救护受伤的黄雀。这都是因为古代圣贤们把动物与人同等看待并给与同样的关怀和爱护，但是他们还不知道这些动物以及一切众生，都具有佛性。辗转升沉在六道当中，互相成为怨家亲人，以及将来决定成佛等这些义理。</p></div>
 <div class="para-pair"><p class="p-orig">迨至大教东来，三世因果，及生佛心性平等无二之理，大明于世。凡大圣大贤，无不以戒杀放生，为挽杀劫以培福果，息刀兵而乐天年之基址。</p><p class="p-trans">等到佛法传来东土，三世因果，以及众生、佛、心性，三者平等无二的道理，阐明于世间。凡是大圣大贤之人，没有不以戒杀放生，作为挽救杀劫来培植福果，止息刀兵而乐享天年的基础。</p></div>
@@ -158,7 +184,7 @@
 <p class="note-item"><span class="note-n">[8]</span><span class="note-term">【洞见】</span>很清楚地看到。</p>
 <p class="note-item"><span class="note-n">[9]</span><span class="note-term">【书有鸟兽鱼鳖咸若之文】</span>《尚书·伊训》：“山川鬼神，亦莫不宁，暨鸟兽鱼鳖咸若。”印祖的《卫生集序》：“若者，顺也。咸若者，咸令顺其天性，不罹杀害之苦，与惊窜之怖也。”</p>
 <p class="note-item"><span class="note-n">[10]</span><span class="note-term">【泽及枯骨】</span>恩泽施及死去的人。形容恩情深厚。周代史书上记载：文王有一次在野外行走，见到一些枯骨散落于田野间，暴露未被掩埋，便叫左右随行人员去把枯骨埋掉。随行的左右说：“这也不知是谁家的尸骨，大概已经无主了。”周文王说道：“天子有天下，就是天下的主；诸侯有一国，就是一国的主。这些枯骨暴露于我周国之野，我是周王，当然是这枯骨的家主，自然应该由我负责掩埋。”左右听此一说，便赶紧去将枯骨掩埋了。天下的诸侯闻听周文王能行如此仁德，都说：“西伯对于死人尸骨尚且如此恩德普施，更何况对于活着的人了。”</p>
-<p class="note-item"><span class="note-n">[11]</span><span class="note-term">【简子放鸠】</span>我国最兴盛的朝代是周朝，出了很多贤人，当时五霸强七雄出，那个时候的诸候，每年的正月元旦那天都要捉了很多斑鸠来饮酒食啖，当时列国的赵子于元旦的时候，就把斑鸠鸟全部买下来放生，有人就谏正他说：你这样定期于元旦，只一天放生的办法不彻底。赵简子听人谏正很有道理，即时下了命令禁止捉斑鸠鸟，彻底严禁任何人杀害，并且奖励放生。</p>
+<p class="note-item"><span class="note-n">[11]</span><span class="note-term">【简子放鸠】</span>我国最兴盛的朝代是周朝，出了很多贤人，当时五霸强七雄出，那个时候的诸侯，每年的正月元旦那天都要捉了很多斑鸠来饮酒食啖，当时列国的赵子于元旦的时候，就把斑鸠鸟全部买下来放生，有人就谏正他说：你这样定期于元旦，只一天放生的办法不彻底。赵简子听人谏正很有道理，即时下了命令禁止捉斑鸠鸟，彻底严禁任何人杀害，并且奖励放生。</p>
 <p class="note-item"><span class="note-n">[12]</span><span class="note-term">【子产畜鱼】</span>春秋时代郑国贤大夫，公孙侨，字子产。心地仁厚，孔子称赞他：“有仁爱之德古遗风，敬事长上，体恤百姓。”当时列国横争侵扰，而郑国能以保持内政稳定，民生安乐，首赖子产辅政有功。每当有人赠送活鱼给子产，子产从来不忍心，以享口腹，而使活生生的鱼受鼎俎烹割痛苦，总是命人把鱼畜养在池塘里，眼见鱼儿优游水中，浮沉其间，子产心胸畅适，不禁感叹地说：“得其所哉，得其所哉！”由此可见子产的仁德普及物类，不只是民吾同胞，事实已扩大到物类了。观察以上事迹，可知爱惜物命，放生善举，并不只佛教提倡，儒家圣贤君子，也是遵守奉行的。</p>
 <p class="note-item"><span class="note-n">[13]</span><span class="note-term">【随侯济蛇】</span>随侯往齐国，路见一蛇，困于沙碛，首有血出，以杖挑放水中而去。后回至蛇所，蛇衔一珠向侯，侯不敢取。夜梦脚踏一蛇，惊觉，乃得双珠。</p>
 <p class="note-item"><span class="note-n">[14]</span><span class="note-term">【杨宝救雀】</span>杨宝幼时，见黄雀为枭搏坠地，复为蝼蚁所困，取而畜诸笥中，给以黄花，痊乃放去。夜梦黄衣童子拜谢，赠玉环四枚，曰：“我王母使者，荷君济命，愿君子孙洁白，位列三公，亦如此环矣。”后四世贵显。此三则见莲池大师的《戒杀放生文》。</p>
@@ -190,10 +216,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

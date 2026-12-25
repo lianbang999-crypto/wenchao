@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复钱晓朕居士书（附来书） · 印光法师文钞","description":"疑问求答","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/sb1-294/","mainEntityOfPage":"https://wenchao.foyue.org/a/sb1-294/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"三编 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"三编 · 上册","item":"https://wenchao.foyue.org/v/sb1/"},{"@type":"ListItem","position":3,"name":"复钱晓朕居士书（附来书）","item":"https://wenchao.foyue.org/a/sb1-294/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -137,7 +163,7 @@
 <div class="para-pair"><p class="p-orig">光恐汝以为汝之本事，常找些人不注意之事而问人以自夸。而不知其为自轻也。从此生大我慢，谓我能问倒一切人，则汝后来著魔发狂，大有日在。</p><p class="p-trans">我恐怕你以为你有本事，常常找一些别人不注意的事情来问别人以自我夸耀。而不知道这是自己轻贱自己啊！从此生起大我慢，认为我能问倒一切人，那么你以后著魔发狂，大有日在。</p></div>
 <div class="para-pair"><p class="p-orig">何不以此心思一心念佛，以期心佛相应，生为真佛弟子，没为莲邦净侣乎。汝且放下狂心，看文钞中与顾显微居士书，则必能得益，令病根净尽。</p><p class="p-trans">为什么不用这个心思一心念佛，以期心佛相应，活着成为真正的佛弟子，死后成为极乐莲邦的净侣呢？你暂且放下狂妄心，看《文钞》中《与顾显微居士书》，则必定能够得到利益，令你的病根净除究尽。</p></div>
 <div class="para-pair"><p class="p-orig">此实与顾友潘承锷说，以与彼未会过，顾祈光医彼之邪执。故不避忌讳，直言无隐。潘阅之，即皈依谛闲法师，始终不敢与光通信。</p><p class="p-trans">这封信，实际是对顾显微的朋友潘承锷说的，因为没有与他见过面，顾显微请我医治他的邪执。所以不避忌讳，直言责斥、没有隐藏。潘承锷看信后，就皈依了谛闲法师，始终不敢与我通信。</p></div>
-<div class="para-pair"><p class="p-orig">观音以得佛心，而遍应世出世间一切凡圣之心。而各人之满愿，岂数量之所能说乎。地藏与观音，均系古佛示现。</p><p class="p-trans">观世音菩萨因为得佛心，而周遍应世间、出世间一切凡夫圣人的心。而满足各人的愿望，哪里是用数量所能称说的完的呢？地藏菩萨与观音菩萨，都是古佛示现。</p></div>
+<div class="para-pair"><p class="p-orig">观音以得佛心，而遍应世出世间一切凡圣之心。而各人之满愿，岂数量之所能说乎。地藏与观音，均系古佛示现。</p><p class="p-trans">观世音菩萨因为得佛心，而周遍应世间、出世间一切凡夫圣人的心。而满足各人的愿望，哪里是用数量所能称说得完的呢？地藏菩萨与观音菩萨，都是古佛示现。</p></div>
 <div class="para-pair"><p class="p-orig">经中所标，盖欲凡夫之人生正信心。若广说者，每难领会。汝于地藏观音之威神功德能善会，则可谓明白有智慧人。否则痴人之窠臼，毕竟莫由而出也。祈慧察。</p><p class="p-trans">经中所标示的利益，是想让凡夫之人生起正信心。如果广泛详说的话，众生常常难以领会。你对于地藏菩萨、观世音菩萨的威神功德能够好好领会，就可以说是明白而有智慧的人。否则，痴人的牢笼，毕竟没有办法出离啊！请智慧思察。</p></div>
     </article>
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【问桥】</span>指徒然无益之发问。此语典故系佛陀为劝说莫多问于身无利益之事，而叙述过去世曾为一比丘，因常生无穷疑问，终误失真正之利益。据《大方等陀罗尼经·卷三》所载，此一比丘因甚贫穷，欲往大布施会所，于途中就所见而生种种愚问，如桥何人所作等，作七千八百问，因此耽误至会所之时间，以致所需物品荡然无馀，终无所获而归。</p>
@@ -154,10 +180,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

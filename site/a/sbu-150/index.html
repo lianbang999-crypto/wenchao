@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"附 守培法师一心念佛即得往生论 · 印光法师文钞","description":"或问云，信愿念为净土法门三种资粮，势如鼎足，缺一不可。灵峰蕅益大师云，念佛若无信愿，纵将名号持至一心不乱，风吹不入，雨打不湿，如铜墙铁壁相似，亦无得生之理。吾师何为以一心念佛即得往生，于古人得无异乎。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/sbu-150/","mainEntityOfPage":"https://wenchao.foyue.org/a/sbu-150/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"三编补","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"三编补","item":"https://wenchao.foyue.org/v/sbu/"},{"@type":"ListItem","position":3,"name":"附 守培法师一心念佛即得往生论","item":"https://wenchao.foyue.org/a/sbu-150/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -130,7 +156,7 @@
 <div class="para-pair"><p class="p-orig">若生四空天，他乏空定之因。若生四禅天，他缺离喜乐之缘。若生六欲天，他又欠戒善之德。若生修罗，他又未怀瞋恚之心。若生人间，他又未行纲常之善。若堕地狱，饿鬼，畜生，他又未曾作负债，悭贪，五逆十恶之罪。</p><p class="p-trans">如果生到四空天，他缺乏空定的因；如果生到四禅天，他缺少远离喜乐的缘；如果生到六欲天，他又欠缺戒善之德；如果生到修罗道，他又没有怀有瞋恚之心；如果生到人间，他又没有行持纲常伦理的世善；如果堕入地狱、饿鬼、畜生，他又没有造作负债、悭贪、五逆十恶的罪。</p></div>
 <div class="para-pair"><p class="p-orig">若证声闻，缘觉，菩萨，他又没有修四谛因缘，六度万行等法。若生东方佛国，他又未曾念阿閦佛。若生南方佛国，他又未曾念宝胜佛。若生北方佛国，他又未曾念成就佛。四维上下，亦复如是。</p><p class="p-trans">如果证声闻、缘觉、菩萨，他又没有修四谛、十二因缘、六度万行等法；如果往生到东方佛国，他又没有念过阿閦佛；如果往生到南方佛国，他又没有念过宝胜佛；如果往生到北方佛国，他又没有念过成就佛。四维上下佛土，也是这样。</p></div>
 <div class="para-pair"><p class="p-orig">但有清净一心念阿弥陀佛之因，若不生西方净土，且问生于何处。难道生于虚空乎。虚空又非所生之处，而且他又未曾念虚空。</p><p class="p-trans">只有清净一心念阿弥陀佛的因，如果不往生西方净土，请问生到何处？难道生到虚空中吗？虚空又不是所生的地方，而且他又没有念过虚空。</p></div>
-<div class="para-pair"><p class="p-orig">倘若生处不以念因为主，而以信愿为主者，我闻世人有作杀盗淫之因者，未闻有发堕地狱鬼畜之愿者。若果无愿而不生，则三途应皆空虚，无人愿故。若三途非是人生，则因果报应又安在哉。</p><p class="p-trans">倘若往生之处不以念因为主，而以信愿为主的话，我听说世间人有造作杀盗淫之因的，没有听说有发堕地狱、恶鬼、畜生之愿的。如果没有发愿就不生，那么三恶道都应该空虚了，因为没有人发愿的缘故。如果三途不是众人所生，那么因果报应又在哪里呢？</p></div>
+<div class="para-pair"><p class="p-orig">倘若生处不以念因为主，而以信愿为主者，我闻世人有作杀盗淫之因者，未闻有发堕地狱鬼畜之愿者。若果无愿而不生，则三途应皆空虚，无人愿故。若三途非是人生，则因果报应又安在哉。</p><p class="p-trans">倘若往生之处不以念因为主，而以信愿为主的话，我听说世间人有造作杀盗淫之因的，没有听说有发堕地狱、饿鬼、畜生之愿的。如果没有发愿就不生，那么三恶道都应该空虚了，因为没有人发愿的缘故。如果三途不是众人所生，那么因果报应又在哪里呢？</p></div>
 <div class="para-pair"><p class="p-orig">实不知一心念佛，已包括一切，不但信愿在其中，则六度万行一切万法，无不具足。一心念佛，当下即是清净国土，何必执定再要生信发愿也。念既如是，愿亦如是，信亦如是。</p><p class="p-trans">其实不知道一心念佛，已经包括一切，不但信愿在其中，就是六度万行一切万法，无不具足。一心念佛，当下就是清净国土，何必执著再要生信发愿呢？念佛既然是这样，发愿也是这样，生信也是这样。</p></div>
 <div class="para-pair"><p class="p-orig">净土法门，贵在一心。一心为主，以信愿念为用，对下根人当全用，对中根人不定用，对上根人单用，对上上根人则无用无不用。倘正在念佛时，加以欣彼厌此之心夹杂之，其心能一而不乱，未之有也。念不一不生极乐，闻其名，见其形，皆得往生，岂虚语哉。</p><p class="p-trans">净土法门，贵在一心。一心为主旨，以信愿念三法为用，对下根人应当三法全用，对中根人不固定用，对上根人单用一法，对上上根人则无用无不用。倘若正在念佛时，增加欣彼厌此的心来夹杂，他的心能够专一而不乱，这是从来不曾有过的事。“念不一不生极乐”，闻阿弥陀佛名号，见阿弥陀佛形像，都能往生，哪里是假话呢？</p></div>
     </article>
@@ -146,10 +172,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

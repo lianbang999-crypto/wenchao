@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"法云寺佛教慈幼院规约书后诫勖诸生（民二十一年） · 印光法师文钞","description":"天下事，均以诚为根本。诚之所至，金石为开。其成绩实效，均资于诚。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-150/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-150/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"法云寺佛教慈幼院规约书后诫勖诸生（民二十一年）","item":"https://wenchao.foyue.org/a/xb2-150/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -121,7 +147,7 @@
 <div class="para-pair"><p class="p-orig">天下事，均以诚为根本。诚之所至，金石为开。其成绩实效，均资于诚。</p><p class="p-trans">天下的事，都以诚为根本。精诚所至，金石为开。事业的成绩、实效，都取决于一个“诚”字。</p></div>
 <div class="para-pair"><p class="p-orig">慈幼院，自发起开办以来，诸董事均秉济贫恤孤之诚心，费尽精力，为之筹画。俾贫苦孤儿，同得成就正器，成家立业，用广大同博爱之风，以挽交欺相争之世道人心而后已。</p><p class="p-trans">慈幼院，自从发起开办以来，诸位董事都秉着济贫恤孤的诚心，费尽精力，为慈幼院出谋画策。使得贫苦孤儿，将来都能成就正器，成家立业，并广用大同博爱之风，来挽回互相欺骗、互相斗争的世道人心而后已。</p></div>
 <div class="para-pair"><p class="p-orig">诸董事具此诚心，故感刘院长不以衰老为虑，亲理院事，事无巨细，一一调理适宜。由是诸教员，同皆励精教授。</p><p class="p-trans">因为诸位董事具有这样的诚心，所以感得刘院长不顾衰老，亲自打理慈幼院的事务，事情无论大小，一一都调理得当。因此诸位教员，才都能同心勉励，精心教授孩童。</p></div>
-<div class="para-pair"><p class="p-orig">在院诸生，饱食暖衣，安住其中，务必发感激心，努力读书学艺，必期于不负院长，教员，董事，及施资善士之一番至意。果具此心，则本立道生，其后之成家立业，品高行优，为社会所钦仰，可预断矣。</p><p class="p-trans">你们在院的这些学生，吃的饱，穿的暖，安心住在院中，务必要发起感激心，努力读书，学习技艺，希望自己一定要不辜负院长、教员、董事，以及施资善心人士的一番至诚心意。果真具有这样的诚心，那么根本建立了，治国做人的原则就会产生，将来成家立业，品德高尚、行为优良，被社会大众所钦佩敬仰，现在就可以预断了。</p></div>
+<div class="para-pair"><p class="p-orig">在院诸生，饱食暖衣，安住其中，务必发感激心，努力读书学艺，必期于不负院长，教员，董事，及施资善士之一番至意。果具此心，则本立道生，其后之成家立业，品高行优，为社会所钦仰，可预断矣。</p><p class="p-trans">你们在院的这些学生，吃得饱，穿得暖，安心住在院中，务必要发起感激心，努力读书，学习技艺，希望自己一定要不辜负院长、教员、董事，以及施资善心人士的一番至诚心意。果真具有这样的诚心，那么根本建立了，治国做人的原则就会产生，将来成家立业，品德高尚、行为优良，被社会大众所钦佩敬仰，现在就可以预断了。</p></div>
 <div class="para-pair"><p class="p-orig">然欲后来有成就，须从现在立志行事起。必须要忠厚勤慎，谦恭和顺，心口如一，隐显不二，常怀惭愧，毋自矜骄。朝暮至诚念佛，以期消除宿业，增长善根。</p><p class="p-trans">然而，要想在将来有所成就，必须从现在的立志行事做起。必须要忠厚、勤勉、谨慎，谦恭和顺，心口如一，表里不二，常怀惭愧，不要骄傲自夸。早晚至诚念佛，以期消除宿业，增长善根。</p></div>
 <div class="para-pair"><p class="p-orig">事事以诚为本，念念常省自心，则汝诸生之成就，均不可量。何以故，以有本故。倘现在不发感激惭愧奋勇勤学之诚心，只期了事混光阴，便成孤负院长诸君之婆心。</p><p class="p-trans">事事以诚为根本，念念常省自心，那么你们这些学生的成就，都不可限量。为什么呢？因为有了根本的缘故。倘若现在不发起感激、惭愧、奋发、勇猛、勤学的诚心，只是期望了事混日子，那就辜负了院长、诸位教员、董事、善士的婆心。</p></div>
 <div class="para-pair"><p class="p-orig">以无诚故，纵不折福折寿，短命而死，亦是行肉走尸，世咸厌弃之人。汝等须知好歹，各各勉旃，则幸甚幸甚。</p><p class="p-trans">因为没有诚心的缘故，纵然不会折福折寿，短命而死，也只是个行肉走尸，世人全都厌弃的人。你们必须知道好歹，各自勉励，那就太值得庆幸了。</p></div>
@@ -140,10 +166,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

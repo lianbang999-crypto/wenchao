@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"鄞县至邱隘镇修诸桥梁征信录序 · 印光法师文钞","description":"民生日用，事务多端。若不假往来交通，彼此酬酢，则一事无成，而生计将随之断绝矣。以故平治道路，为治国平天下之急务。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg2-063/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg2-063/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 下册","item":"https://wenchao.foyue.org/v/zg2/"},{"@type":"ListItem","position":3,"name":"鄞县至邱隘镇修诸桥梁征信录序","item":"https://wenchao.foyue.org/a/zg2-063/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -133,7 +159,7 @@
 <p class="note-item"><span class="note-n">[3]</span><span class="note-term">【王道荡荡，王道平平】</span>（不要偏私，不结朋党，）王道宽广；（不结朋党，不要偏私，）王道平坦。出自《尚书·周书·洪范》：“无偏无党，王道荡荡；无党无偏，王道平平。”</p>
 <p class="note-item"><span class="note-n">[4]</span><span class="note-term">【司险】</span>官名。《周礼》谓夏官司马的所属有司险，设中士二人，下士四人，以下有史、徒等人员。掌九州岛（指天下土地）图籍，周知其山川道路有变故兵事时，派胥徒阴塞要道，禁止不持节省通行。</p>
 <p class="note-item"><span class="note-n">[5]</span><span class="note-term">【候人】</span>官名。为道路迎送宾客之吏。为迎送宾客之官。候人在《周礼》为夏官司马的属官，设上士六人，下士十二人，以下有史、徒等人员，执掌道路的稽查与禁令，遇有外来使臣，负迎送之责。</p>
-<p class="note-item"><span class="note-n">[6]</span><span class="note-term">【月令】</span>是上古一种文章体裁，按照一个12个月的时令，记述政府的的祭祀礼仪、职务、法令、禁令，并把它们归纳在五行相生的系统中，现存《礼记》中有一篇《月令》之外，还有《逸周书》中的一篇《月令》，惟后者已佚失。</p>
+<p class="note-item"><span class="note-n">[6]</span><span class="note-term">【月令】</span>是上古一种文章体裁，按照一个12个月的时令，记述政府的祭祀礼仪、职务、法令、禁令，并把它们归纳在五行相生的系统中，现存《礼记》中有一篇《月令》之外，还有《逸周书》中的一篇《月令》，惟后者已佚失。</p>
 <p class="note-item"><span class="note-n">[7]</span><span class="note-term">【东岳】</span>泰山神。掌管世界人民官职、生死、贵贱等事。《东岳大帝回生宝训》：“天地无私，神明鉴察。不为享祭而降福，不为失礼而降祸。凡人有势不可使尽，有福不可享尽，贫穷不可欺尽。此三者乃天运循环周而复始。故一日行善福虽未至祸自远矣，一日行恶祸虽未至福自远矣。行善之人如春园之草不见其长日有所增，行恶之人如磨刀之石不见其损日有所亏。损人利己切宜戒之，一毫之善与人方便，一毫之恶劝人莫做。衣食随缘，自然快乐。算什么命，问什么卦，欺人是祸饶人是福。天网恢恢，报应自速。谛听吾言，神人监服。”</p>
 <p class="note-item"><span class="note-n">[8]</span><span class="note-term">【持地菩萨】</span>《楞严经》卷五：“持地菩萨。即从座起。顶礼佛足。而白佛言。我念往昔。普光如来。出现于世。我为比丘。常于一切。要路津口。田地险隘。有不如法。妨损车马。我皆平填。或作桥梁。或负沙土。如是勤苦。经无量佛。出现于世。”</p>
 <p class="note-item"><span class="note-n">[9]</span><span class="note-term">【董】</span>督察；监督。主持；主管。</p>
@@ -154,10 +180,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"济南净居寺重兴碑记 · 印光法师文钞","description":"实际理地，了无生佛之名。修持门中，乃有凡圣之号。心体本寂，因烦惑而昏浊顿现。妄性原空，由觉照而真常独存。是知不变随缘，十界之升沉迥异。随缘不变，一心之体用无殊。然此心此理，含生共具。而彻悟彻证，唯佛一人。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg2-124/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg2-124/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 下册","item":"https://wenchao.foyue.org/v/zg2/"},{"@type":"ListItem","position":3,"name":"济南净居寺重兴碑记","item":"https://wenchao.foyue.org/a/zg2-124/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -131,7 +157,7 @@
 <div class="para-pair"><p class="p-orig">潘公以古稀高年，遂走京师。祈国务总理翼卿靳公，为之提倡，靳公即捐二千元。时潘公令嗣复，任财政总长，阖潭共捐五千元。又随缘乐助，约六千元。</p><p class="p-trans">已经古稀高龄的潘居士，于是奔赴京城。祈请国务院总理靳翼卿先生，对这件事加以提倡。靳总理当即捐款二千元。潘居士的儿子潘复，当时担任财政总长，全家共捐五千元。其他随缘乐助的善款，大约六千元。</p></div>
 <div class="para-pair"><p class="p-orig">遂于九年春开工，至秋落成。时值榆关田蕴山督军，建节山左。笃信佛法，慨捐千元，极力提倡。并派代表，前往督饬，故得速观厥成。</p><p class="p-trans">于是在民国九年（1920年）春天开工，到秋天建成。当时正赶上山海关的田蕴山督军，进驻山东。田督军笃定信奉佛法，慷慨捐出一千元，极力加以提倡。并且派出代表，到修建现场监督敦促，所以才会这么快建成。</p></div>
 <div class="para-pair"><p class="p-orig">计修佛殿，天王殿各三楹。其周围之祖堂，伽蓝殿，方丈，念佛堂，禅堂，斋堂，大门，客堂，客厅，厨库等，共五十余间。虽无所谓危楼回带，阁道傍出之概。亦可以行参禅念佛，宏法利生之道矣。</p><p class="p-trans">总共修建佛殿、天王殿各三间。周围的祖师堂、伽蓝殿、方丈室、念佛堂、禅堂、斋堂、大门、客堂、客厅、厨房、仓库等，一共五十多间。虽然没有所谓危楼高百尺，阁道从傍出的景象，却也可以实行参禅念佛，宏法利生之道了。</p></div>
-<div class="para-pair"><p class="p-orig">至九月十九，为佛像开光，成立道场，悬挂钟板。其焚香礼佛者，肩摩踵接。时有孺子堕井，蒙佛救护，安卧家中之异。后有老人痼疾，梦人令饮井水即愈之祥。</p><p class="p-trans">九月十九日，为佛像开光，成立道场，悬挂钟板。来烧香礼佛的人，摩肩接踵。当时曾出现了有小孩落入井中，蒙佛救护，安然躺在家里的奇异事件。后来又发生了有老人身患重病，梦见有人让他喝寺中的井水，喝了之后病就痊愈的的祥瑞之事。</p></div>
+<div class="para-pair"><p class="p-orig">至九月十九，为佛像开光，成立道场，悬挂钟板。其焚香礼佛者，肩摩踵接。时有孺子堕井，蒙佛救护，安卧家中之异。后有老人痼疾，梦人令饮井水即愈之祥。</p><p class="p-trans">九月十九日，为佛像开光，成立道场，悬挂钟板。来烧香礼佛的人，摩肩接踵。当时曾出现了有小孩落入井中，蒙佛救护，安然躺在家里的奇异事件。后来又发生了有老人身患重病，梦见有人让他喝寺中的井水，喝了之后病就痊愈的祥瑞之事。</p></div>
 <div class="para-pair"><p class="p-orig">至十年，济宁大旱，而瘟疫盛行。群取此水，以饮以祷。则甘霖普沛，瘟疫顿息。于是咸称圣水，因建八角亭以覆之，特勒碑记其事。噫嘻，异哉。诚之所至，金石为开。</p><p class="p-trans">民国十年（1921年）济宁大旱，瘟疫盛行。大家汲取这井里的水，饮用并且祈祷。结果上天广降甘霖，瘟疫顿时消除。从此之后大家都将这井水称为圣水，因而在井上建了一座八角亭，亭中竖立石碑来记载这些事迹。真是神异啊！精诚所至，金石为开。</p></div>
 <div class="para-pair"><p class="p-orig">此固潘公，馨师，慧师之诚，发起诸人之诚，以成此道场。而众诚相感，故佛慈俯应，以有此不可思议等事。</p><p class="p-trans">这自然是潘居士、德馨法师、健慧法师三人的诚心，发起了大家的诚心，从而成就了这个道场。众人用诚心感通，佛陀用慈悲回应，从而有了这些不可思议的事情。</p></div>
 <div class="para-pair"><p class="p-orig">足征心佛众生，三无差别。是心作佛，是心是佛。感应道交，有如影响。然寺虽成立，僧无养赡，亦不能安居行道。</p><p class="p-trans">足以证明心、佛、众生，三者本无差别。是心作佛，是心是佛。众生有感，佛陀有应，如同影之随形，声之回响。然而寺院虽然建成了，僧人如果没有供养，也不能安居行道。</p></div>
@@ -168,10 +194,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

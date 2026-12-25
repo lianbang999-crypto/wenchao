@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"庐山青莲寺启建莲社缘起疏 · 印光法师文钞","description":"佛法广大如法界，究竟如虚空，而其全体大用，悉在众生一念心中。但以迷而未悟，遂致于本无生死中，妄受生死轮回之苦。故我释迦世尊，特垂哀愍，示生世间，以施拯济。于是弃舍国荣，出家修道，菩提树下，成等正觉。欲使一切众生，悉皆彻证自心，圆成佛道，于是随机说法，应病与药。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg1-200/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg1-200/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"},{"@type":"ListItem","position":3,"name":"庐山青莲寺启建莲社缘起疏","item":"https://wenchao.foyue.org/a/zg1-200/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -131,7 +157,7 @@
 <div class="para-pair"><p class="p-orig">其结社之法，一遵远公成规，人不论僧俗，必须具真信愿，决定求生西方。又须各持斋戒，清净身口意业，朝暮课诵，三时念佛，除有病，及公事外，概不得避懒偷安。暇则随意礼诵坐禅，但取其于道有益而已。唯不得习学诗文，泛览俗典，以及闲谈杂话，虚度光阴。</p><p class="p-trans">其结社的办法，一概遵照慧远大师的成规，人不论是僧是俗，必须具足真信切愿，决定求生西方。又必须各自守持斋戒，清净身口意业，朝暮课诵，三时念佛，除有病，以及公事之外，一概不得避懒偷安。闲暇则随意礼诵坐禅，但取其对修道有利益而已。唯独不得学习诗文，广阅世俗文典，以及闲谈杂话，虚度光阴。</p></div>
 <div class="para-pair"><p class="p-orig">昔远公结社，即有一百二十三人，悉皆佛门栋梁，儒宗山斗。今则人根陋劣，远不及昔，而即心本具之佛性，三根普被之法门，古今固无二致。则是心作佛是心是佛之理，都摄六根，净念相继之事，岂不自我而修，自我而证乎哉。用是谨立简章，以勖同志。</p><p class="p-trans">过去慧远大师结莲社，有一百二十三人，全都是佛门的栋梁之才，儒宗的泰山北斗。现今则人根陋劣，远远比不上过去，而即心本具的佛性，三根普被的法门，古今却是没有不一样的。那么是心作佛，是心是佛的义理，都摄六根，净念相继的事修，难道不是从自身修起，从自身证得吗？因此谨立简章，来勉励同志。</p></div>
 <div class="para-pair"><p class="p-orig">又祈诸大檀越，发菩提心，各相护持，输金输粟，转劝转募，俾含空宝殿，指日成功，满月金容，经劫常住。莲社兴而宗风丕振，正法盛而灾障潜消。将见佛天云护，吉庆骈臻，现生备膺五福，临终高登九品。</p><p class="p-trans">又祈望诸位大檀越，发菩提心，各相护持，布施金钱米谷，辗转劝导筹募，使得宏伟广阔的宝殿，克期而可以建成，佛陀犹如满月的金容，经长久劫而常住世间。莲社兴起而净宗之风大振，正法兴盛而各种灾障潜消。将可见到，佛天如祥云庇护，吉祥瑞庆并至，现生各自获得五福，临终高登九品莲台。</p></div>
-<div class="para-pair"><p class="p-orig">如是则可谓真大丈夫，真佛弟子，上不孤于佛化，下不负于己灵。所愿见者闻者，同修此道，以一传十，以十传百，乃至遍界，则世界太平，人民安乐矣。不胜馨香祷祝之至。</p><p class="p-trans">如是则可说是真正的大丈夫，真正的佛弟子，上不辜负佛陀的教化，下不辜负自己的性灵。祈愿见到听到的人，同修此净宗之道，以一传十，以十传百，乃至遍及全世界，那将世界太平，人民安乐啊！想到这里，不禁要虔诚地焚香祈祷啊！。</p></div>
+<div class="para-pair"><p class="p-orig">如是则可谓真大丈夫，真佛弟子，上不孤于佛化，下不负于己灵。所愿见者闻者，同修此道，以一传十，以十传百，乃至遍界，则世界太平，人民安乐矣。不胜馨香祷祝之至。</p><p class="p-trans">如是则可说是真正的大丈夫，真正的佛弟子，上不辜负佛陀的教化，下不辜负自己的性灵。祈愿见到听到的人，同修此净宗之道，以一传十，以十传百，乃至遍及全世界，那将世界太平，人民安乐啊！想到这里，不禁要虔诚地焚香祈祷啊！</p></div>
     </article>
     <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【宏猷】</span>远大的谋略；宏伟的计划。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【丕振】</span>1.大力振兴。2.大震。</p>
@@ -154,10 +180,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"甲、示伦常大教 · 印光法师文钞","description":"尽性学佛，方能尽伦学孔。尽伦学孔，方能尽性学佛。试观古今之大忠大孝，与夫发挥儒教圣贤心法者，无不深研佛经，潜修密证也。儒佛二教，合之则双美，离之则两伤。以世无一人不在伦常之内，亦无一人能出心性之外。具此伦常心性，而以佛之诸恶莫作、众善奉行，为克己复礼、闲邪存诚、父慈子孝、兄友弟恭之助。由是父子兄弟…","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/jy-025/","mainEntityOfPage":"https://wenchao.foyue.org/a/jy-025/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"嘉言录","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"嘉言录","item":"https://wenchao.foyue.org/v/jy/"},{"@type":"ListItem","position":3,"name":"甲、示伦常大教","item":"https://wenchao.foyue.org/a/jy-025/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -126,7 +152,7 @@
 <a class="seg-src linked" href="/a/zg1-027/">卷一·书一·与泰顺林枝芬居士书一</a>
 <div class="para-pair"><p class="p-orig">欲为真佛，须先从能为真儒始。若于正心诚意、克己复礼、主敬存诚、孝友弟恭等，不能操持敦笃，则根基不固，何以学佛？选忠臣于孝子之门，岂有行悖儒宗，而能担荷如来家业，上续慧命，下化众生乎？佛法大无不包，细无不举，世出世间，无一法不在范围之中。世之拘墟者，每以出家为悖伦理，遂不体究，反加谤毁，因噎废食，自丧性命，实可哀怜。若能放开眼界，方知佛法流布中外，二千年来，其道盛行，经几多圣君贤相、杰士伟人，为之护持传布者，固自有非凡情所测之真道在也。纵有一二拘墟之儒辟之，暴恶之君毁之，究属只手遮日，仰面唾天，适自形其少知少见，妄作妄为之过咎耳，于佛究何损哉？又有外彰辟拨之名，内取修证之实。由宋以来，凡儒门大宗，莫不皆然。光所谓诚意正心，由此致有欠缺者，实属决定论也。</p><p class="p-trans">想做真佛，必须先从为真儒开始。如果对于儒家教导的正心诚意、克己复礼、主敬存诚、孝友弟恭等道理不能严持操守、躬身力行，那么修行的根基就不牢固，怎么能学佛呢？遴选忠臣良将要在孝子当中，那些行为有悖于儒家宗旨的人，怎么能担荷如来家业上续佛慧命、下化众生呢？佛法广大无边，包罗万象，世间法和出世间法没有一个不在佛法范围之内。世上有人拘泥于狭隘短浅的见识，往往认为劝人出家有悖于世间伦理纲常，于是不去深入了解，反而加以诽谤诋毁。结果因噎废食，自丧性命，实在非常可怜啊！如果能放开眼界，就会知道佛法流布中外，二千年来佛道盛行，经历很多圣君贤相、杰士伟人的护持传布，其中肯定存在着非凡情所能测度的真道啊！就算有一两个拘泥于儒家的人批驳佛教，暴恶的君王摧毁它，结果也只能如以手遮日、仰面唾天罢了，恰恰显示出他们的少知少见、贸然妄作妄为的过失，于佛法究竟又有什么损伤呢？还有人外表上批驳佛教，心里却秘密汲取佛法修证的实质。从宋朝以来，儒家的大修行人，无不是这样做的。所以我所认为的儒家的诚意正心从这点上就有了欠缺，实属决定无疑之论。</p></div>
 <a class="seg-src linked" href="/a/zg1-063/">卷一·书一·复汪梦松居士书</a>
-<div class="para-pair"><p class="p-orig">学佛一事，原须克尽人道，方可趣向。若于孝弟忠信、礼义廉耻等事，一不实践，虽终日奉佛，佛岂祐之哉？良以佛教该世出世间一切诸法。故于父言慈，于子言孝。各令尽其人道之分，然后修出世之法。譬如欲修万丈高楼，必先坚筑地基，开通水道。则万丈高楼，方可增修，且可永久不坏。若或地基不坚，必至未成而坏。语云：“选忠臣于孝子之门。”学佛者亦复如是。昔白居易问鸟窠禅师曰：“如何是佛法大意？”师曰：“诸恶莫作，众善奉行。”欲学佛法，先须克己慎独，事事皆从心地中真实做出。若此人者，乃可谓真佛弟子。若其心奸恶，欲借佛法以免罪业者，何异先服毒药，后服良药，欲其身轻体健，年延寿永者，其可得乎？</p><p class="p-trans">学佛一事，原本就必须先努力做好人，才可趋向佛道。如果对于孝悌忠信、礼义廉耻等这些道理不一一加以实践，虽然整天奉行佛法，佛怎么会保佑他呢？由于佛法涵盖出世入世一切诸法，所以对于做父亲的人就说慈爱，对于做儿子的人就说孝顺，让每个人都尽到做人的本分，然后修习出世间佛法。譬如想要修万丈高楼，必先坚筑地基、开通水道，则万丈高楼才可以修上去，并且可长久不坏；如果地基不坚固，必然导致楼未修成就败坏了。俗语说：选忠臣于孝子门中。学佛的人也是如此。从前白居易问鸟窠禅师说:“什么是佛法大意？”禅师说:“诸恶莫作，众善奉行。”想要学佛法，首先必须克已复礼、慎独寡过，事事都从心地里真实做出，这样的人才算是真正的佛弟子。如果他的心地奸恶，想要借佛法以免除罪业，无异于先服毒药，后服良药而想让自己身轻体健、延年益寿，这怎么可能呢？</p></div>
+<div class="para-pair"><p class="p-orig">学佛一事，原须克尽人道，方可趣向。若于孝弟忠信、礼义廉耻等事，一不实践，虽终日奉佛，佛岂祐之哉？良以佛教该世出世间一切诸法。故于父言慈，于子言孝。各令尽其人道之分，然后修出世之法。譬如欲修万丈高楼，必先坚筑地基，开通水道。则万丈高楼，方可增修，且可永久不坏。若或地基不坚，必至未成而坏。语云：“选忠臣于孝子之门。”学佛者亦复如是。昔白居易问鸟窠禅师曰：“如何是佛法大意？”师曰：“诸恶莫作，众善奉行。”欲学佛法，先须克己慎独，事事皆从心地中真实做出。若此人者，乃可谓真佛弟子。若其心奸恶，欲借佛法以免罪业者，何异先服毒药，后服良药，欲其身轻体健，年延寿永者，其可得乎？</p><p class="p-trans">学佛一事，原本就必须先努力做好人，才可趋向佛道。如果对于孝悌忠信、礼义廉耻等这些道理不一一加以实践，虽然整天奉行佛法，佛怎么会保佑他呢？由于佛法涵盖出世入世一切诸法，所以对于做父亲的人就说慈爱，对于做儿子的人就说孝顺，让每个人都尽到做人的本分，然后修习出世间佛法。譬如想要修万丈高楼，必先坚筑地基、开通水道，则万丈高楼才可以修上去，并且可长久不坏；如果地基不坚固，必然导致楼未修成就败坏了。俗语说：选忠臣于孝子门中。学佛的人也是如此。从前白居易问鸟窠禅师说:“什么是佛法大意？”禅师说:“诸恶莫作，众善奉行。”想要学佛法，首先必须克己复礼、慎独寡过，事事都从心地里真实做出，这样的人才算是真正的佛弟子。如果他的心地奸恶，想要借佛法以免除罪业，无异于先服毒药，后服良药而想让自己身轻体健、延年益寿，这怎么可能呢？</p></div>
 <a class="seg-src linked" href="/a/zg1-122/">卷二·书二·与丁福保居士书</a>
 <div class="para-pair"><p class="p-orig">大丈夫能令文章盖天下，功业宣宇宙，而不能断惑证真，了生脱死者，以著于外而遗其内，著于有为之末，而遗其无为之本也。世间人谁能一一占全？吾人但取其克尽伦常，力修净业即已，何暇计其他哉！</p><p class="p-trans">能令文章超胜天下、功业广宣宇宙的大丈夫，却不能断惑证真、了生脱死，是因为他执著于外在的功名利禄而却忘掉了内心的修行，注重于有为法的细枝末节，而忘掉了内心本性的根本。世间人谁能一一占全根本与枝末？我们只要能够克尽自己的伦常本分、致力修习净业就足够了，哪里有闲暇时间思量其他的事情呢？</p></div>
 <a class="seg-src linked" href="/a/zg1-139/">卷二·书二·复马契西居士书四</a>
@@ -145,10 +171,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

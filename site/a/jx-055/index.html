@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"55、复善觉大师书（民国二十九年二月 附来书）","item":"https://wenchao.foyue.org/a/jx-055/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"55、复善觉大师书（民国二十九年二月 附来书）","acceptedAnswer":{"@type":"Answer","text":"示普通法门与净土法门的区别，解释唯除五逆，诽谤正法 【来信】 【来信】印公老法师慈鉴：久仰您德高望重，遗憾没能亲承您的教诲。弟子自出家以来，对于净土法门，深生信愿，依法行持，已经很久了。 近来阅读《佛法与科学之比较研究》，这本书中有吕碧城女士写给王季同居士的书信，说到四十八愿中有“唯除五逆”这一句，而《观无量寿佛经》又许可造作五逆重罪的人往生，经文之间互相冲突，因而退失了信心。 王季同的回答，不是很详尽。弟子业障深重多疑，在这个地方也很疑惑，而且恐怕他人也有同样的疑惑。所以特别给您写信，肯请您慈愍，详细地为弟子们开示。使得弟子以及现在未来的一切众生，除疑生信，不胜感谢之至。 又，四十八愿中，“唯除五逆”之下，还有“诽谤正法”四个字，而《观经》中没有。不知道《观经》因为没有这四字，与《无量寿经》成不成冲突呢？ 【回信】 【印祖回信】净土法门，是佛法中的特别法门，它的利益与普通法门大不相同。从古至今有很多按照普通法门来诠释净土法门，由此自误误人，而又自认为是宏法利生的人，太多太多了。 他们一开始的错误在于认识不到佛力与自力大小难易的不同。将依靠佛力的法门，硬是用依靠自力的法门来解释，而混为一谈，因此导致这样的错误。 假使知道佛力不可思议，不能拿具缚凡夫的修持之力，与之相提并论，那么所有疑惑不信之心，就会化为乌有。 至于《无量寿经》中的“乃至十念”，全部都摄受，“唯除五逆，诽谤正法”，这是针对人们平时来说的，并不是针对临终。 因为他既然犯有五逆的极重之罪，又加上邪见深重，诽谤正法，认为佛所说的超凡入圣，了生脱死，以及念佛往生之法，都是为欺骗愚夫愚妇信奉佛教说的，实际上并没有这回事。由于有这样的极大罪障，纵然他或许有一念十念的善根，由于没有极度惭愧，极度信仰的心，所以不能往生。 而《观经》中的下下品往生，乃是针对临终时阿鼻地狱相现前的时候来说的。虽然没有明说这个人诽谤正法，而他既然"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -154,10 +180,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

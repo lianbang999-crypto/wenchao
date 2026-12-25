@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"573、《龙舒净土文》的内容和宗旨是什么？","item":"https://wenchao.foyue.org/a/q600-573/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"573、《龙舒净土文》的内容和宗旨是什么？","acceptedAnswer":{"@type":"Answer","text":"龙舒著净土文，发挥儒佛之心宗，普遍倡导。言浅而典，理深而著。俯顺劣机，循循善诱，曲尽婆心，无所不至。其书以真信切愿，持佛名号，即生决定往生为宗。详观断疑生信，普劝修持，则上中下三根，无根不被，信愿行三法，无法不彰矣。 自从佛教流传到中国，慧远大师开创莲社。之后禅宗、教下的高僧大德，没有不弘扬赞叹净土法门的，如智者大师、慈恩大师、清凉国师、永明大师等。因为净土法门，是初学者进入佛法的第一要门，也是《华严经》成佛的最后一著。从那之后，通身烦恼惑业的凡夫们，仗着阿弥陀佛慈悲愿力而了脱生死的，数目不是算数譬喻所能知道的啊。 南宋时，净土宗有一位大德——王龙舒居士。居士名日休，字虚中。他乘愿再来，以身说法。虽然身在尘俗，但是不娶妻子。虽然进了官学，但是不入官场。 龙舒居士发挥儒、佛的心法宗要，用以教授有信心的子弟。又想让大家全都往生极乐世界，于是就编写了这本书，普遍倡导。书中的言语浅显而又精要，书中的义理深广而且显著。俯顺劣等根机，循循善诱。委曲婉转，用心良苦，无所不至。 担心众生会怕难而不愿意修行，所以用“晨朝十念”，作为普遍摄受各种根机众生的最胜方便法。等他们渐渐深入，就像得到了美味佳肴，一旦尝到其中的滋味，那么日常生活当中，自然会诚恳信奉，唯佛是念。并不是限定在喝一壶茶的时间啊。如果能具足真信、切愿，一生当中都坚持晨朝十念，那么命终决定往生西方。何况是更加用功修行的人呢？ 其书以真信切愿，持佛名号，即生决定往生为宗。详观断疑生信，普劝修持，往生事迹，特为劝谕等，以及居士一生所行，末后所现，则上中下三根，无根不被，信愿行三法，无法不彰矣。爰付剞劂，普遍流通。企酬释迦说法，诸佛证明，列祖传灯，居士著书之大慈悲心于刹尘海滴云耳。"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -139,10 +165,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

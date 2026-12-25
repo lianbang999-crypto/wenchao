@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"58、复宁德晋居士书九","item":"https://wenchao.foyue.org/a/jx-058/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"58、复宁德晋居士书九","acceptedAnswer":{"@type":"Answer","text":"示在家人念佛功课 你的信都看过了，五元钱收到，不要挂念。你所立的课程，杂乱无章。早起洗漱以后，到佛前烧一柱或三炷香，念《香赞》一遍，香云盖菩萨三称。 一心顶礼常住十方三宝（三称三拜，或一称一拜），一心顶礼本师释迦牟尼佛，一心顶礼阿弥陀佛，一心顶礼观世音菩萨，一心顶礼大势至菩萨，一心顶礼准提菩萨，一心顶礼摩利支天菩萨，一心顶礼清净大海众菩萨，（各三拜，或一拜完毕，念）“南无莲池海会佛菩萨”三称。 即念《阿弥陀经》一遍，《往生咒》三遍。如果加念《准提咒》、《摩利支天咒》等也可以。就接着念《赞佛偈》。偈念完，就念“南无西方极乐世界大慈大悲阿弥陀佛”。随即念“南无阿弥陀佛”，或者几百声，或者一千声，应当旋绕念，或者绕念一半，坐念一半。 佛号将要念完，就回归原位。佛号念完，就跪着念观世音菩萨、大势至菩萨、准提菩萨、清净大海众菩萨，各三称。念毕，就念《发愿文》。《发愿文》念完，就念《三皈依》。念完就礼佛而退。或者可以早晨念《大悲咒》、《准提咒》、《往生咒》、《白衣大士神咒》、《摩利支天咒》、《六字大明咒》等咒，各一遍，念完。念《心经》，如《朝暮课诵》中的次序仪式。 晚课念《阿弥陀经》、《大忏悔文》，念佛等仪轨如前。早晚《香赞》不念也可以。丛林中，初一、十五做功课，则先念《香赞》，其他的日子都不念。平日早晚课诵念《香赞》是居士中那些好张罗的人所立的。 丛林中做功课，大家到齐，礼佛三拜，即念（早课念“南无楞严会上佛菩萨”，念《楞严咒》；晚课念“南无莲池海会佛菩萨”，念《阿弥陀经》）。在家人虽然可以随意自立章程，然而不可有几起几落的紊乱无章。 《观世音菩萨梦授经》，虽然有利益，但不必念，因为经咒很多，何必念这部经。《心经》的功德极大，为什么不念。凡是修持，总以简略为适宜，如果所念的太多，反而不如专念一种为好。 现在的人民，没有一天不在水深火热中，应该加念观世音菩萨若干声。或者另外找个时间，或"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -147,10 +173,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

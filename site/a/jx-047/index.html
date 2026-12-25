@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"47、复顾显微居士书","item":"https://wenchao.foyue.org/a/jx-047/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"47、复顾显微居士书","acceptedAnswer":{"@type":"Answer","text":"你的那个朋友，对于佛学的种种个人情见，以及他给你的回信中，尽管只有几百字。因为对因果、空有、事理、性相等混乱不清，所以导致他对《金刚经》、净土法门，全都不依靠佛的真实语而生信心，却自己胡乱地用与正理相违的东西来推究。想要成为超出常人的大智慧人，而不肯像愚夫愚妇一样老实念佛求生净土。他自认为是理上的障碍，而实际上是业障蒙蔽了心。如同盲人看太阳，根本看不到光亮，反而说看见的人弄错了，这不是太悲哀了吗。 这种知见，实在不容易破除。何况我所说的，语言支离破碎，义理又不透彻。会更加滋长他的疑惑，有损无益。想要不回答，又恐你会责怪。权且就妄自评说几句，算是搪塞责任。祈望你不要将这封信寄给你那位朋友，否则，或许难免要被撕碎践踏了。 如果就我的文章来说，那么被撕碎践踏是很合适的；然而文中的内容，不是引用经典的原文，就是宗主于经典的义理。并且文字又是世间的至宝，如果被他践踏，不但他自己获罪不浅，就连你和我也获罪不浅啊。 现在代替你给他回信说：仔细阅读了你的来信，里面的种种议论，用一句话概括，就是以凡夫的知见来妄自测度佛的智慧罢了。况且我们每个人从出生到老死，无论内在的身心，还是外在的一切境界，哪一样我们能知其所以然呢。从我们有知觉以后，看见前人的所作所为，我们自己也就照样去做。于是得以长大成人，诸事顺利，身心安乐，从生到死，受用自在。 如果按照你来信所说的，自己要是不明白佛的所以然，以及净土是怎么一回事。那么虽然看到佛和祖师的真实语，也不肯因此生起信心。照此类推，你每天都要吃饭穿衣。那么饿了吃饭，冷了穿衣的所以然，你知道还是不知道呢？如果说你知道，那么＂知道＂这个的主体是什么，请明明白白的指出来。如果指不出来，却还按照前人的规矩穿衣吃饭，那为什么对于了生脱死的第一妙法，却又必定要先知道其所以然，然后才肯生信，而断然不肯因为佛和祖师的真实语而生信呢？ 另外，你生病了要吃药。是先看完了本草脉诀，"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -135,7 +161,7 @@
 <div class="para-pair"><p class="p-orig">若指不出自己之有无，欲先知佛为有无，乃狂妄无谓之问，非切己穷理之问也。佛毕竟是有，因汝凡情未涤，决不能见。阁下自己亦是有，因汝五蕴未空，亦不能离色受想行识，的的指出也。</p><p class="p-trans">如果你指不出自己的有无，却要先问佛的有无，这是狂妄无知的发问，不是切合自身穷究真理的发问。佛毕竟是有的，然而因你凡夫情见没有涤除，所以决定不能见到；阁下自己也是有的，而因为你五蕴未空，从而也不能在色受想行识之外，明明白白地指出来。</p></div>
 <div class="para-pair"><p class="p-orig">金刚经令发菩提心菩萨，发心度尽一切众生，令其皆证无余涅槃，而不见有一众生得灭度者。不住色声香味触法而行布施。布施为六度万行之首，举布施则持戒忍辱精进禅定智慧，乃至万行，皆当不住色声香味触法而修。</p><p class="p-trans">《金刚经》中让发菩提心的菩萨们，发心度尽一切众生，让一切众生都证入圆满无余的涅槃，而不见有一个众生得灭度。“不住色声香味触法而行布施”。布施是六度万行之首，以布施为例，那么持戒、忍辱、精进、禅定、智慧，乃至万行，都应当不住色声香味触法而修。</p></div>
 <div class="para-pair"><p class="p-orig">此经文略，唯举布施以该其余。应无所住而生其心，无我人众生寿者相，修一切善法。如上所说，且道是有相耶，是无相耶。如此广大光明之相，逼塞太虚，而谓之为无，是何异于生盲乎哉。</p><p class="p-trans">这是经文省略，只是举布施来概括其余的五度万行。“应无所住而生其心”，无我、人、众生、寿者相，修一切善法。如上面所说的这些，你说是有相还是无相呢？如此广大光明之相，完全充塞于太虚，却称它为无，这与盲人有什么两样呢？</p></div>
-<div class="para-pair"><p class="p-orig">其言无一众生得度，不住相，无相，无所住者，欲人不滞凡情圣见之执著相耳。其言度尽众生，行布施，生心，修善法，欲人称性修习自利利他之法，以期自他同得圆满菩提而后已。不于此中著眼，妄执无相为究竟。与噇酒糟汉同一知见，尚得谓有智慧人乎。</p><p class="p-trans">经中说“无一众生得度”，“不住相”，“无相”，“无所住”，都是要我们不滞碍于凡情圣见的执著相而已。经中说“度尽众生”，“行布施”，“生心”，“修善法”，是想要我们称性修习自利利他之法，以期望自他，同得圆满菩提才罢休。不从此处着着手，却错误地执着无相为究竟。这与吃酒糟的愚痴人是同一种知见，还能称得上是有智慧的人吗。</p></div>
+<div class="para-pair"><p class="p-orig">其言无一众生得度，不住相，无相，无所住者，欲人不滞凡情圣见之执著相耳。其言度尽众生，行布施，生心，修善法，欲人称性修习自利利他之法，以期自他同得圆满菩提而后已。不于此中著眼，妄执无相为究竟。与噇酒糟汉同一知见，尚得谓有智慧人乎。</p><p class="p-trans">经中说“无一众生得度”，“不住相”，“无相”，“无所住”，都是要我们不滞碍于凡情圣见的执著相而已。经中说“度尽众生”，“行布施”，“生心”，“修善法”，是想要我们称性修习自利利他之法，以期望自他，同得圆满菩提才罢休。不从此处着手，却错误地执着无相为究竟。这与吃酒糟的愚痴人是同一种知见，还能称得上是有智慧的人吗。</p></div>
 <div class="para-pair"><p class="p-orig">信有何难起，疑有何难去。汝决定不肯起，决定不肯去。虽佛亲与之说法，亦无如之何，况吾侪具缚凡夫乎。</p><p class="p-trans">信有什么难生起的，疑有什么难去除的。你决定不肯起信，决定不肯去疑。即使佛亲自对你说法，也没有办法，何况我们这些通身都被系缚的凡夫呢。</p></div>
 <p class="p-trans">信有什么难以生起的，疑有什么难以去除的。如果你决定不肯起信，决定不肯去疑。即使佛亲自对你说法，也没有办法，何况我们这些具缚凡夫呢。</p>
 <div class="para-pair"><p class="p-orig">欲知佛之虚实，净土文，西归直指，所论之理，所载之事，何不于此起信断疑。将谓此种言论事迹，皆系妄造谣言，不堪寓目乎。若作此见，则灵魂决定不堕余五道，唯在阿鼻地狱，尽未来际。长享随心所现之镬汤炉炭剑树刀山，种种自在受用之乐境耳。其为乐也，莫能喻焉。</p><p class="p-trans">想知道佛的虚实，为什么不以《净土文》、《西归直指》这两本书中所述的理论、所载的事实来启发信心，断除疑惑？莫非你又要说书中的理论和事迹，都是别人妄造的谣言，不值得一看吗。如果你还是持这种见解，那么你的灵魂一定不会投生到其他的五道，而只会生在阿鼻地狱。尽未来际，长久地在地狱里自在享受随心所现的油锅、铜炉、剑树、刀山等种种难以言表的“快乐境界”，这种“快乐”实在是无法用语言描述的啊。</p></div>
@@ -183,10 +209,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

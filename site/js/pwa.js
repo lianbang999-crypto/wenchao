@@ -99,12 +99,12 @@
       'background:var(--paper,#f6f1e6)', 'color:var(--ink,#322a1e)',
       'border-top:1px solid var(--line,#d9cdb2)',
       'box-shadow:0 -6px 24px rgba(0,0,0,.12)',
-      'font-family:var(--serif,serif)', 'font-size:14px', 'line-height:1.45',
+      'font-family:var(--serif,serif)', 'font-size:var(--a2-fs,14px)', 'line-height:var(--a2-lh,1.45)',
       'animation:a2hs-up .28s ease both'
     ].join(';');
     bar.innerHTML =
       '<span aria-hidden="true" style="flex:0 0 auto;width:34px;height:34px;border-radius:8px;' +
-      'background:var(--cinnabar,#b03a26);color:var(--paper,#f6f1e6);display:flex;' +
+      'background:var(--a2-seal,var(--cinnabar,#b03a26));color:var(--a2-seal-ink,var(--paper,#f6f1e6));display:flex;' +
       'align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:-1px">文钞</span>' +
       '<div style="flex:1 1 auto;min-width:0">' + inner + '</div>';
 
@@ -112,7 +112,7 @@
     close.setAttribute('aria-label', '关闭');
     close.textContent = '✕';
     close.style.cssText = 'flex:0 0 auto;border:0;background:transparent;color:var(--ink,#322a1e);' +
-      'opacity:.5;font-size:16px;line-height:1;padding:.3rem;cursor:pointer';
+      'opacity:var(--a2-xop,.5);font-size:var(--a2-x,16px);line-height:1;min-width:var(--a2-min,0px);min-height:var(--a2-min,0px);padding:var(--a2-xpad,.3rem);cursor:pointer';
     close.onclick = dismiss;
     bar.appendChild(close);
 
@@ -131,9 +131,9 @@
     if (!bar) return;
     var btn = document.createElement('button');
     btn.textContent = '安装';
-    btn.style.cssText = 'flex:0 0 auto;margin-left:.5rem;border:0;border-radius:8px;' +
-      'background:var(--cinnabar,#b03a26);color:var(--paper,#f6f1e6);' +
-      'font-family:inherit;font-size:14px;font-weight:600;padding:.42rem .9rem;cursor:pointer';
+    btn.style.cssText = 'flex:0 0 auto;margin-left:.5rem;border:0;border-radius:var(--r-btn,8px);min-height:var(--a2-min,0px);box-sizing:border-box;' +
+      'background:var(--brand,#b03a26);color:var(--on-brand,#f6f1e6);' +
+      'font-family:inherit;font-size:var(--a2-fs,14px);font-weight:600;padding:var(--a2-pad,.42rem .9rem);cursor:pointer';
     btn.onclick = function () {
       // 不用 .finally()：它要 Chrome 63+，比本站的兼容下限还高一档。
       // 两个回调都收口到 dismiss，等价于 finally。
@@ -163,18 +163,18 @@
       // 微信/QQ 等内置浏览器会拦下 apk 下载，直接给按钮只会让人点了没反应，
       // 故这里只讲怎么绕出去，不放下载键。
       bar = banner('<b>莲宝：佛乐的新安卓应用</b><br>' +
-        '<span style="opacity:.75">请点右上角「⋯」→ 在浏览器中打开 lotus.foyue.org</span>');
+        '<span style="color:var(--a2-sub,inherit);opacity:var(--a2-sub-op,.75)">请点右上角「⋯」→ 在浏览器中打开 lotus.foyue.org</span>');
       return;
     }
     bar = banner('<b>莲宝：佛乐的新安卓应用</b><br>' +
-      '<span style="opacity:.75">念佛、读文钞、听经、记手账 · 免费</span>');
+      '<span style="color:var(--a2-sub,inherit);opacity:var(--a2-sub-op,.75)">念佛、读文钞、听经、记手账 · 免费</span>');
     if (!bar) return;
     var a = document.createElement('a');
     a.href = url;
     a.textContent = '看看';
-    a.style.cssText = 'flex:0 0 auto;margin-left:.5rem;border:0;border-radius:8px;' +
-      'background:var(--cinnabar,#b03a26);color:var(--paper,#f6f1e6);text-decoration:none;' +
-      'font-family:inherit;font-size:14px;font-weight:600;padding:.42rem .9rem;cursor:pointer';
+    a.style.cssText = 'display:inline-flex;align-items:center;flex:0 0 auto;margin-left:.5rem;border:0;border-radius:var(--r-btn,8px);min-height:var(--a2-min,0px);box-sizing:border-box;' +
+      'background:var(--brand,#b03a26);color:var(--on-brand,#f6f1e6);text-decoration:none;' +
+      'font-family:inherit;font-size:var(--a2-fs,14px);font-weight:600;padding:var(--a2-pad,.42rem .9rem);cursor:pointer';
     a.onclick = function () { setTimeout(dismiss, 400); };   // 点了就别再纠缠
     bar.insertBefore(a, bar.lastChild);     // 放在关闭按钮之前
   }

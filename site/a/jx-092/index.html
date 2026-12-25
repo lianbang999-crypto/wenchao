@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"92、一切念佛人往生及不往生之证据","item":"https://wenchao.foyue.org/a/jx-092/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"92、一切念佛人往生及不往生之证据","acceptedAnswer":{"@type":"Answer","text":"净土特别法门，不得以通途教理而论 如来一代时教所说的一切法门，都是令众生修习戒定慧，断除贪瞋痴。了脱幻妄的生死，证悟真常的心性。然而众生的根机有利有钝，烦惑有厚有薄。根机利、烦惑薄的人，或许可以当生了生死，或许二、三、四、五生了生死。 根机钝、烦惑厚的人，十、百、千、万生，或十、百、千、万劫，依旧不能了生死。这是依通途教理修持来论说。就是仗自己修习戒定慧的力量，断尽贪瞋痴烦惑，这种困难，难如登天。任凭你见地高超，功夫精深，功德广大，智慧广大。如果三界内的见思惑，没有断尽，决定不能出三界之外来了脱生死。 唯有念佛法门，全仗阿弥陀佛大慈悲愿力，如果具足真信切愿，至诚恳切，念佛名号，求生西方的人，无论根机的利钝，烦惑的厚薄，都能在现生临命终时，蒙佛慈力亲垂接引，往生西方。往生之后，见思烦恼，不特意断除而自然断除。 因为西方极乐世界的境缘殊胜，一一都能增长人的功德智慧，绝没有令人生起贪瞋痴的境缘。这是如来一代时教中的特别法门，不能用通途教理来论说。世间有深通禅宗、教理，不相信净土法门的人，大概是因为用通途教理，来论说特别法门。假使他们知道这是特别法门，那么就会自己行持、教化他人，不敢违背了。 张福泉的婶母刘氏，生性淳朴笃实，这是她的宿根。生病后相信张福泉、宗净等人所说的净土法门，而念佛。又加上家人的助念，所以能够吉祥往生，脸色比生前变得殊胜。有过十四个小时，全身冷透，头顶仍然温暖，肢体柔软，苍蝇不到屋里等瑞相。 按《大集经》中讲说临终征验偈说：顶圣眼天生，人心饿鬼腹，畜生膝盖离，地狱脚板出。因为人将要死亡的时候，热气从下往上走的，超生善道。热气从上往下走的，堕落恶道。如果全身冰冷，只有头顶上热的，必定往生西方，进入圣道；眼睛以及额颅热的，投生天道；心口热的，投生人道；肚腹热的，投生饿鬼道；膝盖热的，投生畜生道；脚板热的，投生地狱道。 念佛的人，如果是一心念佛，不念世间的家业、儿女，"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -141,10 +167,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

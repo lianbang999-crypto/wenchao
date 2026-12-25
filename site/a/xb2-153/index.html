@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"宗道名说（民十九年） · 印光法师文钞","description":"未生儿，法名宗道，此名即作毕生之称呼，不必更起乳名，冠名并字与号也。何以故，欲其顾名思义以自淑，复以表率一切也。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-153/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-153/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"宗道名说（民十九年）","item":"https://wenchao.foyue.org/a/xb2-153/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -125,7 +151,7 @@
 <div class="para-pair"><p class="p-orig">又须惩忿窒欲，闲邪存诚，诸恶莫作，众善奉行。则于乡里作一表率，咸可相观而善矣。</p><p class="p-trans">还必须惩忿窒欲（克制愤怒、抑制嗜欲），闲邪存诚（防止邪念、心怀诚敬），诸恶莫作，众善奉行。那么就能在乡里作一个表率，大家都可以互相观察学习而向善了。</p></div>
 <div class="para-pair"><p class="p-orig">又须志诚念佛，求生西方，自行化他，同生净土，亲证本具佛性，宗道之名，方得其实也。愿常以此教之。</p><p class="p-trans">另外，还必须志诚念佛，求生西方，自行化他，同生净土，亲证本具的佛性，（这样）宗道这个法名，才真正名副其实。希望将来经常用这些道理来教导他。</p></div>
     </article>
-    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【乳名、冠名、字、号】</span>乳名：即小名。指人小儿时期所起用的名字。表达了父母对孩子的爱。“小名”一般只在家庭和亲朋好友之间使用。冠名：男子到了二十岁成人，要举行冠礼，这标志着本人要出仕，进人社会。要取正式的名。字：字往往是名的补充或解释，这叫“名字相应”，互为表里，故字又称作“表字”。古人的名，主要用于自称；古人的字，主要用于他称。彼此地位相当者，尊称别人用字不用名，谦称自己用名不用字；而长辈对晚辈、老师对学生、上级对下级，也可以称名而不称字，这样显得更亲切。如果说起名是为了分彼此，那么取字就是为了明尊卑。这是名与字功能的基本区别。号：在古代有的人除名、字外，还有“号”。号是人的别称，所以又叫“别号”。号的实用性很强，除供人呼唤外，还用作文章、书籍、字画的署名。如：苏轼，字子瞻，号“东坡居士”，世人称其为“苏东坡”。</p>
+    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【乳名、冠名、字、号】</span>乳名：即小名。指人小儿时期所起用的名字。表达了父母对孩子的爱。“小名”一般只在家庭和亲朋好友之间使用。冠名：男子到了二十岁成人，要举行冠礼，这标志着本人要出仕，进入社会。要取正式的名。字：字往往是名的补充或解释，这叫“名字相应”，互为表里，故字又称作“表字”。古人的名，主要用于自称；古人的字，主要用于他称。彼此地位相当者，尊称别人用字不用名，谦称自己用名不用字；而长辈对晚辈、老师对学生、上级对下级，也可以称名而不称字，这样显得更亲切。如果说起名是为了分彼此，那么取字就是为了明尊卑。这是名与字功能的基本区别。号：在古代有的人除名、字外，还有“号”。号是人的别称，所以又叫“别号”。号的实用性很强，除供人呼唤外，还用作文章、书籍、字画的署名。如：苏轼，字子瞻，号“东坡居士”，世人称其为“苏东坡”。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【主得其权】</span>“当杂念起时，格外提起全副精神念佛，不许他在我心里作怪。果能如此常念，则意地自然清净。当杂念初起时，如一人与万人敌，不可稍有宽纵之心。否则彼作我主，我受彼害矣。若拌命抵抗，彼当随我所转，即所谓转烦恼为菩提也。”（《印光法师文钞三编·卷二·复叶福备居士书一》）</p>
 <p class="note-item"><span class="note-n">[3]</span><span class="note-term">【欺主而作祸】</span>本师释迦牟尼佛在《四十二章经》中说：“慎勿信汝意，汝意不可信；慎勿与色会，色会即祸生；得阿罗汉已，乃可信汝意。”</p></section>
     <p class="art-source">本篇出自 <a href="/v/xb2/">续编 · 下册</a> · 卷下 · 记</p>
@@ -140,10 +166,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

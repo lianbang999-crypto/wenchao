@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"灵岩山笃修净土道场启建大殿记（民二十四年） · 印光法师文钞","description":"华严妙典，理事圆融。理由事显，事由理成。理事各臻其极，圆证毗卢法身。以故如来初成正觉，与十住，十行，十回向，十地，等觉，四十一位法身大士，说如来自证法门诸因果法。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb2-076/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb2-076/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 下册","item":"https://wenchao.foyue.org/v/xb2/"},{"@type":"ListItem","position":3,"name":"灵岩山笃修净土道场启建大殿记（民二十四年）","item":"https://wenchao.foyue.org/a/xb2-076/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -127,7 +153,7 @@
 <div class="para-pair"><p class="p-orig">于摩竭提国王宫中，说净业三福，十六妙观。俾一切众生，悉知是心作佛，是心是佛，诸佛正遍知海，从心想生。则是心作众生，是心是众生，众生烦恼业海，从心想生之义，已著于言外。果能深明此义，谁肯枉受轮回。末明九品生因，以期各修上品。是为观无量寿佛经。</p><p class="p-trans">佛在摩竭提国王宫中，宣说净业三福，十六妙观。使得一切众生，全都懂得“是心作佛，是心是佛，诸佛正遍知海，从心想生”这个妙理。那么，是心作众生，是心是众生，众生烦恼业海，从心想生的含义，也已经显明在言外了。人们果真能够深明这个义理，谁又肯枉受轮回呢？最后说明九品往生的因缘，以期人人都能修习上品往生之因。这就是《观无量寿佛经》。</p></div>
 <div class="para-pair"><p class="p-orig">于舍卫国给孤独园，说净土依正妙果令生信。劝闻者应求往生以发愿。令行者执持名号以立行。信愿行三，为净土法门之纲宗。具此三法，或毕生执持，已得一心。或临终方闻，止称十念。均得蒙佛接引，往生西方。是为阿弥陀经。</p><p class="p-trans">佛在舍卫国给孤独园，宣说净土的依正庄严妙果，来使众生生信。劝进听闻到这个法门的人，应当发愿来求往生。让修行此法门的人执持名号来立行。信、愿、行三资粮，是净土法门的纲要、宗旨。只要具足这三法，不管是一生执持名号，已经得到一心不乱；还是在临终时方才闻法，只是十念称名，都能承蒙阿弥陀佛的接引，往生西方。这就是《阿弥陀经》。</p></div>
 <div class="para-pair"><p class="p-orig">此三，乃专说净土之经。而阿弥陀经，言简义丰，摄机尤普。以故禅教律诸宗，皆奉为日课焉。</p><p class="p-trans">这三部经，是专门宣说净土法门的经典。而且《阿弥陀经》，言辞简略、义理丰瞻，收摄的根机尤其普遍。所以禅宗、教下、律宗诸多宗派，都将《阿弥陀经》尊奉为日课。</p></div>
-<div class="para-pair"><p class="p-orig">诸大乘经，带说净土者，多难胜数。而楞严经大势至念佛圆通章，实为念佛最妙开示。果能如子忆母，都摄六根，净念相继而念，岂有不现前当来，必定见佛，近证圆通，远成佛道乎哉。</p><p class="p-trans">各大乘经中，兼带宣说净土的，多的难以胜数。而其中《楞严经·大势至念佛圆通章》，的确是念佛的最微妙开示。修行人果真能够“如子忆母”，“都摄六根，净念相继”地念佛，哪里有不能“现前当来，必定见佛”，近证圆通，远成佛道的呢？</p></div>
+<div class="para-pair"><p class="p-orig">诸大乘经，带说净土者，多难胜数。而楞严经大势至念佛圆通章，实为念佛最妙开示。果能如子忆母，都摄六根，净念相继而念，岂有不现前当来，必定见佛，近证圆通，远成佛道乎哉。</p><p class="p-trans">各大乘经中，兼带宣说净土的，多得难以胜数。而其中《楞严经·大势至念佛圆通章》，的确是念佛的最微妙开示。修行人果真能够“如子忆母”，“都摄六根，净念相继”地念佛，哪里有不能“现前当来，必定见佛”，近证圆通，远成佛道的呢？</p></div>
 <div class="para-pair"><p class="p-orig">净土法门，乃如来一代时教中之特别法门。虽具足惑业之博地凡夫，但能信愿念佛，即可仗佛慈力，往生西方。纵已证等觉之高位菩萨，犹须回向往生，方可圆满佛果。</p><p class="p-trans">净土法门，是如来一代时教中的特别法门。即使是具足惑业的博地凡夫，只要能够信愿念佛，就可以依仗佛的慈力，往生西方。即使是已经证得等觉的高位菩萨，也仍然必须回向往生极乐世界，才可以圆满佛果。</p></div>
 <div class="para-pair"><p class="p-orig">是知净土法门，其大无外，三根普被，利钝全收。九界众生，舍此则上无以圆成佛道。十方诸佛，离此则下无以普度群萌。一切法门，无不从此法界流。一切行门，无不还归此法界。</p><p class="p-trans">由此可知，净土法门，非常深广，包含一切法门，三根普被，利钝全收。九法界众生，如果舍弃净土法门，就无法向上圆成佛道；十方诸佛，如果舍离这个法门，就无法向下普度一切有情众生。一切法门，无不从此法界流出；一切行门，无不还归此法界。</p></div>
 <div class="para-pair"><p class="p-orig">以其为十方三世一切诸佛，上成佛道，下化众生，成始成终之总持法门。故得九界同归，十方共赞。千经俱阐，万论均宣也。</p><p class="p-trans">因为净土法门，是十方三世一切诸佛，上成佛道，下化众生，成始成终的总持法门。所以得到九法界众生共同归依，十方诸佛共同赞扬。千部经中都阐扬，万部论中都宣讲啊！</p></div>
@@ -152,10 +178,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

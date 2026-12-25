@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"18、复永嘉某居士书三","item":"https://wenchao.foyue.org/a/jx-018/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"18、复永嘉某居士书三","acceptedAnswer":{"@type":"Answer","text":"开示弥陀经当依蕅益要解，受持读诵，为佛门始终正行。看经要具圆顿眼。 学习《阿弥陀经》应当依从蕅益大师的《弥陀要解》。（王耕心所作）《摩诃阿弥陀经衷论》的诠释，有很多随任自己的见解，违背经文义旨的地方，不可依从。 佛为九法界众生说法，（王耕心）怎么可以以自己的智力不能达到，就断定没有这个道理。其中“一日七日”的解释，显然是他以自己的凡夫心来测度九法界。如果像他这样来诠释，哪里只是《阿弥陀经》，不能统摄群机。就是佛陀一代时教的圆顿妙谈，都会因为他自己的智力不能达到彻证，而怀疑是妄语。 谤佛、谤法、谤僧，是不可饶恕的罪过。虽然该书对于下根人有警示启发之处，但因为其伤害净土法门的大体，这是我不敢劝人受持这部书的原因。 净土法门，犹如大海。长江大河流入大海，一杯水一滴水也入于大海。证齐诸佛的等觉菩萨，尚且求往生净土。五逆十恶，也可以加入末品往生之列。怎么能以得到一心不乱以及念佛三昧（的高标准），而拒绝没有得到一心和三昧的人（往生）呢？ 但是，古语云：“取法乎上，仅得其中。”自己决意求生净土，应当要企望达到此上等目标（一心三昧）。但如果说不得一心三昧，就决定不能往生，这又是自行设立条条框框，而不依照佛说了。 净土三经，自古流通，加上《普贤行愿品》为净土四经，怎可不奉为典范准则呢？现在修习净业的人，大多都不知道净土的宗旨，只盲目地依照事相而修。宽泛说来，也可以认为他们是净土宗里的修学者。但严格说来，实际上一百个人中有九十九，都属于无禅无净土之流。怎么能以这种人为准绳呢？ 因为《阿弥陀经》文字简约，义理丰瞻，所以列在日诵当中。其余的三经就随各人分别受持罢了。《阿弥陀经衷论》中所说，有利益的固然多，有妨碍的也有不少。如果没有择法的智慧眼，或者恐怕没有得到其中利益，而备受其中的损害。例如“一日七日”“十念不度”等议论就是如此。 受持读诵经典，是佛门始终的正行。就是禅宗专门从事参究，也是如此受持"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -172,10 +198,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

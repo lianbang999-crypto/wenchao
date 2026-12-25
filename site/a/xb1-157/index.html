@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"致胡子笏居士书（民国二十九年） · 印光法师文钞","description":"相晤以来，首尾七年，世界沧桑，不胜感叹。阁下手书，去秋法度师来山，方得瞻仰，以前年度师到沪即行故也。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/xb1-157/","mainEntityOfPage":"https://wenchao.foyue.org/a/xb1-157/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"续编 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"续编 · 上册","item":"https://wenchao.foyue.org/v/xb1/"},{"@type":"ListItem","position":3,"name":"致胡子笏居士书（民国二十九年）","item":"https://wenchao.foyue.org/a/xb1-157/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -123,7 +149,7 @@
 <div class="para-pair"><p class="p-orig">腊月半后，德森法师函问，何以尚未致书广慧和尚。光以人微言轻，必难见听，故作罢论。德师谓，吾人做事，止期尽己之诚，何得恐人之不见听，而竟令文殊道场，无此一番议论乎。</p><p class="p-trans">腊月十五之后，德森法师写信问我，为什么还没有给广慧和尚写信。我以“人微言轻，必定很难被听取，所以作罢”来回复他。德森法师说：我们做事，只期望竭尽自己的诚心，怎么可以因为害怕他人不听取，而最终让文殊菩萨的道场，没有了这一番中肯的建议呢？</p></div>
 <div class="para-pair"><p class="p-orig">于是遂忘固陋，勉书十纸，略陈葛裘饮食，须适时宜，末法修持，亦当如是。尚祈阁下，愍光愚诚，于和尚前，多方赞襄，或可不致适足取辱，了无所益也。</p><p class="p-trans">于是忘记了自己的固执陋劣，勉强写了十张纸，大略陈述夏穿葛麻，冬穿裘衣，渴了喝水，饿了吃饭，必须适合时宜，末法时期的修持，也应当如此。还祈请阁下，怜愍我的愚诚，在和尚面前，多方协助，或许不致只是招致羞辱，没有一点益处啊！</p></div>
     </article>
-    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【胡子笏】</span>(1876-1943年)字瑞霖，法名妙观，是民国初年佛教中知名的大居士和教育家。他是湖北黄陂人，寄居江陵。为清末翰林，曾留学日本，归国后进人政界。民国初，段祺瑞执政时曾任国务总理。1929年任福建省长。子笏早先颇不信佛，以佛教为迷信，见佛像便毁，见佛经就烧。后偶读《大乘起信论》，顿生信佛之念，遂归太虚大师，弃官信佛，领全家至五台山，居于碧山寺，成为碧山寺护持。在其影响下，三个大学毕业的女儿也削发为尼，与他一起专修密宗。胡子笏于1939年，在广济茅蓬创办了藏文佛学研究院，自任院长，其三个女儿继罗、继木、继欧任教师。</p>
+    <section class="notes-sec"><h3>注 释</h3><p class="note-item"><span class="note-n">[1]</span><span class="note-term">【胡子笏】</span>(1876-1943年)字瑞霖，法名妙观，是民国初年佛教中知名的大居士和教育家。他是湖北黄陂人，寄居江陵。为清末翰林，曾留学日本，归国后进入政界。民国初，段祺瑞执政时曾任国务总理。1929年任福建省长。子笏早先颇不信佛，以佛教为迷信，见佛像便毁，见佛经就烧。后偶读《大乘起信论》，顿生信佛之念，遂归太虚大师，弃官信佛，领全家至五台山，居于碧山寺，成为碧山寺护持。在其影响下，三个大学毕业的女儿也削发为尼，与他一起专修密宗。胡子笏于1939年，在广济茅蓬创办了藏文佛学研究院，自任院长，其三个女儿继罗、继木、继欧任教师。</p>
 <p class="note-item"><span class="note-n">[2]</span><span class="note-term">【先容】</span>语出《文选·邹阳〈于狱中上书自明〉》：“蟠木根柢，轮囷离奇，而为万乘器者，何则？以左右先为之容也。”李善注：“容谓雕饰。”本谓先加修饰，后引申为事先为人介绍、推荐或关说。</p>
 <p class="note-item"><span class="note-n">[3]</span><span class="note-term">【人微言轻】</span>指社会地位低，说话提意见不被别人重视。</p></section>
     <p class="art-source">本篇出自 <a href="/v/xb1/">续编 · 上册</a> · 卷上 · 书</p>
@@ -138,10 +164,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

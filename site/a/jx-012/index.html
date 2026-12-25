@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"白话精选读本","item":"https://wenchao.foyue.org/v/jx/"},{"@type":"ListItem","position":3,"name":"12、复泰顺林介生居士书一","item":"https://wenchao.foyue.org/a/jx-012/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"12、复泰顺林介生居士书一","acceptedAnswer":{"@type":"Answer","text":"开示逆境、圣贤之学和在家学佛法则 我学习儒家，没什么收获，学习佛法，也没有什么成就。离开故乡很久了，想要回去也不能够。每每自己反省思察，真是惭愧惶恐极了。忽然接到你的来信，如同遇到了老朋友。但是您在书信当中过分的称赞我，令人如同面临刀斧刑具啊！祈望以后再有来信，不要再说这些称赞的话。 你哥哥枝芬，在七月十四日见过面。因此询问你修持佛法、以及家境的情况，说你做善事更加努力，道念一天天在增长。但因为家门不幸，儿子夭折，二个孙子还小，你心里很忧虑。我听后不禁慨然长叹。 要知道逆来顺受，才称为乐天知命。修身植德才叫穷理尽性。可惜世间愚痴的人，不知道过去世善恶的因，只看眼前的吉凶祸福。见行善人得到祸害，便认为善不应当做。见作恶的人得到福报，便认为恶不必革除。不知善恶的因果报应，不是一朝一夕形成的，事情发生的原因由来已久。譬如三尺冰冻不是一夜的寒冷所能冻结。百千江河结冰消融，也不是一天的温暖所能消融。切不可面对逆境怨天尤人，更不可对善法犹豫退悔。应该学俞净意的修养身行、袁了凡立命的志向。将会见到二个孙子必定成为品学出众之人，聪慧的后世子孙不断诞生啊！ 至于华严寺的重建，确实有很大的功德。然而居住在深山中，化缘筹钱非常艰难。只可以随缘来做，不应该勉强。有殿堂可以供佛，有寮房可以安身行道，住处有所庇覆，就满足了。何必要建造很多殿宇长廊。不是为了利益自己他人，只是为了取悦世俗人的眼睛吗？ 你那位姓谢的朋友，才志虽然很高，可惜从来没有遇到过精通佛法的人。他所说的：自己后悔时间年纪超过了，难以再学习，这只是就科举考试来说罢了。他不知道学习圣人、贤人的时间，无所谓年龄超过或不超过的。学习也没有困难容易的分别。 为什么这么说呢？孔子七十岁，尚且想要延长寿命来学习《周易》，这是为了免除犯大的过失而作的打算。哪里是为了精熟词义来雄壮文章，得到高官爵位呢？孔子十五岁就专心求学，到了七十岁还要学习。他的年纪"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -162,10 +188,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

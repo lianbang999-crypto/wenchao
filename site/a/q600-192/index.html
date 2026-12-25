@@ -20,6 +20,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"印光法师答念佛600问","item":"https://wenchao.foyue.org/v/q600/"},{"@type":"ListItem","position":3,"name":"192、提倡因果及家庭教育对当今社会和谐和培养后人有什么重要意义？","item":"https://wenchao.foyue.org/a/q600-192/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"192、提倡因果及家庭教育对当今社会和谐和培养后人有什么重要意义？","acceptedAnswer":{"@type":"Answer","text":"如人人知因果报应，则举心动念，皆有所畏惧，而不敢肆纵。故其心不随富贵穷通所转。穷则独善其身，达则兼善天下。少时栽培成性，其至长成，欲令其曲，不可得也。 因果为千圣不易之法也。舍此言治，皆属皮毛之事，决无大好成就。天下不治，匹夫匹妇与有其责。能注重家庭教育及因果报应，则贤才自然蔚起，而天下渐可太平矣。祈与一切人皆以此说恳切告之，亦居尘学道，自未得度，即行度人之一大要事也。 欲家风不坠，非提倡因果不可。欲天下太平，亦非提倡因果不可。此千圣不易之法也。本此法而行之于家，则家齐，行之于国于天下，莫不皆然。舍此言治，皆属皮毛之事，决无大好成就。 今之时世，坏至其极，其原由于不知因果报应，及家庭教育。欲为挽回，宜注重此二法。而家庭教育，尤须注重因果报应。以因果报应，能制人心。除此之外，任凭何法，皆无救药。以心不改良，则一法才立，百弊丛生矣。 今日世道之乱，为开辟所未有。究其根原，总由家庭失善教，及不讲因果报应之所致也。天下不治，匹夫匹妇与有其责。能则贤才自然蔚起，而天下渐可太平矣。祈与一切人皆以此说恳切告之，亦居尘学道，自未得度，即行度人之一大要事也。 古圣先贤没有不战战兢兢，进行自我修持的，所以他们的心念不会随着外在富贵穷通的境界所转变。穷则独善其身，达则兼善天下（困厄的时候就勉力修持使自己的言行和思想保持纯善，显达的时候就努力劝导天下的人都一起向善）。 现在的人，父子、兄弟、夫妇之间的日常相处，尚且不能完全符合伦常道义。稍微有点知见，就想做世间出格的高人。如果没得到权力地位，就会肆意散布他狂妄不明事理的言论，惑乱世间百姓；如果得到了权力地位，就会放纵他暴虐的恶念来误国害民。他们的病根，就在于小时候他们的父母师友，没有用因果报应的道理启迪他们。 假使他们稍微知道因果报应的道理，那么每动一次心念都会有所畏惧，而不敢随意放纵。即使他不想效仿圣人贤士那样战战兢兢，如临深渊，如履薄冰的修持，"}}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -31,8 +51,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -144,10 +170,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

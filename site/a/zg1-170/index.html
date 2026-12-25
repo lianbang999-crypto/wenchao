@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复河南第五军副司令部杨明斋书 · 印光法师文钞","description":"所言公门修行，不专指诵经持咒念佛而已。必须尽己职分，除暴安良，并所统之士卒，一一皆以除暴安良保护人民为志。则地方受福，而主将士卒同于冥冥中消除业障，增长福寿矣。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg1-170/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg1-170/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"},{"@type":"ListItem","position":3,"name":"复河南第五军副司令部杨明斋书","item":"https://wenchao.foyue.org/a/zg1-170/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -122,7 +148,7 @@
 <div class="para-pair"><p class="p-orig">若不以此事，以恳切至诚心诫勖士卒。则兵所到处，地方受淫掠之惨，殆有不堪言者。况甚至又有毁烧屋庐，杀人示威者乎。居士果能如此，以至诚心令士卒将地方人民作自己家人想，不使彼受无谓之逼抑苦恼，则其功德大矣。</p><p class="p-trans">如果不将这些事，以恳切至诚的心来告诫勉励士兵。那么士兵所到之处，地方百姓受到奸淫虏掠的惨况，就不堪言说了。何况还有烧毁房屋，杀人示威的情况呢。居士如果能够以至诚心，令士兵们将地方人民当作自己家人一样，不使他们受到无谓的逼迫苦恼，那么功德就大了。</p></div>
 <div class="para-pair"><p class="p-orig">能如是，再加以诵持经咒，念佛名号，则必蒙佛天护佑。无事则军威远镇，宵小潜伏，有事则承佛天力，克制敌军，则是护国将军，救世菩萨矣。</p><p class="p-trans">能够这样做，再加上诵持经咒，念佛名号，那么必定蒙受诸佛天神的护佑。没有战事时，则会军威远镇，使坏人潜藏起来。有战事时，则会承诸佛天神之力，克制敌军。那么您就是护国将军，救世菩萨了。</p></div>
 <div class="para-pair"><p class="p-orig">光以不德，何堪为师。然泥塑木雕之佛，若作真佛敬之，则与敬真佛之利益无异。以故且顺汝志，而为汝师。汝若看佛敬僧，则纵属粥饭庸僧，亦未必不能因之以超凡入圣，了生脱死。若唯以光之道德具备是责，则便失所冀望，不如不皈依之为愈也。</p><p class="p-trans">我没什么德行，哪里够资格做您的师父。然而泥塑木雕的佛像，如果当作真佛一样来恭敬，那么与恭敬真佛的利益没有两样。因此暂且随顺你的心志，而做你的师父好了。你如果看在佛的功德来恭敬僧人，那么纵然是只会吃饭的平庸僧人，也未必不能借着他而超凡入圣，了生脱死。如果你只是根据我的道德具备与否，而加以指责，那么你就会大失所望，还不如不皈依为好。</p></div>
-<div class="para-pair"><p class="p-orig">今为汝取法名为智毅。以有智之勇毅，内之可以修圣道断烦惑，外之可以保国家安人民。汝能顾名思义，其利益及于国家社会，岂止汝一人独得而已。</p><p class="p-trans">现今为你取法名为智毅。因为有智慧的勇毅，在内，可以修行圣道，断除烦惑；在外，可以保卫国家，安定人民。你能够顾名思义，就会利益到国家社会，哪里只是你一个人独得利益而己呢？</p></div>
+<div class="para-pair"><p class="p-orig">今为汝取法名为智毅。以有智之勇毅，内之可以修圣道断烦惑，外之可以保国家安人民。汝能顾名思义，其利益及于国家社会，岂止汝一人独得而已。</p><p class="p-trans">现今为你取法名为智毅。因为有智慧的勇毅，在内，可以修行圣道，断除烦惑；在外，可以保卫国家，安定人民。你能够顾名思义，就会利益到国家社会，哪里只是你一个人独得利益而已呢？</p></div>
 <div class="para-pair"><p class="p-orig">至于诵经持咒念佛，一本于至诚恭敬而受持之即已，不必急急求解义为要也。果能如是受持，久之则业障消除，智慧发现，经之实益，尚能亲得，况文义乎。</p><p class="p-trans">至于诵经、持咒、念佛，本着至诚恭敬心来受持就可以，不必以急求解义为要务。果真能够如此受持，久而久之，业障消除，智慧发现，佛经的实际利益，尚且能够亲得，何况是经文的义理呢。</p></div>
 <div class="para-pair"><p class="p-orig">文钞中屡屡言之，故不多述。祈熟阅文钞，即是常相晤对，况一函二函者乎。</p><p class="p-trans">《文钞》中多次说到这些，故不再多说。祈望你熟阅《文钞》，就等于是你我常常面对面交谈，而不仅仅是一二封信了。</p></div>
     </article>
@@ -140,10 +166,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

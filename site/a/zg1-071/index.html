@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"复范古农居士书二 · 印光法师文钞","description":"中阴者，即识神也。非识神化为中阴，即俗所谓灵魂者。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg1-071/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg1-071/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 上册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 上册","item":"https://wenchao.foyue.org/v/zg1/"},{"@type":"ListItem","position":3,"name":"复范古农居士书二","item":"https://wenchao.foyue.org/a/zg1-071/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -129,7 +155,7 @@
 <div class="para-pair"><p class="p-orig">若是具大智慧人，则当下脱体无依。五蕴空而诸苦消灭，一真显而万德圆彰矣。其境界虽不必定同，不妨各随各人之情见为资具。</p><p class="p-trans">如果是具有大智慧的人，进入中阴之后则能当下脱离躯体，无所依著。五蕴皆空而诸苦消灭，一真显现而万德圆彰啊！这个境界虽然不必定都相同，不妨随各人的情见来为其准备资生用具。</p></div>
 <div class="para-pair"><p class="p-orig">如焚冥衣，在生者只取其与衣之心。其大小长短，岂能恰恰合宜。然承生人之情见，并彼亡人之情见，便适相为宜。此可见一切诸法，随心转变之大义矣。</p><p class="p-trans">例如焚烧冥衣，以活着的人来说，只取他送衣的心。这个衣服的大小长短，岂能恰恰合适。然而承着活人的情见，以及那个亡人的情见，就刚好合适了。由此可见一切诸法，随心转变的大义了。</p></div>
 <div class="para-pair"><p class="p-orig">死之已后，尚未受生于六道之中，名为中阴。若已受生于六道中，则不名中阴。其附人说苦乐事者，皆其神识作用耳。</p><p class="p-trans">人死之后，尚未受生于六道之中，名为中阴。如果已经受生于六道中，就不名中阴了。有附着人体诉说苦乐之事的，都是他们的神识作用罢了。</p></div>
-<div class="para-pair"><p class="p-orig">投生必由神识与父母精血和合。是受胎时，即已神识住于胎中。生时每有亲见其人之入母室者，乃系有父母交媾时，代为受胎。迨其胎成，本识方来，代识随去也。</p><p class="p-trans">投生必定由神识与父母精血和合。在受胎的时侯，神识就已经住在胎中。出生的时候，每每有人亲眼见到这个人进入到母亲内室的，这种情况是在父母交媾时，代识来受胎。等到这个胎儿长成，本识才来受生，代识随即离去。</p></div>
+<div class="para-pair"><p class="p-orig">投生必由神识与父母精血和合。是受胎时，即已神识住于胎中。生时每有亲见其人之入母室者，乃系有父母交媾时，代为受胎。迨其胎成，本识方来，代识随去也。</p><p class="p-trans">投生必定由神识与父母精血和合。在受胎的时候，神识就已经住在胎中。出生的时候，每每有人亲眼见到这个人进入到母亲内室的，这种情况是在父母交媾时，代识来受胎。等到这个胎儿长成，本识才来受生，代识随即离去。</p></div>
 <div class="para-pair"><p class="p-orig">欲海回狂，卷三第十二页，第八，九，十，十一，十二行，曾有此问。原答颇不中理，光为之改正，当查阅之。</p><p class="p-trans">《欲海回狂》，第三卷十二页，第八、九、十、十一、十二行，曾经有这个提问。原来的回答很不合理，我加以改正了，应当去查阅。</p></div>
 <div class="para-pair"><p class="p-orig">原答云，譬如鸡卵，有有雄者，有无雄者。未有识托之胎，如卵之无雄者也。不知卵之无雄者，即令鸡孚，亦不生子，何可为喻。</p><p class="p-trans">原答说：“譬如鸡蛋，有受过精的，有没有受过精的。没有神识前来托入的胎，如同没有受精的鸡蛋一样”。他不知道鸡蛋没有受精，即便让母鸡来孵，也不会孵出小鸡，怎可以此来作为比喻。</p></div>
 <div class="para-pair"><p class="p-orig">光只期理明，不避僭越。故为居士陈其所以。圆泽之母怀孕三年。殆即此种情事耳。此约常途通论。须知众生业力不可思议。如净业已成者，身未亡而神现净土。恶业深重者，人卧病而神婴罚于幽冥。命虽未尽，识已投生。迨至将生，方始全分心神附彼胎体。此理固亦非全无也。当以有代为受胎者，为常途多分耳。</p><p class="p-trans">我只期望将这个道理说明白，不避讳有超越本份的嫌疑。所以为居士你陈述其中的所以然。圆泽禅师的母亲怀孕三年。大概就是这种情况吧！这是就常途通论来说的。必须知道众生业力不可思议。例如净业已经成就的人，色身还没有死而神识显现在净土。恶业深重的人，人卧病在床而神识受罚在幽冥界。寿命虽然还没有尽，神识已经去投生了。等到将要受生，方才全体心神附在受生的胎体之上。这个道理固然是有，但很少出现。应当以有代为受胎的代识，做为常规多数的情况。</p></div>
@@ -154,10 +180,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

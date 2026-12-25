@@ -15,22 +15,34 @@
 <meta property="og:description" content="心有所惑，皆可来问。依《印光法师文钞》原文为您解答，并附出处可查。">
 <meta property="og:url" content="https://wenchao.foyue.org/ask/">
 <meta name="twitter:card" content="summary">
-<!-- 进入前先按本地偏好应用主题/字号，避免闪烁，并与主站一致 -->
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
 <script>
-(function () {
+(function (d) {
   try {
-    var T = { paper: ['', '#f6f1e6'], plain: ['plain', '#e8e7e3'], night: ['night', '#171310'] };
-    var theme = JSON.parse(localStorage.getItem('wc.theme')) || 'paper';
-    var fs = JSON.parse(localStorage.getItem('wc.fs')) || 17;
-    var t = T[theme] || T.paper;
-    document.documentElement.dataset.theme = t[0];
-    document.documentElement.style.setProperty('--fs', fs + 'px');
-    document.querySelector('meta[name=theme-color]').setAttribute('content', t[1]);
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
   } catch (e) {}
-})();
+})(document.documentElement);
 </script>
-<link rel="stylesheet" href="/css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="/css/app.css?v=20261214-jyhead">
+<!-- THEME-INIT-END -->
+<link rel="stylesheet" href="/css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="/css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
 <style>
   /* 独立页外壳：抽屉的 .ai-log/.ai-input 布局是 .drawer-right 局部的，这里自带一套 */
   html, body { height: 100%; }
@@ -132,8 +144,19 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="/config.js?v=20261214-jyhead"></script>
-<script src="/js/share.js?v=20261214-jyhead" defer></script>
-<script type="module" src="/js/ask.js?v=20261214-jyhead"></script>
+<script src="/config.js?v=20261225-fix2"></script>
+<script src="/js/share.js?v=20261225-fix2" defer></script>
+<script type="module" src="/js/ask.js?v=20261225-fix2"></script>
+<!-- 选了繁体的读者，这一页也转繁体（trad.js 按不可变缓存发出，改了内容要一并改版本；与 app.js 的 V_TRAD 同值） -->
+<script>
+try {
+  if (JSON.parse(localStorage.getItem('wc.trad'))) {
+    var s = document.createElement('script');
+    s.src = '/js/trad.js?v=20261225-2';
+    s.onload = function () { window.WenchaoTrad.on(); };
+    document.body.appendChild(s);
+  }
+} catch (e) {}
+</script>
 </body>
 </html>

@@ -19,6 +19,26 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"江慎修先生放生杀生现报录序 · 印光法师文钞","description":"江慎修先生者，乃前清一代之经学大家，婺源明道潜修之隐君子也。博学多闻，无书不读。而且一一皆悉探其精微，入其阃奥。唯以教育英才为乐，不以富贵利达为事。","inLanguage":"zh-Hans","url":"https://wenchao.foyue.org/a/zg2-046/","mainEntityOfPage":"https://wenchao.foyue.org/a/zg2-046/","author":{"@type":"Person","name":"印光法师"},"isPartOf":{"@type":"Book","name":"增广文钞 · 下册","author":{"@type":"Person","name":"印光法师"}},"publisher":{"@type":"Organization","name":"印光法师文钞","url":"https://wenchao.foyue.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"印光法师文钞","item":"https://wenchao.foyue.org/"},{"@type":"ListItem","position":2,"name":"增广文钞 · 下册","item":"https://wenchao.foyue.org/v/zg2/"},{"@type":"ListItem","position":3,"name":"江慎修先生放生杀生现报录序","item":"https://wenchao.foyue.org/a/zg2-046/"}]}</script>
 <meta name="theme-color" content="#f6f1e6">
+<!-- THEME-INIT-START 首帧就定好主题、底色、字号字体，免得先白后换。必须排在 theme-color 之后、样式表之前。
+     色值与 app.js 的 SKINS 同口径；build_article_pages.py 会把这一段原样带进分册页、专题页、瞻礼页、问文钞页。 -->
+<script>
+(function (d) {
+  try {
+    var get = function (k, f) { try { var v = JSON.parse(localStorage.getItem('wc.' + k)); return v === null || v === undefined ? f : v; } catch (e) { return f; } };
+    var C = { yuan: ['#f6f1e6', '#171310', '#e8e7e3'], hai: ['#f6f1e4', '#101c26'] };
+    var s = get('skin', 'yuan'), t = get('theme', window.__wcNative ? 'paper' : 'auto'), fo = get('fontOrig', 'song'), ft = get('fontTrans', 'kai');
+    if (!C[s]) s = 'yuan';
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+    d.dataset.skin = s;
+    d.dataset.theme = t === 'night' || t === 'plain' ? t : '';
+    if (fo !== 'song') d.dataset.fo = fo;
+    if (ft !== 'kai') d.dataset.ft = ft;
+    d.style.setProperty('--fs', get('fs', 17) + 'px');
+    document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'plain' ? C[s][2] || '#ebe9e4' : C[s][t === 'night' ? 1 : 0]);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<!-- THEME-INIT-END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png?v=2">
@@ -30,8 +50,14 @@
 <!-- 字体自托管（scripts/fetch_fonts.py 抓取切片到 /font/）：宋体 Noto Serif SC + 楷体兜底霞鹜文楷GB；
      安卓无楷体时白话退化宋体会失去文白区分，靠霞鹜文楷兜底，苹果命中本地楷体不产生下载。
      原 Google Fonts / jsdelivr 双外链在大陆常被阻断，render-blocking 挂起首屏；同源后无此患。 -->
-<link rel="stylesheet" href="css/fonts.css?v=20261214-jyhead">
-<link rel="stylesheet" href="css/app.css?v=20261214-jyhead">
+<link rel="stylesheet" href="css/fonts.css?v=20261225-fix2">
+<link rel="stylesheet" href="css/app.css?v=20261225-fix2">
+<!-- SKIN-CSS-START 原版只用 app.css；选了海山一灯才多取一份 skins.css。用 document.write 是要它挡住首帧，免得先见原版再换装。
+     build_article_pages.py 会把这一段原样带进其余各页，必须紧跟在 app.css 之后。 -->
+<script>
+if (document.documentElement.dataset.skin === 'hai') document.write('<link rel="stylesheet" id="skin-css" href="/css/skins.css?v=20261225-fix2">');
+</script>
+<!-- SKIN-CSS-END -->
   <meta name="msvalidate.01" content="2E887F8A75C595EF89E235E27D2816E0" />
   <meta name="baidu-site-verification" content="codeva-345JAH4iJi" />
 </head>
@@ -151,7 +177,7 @@
 <p class="note-item"><span class="note-n">[4]</span><span class="note-term">【翻切】</span>即反切。用两个字拼切一个字的音，上字取声，下字取韵。</p>
 <p class="note-item"><span class="note-n">[5]</span><span class="note-term">【遗逸】</span>亦作“遗佚”。亦作“遗轶”。遗失；散失。</p>
 <p class="note-item"><span class="note-n">[6]</span><span class="note-term">【穷理尽性】</span>穷究天地万物之理与性。《易·说卦》：“穷理尽性以至于命。”原指彻底推究事物的道理，透彻了解人类的天性。后泛指穷究事理。</p>
-<p class="note-item"><span class="note-n">[7]</span><span class="note-term">【郑玄】</span>（127-200年），字康成，北海高密（今山东省高密市）人。东汉末年的经学大师，他遍注儒家经典，以毕生精力整理古代文化遗产，使经学进入了一个“小统一时代”。他对儒家经典的注释，长期被封建统治者作为官方教材，收入九经、十三经注疏中，对于儒家文化乃至整个中国文化的的流传作出了相当重要的贡献。</p>
+<p class="note-item"><span class="note-n">[7]</span><span class="note-term">【郑玄】</span>（127-200年），字康成，北海高密（今山东省高密市）人。东汉末年的经学大师，他遍注儒家经典，以毕生精力整理古代文化遗产，使经学进入了一个“小统一时代”。他对儒家经典的注释，长期被封建统治者作为官方教材，收入九经、十三经注疏中，对于儒家文化乃至整个中国文化的流传作出了相当重要的贡献。</p>
 <p class="note-item"><span class="note-n">[8]</span><span class="note-term">【周敦颐】</span>（1017-1073年）字茂叔，号濂溪，宋营道楼田堡（今湖南道县）人，北宋著名哲学家，是学术界公认的理学派开山鼻祖。“两汉而下，儒学几至大坏。千有余载，至宋中叶，周敦颐出于舂陵，乃得圣贤不传之学，作《太极图说》、《通书》，推明阴阳五行之理，明于天而性于人者，了若指掌。”《宋史·道学传》将周子创立理学学派提高到了极高的地位。</p>
 <p class="note-item"><span class="note-n">[9]</span><span class="note-term">【邵康节】</span>邵雍（1011-1077年），字尧夫，谥号康节。宋朝时代的著名卜士。</p>
 <p class="note-item"><span class="note-n">[10]</span><span class="note-term">【方长不折】</span>《孔子家语﹒弟子行》：“启螫不杀则顺人道，方长不折则恕仁也。”</p>
@@ -174,10 +200,10 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="config.js?v=20261214-jyhead"></script>
-<script src="js/pwa.js?v=20261214-jyhead" defer></script>
-<script src="js/offline.js?v=20261214-jyhead" defer></script>
-<script type="module" src="js/app.js?v=20261214-jyhead"></script>
-<script src="js/share.js?v=20261214-jyhead" defer></script>
+<script src="config.js?v=20261225-fix2"></script>
+<script src="js/pwa.js?v=20261225-fix2" defer></script>
+<script src="js/offline.js?v=20261225-fix2" defer></script>
+<script type="module" src="js/app.js?v=20261225-fix2"></script>
+<script src="js/share.js?v=20261225-fix2" defer></script>
 </body>
 </html>

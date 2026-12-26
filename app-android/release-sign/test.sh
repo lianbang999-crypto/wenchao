@@ -6,7 +6,7 @@ RAW="$(realpath "$1")"; VER="$2"
 cd "$(dirname "$0")"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 unset GITHUB_OUTPUT
-export PW="t$RANDOM-临时 $RANDOM\$x"
+export PW="t$RANDOM -'$RANDOM\$x\"%"   # keytool 本来就只收英文、数字和符号
 mk() { keytool -genkeypair -storetype PKCS12 -keystore "$T/$1" -storepass:env PW -alias "$2" -keyalg RSA -keysize 2048 -validity 2 -dname "CN=${3:-TEST-ONLY}" 2>/dev/null; }
 mk a.p12 wenchao; mk b.p12 wenchao; mk c.p12 other
 bad=0

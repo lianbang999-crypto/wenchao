@@ -253,7 +253,7 @@ async function pictures(prefix) {
 const bare = (o) => Object.keys(o).forEach((k) => { if (k.startsWith('wc.hl.')) o[k] = o[k].map(({ p, s, e, t }) => ({ p, s, e, t })); }) || o;
 function same(a, b) {
   const x = sorted(bare({ ...a })), y = sorted(bare({ ...b })), diff = [];
-  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) diff.push(k + '：' + JSON.stringify(x[k]).slice(0, 300) + ' ≠ ' + JSON.stringify(y[k]).slice(0, 300));
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) diff.push(k + '：' + String(JSON.stringify(x[k])).slice(0, 300) + ' ≠ ' + String(JSON.stringify(y[k])).slice(0, 300));
   if (diff.length) console.log('不同之处：', diff.slice(0, 5).join('\n'));
   return !diff.length;
 }
@@ -267,6 +267,8 @@ const painted = () => js(`window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mar
 const sorted = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o);
 // 回到已经开着的应用，不重启它
 async function back(pkg) { PKG = pkg; adb('shell', 'am', 'start', '-W', '-n', `${pkg}/org.foyue.wenchao.MainActivity`); await sleep(1200); await attach(); }
+// 并好了：记了 moveDone、也没有待并的。不能只看画面上没有那一页——正在重新载入时也没有
+const merged = () => until(() => js(`document.readyState==='complete'&&!!localStorage.getItem('wc.moveDone')&&!localStorage.getItem('wc.moveOk')&&!/旧版的东西送到了/.test((document.querySelector('#mv-sheet')||{}).textContent||'')`), '搬好了');
 // 旧版点「搬到新版」之后：等新版到前台，接上它
 async function handed() { await until(() => front(NEW), '新版到前台', 25000); PKG = NEW; await attach(); await until(() => has('#mv-sheet'), '收下的画面', 60000); await sleep(900); }
 
@@ -362,7 +364,7 @@ if (what === 'move') {
   await press('#mv-sheet', '搬进来'); await sleep(300);
   await launch(NEW); await sleep(1500);
   if (/旧版的东西送到了/.test(await textOf('#mv-sheet'))) { console.log('存盘前被关掉，重开后再问一次'); await press('#mv-sheet', '搬进来'); }
-  await until(async () => /^搬好了/.test((await textOf('#mv-sheet')).trim()) || !(await has('#mv-sheet')), '搬好了');
+  await merged();
   const got = await kept();
   check('收藏、划线、进度、字号、底色都过来了，一样没差', same(got, mine), same(got, mine) ? '' : JSON.stringify(got));
   check('底色是墨夜、字号是 21', (await js(`document.documentElement.dataset.theme`)) === 'night' && (await js(`getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()`)) === '21px');
@@ -387,6 +389,17 @@ if (what === 'move') {
   await js(`document.querySelector('.pick-skip')&&document.querySelector('.pick-skip').click()`);
   await press('#mv-sheet', '去看看收藏'); await until(() => has('#mine-aa'), '我的页'); await sleep(900); shot('m9-新版我的');
   check('「我的」页列出那篇收藏', await js(`/收藏 · 1/.test(document.querySelector('#reader').innerText)`));
+
+  // 点头之后在不同时刻把新版关掉，重开后都要接得上、一样不少（每回都从全新的新版开始）
+  for (const ms of [0, 100, 250, 500, 1000, 2500]) {
+    adb('shell', 'pm', 'clear', NEW);
+    await back(OLD); if (!(await has('.mv'))) { await click('.mv-bar .mv-open'); await sleep(500); }
+    await press('.mv', '搬'); await handed(); await press('#mv-sheet', '搬进来'); await sleep(ms);
+    await launch(NEW); await sleep(1500);
+    const again = /旧版的东西送到了/.test(await textOf('#mv-sheet')); if (again) await press('#mv-sheet', '搬进来');
+    await merged();
+    check(`点「搬进来」后 ${ms} 毫秒就被关掉，重开后一样不少`, same(await kept(), mine), again ? '重开后又问了一次' : '自己接上了');
+  }
 
   // 划线特别多：分几份搬，中间那份被打断也接得上
   await back(OLD);

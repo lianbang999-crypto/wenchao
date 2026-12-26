@@ -43,7 +43,7 @@ jobs:
       # 用机器自带的 Java，与 sign 那一步相同，少引一个 action
       - name: Build an unsigned package
         run: |
-          java -version
+          export JAVA_HOME="$JAVA_HOME_17_X64"
           python3 scripts/build_app_assets.py | tail -3
           cd app-android && ./gradlew --no-daemon -q :app:assembleRelease
       - name: Rehearse with throwaway keys

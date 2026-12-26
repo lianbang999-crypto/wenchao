@@ -8,6 +8,8 @@ IN="$1"; OUT="$2"; ALIAS=wenchao
 stop() { echo "::error::$1"; exit 1; }
 [ -n "${KEY_B64:-}" ] || stop "还没有 WENCHAO_KEY_B64，请先在 GitHub 存好密钥"
 [ -n "${KEY_PASSWORD:-}" ] || stop "还没有 WENCHAO_KEY_PASSWORD，请先在 GitHub 存好密码"
+# 与打包测试同一版 Java
+[ -z "${JAVA_HOME_17_X64:-}" ] || export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
 umask 077
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 KS="$TMP/key"

@@ -4,6 +4,8 @@
 set -euo pipefail
 APK="$1"; RAW="$2"; FP="$3"; VER="$4"
 stop() { echo "::error::$1"; exit 1; }
+# 与打包测试同一版 Java
+[ -z "${JAVA_HOME_17_X64:-}" ] || export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
 BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 [[ "$FP" =~ ^[0-9a-f]{64}$ ]] || stop "指纹格式不对"
 got="$("$BT/apksigner" verify --print-certs "$APK" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u)"

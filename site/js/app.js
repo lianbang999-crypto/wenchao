@@ -80,6 +80,7 @@ let lastRead = store.get('lastRead', null);   // {id, title}
 let bookmarks = store.get('bookmarks', {});
 // 划线（用户高亮）：每篇一条数组 wc.hl.<id> = [{p 段序, s/e 段内字符偏移, t 摘句}]（换字号/设备不漂移，对齐主站 fy.hl）
 const getHls = (id) => store.get('hl.' + id, []);
+let hlJump = null;              // 正从「我的划线」跳去的那一条 { id, p, s }
 const setHls = (id, arr) => store.set('hl.' + id, arr);
 
 /* ---------- 全局状态 ---------- */
@@ -540,7 +541,14 @@ async function route() {
   // 分享二维码深链：?p=N 进入文白对照并定位到所引段落（便于对照原文/白话；不改用户保存的模式）
   if (r.p !== null && r.p !== undefined && r.p !== '') {
     showBothHere();
-    scrollToPara(+r.p);
+    let n = +r.p;
+    // 从「我的划线」点进来的：勘误后那句话可能已不在原来的段落，跟着它走
+    if (hlJump && hlJump.id === r.id) {
+      const hit = anchoredHls(r.id, readableParas()).find(([h]) => h.p === hlJump.p && h.s === hlJump.s);
+      if (hit && hit[1]) n = hit[1][0].p;
+    }
+    hlJump = null;
+    scrollToPara(n);
   }
 }
 // 滚动到正文第 n 段并短暂高亮（与 share.js paraIndexOf 同口径）
@@ -585,7 +593,7 @@ function mineListsHtml() {
       <section class="home-mine">
         <h2 class="mine-h">划线 · ${hls.length} 处</h2>
         <div class="mine-list">${hls.map((h) =>
-          `<div class="mine-row"><button class="mine-item hl-item" data-go="${esc(h.id)}" data-p="${h.p}"><span class="mi-quote">「${esc(h.t)}${(h.t || '').length >= 40 ? '…' : ''}」</span><span class="mi-sub">${esc(h.title)}</span></button><button class="mi-del" data-del="${esc(h.id)}" data-p="${h.p}" data-s="${h.s}" aria-label="删除划线">×</button></div>`).join('')}</div>
+          `<div class="mine-row"><button class="mine-item hl-item" data-go="${esc(h.id)}" data-p="${h.p}" data-s="${h.s}"><span class="mi-quote">「${esc(h.t)}${(h.t || '').length >= 40 ? '…' : ''}」</span><span class="mi-sub">${esc(h.title)}</span></button><button class="mi-del" data-del="${esc(h.id)}" data-p="${h.p}" data-s="${h.s}" aria-label="删除划线">×</button></div>`).join('')}</div>
       </section>` : '';
   return { bks, hls, bkHtml, hlHtml };
 }
@@ -594,7 +602,7 @@ function wireMineItems(root, delRerender) {
   const rc = root.querySelector('.resume-card');
   if (rc) rc.onclick = () => goArticle(rc.dataset.id);
   root.querySelectorAll('.mine-item[data-go]').forEach((b) => {
-    b.onclick = () => goArticle(b.dataset.go, b.dataset.p);
+    b.onclick = () => { hlJump = b.dataset.s === undefined ? null : { id: b.dataset.go, p: +b.dataset.p, s: +b.dataset.s }; goArticle(b.dataset.go, b.dataset.p); };
   });
   root.querySelectorAll('.mi-del').forEach((b) => {
     b.onclick = () => { removeHighlight(b.dataset.del, +b.dataset.p, +b.dataset.s); delRerender(); };
@@ -753,11 +761,13 @@ function installSectionHtml() {
       </section>`;
   }
   // 安卓安装包只对安卓有意义：iPhone 装不了，电脑更装不了。安卓上它就是唯一主行动
-  // 文钞旧安卓应用不再更新：安卓上改荐莲宝（佛乐的新应用，文钞也在其中）
+  // 文钞应用排在前（2.0.0 起换了包名重发，与旧版并存）；莲宝是佛乐的另一个应用，文钞也在其中，一并列出
   const lotus = CFG.lotusUrl || '';
-  const apkRow = (lotus && I.isAndroid)
-    ? `<div class="set-row"><span class="set-k">莲宝 · 新的安卓应用</span><span class="set-c">
-         <a class="chip-btn ins-primary" href="${esc(lotus)}">看看</a></span></div>` : '';
+  const apkRow = !I.isAndroid ? ''
+    : (apk ? `<div class="set-row"><span class="set-k">印光文钞 ${esc(CFG.apkVersion || '')}</span><span class="set-c">
+         <a class="chip-btn ins-primary" href="${esc(apk)}" download>下载</a></span></div>` : '')
+      + (lotus ? `<div class="set-row"><span class="set-k">莲宝</span><span class="set-c">
+         <a class="chip-btn" href="${esc(lotus)}">看看</a></span></div>` : '');
   let title, rows;
 
   if (I.isIOS) {
@@ -782,8 +792,7 @@ function installSectionHtml() {
               <div class="set-note">当前是应用内置浏览器，无法直接下载。请复制网址到 Chrome 等浏览器打开本页再下载。</div>`;
     } else if (apkRow) {
       rows = apkRow
-        + `<div class="set-note">莲宝是佛乐的新安卓应用，念佛、读文钞、听经、记手账都在其中；文钞旧安卓应用不再更新。
-             也可在浏览器菜单选「安装应用」，把本站装到主屏。</div>`;
+        + `<div class="set-note">印光文钞约 21 MB，全部经文都在包里，断网也能读。下载后若提示「未知来源」，请选择允许安装。它是另外安装的新应用：手机里原有的「印祖文钞」仍可照常使用，其中的收藏和划线不会自动带过来，请留着旧版。莲宝是佛乐的另一个应用，念佛、读文钞、听经、记手账都在其中。</div>`;
     } else {
       rows = `<div class="set-row"><span class="set-k">安装到手机</span></div>
               <div class="set-note">在浏览器菜单里选「安装应用」或「添加到主屏幕」。</div>`;
@@ -1237,8 +1246,10 @@ function paintProgress() {
 addEventListener('scroll', () => {
   if (!rafPending) { rafPending = true; requestAnimationFrame(paintProgress); }
   if (!current || scrollTimer) return;
+  const id = current.id;
   scrollTimer = setTimeout(() => {
     scrollTimer = null;
+    if (!current || current.id !== id) return;      // 半秒里已换了篇或离开，别把位置记到别处
     measureMax();   // 顺带刷新高度缓存（含晚到的字体换入、图片等引起的高度变化）
     if (maxScroll > 200) {
       progress[current.id] = { pct: Math.min(1, scrollY / maxScroll), t: Date.now() };
@@ -1331,18 +1342,86 @@ function mergeHls(arr) {
     list.sort((a, b) => a.s - b.s);
     let cur = null;
     for (const h of list) {
-      if (cur && h.s <= cur.e) cur.e = Math.max(cur.e, h.e);
-      else { cur = { p, s: h.s, e: h.e, t: h.t }; out.push(cur); }
+      if (cur && h.s <= cur.e) { if (h.e > cur.e) { cur.e = h.e; cur.a = h.a; if (h.z) cur.z = h.z; else delete cur.z; } }
+      else { cur = Object.assign({}, h); out.push(cur); }
     }
   }
   return out.sort((a, b) => a.p - b.p || a.s - b.s);
+}
+/* 经文勘误后，前面多一个字、少一段，旧划线记的位置就会偏到别的字上。故每条划线除位置外还记着几小段字：
+   t 句首至多 40 字、z 句尾 20 字（长于 40 字才有）、b/a 前后各 16 字，显示时照字认回原处。
+   早先存下的只有 t，也认得，只是遇到重复的短词没那么准。
+   一段拆成几段的，一条划线会分到几段上，故回传的是数组；认不出回 null，不画，免得划在别的话上
+   （「我的」页里那条还在）。texts 是各段底文（简体），kinds 是各段的文体（原文／白话）。 */
+const hlContext = (text, s, e) => {
+  const c = { b: text.slice(Math.max(0, s - 16), s), a: text.slice(e, e + 16) };
+  if (e - s > 40) c.z = text.slice(e - 20, e);
+  return c;
+};
+function anchorHl(h, texts, kinds) {
+  const t = h.t || '', src = texts[h.p];
+  if (!t || (src !== undefined && h.e <= src.length && src.startsWith(t, h.s) && (!h.z || src.slice(h.e - 20, h.e) === h.z))) return [h];
+  const before = (x, i) => { let n = 0; while (h.b && n < h.b.length && x[i - 1 - n] === h.b[h.b.length - 1 - n]) n++; return n; };
+  const after = (x, i) => { let n = 0; while (h.a && n < h.a.length && x[i + n] === h.a[n]) n++; return n; };
+  const len = h.e - h.s;
+  // piece 在划线里从第 at 字起；全篇找它，前后文对得上的优先，再取离原处近的
+  const find = (piece, at) => {
+    let best = null, n = 0;
+    texts.forEach((x, p) => {
+      for (let i = x.indexOf(piece); i >= 0; i = x.indexOf(piece, i + 1)) {
+        n++;
+        const s = i - at, ctx = before(x, s) + (len <= 40 ? after(x, s + len) : 0);
+        const score = Math.min(ctx, 12) * 1e4 - Math.abs(p - h.p) * 100 - Math.min(Math.abs(s - h.s), 9900) / 100;
+        if (!best || score > best.score) best = { p, s, ctx, score };
+      }
+    });
+    if (!best) return null;
+    // 太短的词满篇都是：不在本段的，要前后文认得出，或全篇只此一处
+    if (piece.length < 6 && best.p !== h.p && best.ctx < 3 && !(n === 1 && piece.length > 2)) return null;
+    if (piece.length < 6 && best.p === h.p && h.b !== undefined && best.ctx < 2 && n > 1) return null;
+    return best;
+  };
+  let f = find(t, 0);
+  for (const k of [20, 12, 8]) {
+    if (f || t.length <= k) continue;
+    f = find(t.slice(0, k), 0) || find(t.slice(-k), t.length - k);
+  }
+  if (!f) {
+    if (src === undefined) return null;
+    let same = 0;
+    for (let i = 0; i < t.length; i++) if (src[h.s + i] === t[i]) same++;
+    return same * 2 >= t.length ? [h] : null;       // 句中只改了个别字、位置没动
+  }
+  // 从句首往后量；本段不够长就接到同一文体的下一段。找得到句尾那几个字就以它为准
+  const o = h.o || [h.p, h.s, h.e].join('|'), out = [];
+  let s = Math.max(0, f.s), left = len + Math.min(0, f.s), done = false;
+  for (let p = f.p; p < texts.length && !done; p++) {
+    if (kinds[p] !== kinds[f.p]) continue;
+    const x = texts[p];
+    let e = Math.min(x.length, s + left);
+    if (h.z) {
+      let z = -1;
+      for (let i = x.indexOf(h.z, s); i >= 0; i = x.indexOf(h.z, i + 1)) if (z < 0 || Math.abs(i + 20 - s - left) < Math.abs(z + 20 - s - left)) z = i;
+      if (z >= 0 && Math.abs(z + 20 - s - left) <= 30) { e = z + 20; done = true; }
+    }
+    if (e > s) out.push(Object.assign({ p, s, e, t: out.length ? x.slice(s, Math.min(e, s + 40)) : t, o }, hlContext(x, s, e)));
+    left -= e - s;
+    if (left <= 5) done = true;                     // 差几个字是勘误增减，不必跨段去凑
+    s = 0;
+  }
+  return out.length ? out : null;
+}
+// 本篇每条划线与它现在的位置：[[存着的, 现在的几处或 null], …]
+function anchoredHls(id, paras) {
+  const texts = paras.map(elSrcText), kinds = paras.map((el) => el.classList.contains('p-orig'));
+  return getHls(id).map((h) => [h, anchorHl(h, texts, kinds)]);
 }
 // 铺当前篇的划线到 Highlight（零 DOM 改动）
 function applyMarks() {
   if (!MARK || !current) return;
   MARK.clear();
   const paras = readableParas();
-  for (const h of getHls(current.id)) {
+  for (const h of [].concat(...anchoredHls(current.id, paras).map(([, at]) => at || []))) {
     const el = paras[h.p]; if (!el) continue;
     const a = charPointInEl(el, h.s), b = charPointInEl(el, h.e);
     if (!a || !b) continue;
@@ -1362,10 +1441,10 @@ function addHighlightFromSelection(range) {
     const whole = document.createRange(); whole.selectNodeContents(el);
     const s = r.compareBoundaryPoints(Range.START_TO_START, whole) <= 0 ? 0 : offsetIn(el, r.startContainer, r.startOffset);
     const e = r.compareBoundaryPoints(Range.END_TO_END, whole) >= 0 ? el.textContent.length : offsetIn(el, r.endContainer, r.endOffset);
-    if (e > s) add.push({ p, s, e, t: elSrcText(el).slice(s, Math.min(e, s + 40)) });
+    if (e > s) { const x = elSrcText(el); add.push(Object.assign({ p, s, e, t: x.slice(s, Math.min(e, s + 40)) }, hlContext(x, s, e))); }
   });
   if (!add.length) return false;
-  setHls(current.id, mergeHls([...getHls(current.id), ...add]));
+  setHls(current.id, mergeHls([].concat(...anchoredHls(current.id, paras).map(([raw, at]) => at || [raw]), add)));
   applyMarks();
   try { sel.removeAllRanges(); } catch (e) {}
   toast('已划线 · 在「我的」页可回看');

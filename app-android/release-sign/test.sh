@@ -2,8 +2,8 @@
 # 用当场造的临时密钥把签名流程走一遍，也试各种该停下的情形。造出来的东西不会发布。
 # 用法：bash test.sh 未签名.apk 版本
 set -euo pipefail
-cd "$(dirname "$0")"
 RAW="$(realpath "$1")"; VER="$2"
+cd "$(dirname "$0")"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 unset GITHUB_OUTPUT
 export PW="t$RANDOM-临时 $RANDOM\$x"

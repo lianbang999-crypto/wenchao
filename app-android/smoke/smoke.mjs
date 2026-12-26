@@ -260,8 +260,9 @@ function same(a, b) {
 // 从正文第 p 段第 s 字划到第 e 字，像读者拖选那样
 const mark = async (id, p, s, e) => {
   await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
-  return js(`(()=>{const el=document.querySelectorAll('.art-body .p-orig, .art-body .p-trans')[${p}];const at=(n)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let x,c=0;while((x=w.nextNode())){if(n<=c+x.nodeValue.length)return [x,n-c];c+=x.nodeValue.length}};const r=document.createRange();r.setStart(...at(${s}));r.setEnd(...at(${e}));const t=r.toString();window.__wcHighlight(r);return t})()`);
+  return js(`(()=>{const el=document.querySelectorAll('.art-body .p-orig, .art-body .p-trans')[${p}];const at=(n)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let x,c=0;while((x=w.nextNode())){if(n<=c+x.nodeValue.length)return [x,n-c];c+=x.nodeValue.length}};const r=document.createRange();r.setStart(...at(${s}));r.setEnd(...at(${e}));const t=r.toString();window.__wcHighlight(r);return t})()`).then(async (t) => { await showMark(); shot('a0-旧版划线-' + id); return t; });
 };
+const showMark = async () => { await js(`(()=>{const m=window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mark');if(m)Array.from(m)[0].startContainer.parentElement.closest('p').scrollIntoView({block:'center'})})()`); await sleep(900); };
 // 新版在正文里实际画出来的字（要 Chrome 105 以上；更旧的 WebView 本来就不画划线，旧版也一样）
 const painted = () => js(`window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mark')?Array.from(CSS.highlights.get('wc-mark')).map((r)=>r.toString()).join(''):null`);
 const sorted = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o);
@@ -374,7 +375,7 @@ if (what === 'move') {
   await pictures('a2-搬之后新版');
   for (const id of Object.keys(moved)) {
     await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(2000);
-    const now = await painted(); shot('a3-划线-' + id);
+    const now = await painted(); await showMark(); shot('a3-新版划线-' + id);
     if (now === null) console.log('这颗 WebView 不画划线，旧版在这台手机上也一样'); else check(`${id} 勘误过，划线仍在同一句话上`, now === moved[id], now);
   }
   await js(`localStorage.setItem('wc.progress', ${JSON.stringify(JSON.stringify(mine['wc.progress']))});localStorage.setItem('wc.lastRead', ${JSON.stringify(JSON.stringify(mine['wc.lastRead']))})`);   // 看图时进度走了，拨回来好比对

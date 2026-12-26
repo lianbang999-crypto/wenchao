@@ -41,15 +41,16 @@ python3 scripts/build_app_assets.py
 cd app-android
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 
-# 3. 签名：在存有密钥的电脑上，用运行页面 Artifacts 里的 wenchao-sign-kit（内容见 sign-kit/）
-#    只用已有的密钥（拖进窗口），不会产生新的；密码在终端里输入。release-cert.txt 有了之后只认那一把
-bash 簽名.sh
+# 3. 签名：打包测试全部通过、程序也合并到 main 之后，手动触发 Sign Android app（.github/workflows/android-sign.yml）
+#    run_id 是那次打包测试的编号，sha256 在 build 的记录里，branch 是要合并上线的分支
+gh workflow run android-sign.yml --ref main -f run_id=… -f sha256=… -f branch=claude/…
+#    签好核对后，安装包和公开指纹会自动提交到那个分支。GitHub 用不了时，可在存有密钥的电脑上跑 bash 簽名.sh（见 sign-kit/）
 ```
 
 发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
 再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
 部署时 `check_release.sh` 会照 `release-cert.txt` 核对是不是上线那把密钥签的，不是就停下不部署。
-第一次发 2.0.0 时，把签好的包的证书 SHA-256 写进 `app-android/release-cert.txt`（公开指纹，不是密钥）。
+`app-android/release-cert.txt` 是公开指纹（不是密钥），第一次签名时自动写入，从此不改。
 
 ## 与旧应用的关系
 
@@ -97,6 +98,9 @@ APP 在「我的」页检查更新时就会提示下载安装。
 ## ⚠️ 签名密钥（绝不进仓库，也不进聊天）
 
 使用者 2026-12-25 在自己的电脑上建立（PKCS12，别名 `wenchao`），由使用者自行备份。签名只用这一把，任何工具都不再产生新的。
+使用者 2026-12-26 决定改成自动签名：密钥和密码由使用者自己存进 GitHub 环境 `android-release`
+（`WENCHAO_KEY_B64`、`WENCHAO_KEY_PASSWORD`，只限 main 分支）。只有 `android-sign.yml` 的签名那一步读得到；
+要改这个工作流或 `release-sign/`，务必保持这一点，也不要加 `pull_request_target` 之类能让外人触发的入口。
 
 **丢失 = 2.0.0 起的应用也永远无法再更新**，只能再换一次包名、再请读者搬一次。旧应用那把就是这么丢的。
 

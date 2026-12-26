@@ -130,6 +130,7 @@ jobs:
           export KIT="$RUNNER_TEMP/kit" LIVE="${{ matrix.live }}" OLD_VER="${{ matrix.from }}"
           if [ -n "$LIVE" ]; then
             sudo sysctl -q net.ipv4.ip_unprivileged_port_start=443
+            sudo ss -ltnp 'sport = :443'; sudo fuser -k 443/tcp || true     # 有的运行机上这个口已被占着
             python3 scripts/build_app_assets.py --manifest
           fi
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"

@@ -383,6 +383,8 @@ if (what === 'move') {
   // 重复搬
   await back(OLD); const left = await kept(); console.log('搬之后（旧版）：', JSON.stringify(left));
   check('旧版里一样没少', same(left, mine));
+  await press('.mv', '以后再说'); await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await js('scrollTo(0,0)'); await sleep(900); shot('a4-搬完后旧版我的');
+  await js('void location.reload()'); await sleep(5000);
   if (!(await has('.mv'))) { await until(() => has('.mv-bar .mv-open'), '旧版底部提示'); shot('m7-旧版提示条'); await click('.mv-bar .mv-open'); await sleep(500); }
   await press('.mv', '搬'); await handed(); await press('#mv-sheet', '搬进来');
   await until(async () => /^搬好了/.test((await textOf('#mv-sheet')).trim()), '第二次搬好'); await sleep(900); shot('m8-搬好了');

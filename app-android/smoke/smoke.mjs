@@ -4,7 +4,7 @@
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -192,19 +192,25 @@ if (what === 'debug') {
 // 正式包经过 R8 裁剪，调试口也关了，只能看它开不开得起来
 if (what === 'release') {
   console.log('\n=== 正式包（临时用测试签名装上，只为试开） ===');
-  // 顺带把交给使用者的签名包走一遍：产生密钥、备份两份、签名。密钥用完即弃
-  const kit = process.env.KIT, home = path.resolve(out, 'home');
-  for (const d of ['', 'usb', 'my disk']) mkdirSync(path.join(home, d), { recursive: true });
-  const sign = (...answers) => { try { return execFileSync('bash', [path.join(kit, '簽名.sh')], { env: { ...process.env, HOME: home }, input: answers.join('\n') + '\n', stdio: 'pipe' }).toString(); } catch (e) { return String(e.stdout); } };
-  const log = sign('throwaway-pass', 'throwaway-pass', path.join(home, 'usb'), path.join(home, 'my\\ disk'));
-  console.log(log);
+  // 顺带把交给使用者的签名包走一遍。使用者的密钥是 PKCS12、别名 wenchao，这里当场造一把同样形式的，用完即弃
+  const kit = process.env.KIT, dir = path.resolve(out, 'my keys');
+  mkdirSync(dir, { recursive: true });
+  const key = (f, alias) => execFileSync('keytool', ['-genkeypair', '-keystore', path.join(dir, f), '-storetype', 'PKCS12', '-storepass', 'throwaway-pass', '-alias', alias, '-keyalg', 'RSA', '-keysize', '2048', '-dname', 'CN=smoke test']);
+  key('test.p12', 'wenchao'); key('other.p12', 'someone');
+  const before = readFileSync(path.join(dir, 'test.p12'));
+  const sign = (...answers) => { try { return execFileSync('bash', [path.join(kit, '簽名.sh')], { input: answers.join('\n') + '\n', stdio: 'pipe' }).toString(); } catch (e) { return String(e.stdout); } };
+  const dragged = (f) => path.join(dir, f).replace(/ /g, '\\ ') + ' ';
   const zips = () => readdirSync(kit).filter((f) => f.endsWith('已簽名.zip'));
-  check('签名包一次做完：密钥、两份备份、签名', /全部完成/.test(log) && zips().length === 1 && (log.match(/備份好了/g) || []).length === 2);
-  check('再跑一次用的是同一把', /用已有的這一把/.test(sign('throwaway-pass')));
-  execFileSync('rm', ['-f', ...zips().map((f) => path.join(kit, f))]);
+  check('没给密钥：停下，不会另造一把', /不會另外產生密鑰/.test(sign('/nope')) && !zips().length);
+  check('密码三次不对：停下', /三次都打不開/.test(sign(dragged('test.p12'), 'a', 'b', 'c')) && !zips().length);
+  check('别名不对：说得出来', /沒有叫 wenchao 的密鑰/.test(sign(dragged('other.p12'), 'throwaway-pass')) && !zips().length);
   writeFileSync(path.join(kit, 'release-cert.txt'), 'dead\n');
-  check('上线后换了别的密钥会被拒绝', /不是上線那一版用的密鑰/.test(sign('throwaway-pass')) && !zips().length);
-  execFileSync('rm', ['-rf', home, path.join(kit, 'release-cert.txt')]);
+  check('上线后换了别的密钥会被拒绝', /不是上線那一版用的密鑰/.test(sign(dragged('test.p12'), 'throwaway-pass')) && !zips().length);
+  execFileSync('rm', [path.join(kit, 'release-cert.txt')]);
+  const log = sign(dragged('test.p12'), 'throwaway-pass'); console.log(log);
+  check('用已有的密钥签好，交出 zip', /全部完成/.test(log) && zips().length === 1);
+  check('密钥档没被动过', before.equals(readFileSync(path.join(dir, 'test.p12'))));
+  execFileSync('rm', ['-rf', dir]);
   const tmp = path.join(kit, readdirSync(kit).find((f) => f.endsWith('已簽名.apk')));
   adb('install', tmp);
   adb('logcat', '-c');
@@ -243,7 +249,21 @@ async function pictures(prefix) {
   await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(2500); shot(prefix + '正文');
   await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await js('scrollTo(0,0)'); await sleep(900); shot(prefix + '我的');
 }
-const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+// 搬过来的划线多带了前后文（b、a、z），比对时只看原有的几样；不同的话把差在哪说出来
+const bare = (o) => Object.keys(o).forEach((k) => { if (k.startsWith('wc.hl.')) o[k] = o[k].map(({ p, s, e, t }) => ({ p, s, e, t })); }) || o;
+function same(a, b) {
+  const x = sorted(bare({ ...a })), y = sorted(bare({ ...b })), diff = [];
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) diff.push(k + '：' + JSON.stringify(x[k]).slice(0, 300) + ' ≠ ' + JSON.stringify(y[k]).slice(0, 300));
+  if (diff.length) console.log('不同之处：', diff.slice(0, 5).join('\n'));
+  return !diff.length;
+}
+// 从正文第 p 段第 s 字划到第 e 字，像读者拖选那样
+const mark = async (id, p, s, e) => {
+  await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
+  return js(`(()=>{const el=document.querySelectorAll('.art-body .p-orig, .art-body .p-trans')[${p}];const at=(n)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let x,c=0;while((x=w.nextNode())){if(n<=c+x.nodeValue.length)return [x,n-c];c+=x.nodeValue.length}};const r=document.createRange();r.setStart(...at(${s}));r.setEnd(...at(${e}));const t=r.toString();window.__wcHighlight(r);return t})()`);
+};
+// 新版在正文里实际画出来的字（要 Chrome 105 以上；更旧的 WebView 本来就不画划线，旧版也一样）
+const painted = () => js(`window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mark')?Array.from(CSS.highlights.get('wc-mark')).map((r)=>r.toString()).join(''):null`);
 const sorted = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o);
 // 回到已经开着的应用，不重启它
 async function back(pkg) { PKG = pkg; adb('shell', 'am', 'start', '-W', '-n', `${pkg}/org.foyue.wenchao.MainActivity`); await sleep(1200); await attach(); }
@@ -282,6 +302,10 @@ if (what === 'move') {
   await click('.mb-bookmark');
   await js(`(()=>{const p=document.querySelector('.art-body p.p-orig'),r=document.createRange(),t=p.firstChild;r.setStart(t,0);r.setEnd(t,Math.min(12,t.nodeValue.length));return window.__wcHighlight(r)})()`);
   await js(`scrollTo(0, document.documentElement.scrollHeight*0.45)`); await sleep(2500);
+  // 再划两处新版改动过的：一篇拆了段，一篇前面加了字
+  const moved = { 'q600-207': await mark('q600-207', 0, 60, 130), 'xb1-156': await mark('xb1-156', 153, 61, 90) };
+  console.log('旧版另划的两处：', JSON.stringify(moved));
+  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
   await openMine();
   for (let i = 0; i < 4; i++) { await setting('fs', '+'); await sleep(150); }
   await setting('theme', 'night'); await setting('ft', 'song'); await sleep(500);
@@ -308,7 +332,7 @@ if (what === 'move') {
     adb('shell', 'am', 'start', '-W', '-n', `${OLD}/org.foyue.wenchao.MainActivity`); await attach();
   }
   await until(() => has('.mv'), '搬家页', 40000); await sleep(800); shot('m1-旧版搬家页');
-  check('旧版说得出要搬几样', /收藏 1 篇、划线 1 处/.test(await textOf('.mv')));
+  check('旧版说得出要搬几样', /收藏 1 篇、划线 3 处/.test(await textOf('.mv')));
 
   await press('.mv', '搬到新版');
   await until(async () => /没有找到新版/.test(await textOf('#mv-s2')), '没装新版的提示', 20000);
@@ -330,7 +354,7 @@ if (what === 'move') {
 
   await back(OLD); await until(() => has('.mv'), '搬家页还在'); shot('m5-装好回到旧版');
   await press('.mv', '搬到新版'); await handed(); shot('m6-新版收到');
-  check('新版先问过才动', /收藏 1 篇、划线 1 处/.test(await textOf('#mv-sheet')) && !(await kept())['wc.bookmarks']);
+  check('新版先问过才动', /收藏 1 篇、划线 3 处/.test(await textOf('#mv-sheet')) && !(await kept())['wc.bookmarks']);
   // 中断一：还没点头就被关掉
   await launch(NEW); await until(() => has('#mv-sheet'), '重开后还在');
   check('还没点头就关掉：重开仍在等', /旧版的东西送到了/.test(await textOf('#mv-sheet')));
@@ -346,7 +370,12 @@ if (what === 'move') {
   console.log('搬之前（旧版）：', JSON.stringify(mine)); console.log('搬之后（新版）：', JSON.stringify(got));
   await js(`(()=>{const b=[...document.querySelectorAll('#mv-sheet button')].find((b)=>b.textContent==='开始阅读');if(b)b.click()})()`);
   await pictures('a2-搬之后新版');
-  await js(`localStorage.setItem('wc.progress', ${JSON.stringify(JSON.stringify(mine['wc.progress']))})`);   // 看图时进度走了，拨回来好比对
+  for (const id of Object.keys(moved)) {
+    await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(2000);
+    const now = await painted(); shot('a3-划线-' + id);
+    if (now === null) console.log('这颗 WebView 不画划线，旧版在这台手机上也一样'); else check(`${id} 勘误过，划线仍在同一句话上`, now === moved[id], now);
+  }
+  await js(`localStorage.setItem('wc.progress', ${JSON.stringify(JSON.stringify(mine['wc.progress']))});localStorage.setItem('wc.lastRead', ${JSON.stringify(JSON.stringify(mine['wc.lastRead']))})`);   // 看图时进度走了，拨回来好比对
 
   // 重复搬
   await back(OLD); const left = await kept(); console.log('搬之后（旧版）：', JSON.stringify(left));
@@ -361,10 +390,10 @@ if (what === 'move') {
 
   // 划线特别多：分几份搬，中间那份被打断也接得上
   await back(OLD);
-  await js(`for(let i=1;i<=60;i++)localStorage.setItem('wc.hl.zg1-'+String(i).padStart(3,'0'),JSON.stringify(Array.from({length:120},(_,p)=>({p,s:0,e:12,t:'一心念佛求生西方极乐世界'}))))`);
+  await js(`for(let i=1;i<=60;i++)if(i!==56)localStorage.setItem('wc.hl.zg1-'+String(i).padStart(3,'0'),JSON.stringify(Array.from({length:120},(_,p)=>({p,s:0,e:12,t:'一心念佛求生西方极乐世界'}))))`);
   const many = await kept(); await js('void location.reload()'); await sleep(5000);
   if (!(await has('.mv'))) { await click('.mv-bar .mv-open'); await sleep(500); }
-  const total = await js('window.__wcMoveTest.links().length'); console.log('分', total, '份，最长', await js('Math.max(...window.__wcMoveTest.links().map((l)=>l.length))'), '字');
+  const total = await js('window.__wcMoveTest.links().then((l)=>l.length)'); console.log('分', total, '份，最长', await js('window.__wcMoveTest.links().then((a)=>Math.max(...a.map((l)=>l.length)))'), '字');
   for (let i = 1; i <= total; i++) {
     if (i > 1) { await back(OLD); await until(() => press('.mv', '继续搬'), '继续搬'); } else await press('.mv', '搬');
     await until(() => front(NEW), '新版到前台', 25000); PKG = NEW; await attach();

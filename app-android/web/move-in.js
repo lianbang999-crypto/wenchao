@@ -61,10 +61,12 @@
     Object.keys(d).forEach(function (k) {
       if (k.indexOf('hl.') !== 0 || !okId(k.slice(3)) || !Array.isArray(d[k])) return;
       var have = get(k), out = Array.isArray(have) ? have : [], seen = {};
-      out.forEach(function (h) { seen[h.p + '|' + h.s + '|' + h.e] = 1; });
+      out.forEach(function (h) { seen[h.p + '|' + h.s + '|' + h.e] = 1; if (h.o) seen[h.o] = 1; });   // o：勘误后挪过位置的，记着原来在哪
       d[k].forEach(function (h) {
         if (!isMap(h) || !isFinite(h.p) || !isFinite(h.s) || !isFinite(h.e) || seen[h.p + '|' + h.s + '|' + h.e]) return;
-        out.push({ p: +h.p, s: +h.s, e: +h.e, t: String(h.t || '') });
+        var x = { p: +h.p, s: +h.s, e: +h.e, t: String(h.t || '') };
+        ['b', 'a', 'z'].forEach(function (f) { if (typeof h[f] === 'string') x[f] = h[f]; });    // 前后文，见 app.js 的 anchorHl
+        out.push(x);
       });
       out.sort(function (a, b) { return a.p - b.p || a.s - b.s; });
       set(k, out);

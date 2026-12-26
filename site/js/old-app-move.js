@@ -34,6 +34,40 @@
     }
     return d;
   }
+  /* 新版的经文勘误过，有的段落拆开、有的字增减，只记「第几段第几字」会划偏。
+     趁旧经文还在手边，给每条划线补上前后各 16 字与句尾，新版照字认回原处（app.js 的 anchorHl）。
+     旧版转成繁体时划的，摘句是繁体，也一并换回底文。这里只改要带走的那一份，旧版存着的不动。 */
+  function paragraphs(art) {
+    var out = [], notes = art.segments.some(function (g) { return g.notes && g.notes.length; });
+    var put = function (x) { out.push(notes && !art.plain ? x.replace(/\[(\d{1,3})\]/g, '$1') : x); };
+    art.segments.forEach(function (g) {
+      if (!art.plain && g.trans.length === g.orig.length) g.orig.forEach(function (x, i) { put(x); put(g.trans[i]); });
+      else { g.orig.forEach(put); if (!art.plain) g.trans.forEach(put); }
+    });
+    return out;
+  }
+  function addContext(d) {
+    var ids = Object.keys(d).filter(function (k) { return k.indexOf('hl.') === 0; });
+    function next() {
+      var k = ids.shift();
+      if (!k) return Promise.resolve();
+      return fetch('/data/articles/' + k.slice(3) + '.json').then(function (r) { return r.json(); }).then(function (art) {
+        var ps = paragraphs(art);
+        d[k] = d[k].map(function (h) {
+          var x = ps[h.p], t = h.t || '', same = 0, i, c = {};
+          if (!x || h.e > x.length || !t) return h;
+          var src = x.slice(h.s, h.s + t.length);
+          for (i = 0; i < t.length; i++) if (src.charAt(i) === t.charAt(i)) same++;
+          if (same * 2 < t.length) return h;
+          for (i in h) c[i] = h[i];
+          c.t = src; c.b = x.slice(Math.max(0, h.s - 16), h.s); c.a = x.slice(h.e, h.e + 16);
+          if (h.e - h.s > 40) c.z = x.slice(h.e - 20, h.e);
+          return c;
+        });
+      }).catch(function () {}).then(next);                  // 取不到就照原样带走，不挡路
+    }
+    return Promise.all([next(), next(), next(), next()]).then(function () { return d; });
+  }
   function encode(o) {
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
@@ -56,10 +90,12 @@
   }
   function sum(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function links() {
-    var ps = split(collect()), batch = Date.now().toString(36);
-    return ps.map(function (p, i) {
-      var s = encode(p);
-      return LINK + '?b=' + batch + '&n=' + (i + 1) + '&of=' + ps.length + '&c=' + sum(s) + '&d=' + s;
+    return addContext(collect()).then(function (d) {
+      var ps = split(d), batch = Date.now().toString(36);
+      return ps.map(function (p, i) {
+        var s = encode(p);
+        return LINK + '?b=' + batch + '&n=' + (i + 1) + '&of=' + ps.length + '&c=' + sum(s) + '&d=' + s;
+      });
     });
   }
   function counts() {
@@ -143,8 +179,11 @@
     });
   }
   function move(btn) {
-    if (!queue || !queue.length) queue = links();
     btn.disabled = true; say('mv-s2', '正在交给新版…');
+    if (queue && queue.length) { send(btn); return; }
+    links().then(function (l) { queue = l; send(btn); });
+  }
+  function send(btn) {
     var url = queue[0], of = +(/[?&]of=(\d+)/.exec(url) || [])[1], n = of - queue.length + 1;
     hand(url, function (ok) {
       btn.disabled = false;

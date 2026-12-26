@@ -16,12 +16,11 @@ fail() { echo "::error::$1"; bad=1; }
 d=$(mktemp -d)
 unzip -qo "$apk" 'classes*.dex' -d "$d"
 "$BT/dexdump" "$d"/classes*.dex > "$d/all.txt"
-for m in checkUpdate applyUpdate installApk contentVersion ttsSpeak saveImage shareImage setBarColor isOnline incoming clearIncoming oldAppVersion openOldApp; do
+for m in checkUpdate applyUpdate installApk contentVersion ttsSpeak saveImage shareImage setBarColor isOnline; do
   grep -q "'$m'" "$d/all.txt" || fail "页面要用的 $m 被裁掉了"
 done
 
-"$BT/aapt2" dump badging "$apk" | grep -q "^package: name='org.foyue.wenchao.reader'" || fail "包名不对，读者会装不上或搬不过来"
-unzip -l "$apk" | grep -q old-app-move.js && fail "给旧应用的脚本不该进新应用"
+"$BT/aapt2" dump badging "$apk" | grep -q "^package: name='org.foyue.wenchao.reader'" || fail "包名不对，与已发布的对不上"
 
 n=$(unzip -l "$apk" 'assets/data/articles/*' | grep -c '\.json$')
 echo "随包经文 $n 篇"
@@ -29,7 +28,7 @@ echo "随包经文 $n 篇"
 
 # 旧 WebView 遇到不认得的写法，整份脚本都不执行，表现就是白屏。
 # acorn 按 ES2018 解析，再单独拦下 Chrome 61 之后才有的正则写法与方法。
-for f in src/main/assets/js/*.js src/main/assets/app-only.js src/main/assets/move-in.js ../../site/js/old-app-move.js; do
+for f in src/main/assets/js/*.js src/main/assets/app-only.js; do
   npx --yes acorn@8.15.0 --ecma2018 --module --silent "$f" || fail "$f 有旧 WebView 不认的语法"
   if grep -nE '\(\?<[=!]|\\p\{|\.(replaceAll|matchAll|flat|flatMap|fromEntries|allSettled)\(|globalThis|structuredClone' "$f" \
       | grep -v '不用\|不能用\|typeof globalThis' | cut -c1-160 | grep .; then

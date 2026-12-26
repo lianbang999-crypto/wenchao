@@ -1,9 +1,9 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|move|old <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old <截图目录>
    debug 全程走一遍；release 走一遍签名步骤再试开正式包；
-   move 从线上的 1.1.5 搬到新应用，看读者的东西是否都过来（LIVE=1 时连「检查更新→下载→安装」也照真的走）；
+   beside 装在线上的 1.1.5 旁边，看两边互不相干，再覆盖安装一次看东西还在不在；
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -227,209 +227,49 @@ if (what === 'release') {
   execFileSync('rm', ['-f', tmp]);
 }
 
-// 系统自己的画面（安装、卸载确认）不在网页里，照文字或编号去点
-async function tapSystem(re, what, ms = 40000) {
-  const [x, y] = await until(() => {
-    adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-    for (const node of adb('shell', 'cat /sdcard/ui.xml || true').match(/<node [^>]*>/g) || []) {
-      if (!re.test(node) || !/clickable="true"/.test(node)) continue;
-      const b = node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);
-      return [(b[0] + b[2]) >> 1, (b[1] + b[3]) >> 1];
-    }
-    return null;
-  }, what, ms);
-  adb('shell', 'input', 'tap', String(x), String(y));
-}
-const press = (box, text) => js(`(()=>{const b=[...document.querySelectorAll('${box} button')].find((b)=>b.textContent.includes('${text}'));if(!b)return false;b.click();return true})()`);
-const textOf = (sel) => js(`(document.querySelector('${sel}')||{}).textContent||''`);
 const kept = async () => JSON.parse(await js(`(()=>{const o={};Object.keys(localStorage).filter((k)=>/^wc\.(bookmarks|hl\.|progress|fs|theme|fontTrans|lastRead)/.test(k)).sort().forEach((k)=>{o[k]=JSON.parse(localStorage[k])});return JSON.stringify(o)})()`));
-// 「我的」页与正文各拍一张，搬之前与搬之后对着看
-async function pictures(prefix) {
-  await js(`(()=>{const b=document.querySelector('.pick:not([hidden]) .pick-skip');if(b)b.click()})()`);
-  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(2500); shot(prefix + '正文');
-  await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await js('scrollTo(0,0)'); await sleep(900); shot(prefix + '我的');
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// 像读者那样用：收藏、划线、调字号、换底色、读到一半
+async function useIt() {
+  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
+  await click('.mb-bookmark');
+  await js(`(()=>{const p=document.querySelector('.art-body p.p-orig'),r=document.createRange(),w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null),t=w.nextNode();r.setStart(t,0);r.setEnd(t,Math.min(12,t.nodeValue.length));return window.__wcHighlight(r)})()`);
+  await js(`scrollTo(0, document.documentElement.scrollHeight*0.45)`); await sleep(2500);
+  await openMine();
+  for (let i = 0; i < 4; i++) { await setting('fs', '+'); await sleep(150); }
+  await setting('theme', 'night'); await sleep(500);
+  const mine = await kept();
+  check('收藏、划线、进度、字号、底色都存下了', ['wc.bookmarks', 'wc.hl.zg1-056', 'wc.progress', 'wc.fs', 'wc.theme'].every((k) => k in mine));
+  adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await sleep(6000);      // 存盘要几秒
+  return mine;
 }
-// 搬过来的划线多带了前后文（b、a、z），比对时只看原有的几样；不同的话把差在哪说出来
-const bare = (o) => Object.keys(o).forEach((k) => { if (k.startsWith('wc.hl.')) o[k] = o[k].map(({ p, s, e, t }) => ({ p, s, e, t })); }) || o;
-function same(a, b) {
-  const x = sorted(bare({ ...a })), y = sorted(bare({ ...b })), diff = [];
-  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) diff.push(k + '：' + String(JSON.stringify(x[k])).slice(0, 300) + ' ≠ ' + String(JSON.stringify(y[k])).slice(0, 300));
-  if (diff.length) console.log('不同之处：', diff.slice(0, 5).join('\n'));
-  return !diff.length;
-}
-// 从正文第 p 段第 s 字划到第 e 字，像读者拖选那样
-const mark = async (id, p, s, e) => {
-  await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
-  return js(`(()=>{const el=document.querySelectorAll('.art-body .p-orig, .art-body .p-trans')[${p}];const at=(n)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let x,c=0;while((x=w.nextNode())){if(n<=c+x.nodeValue.length)return [x,n-c];c+=x.nodeValue.length}};const r=document.createRange();r.setStart(...at(${s}));r.setEnd(...at(${e}));const t=r.toString();window.__wcHighlight(r);return t})()`).then(async (t) => { await showMark(); shot('a0-旧版划线-' + id); return t; });
-};
-const showMark = async () => { await js(`(()=>{const m=window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mark');if(m)Array.from(m)[0].startContainer.parentElement.closest('p').scrollIntoView({block:'center'})})()`); await sleep(900); };
-// 新版在正文里实际画出来的字（要 Chrome 105 以上；更旧的 WebView 本来就不画划线，旧版也一样）
-const painted = () => js(`window.CSS&&CSS.highlights&&CSS.highlights.get('wc-mark')?Array.from(CSS.highlights.get('wc-mark')).map((r)=>r.toString()).join(''):null`);
-const sorted = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o);
-// 回到已经开着的应用，不重启它
-async function back(pkg) { PKG = pkg; adb('shell', 'am', 'start', '-W', '-n', `${pkg}/org.foyue.wenchao.MainActivity`); await sleep(1200); await attach(); }
-// 并好了：记了 moveDone、也没有待并的。不能只看画面上没有那一页——正在重新载入时也没有
-const merged = () => until(() => js(`document.readyState==='complete'&&!!localStorage.getItem('wc.moveDone')&&!localStorage.getItem('wc.moveOk')&&!/旧版的东西送到了/.test((document.querySelector('#mv-sheet')||{}).textContent||'')`), '搬好了');
-// 旧版点「搬到新版」之后：等新版到前台，接上它
-async function handed() { await until(() => front(NEW), '新版到前台', 25000); PKG = NEW; await attach(); await until(() => has('#mv-sheet'), '收下的画面', 60000); await sleep(900); }
 
-if (what === 'move') {
-  const live = process.env.LIVE === '1', VER = process.env.OLD_VER || '1.1.5';
-  const APK_OLD = path.join(APKS, `../../../../../site/app/wenchao-${VER}.apk`);
+if (what === 'beside') {
   throwawayKey();
   const newApk = path.join(out, 'new.apk');
   execFileSync('apksigner', ['sign', '--ks', ks, '--ks-pass', 'pass:android', '--out', newApk, `${APKS}/release/app-release-unsigned.apk`]);
-  let server;
-  adb('root'); await sleep(3000); adb('wait-for-device');
-  if (live) {
-    // 让模拟器把本机认作 wenchao.foyue.org：旧应用一个字都没改，走的就是读者手机上那条路
-    const f = (n) => path.join(out, n);
-    const ssl = (...a) => execFileSync('openssl', a, { stdio: 'pipe' }).toString();
-    ssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '3', '-subj', '/CN=smoke test CA', '-keyout', f('ca.key'), '-out', f('ca.pem'));
-    ssl('req', '-newkey', 'rsa:2048', '-nodes', '-subj', '/CN=wenchao.foyue.org', '-keyout', f('s.key'), '-out', f('s.csr'));
-    writeFileSync(f('s.ext'), 'subjectAltName=DNS:wenchao.foyue.org\n');
-    ssl('x509', '-req', '-in', f('s.csr'), '-CA', f('ca.pem'), '-CAkey', f('ca.key'), '-CAcreateserial', '-days', '3', '-extfile', f('s.ext'), '-out', f('s.pem'));
-    const hash = ssl('x509', '-subject_hash_old', '-noout', '-in', f('ca.pem')).trim();
-    console.log(adb('remount'));
-    adb('push', f('ca.pem'), `/system/etc/security/cacerts/${hash}.0`); adb('shell', 'chmod', '644', `/system/etc/security/cacerts/${hash}.0`);
-    adb('shell', "echo '127.0.0.1 localhost\n10.0.2.2 wenchao.foyue.org' > /system/etc/hosts");
-    server = spawn('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), 'serve.mjs'), f('s.pem'), f('s.key'), `/app/wenchao-2.0.0.apk=${path.resolve(newApk)}`], { stdio: 'inherit' });
-    await sleep(1500);
-  }
-
-  adb('install', APK_OLD);                      // 官网上那一份，签名原封不动
+  adb('install', path.join(APKS, '../../../../../site/app/wenchao-1.1.5.apk'));      // 官网上那一份，签名原封不动
   await launch(OLD);
-  check('旧版是 ' + VER, (await js('__wcNative.appVersion()')) === VER);
-  // 像读者那样用旧版：收藏、划线、调字号、换底色、读到一半
-  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
-  await click('.mb-bookmark');
-  await js(`(()=>{const p=document.querySelector('.art-body p.p-orig'),r=document.createRange(),t=p.firstChild;r.setStart(t,0);r.setEnd(t,Math.min(12,t.nodeValue.length));return window.__wcHighlight(r)})()`);
-  await js(`scrollTo(0, document.documentElement.scrollHeight*0.45)`); await sleep(2500);
-  // 再划两处新版改动过的：一篇拆了段，一篇前面加了字
-  const moved = { 'q600-207': await mark('q600-207', 0, 60, 130), 'xb1-156': await mark('xb1-156', 153, 61, 90) };
-  console.log('旧版另划的两处：', JSON.stringify(moved));
-  await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(1500);
-  await openMine();
-  for (let i = 0; i < 4; i++) { await setting('fs', '+'); await sleep(150); }
-  await setting('theme', 'night'); await setting('ft', 'song'); await sleep(500);
-  const mine = await kept();
-  console.log('旧版里存着：', JSON.stringify(mine));
-  check('旧版里确有收藏、划线、进度、字号、底色', ['wc.bookmarks', 'wc.hl.zg1-056', 'wc.progress', 'wc.fs', 'wc.theme'].every((k) => k in mine));
-  await pictures('a1-搬之前旧版');
-  const mine0 = mine; Object.assign(mine0, await kept());      // 看图时进度可能又走了一点，以最后的为准
+  check('旧版是 1.1.5', (await js('__wcNative.appVersion()')) === '1.1.5');
+  const old = await useIt();
 
-  if (live) {
-    await launch(OLD); await click('#btn-mine'); await until(() => has('#chk-update'), '检查更新');
-    await click('#chk-update');
-    const tip = await until(() => js(`(()=>{const b=[...document.querySelectorAll('button')].find((b)=>/立即更新/.test(b.textContent));return b?b.closest('.set-card,.mine-set,section').innerText.replace(/\s+/g,' '):''})()`), '立即更新');
-    console.log('旧版说：', tip.slice(0, 200)); await sleep(500); shot('m0-旧版检查更新');
-    if (VER === '1.1.5') check('旧版只要求更新这一样，不会另叫人装新版', !/下载新版|应用新版本/.test(tip));
-    await js(`[...document.querySelectorAll('button')].find((b)=>/立即更新/.test(b.textContent)).click()`);
-  } else {
-    // 新系统的证书库改不动，就把「立即更新」会写下的两个文件直接放进旧应用的覆盖层
-    adb('shell', 'am', 'force-stop', OLD);
-    const dir = `/data/data/${OLD}/files/content/js`, own = adb('shell', `stat -c %u:%g /data/data/${OLD}/files`);
-    adb('shell', `mkdir -p ${dir}`);
-    for (const n of ['offline.js', 'old-app-move.js']) adb('push', path.join(APKS, '../../../../../site/js', n), `${dir}/${n}`);
-    adb('shell', `chown -R ${own} /data/data/${OLD}/files/content && restorecon -R /data/data/${OLD}/files/content`);
-    adb('shell', 'am', 'start', '-W', '-n', `${OLD}/org.foyue.wenchao.MainActivity`); await attach();
-  }
-  await until(() => has('.mv'), '搬家页', 40000); await sleep(800); shot('m1-旧版搬家页');
-  check('旧版说得出要搬几样', /收藏 1 篇、划线 3 处/.test(await textOf('.mv')));
-
-  await press('.mv', '搬到新版');
-  await until(async () => /没有找到新版/.test(await textOf('#mv-s2')), '没装新版的提示', 20000);
-  check('没装新版就按：说清楚要先装，人还在旧版', front(OLD)); shot('m2-没装新版');
-
-  if (live) {
-    await press('.mv', '下载并安装'); await sleep(4000);
-    if (!front(OLD)) { shot('m3-系统要求允许'); adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); await sleep(1500); }
-    check('头一次会请读者先允许安装', /允许/.test(await textOf('#mv-s1')), await textOf('#mv-s1'));
-    adb('shell', 'appops', 'set', OLD, 'REQUEST_INSTALL_PACKAGES', 'allow');
-    await press('.mv', '下载并安装');
-    await until(() => /packageinstaller/i.test(adb('shell', 'dumpsys activity activities | grep -iE "(topResumed|mResumed)Activity" || true')), '系统安装画面', 90000);
-    await sleep(1500); shot('m4-系统安装');
-    await tapSystem(/resource-id="[^"]*(ok_button|button1)"|text="(INSTALL|Install|安装)"/, '安装');
-    await tapSystem(/resource-id="[^"]*done_button"|text="(DONE|Done|完成)"/, '完成', 90000);
-    await sleep(1500);
-  } else adb('install', newApk);
+  adb('install', newApk);
   check('新旧两个应用同时在', [OLD, NEW].every((p) => adb('shell', 'pm', 'list', 'packages', p).split('\n').some((l) => l.trim() === 'package:' + p)));
+  await launch(NEW); shot('b1-新版首次打开');
+  check('新版是 2.0.0', (await js('__wcNative.appVersion()')) === '2.0.0', await js('__wcNative.appVersion()'));
+  check('新版从空的开始，不碰旧版的东西', same(await kept(), {}));
+  await skipPick(); await sleep(3500);
+  check('画面上不提旧版，也不叫人搬家', !/旧版|搬/.test(await js(`document.body.innerText`)));
+  await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await sleep(900); shot('b2-新版我的');
+  check('「我的」页也不提', !/旧版|搬/.test(await js(`document.body.innerText`)));
+  const mine = await useIt();
 
-  await back(OLD); await until(() => has('.mv'), '搬家页还在'); shot('m5-装好回到旧版');
-  await press('.mv', '搬到新版'); await handed(); shot('m6-新版收到');
-  check('新版先问过才动', /收藏 1 篇、划线 3 处/.test(await textOf('#mv-sheet')) && !(await kept())['wc.bookmarks']);
-  // 中断一：还没点头就被关掉
-  await launch(NEW); await until(() => has('#mv-sheet'), '重开后还在');
-  check('还没点头就关掉：重开仍在等', /旧版的东西送到了/.test(await textOf('#mv-sheet')));
-  // 中断二：刚点头就被关掉，页面还来不及存盘
-  await press('#mv-sheet', '搬进来'); await sleep(300);
-  await launch(NEW); await sleep(1500);
-  if (/旧版的东西送到了/.test(await textOf('#mv-sheet'))) { console.log('存盘前被关掉，重开后再问一次'); await press('#mv-sheet', '搬进来'); }
-  await merged();
-  const got = await kept();
-  check('收藏、划线、进度、字号、底色都过来了，一样没差', same(got, mine), same(got, mine) ? '' : JSON.stringify(got));
-  check('底色是墨夜、字号是 21', (await js(`document.documentElement.dataset.theme`)) === 'night' && (await js(`getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()`)) === '21px');
-
-  console.log('搬之前（旧版）：', JSON.stringify(mine)); console.log('搬之后（新版）：', JSON.stringify(got));
-  await js(`(()=>{const b=[...document.querySelectorAll('#mv-sheet button')].find((b)=>b.textContent==='开始阅读');if(b)b.click()})()`);
-  await pictures('a2-搬之后新版');
-  for (const id of Object.keys(moved)) {
-    await js(`void (location.href='/a/${id}/')`); await until(() => has('.art-body p'), '正文'); await sleep(2000);
-    const now = await painted(); await showMark(); shot('a3-新版划线-' + id);
-    if (now === null) console.log('这颗 WebView 不画划线，旧版在这台手机上也一样'); else check(`${id} 勘误过，划线仍在同一句话上`, now === moved[id], now);
-  }
-  await js(`localStorage.setItem('wc.progress', ${JSON.stringify(JSON.stringify(mine['wc.progress']))});localStorage.setItem('wc.lastRead', ${JSON.stringify(JSON.stringify(mine['wc.lastRead']))})`);   // 看图时进度走了，拨回来好比对
-
-  // 重复搬
-  await back(OLD); const left = await kept(); console.log('搬之后（旧版）：', JSON.stringify(left));
-  check('旧版里一样没少', same(left, mine));
-  await press('.mv', '以后再说'); await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await js('scrollTo(0,0)'); await sleep(900); shot('a4-搬完后旧版我的');
-  await js('void location.reload()'); await sleep(5000);
-  if (!(await has('.mv'))) { await until(() => has('.mv-bar .mv-open'), '旧版底部提示'); shot('m7-旧版提示条'); await click('.mv-bar .mv-open'); await sleep(500); }
-  await press('.mv', '搬'); await handed(); await press('#mv-sheet', '搬进来');
-  await until(async () => /^搬好了/.test((await textOf('#mv-sheet')).trim()), '第二次搬好'); await sleep(900); shot('m8-搬好了');
-  check('再搬一次不会变成两份', same(await kept(), mine));
-  await js(`document.querySelector('.pick-skip')&&document.querySelector('.pick-skip').click()`);
-  await press('#mv-sheet', '去看看收藏'); await until(() => has('#mine-aa'), '我的页'); await sleep(900); shot('m9-新版我的');
-  check('「我的」页列出那篇收藏', await js(`/收藏 · 1/.test(document.querySelector('#reader').innerText)`));
-
-  // 点头之后在不同时刻把新版关掉，重开后都要接得上、一样不少（每回都从全新的新版开始）
-  for (const ms of [0, 100, 250, 500, 1000, 2500]) {
-    adb('shell', 'pm', 'clear', NEW);
-    await back(OLD); if (!(await has('.mv'))) { await click('.mv-bar .mv-open'); await sleep(500); }
-    await press('.mv', '搬'); await handed(); await press('#mv-sheet', '搬进来'); await sleep(ms);
-    await launch(NEW); await sleep(1500);
-    const again = /旧版的东西送到了/.test(await textOf('#mv-sheet')); if (again) await press('#mv-sheet', '搬进来');
-    await merged();
-    check(`点「搬进来」后 ${ms} 毫秒就被关掉，重开后一样不少`, same(await kept(), mine), again ? '重开后又问了一次' : '自己接上了');
-  }
-
-  // 划线特别多：分几份搬，中间那份被打断也接得上
-  await back(OLD);
-  await js(`for(let i=1;i<=60;i++)if(i!==56)localStorage.setItem('wc.hl.zg1-'+String(i).padStart(3,'0'),JSON.stringify(Array.from({length:120},(_,p)=>({p,s:0,e:12,t:'一心念佛求生西方极乐世界'}))))`);
-  const many = await kept(); await js('void location.reload()'); await sleep(5000);
-  if (!(await has('.mv'))) { await click('.mv-bar .mv-open'); await sleep(500); }
-  const total = await js('window.__wcMoveTest.links().then((l)=>l.length)'); console.log('分', total, '份，最长', await js('window.__wcMoveTest.links().then((a)=>Math.max(...a.map((l)=>l.length)))'), '字');
-  for (let i = 1; i <= total; i++) {
-    if (i > 1) { await back(OLD); await until(() => press('.mv', '继续搬'), '继续搬'); } else await press('.mv', '搬');
-    await until(() => front(NEW), '新版到前台', 25000); PKG = NEW; await attach();
-    await until(async () => /旧版的东西送到了/.test(await textOf('#mv-sheet')), `第 ${i} 份`); await sleep(500);
-    if (i === 2) { shot('m10-第二份'); await launch(NEW); await until(async () => /旧版的东西送到了/.test(await textOf('#mv-sheet')), '第 2 份还在'); }
-    await press('#mv-sheet', '搬进来');
-    await until(async () => (i < total ? /搬好了一部分/ : /^搬好了收藏|^搬好了划线/).test((await textOf('#mv-sheet')).trim()), `第 ${i} 份搬好`);
-  }
-  const all = await kept(); const n = Object.keys(all).filter((k) => k.startsWith('wc.hl.')).reduce((s, k) => s + all[k].length, 0);
-  check('分几份搬也都到齐', total > 1 && same(all, many), `${total} 份，划线 ${n} 处`);
-  await sleep(14000); await launch(NEW); check('都处理完就不再问', !(await has('#mv-sheet')) && (await js('__wcNative.incoming()')) === '[]');
-
-  // 旧版始终没动过；读者日后若自己移除，新版里的也还在（这里替他移除，应用里不劝人这么做）
-  await back(OLD); check('搬了这几回，旧版里的一样没少', same(await kept(), many));
-  adb('uninstall', OLD);
-  await launch(NEW); check('旧版不在了，新版里的也都还在', same(await kept(), many));
-  await click('#btn-mine'); await sleep(900); check('「我的」页不再提旧版', !(await has('#mv-from'))); shot('m12-旧版不在之后');
+  adb('install', '-r', newApk);                                                     // 日后同一把密钥的更新就是这样装
+  await launch(NEW); check('覆盖安装后，新版里的都还在', same(await kept(), mine));
+  await click('#btn-mine'); await until(() => has('#mine-aa'), '我的页'); await sleep(900); shot('b3-覆盖安装后');
+  await launch(OLD); check('旧版照常能用，里面的一样没少', same(await kept(), old));
   check('没有崩溃', !/FATAL EXCEPTION/.test(adb('logcat', '-d')));
-  if (server) server.kill();
-  execFileSync('rm', ['-rf', ...['new.apk', 'new.apk.idsig', 'ca.key', 's.key'].map((f) => path.join(out, f)), ks]);
+  execFileSync('rm', ['-f', newApk, newApk + '.idsig', ks]);
 }
 
 if (what === 'old') {

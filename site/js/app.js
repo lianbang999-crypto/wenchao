@@ -761,7 +761,7 @@ function installSectionHtml() {
       </section>`;
   }
   // 安卓安装包只对安卓有意义：iPhone 装不了，电脑更装不了。安卓上它就是唯一主行动
-  // 文钞应用排在前（2.0.0 起换了包名重发，旧版的收藏能搬过来）；莲宝是佛乐的另一个应用，文钞也在其中，一并列出
+  // 文钞应用排在前（2.0.0 起换了包名重发，与旧版并存）；莲宝是佛乐的另一个应用，文钞也在其中，一并列出
   const lotus = CFG.lotusUrl || '';
   const apkRow = !I.isAndroid ? ''
     : (apk ? `<div class="set-row"><span class="set-k">印光文钞 ${esc(CFG.apkVersion || '')}</span><span class="set-c">
@@ -792,7 +792,7 @@ function installSectionHtml() {
               <div class="set-note">当前是应用内置浏览器，无法直接下载。请复制网址到 Chrome 等浏览器打开本页再下载。</div>`;
     } else if (apkRow) {
       rows = apkRow
-        + `<div class="set-note">印光文钞约 21 MB，全部经文都在包里，断网也能读。下载后若提示「未知来源」，请选择允许安装。手机里已有旧版「印祖文钞」的，请保留旧版，不要移除。莲宝是佛乐的另一个应用，念佛、读文钞、听经、记手账都在其中。</div>`;
+        + `<div class="set-note">印光文钞约 21 MB，全部经文都在包里，断网也能读。下载后若提示「未知来源」，请选择允许安装。它是另外安装的新应用：手机里原有的「印祖文钞」仍可照常使用，其中的收藏和划线不会自动带过来，请留着旧版。莲宝是佛乐的另一个应用，念佛、读文钞、听经、记手账都在其中。</div>`;
     } else {
       rows = `<div class="set-row"><span class="set-k">安装到手机</span></div>
               <div class="set-note">在浏览器菜单里选「安装应用」或「添加到主屏幕」。</div>`;

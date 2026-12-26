@@ -1,0 +1,157 @@
+name: Sign Android app
+
+# 用上线密钥给「测过的那一包」签名，核对后把安装包和公开指纹交到指定分支；合并那个分支才会上线。
+#
+# 密钥和密码存在 GitHub 环境 android-release 里（只限 main 分支），只有 sign 这个 job 的签名那一步读得到。
+# 只能手动触发，只在 main 上跑；pull request 和 fork 触发不到，也拿不到密钥。
+# 第三方 action 只用 GitHub 官方的，并钉住提交。
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: '打包测试那次运行的编号（Build Android app，要全部通过）'
+        required: true
+      sha256:
+        description: '那一包未签名安装包的 SHA-256（在 build 的记录里）'
+        required: true
+      branch:
+        description: '签好后交到哪个分支（claude/ 开头）'
+        required: true
+  # 改动签名流程时，用当场造的临时密钥试跑；不碰真的密钥，也不交出任何东西
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'app-android/release-sign/**'
+      - '.github/workflows/android-sign.yml'
+
+permissions: {}
+
+concurrency:
+  group: android-sign-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build an unsigned package
+        run: |
+          python3 scripts/build_app_assets.py | tail -3
+          cd app-android && ./gradlew --no-daemon -q :app:assembleRelease
+      - name: Rehearse with throwaway keys
+        run: |
+          ver="$(sed -n 's/.*versionName "\(.*\)"/\1/p' app-android/app/build.gradle)"
+          bash app-android/release-sign/test.sh app-android/app/build/outputs/apk/release/app-release-unsigned.apk "$ver"
+
+  # 取出测过的那一包，核对它的来历。不碰密钥
+  prepare:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.pick.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Pick the tested package
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          SHA256: ${{ inputs.sha256 }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          stop() { echo "::error::$1"; exit 1; }
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || stop "运行编号不对"
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || stop "SHA-256 不对"
+          [[ "$BRANCH" =~ ^claude/[A-Za-z0-9._-]+$ ]] || stop "只能交到 claude/ 开头的分支"
+          IFS=$'\t' read -r path result repo head < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" \
+            -q '[.path, .conclusion, .head_repository.full_name, .head_sha] | @tsv')
+          [ "$path" = .github/workflows/android-app.yml ] || stop "那次运行不是打包测试"
+          [ "$result" = success ] || stop "那次打包测试没有全部通过"
+          [ "$repo" = "$GITHUB_REPOSITORY" ] || stop "那一包不是这个仓库打的"
+          git merge-base --is-ancestor "$head" HEAD || stop "那一包用的程序还没有合并到 main"
+          mkdir kit && gh run download "$RUN_ID" -n wenchao-sign-kit -D kit
+          raw="$(ls kit/*-未簽名.apk)"
+          echo "$SHA256  $raw" | sha256sum -c -
+          ver="$(git show "$head:app-android/app/build.gradle" | sed -n 's/.*versionName "\(.*\)"/\1/p')"
+          [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || stop "版本号不对"
+          mkdir out && cp "$raw" out/unsigned.apk
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: to-sign, path: out/unsigned.apk, retention-days: 1, if-no-files-found: error }
+
+  # 唯一读得到密钥的 job
+  sign:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: android-release
+    permissions:
+      contents: read
+    outputs:
+      fingerprint: ${{ steps.sign.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: to-sign }
+      - name: Same file as tested
+        env:
+          SHA256: ${{ inputs.sha256 }}
+        run: echo "$SHA256  unsigned.apk" | sha256sum -c -
+      - name: Sign
+        id: sign
+        env:
+          KEY_B64: ${{ secrets.WENCHAO_KEY_B64 }}
+          KEY_PASSWORD: ${{ secrets.WENCHAO_KEY_PASSWORD }}
+          CERT_FILE: app-android/release-cert.txt
+        run: bash app-android/release-sign/sign.sh unsigned.apk signed.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: signed, path: signed.apk, retention-days: 7, if-no-files-found: error }
+
+  # 核对，再把安装包和公开指纹交到分支。不碰密钥
+  deliver:
+    needs: [prepare, sign]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { path: got }
+      - name: Verify and hand over
+        env:
+          SHA256: ${{ inputs.sha256 }}
+          BRANCH: ${{ inputs.branch }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          FP: ${{ needs.sign.outputs.fingerprint }}
+        run: |
+          echo "$SHA256  got/to-sign/unsigned.apk" | sha256sum -c -
+          bash app-android/release-sign/verify.sh got/signed/signed.apk got/to-sign/unsigned.apk "$FP" "$VERSION"
+          if [ -f app-android/release-cert.txt ]; then [ "$(tr -d ': \r\n' < app-android/release-cert.txt)" = "$FP" ]; fi
+          sha256sum got/signed/signed.apk
+          git fetch -q --depth=1 origin "refs/heads/$BRANCH"
+          git worktree add -q --detach ../to FETCH_HEAD
+          mkdir -p ../to/site/app ../to/app-android
+          cp got/signed/signed.apk "../to/site/app/wenchao-$VERSION.apk"
+          echo "$FP" > ../to/app-android/release-cert.txt
+          cd ../to
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "site/app/wenchao-$VERSION.apk" app-android/release-cert.txt
+          git diff --cached --quiet && { echo "分支上已经是这一包"; exit 0; }
+          git commit -qm "印光文钞 $VERSION：签好的安装包（运行 ${{ github.run_id }}）"
+          git push origin "HEAD:refs/heads/$BRANCH"

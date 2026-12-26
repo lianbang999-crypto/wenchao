@@ -1,7 +1,7 @@
 # 印光文钞 · Android APP（离线阅读应用）
 
 自建 WebView 应用：**全部经文随安装包装进手机，断网也能读**。
-网络只在两处用到——检查更新、下载新版；正文阅读全程不联网。
+正文阅读全程不联网；问文钞、正文搜索、高清朗读、翻译、检查更新才要网络。
 
 ## 为什么不再是 TWA
 
@@ -15,14 +15,23 @@ TWA 架构上没法带本地内容，所以 1.1.0 换成自建 WebView：
 | | 1.0.4（TWA） | 1.1.0（离线） |
 |---|---|---|
 | 包体 | 2.5 MB | 20 MB |
-| 经文 | 0 篇，全靠联网 | 2565 篇随包出厂 |
+| 经文 | 0 篇，全靠联网 | 全部篇目随包出厂 |
 | 断网 | 打不开 | 照常读 |
 | 渲染 | Chrome / 系统 WebView | 系统 WebView |
 | 内容更新 | 站点改了即最新 | APP 内增量下载 |
 
-包名 `org.foyue.wenchao`（**发布后永不可改**）· minSdk 21 · 签名与 1.0.4 一致，老用户可直接覆盖安装。
+包名 `org.foyue.wenchao.reader`（**发布后永不可改**）· minSdk 21 · 桌面名「印光文钞」。
+
+1.1.5 及之前是另一个应用（包名 `org.foyue.wenchao`，桌面名「印祖文钞」）。它的签名密钥 2026-12-25 确认遗失，
+系统不许换密钥覆盖更新，只能从 2.0.0 起换包名当成新应用发，两个可以同时装着。
 
 ## 构建
+
+推到任何分支（main 除外）都会触发 `.github/workflows/android-app.yml`：打包、单元测试、
+核对包的内容，再在 Android 16 模拟器上走一遍。签名包 `wenchao-sign-kit`（未签名的安装包、签名工具、说明）在运行页面的 Artifacts 里。
+它不签名、不发布，也不部署网站。
+
+在自己电脑上打包：
 
 ```bash
 # 1. 先把站点内容同步进 assets —— 漏了这步，装出来是个没有经文的空壳
@@ -30,19 +39,23 @@ python3 scripts/build_app_assets.py
 
 # 2. 打包
 cd app-android
-./gradlew :app:assembleRelease
+./gradlew :app:testDebugUnitTest :app:assembleRelease
 
-# 3. 签名
-export PATH="$PATH:$ANDROID_HOME/build-tools/34.0.0"
-KP=$(grep '^密码' keystore/KEYSTORE-INFO.txt | awk '{print $2}')
-apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
-  --ks-pass "pass:$KP" --key-pass "pass:$KP" \
-  --out wenchao-<版本>.apk app/build/outputs/apk/release/app-release-unsigned.apk
-
-# 4. 发布：APK 拷进 site/app/，同步改 site/config.js 的 apkUrl 与 apkVersion
+# 3. 签名：打包测试全部通过、程序也合并到 main 之后，手动触发 Sign Android app（.github/workflows/android-sign.yml）
+#    run_id 是那次打包测试的编号，sha256 在 build 的记录里，branch 是要合并上线的分支
+gh workflow run android-sign.yml --ref main -f run_id=… -f sha256=… -f branch=claude/…
+#    签好核对后，安装包和公开指纹会自动提交到那个分支。GitHub 用不了时，可在存有密钥的电脑上跑 bash 簽名.sh（见 sign-kit/）
 ```
 
-发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走上面四步。
+发新版：改 `app/build.gradle` 的 `versionCode`（+1）与 `versionName`，重走以上各步。
+再把 APK 拷进 `site/app/`，同步改 `site/config.js` 的 `apkUrl` 与 `apkVersion`。
+部署时 `check_release.sh` 会照 `release-cert.txt` 核对是不是上线那把密钥签的，不是就停下不部署。
+`app-android/release-cert.txt` 是公开指纹（不是密钥），第一次签名时自动写入，从此不改。
+
+## 与旧应用的关系
+
+两个应用各存各的，旧应用里的收藏、划线不会过来。2026-12-26 使用者决定不再处理旧应用，对读者照实说，
+也不请人移除旧应用。搬家功能做过、在模擬器上全部通过，没有发布；日后要用，见提交 fa9dc7fff7。
 
 ## 代码结构
 
@@ -50,8 +63,10 @@ apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
 |---|---|
 | `MainActivity.java` | WebView 配置、AssetLoader 挂载、外链外跳、返回键、内核过旧的提示页 |
 | `AppContentHandler.java` | 内容取件：覆盖层 → 出厂内容 → SPA 回退三级查找，MIME 判定 |
-| `ContentUpdater.java` | 内容增量更新：比对清单、下载变动篇目、原子落盘 |
-| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、网络状态 |
+| `ContentUpdater.java` | 经文增量更新：比对清单、下载变动篇目、核对摘要、全部到齐才生效；装新版后清旧覆盖层 |
+| `NativeBridge.java` | 暴露给页面的 `window.__wcNative`：查更新、装新包、朗读、存图、网络状态 |
+| `web/` | 只在 APP 里用的页面与脚本：隐私政策、举报按钮、状态栏颜色 |
+| `smoke/` | 包内容核对与模拟器试跑，由 GitHub 执行 |
 | `scripts/build_app_assets.py` | 从 `site/` 挑出 APP 要用的部分同步进 assets，生成内容清单 |
 
 内容挂在 `https://appassets.androidplatform.net` 这个本地域下（不走网络），
@@ -64,26 +79,30 @@ apksigner sign --ks keystore/wenchao-upload.keystore --ks-key-alias wenchao \
 
 **内容线（增量，不必重装）**
 经文勘误、白话修订这类改动，只涉及个别篇目。APP 拉
-`https://wenchao.foyue.org/app/content-manifest.json` 比对每篇摘要，
+`https://wenchao.foyue.org/app/content-manifest-v2.json` 比对每篇摘要，
 只下有变动的（一篇约 8KB），写进 `filesDir/content/` 作为覆盖层，
 下次取数自动优先用新版。出厂内容始终留底，覆盖层删掉即复原。
 
-发布内容更新：改完 `site/data/`，跑一次 `build_app_assets.py`
-（它会重新生成 `site/app/content-manifest.json`），把站点部署上去即可。
-**不需要发新 APK。**
+新增篇目与改过的篇目都会下。**只更新经文，不更新 js/css**：1.1.5 及之前连 js 也下发，
+但 index.html 不在其列，新脚本配旧页面可能对不上。
+
+清单在每次部署网站时自动生成（见 `deploy-cloudflare-pages.yml`），不必手动跑，也不进仓库。
+以前要人记得生成，2026-08-31 之后就没跟上。
+
+`content-manifest.json`（没有 v2）是 1.1.5 及之前的旧应用看的，停在 2026-08-31，不再更新，也不要删。
 
 **外壳线（换包）**
-阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，
-APP 在「我的」页比对出落后就提示下载安装。
+阅读器本身改版才需要。站点 `config.js` 的 `apkVersion` 一改，部署后
+APP 在「我的」页检查更新时就会提示下载安装。
 
-## ⚠️ 签名密钥（keystore/ 目录，已 gitignore）
+## ⚠️ 签名密钥（绝不进仓库，也不进聊天）
 
-`keystore/wenchao-upload.keystore` + `KEYSTORE-INFO.txt`（含密码）。
+使用者 2026-12-25 在自己的电脑上建立（PKCS12，别名 `wenchao`），由使用者自行备份。签名只用这一把，任何工具都不再产生新的。
+使用者 2026-12-26 决定改成自动签名：密钥和密码由使用者自己存进 GitHub 环境 `android-release`
+（`WENCHAO_KEY_B64`、`WENCHAO_KEY_PASSWORD`，只限 main 分支）。只有 `android-sign.yml` 的签名那一步读得到；
+要改这个工作流或 `release-sign/`，务必保持这一点，也不要加 `pull_request_target` 之类能让外人触发的入口。
 
-**丢失 = 这个 APP 永远无法再更新**，只能换包名重新上架、已装用户全部流失。
-立即备份到至少两处（密码管理器 + 加密网盘）。密码与文件分开存。
-
-指纹：`E6:09:86:0C:AE:98:35:78:4E:B4:93:38:00:15:E8:5B:1E:90:C4:43:9E:C2:3C:2E:23:65:37:2F:C1:AF:2A:97`
+**丢失 = 2.0.0 起的应用也永远无法再更新**，只能再换一次包名、再请读者搬一次。旧应用那把就是这么丢的。
 
 ## WebView 缺失的 Web 能力（踩过的坑，别再当浏览器写）
 
@@ -118,18 +137,13 @@ APP 在「我的」页比对出落后就提示下载安装。
 离线应用不再需要它，但**先别删**——已装 1.0.4 的用户升级前仍在走 TWA 路径。
 等这批用户基本升上来，再考虑清理。
 
-## Google Play 上架清单（个人开发者账号）
+## 只在官网分发
 
-1. **先想清楚**：个人账号的真实姓名+地址会公开显示在商店页（强制）
-2. 注册 Play Console（$25 一次性）→ 身份验证
-3. 创建应用 → 上传 AAB（`./gradlew :app:bundleRelease`）→ **开启 Play App Signing**
-4. 商店资料：名称「印光法师文钞」、简介、截图（手机 2+ 张）、512 图标（工程里 `store_icon.png`）、置于「图书与工具书」类
-5. **数据安全表单如实填**：
-   - 「问文钞」AI 问答会把用户提问发给第三方模型服务（DeepSeek 经自有 Worker 代理）→ 申报「收集用户生成内容 / 不与身份关联 / 用于应用功能」
-   - 收藏/划线/进度存本地 localStorage，不上传
-6. 隐私政策：需一个公开 URL（建议 `wenchao.foyue.org/privacy/`，内容照第 5 条如实写）
-7. 内容分级问卷 → 宗教内容如实选
-8. 新个人账号首次发生产版本前需**封闭测试**（人数/天数以 Console 实时提示为准）— 组织账号免此项
+2026-12-24 定：只放官网，不上 Google Play。以后若要上架，须另做一个不含「下载安装包」
+代码和安装权限的版本（Play 不允许应用自行更新），提交 b34b6347b 里有现成做法可参考。
+
+Google 正在推行安卓开发者验证：2027 年起会扩大到全球，经过认证的安卓手机可能只让装
+已登记开发者的应用。到时要在 Google 的开发者后台登记包名与签名，官网下载也受影响。
 
 ## 官网 APK 分发注意
 

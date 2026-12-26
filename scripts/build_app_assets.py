@@ -18,13 +18,20 @@
             加载互相打架。app.js 会按域名判断，在 APP 里跳过注册。
   · 不打包 —— _headers/robots.txt/sitemap.xml/llms.txt/i/：服务端与 SEO 专用。
 
-顺带产出两份内容清单，用于增量更新（内容改了不必换整包）：
+  · 额外加进包里 —— app-android/web/ 下的文件（隐私政策、APP 专用脚本）。
+            它们只在 APP 里用，网站上没有。
+
+内容清单有两份，用于增量更新经文（内容改了不必换整包）：
   · assets/content-version.json  —— 随 APK 出厂，记录「这个包里的内容是哪一版」
-  · site/app/content-manifest.json —— 发到线上，APP 拿它比对，只下变动的篇目
+  · site/app/content-manifest-v2.json —— 发到线上，2.0.0 起的 APP 拿它比对，只下变动的篇目
+
+site/app/content-manifest.json（没有 v2）是 1.1.5 及之前的旧应用看的，停在 2026-08-31 的样子，不再更新，也不要删：
+删了，旧应用按「检查更新」会报错。
 
 用法：
-  python3 scripts/build_app_assets.py          # 打包
-  python3 scripts/build_app_assets.py --check   # 只看会打包什么，不写文件
+  python3 scripts/build_app_assets.py              # 打包，不碰 site/
+  python3 scripts/build_app_assets.py --manifest   # 只重新生成线上那份清单（部署网站时用）
+  python3 scripts/build_app_assets.py --check      # 只看会打包什么，不写文件
 """
 import hashlib
 import io
@@ -38,7 +45,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 ASSETS = os.path.join(ROOT, "app-android", "app", "src", "main", "assets")
-MANIFEST_OUT = os.path.join(SITE, "app", "content-manifest.json")
+APP_WEB = os.path.join(ROOT, "app-android", "web")
+MANIFEST_OUT = os.path.join(SITE, "app", "content-manifest-v2.json")
 
 # 线上站点地址：APP 页面跑在本地域上，接口类的相对地址要改写成它才打得到后端
 SITE_ORIGIN = "https://wenchao.foyue.org"
@@ -104,12 +112,6 @@ def copy_tree(src, dst):
     return cnt, size
 
 
-# 前端资源：这几样也纳入增量更新，改了 JS 就不必发新安装包。
-# 之所以可行：APP 的取件台忽略查询串，覆盖层放一份 js/app.js 就会盖住随包出厂的那份，
-# 页面里 ?v=xxx 写的是什么都不影响命中。
-ASSET_DIRS = ["js", "css"]
-
-
 def read_app_release():
     """从 site/config.js 取当前发布的外壳版本与安装包地址。
 
@@ -128,7 +130,10 @@ def read_app_release():
 
 
 def build_manifest():
-    """扫描篇 JSON、目录与前端资源，生成清单。版本号取内容聚合摘要，内容没变则版本号不变。"""
+    """扫描篇 JSON 与目录，生成清单。版本号后半段取内容聚合摘要，内容没变则不变。
+
+    只列经文，不列 js/css：index.html 不能增量更新，新脚本配旧页面可能对不上，
+    阅读器代码一律等用户装新版安装包时一起换。"""
     arts_dir = os.path.join(SITE, "data", "articles")
     articles = {}
     for name in sorted(os.listdir(arts_dir)):
@@ -137,22 +142,10 @@ def build_manifest():
         articles[name[:-5]] = sha(os.path.join(arts_dir, name))
     books = sha(os.path.join(SITE, "data", "books.json"))
 
-    assets = {}
-    for d in ASSET_DIRS:
-        base = os.path.join(SITE, d)
-        if not os.path.isdir(base):
-            continue
-        for name in sorted(os.listdir(base)):
-            p = os.path.join(base, name)
-            if os.path.isfile(p):
-                assets[d + "/" + name] = sha(p)
-
     agg = hashlib.sha1()
     agg.update(books.encode())
     for k in sorted(articles):
         agg.update((k + articles[k]).encode())
-    for k in sorted(assets):
-        agg.update((k + assets[k]).encode())
     version = datetime.now(timezone.utc).strftime("%Y%m%d") + "-" + agg.hexdigest()[:8]
 
     return {
@@ -161,9 +154,67 @@ def build_manifest():
         "count": len(articles),
         "books": books,
         "articles": articles,
-        "assets": assets,
         "app": read_app_release(),
     }
+
+
+def write_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with io.open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def sides(m):
+    """inset: a b c d → top/right/bottom/left，两种写法画出来一样。"""
+    v = m.group(1).split()
+    v = [v[0], v[1] if len(v) > 1 else v[0], v[2] if len(v) > 2 else v[0], v[3] if len(v) > 3 else (v[1] if len(v) > 1 else v[0])]
+    return "top: %s; right: %s; bottom: %s; left: %s" % tuple(v)
+
+
+def support_old_webviews():
+    """旧手机的系统 WebView（没有 Google Play 就不会更新）认不得 inset、min()、color-mix，
+    弹层会塌成一团、插画不见。inset 直接换写法，其余由 old-webview.css 补替代；新机上样子不变。"""
+    paths = [os.path.join(ASSETS, "css", n) for n in ("app.css", "skins.css")]
+    paths += [os.path.join(dp, n) for dp, _, ns in os.walk(ASSETS) for n in ns if n.endswith(".html")]
+    for p in paths:
+        src = io.open(p, encoding="utf-8").read()
+        out = re.sub(r"(?<![-\w])inset: *([^;{}()]+)(?=[;}])", sides, src)
+        out = re.sub(r"(?<![-\w])height: 100dvh", "height: 100vh; height: 100dvh", out)
+        if p.endswith("app.css"):
+            out += io.open(os.path.join(APP_WEB, "old-webview.css"), encoding="utf-8").read()
+        if out != src:
+            with io.open(p, "w", encoding="utf-8") as f:
+                f.write(out)
+
+
+def add_app_only_files():
+    """把 app-android/web/ 放进包里，并在各页末尾挂上 app-only.js。"""
+    for name in sorted(os.listdir(APP_WEB)):
+        if name not in SKIP_NAMES and name != "old-webview.css":
+            shutil.copy2(os.path.join(APP_WEB, name), os.path.join(ASSETS, name))
+    # 隐私页也跟着读者选的主题与底色：首帧脚本与样式照抄首页那一段
+    index = io.open(os.path.join(ASSETS, "index.html"), encoding="utf-8").read()
+    head = re.search(r"<!-- THEME-INIT-START.*?<!-- THEME-INIT-END -->\n", index, re.S)
+    skin = re.search(r"<!-- SKIN-CSS-START.*?<!-- SKIN-CSS-END -->\n", index, re.S)
+    link = '<link rel="stylesheet" href="/css/app.css">\n'
+    p = os.path.join(ASSETS, "app-privacy.html")
+    html = io.open(p, encoding="utf-8").read()
+    if not head or not skin or html.count(link) != 1:
+        sys.exit("隐私页接不上主题：index.html 或 app-privacy.html 的结构变了")
+    with io.open(p, "w", encoding="utf-8") as f:
+        f.write(html.replace(link, head.group(0) + link + skin.group(0)))
+    tag = '<script src="/app-only.js" defer></script>\n</body>'
+    pages = ["index.html"]
+    for d in ("ask", "ying", "t", "v"):
+        for dirpath, _, names in os.walk(os.path.join(ASSETS, d)):
+            pages += [os.path.relpath(os.path.join(dirpath, n), ASSETS) for n in names if n.endswith(".html")]
+    for page in pages:
+        p = os.path.join(ASSETS, page)
+        html = io.open(p, encoding="utf-8").read()
+        if html.count("</body>") != 1:
+            sys.exit("挂不上 app-only.js，页面结构变了：" + page)
+        with io.open(p, "w", encoding="utf-8") as f:
+            f.write(html.replace("</body>", tag))
 
 
 def main():
@@ -173,6 +224,11 @@ def main():
 
     manifest = build_manifest()
     print("内容版本：%s（%d 篇）" % (manifest["version"], manifest["count"]))
+
+    if "--manifest" in sys.argv:
+        write_json(MANIFEST_OUT, manifest)
+        print("线上比对清单：%s" % os.path.relpath(MANIFEST_OUT, ROOT))
+        return
 
     if check_only:
         total = 0
@@ -218,19 +274,15 @@ def main():
     with io.open(cfg, "a", encoding="utf-8") as f:
         f.write(CONFIG_PATCH)
 
-    # 出厂内容清单（随 APK 走）
-    with io.open(os.path.join(ASSETS, "content-version.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
+    add_app_only_files()
+    support_old_webviews()
 
-    # 线上清单（供 APP 比对；与出厂清单同构，发布站点时一并上传）
-    os.makedirs(os.path.dirname(MANIFEST_OUT), exist_ok=True)
-    with io.open(MANIFEST_OUT, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
+    # 出厂内容清单（随 APK 走）
+    write_json(os.path.join(ASSETS, "content-version.json"), manifest)
 
     print("—" * 46)
     print("assets 就绪：%d 个文件，%s（未压缩）" % (total_files, human(total_size)))
     print("  %s" % ASSETS)
-    print("线上比对清单：%s" % os.path.relpath(MANIFEST_OUT, ROOT))
     print("提示：APK 会对 assets 再压缩一轮，实际增量约 %s" % human(total_size * 0.56))
 
 

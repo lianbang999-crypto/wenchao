@@ -21,9 +21,22 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
+import androidx.annotation.RequiresApi;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewCompat;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
 
 /**
  * 离线阅读器主界面。
@@ -56,11 +69,23 @@ public class MainActivity extends Activity {
     private WebView web;
     private View splash;
     private NativeBridge bridge;
+    private FrameLayout root;
+    private AppContentHandler content;
+    private ContentUpdater updater;
+    /** Android 13 起的返回手势回调；只在站内有上一页时才挂着 */
+    private Object backCallback;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        updater = new ContentUpdater(getFilesDir(), new ContentUpdater.BundledManifest() {
+            @Override public InputStream open() throws IOException {
+                return getAssets().open("content-version.json");
+            }
+        }, ContentUpdater.SITE);
+        updater.resetAfterUpgrade(BuildConfig.VERSION_CODE);   // 要赶在页面载入之前
 
         int wv = webViewMajorVersion();
         if (wv > 0 && wv < MIN_WEBVIEW) {
@@ -68,8 +93,9 @@ public class MainActivity extends Activity {
             return;
         }
 
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(0xFFFCFAF6);      // 与启动屏同色，避免加载瞬间闪白
+        root = new FrameLayout(this);
+        applyBarColor(0xFFFCFAF6);                // 与启动屏同色，避免加载瞬间闪白
+        keepClearOfSystemBars();
 
         web = new WebView(this);
         root.addView(web, new FrameLayout.LayoutParams(
@@ -82,6 +108,43 @@ public class MainActivity extends Activity {
         setContentView(root);
         configureWebView();
         web.loadUrl(START_URL);
+    }
+
+    /**
+     * Android 15 起（targetSdk 35 以上）系统强制全面屏：窗口铺到状态栏与导航栏底下，
+     * 不自己让出位置，顶栏就会和时间、电量叠在一起，输入框也会被键盘盖住。
+     * 更早的系统仍由系统自己留白，这里不插手。
+     */
+    private void keepClearOfSystemBars() {
+        if (Build.VERSION.SDK_INT < 35) return;
+        ViewCompat.setOnApplyWindowInsetsListener(root, new OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
+                Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                        | WindowInsetsCompat.Type.displayCutout()
+                        | WindowInsetsCompat.Type.ime());
+                v.setPadding(i.left, i.top, i.right, i.bottom);
+                return WindowInsetsCompat.CONSUMED;
+            }
+        });
+    }
+
+    /** 状态栏、导航栏与页面底色一致，图标深浅随底色走（浅底配深色图标，否则看不见）。 */
+    @SuppressWarnings("deprecation")
+    void applyBarColor(int color) {
+        if (root == null) return;
+        root.setBackgroundColor(color);
+        if (Build.VERSION.SDK_INT < 35) {
+            // Android 8 以前导航栏图标恒为白色，保持系统原样；状态栏图标则是 Android 6 起可调
+            if (Build.VERSION.SDK_INT >= 23) getWindow().setStatusBarColor(color);
+            if (Build.VERSION.SDK_INT >= 26) getWindow().setNavigationBarColor(color);
+        }
+        boolean light = Color.red(color) * 0.299 + Color.green(color) * 0.587
+                + Color.blue(color) * 0.114 > 140;
+        WindowInsetsControllerCompat c =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setAppearanceLightStatusBars(light);
+        c.setAppearanceLightNavigationBars(light);
     }
 
     private void configureWebView() {
@@ -100,9 +163,10 @@ public class MainActivity extends Activity {
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         }
 
+        content = new AppContentHandler(this);
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(DOMAIN)
-                .addPathHandler("/", new AppContentHandler(this))
+                .addPathHandler("/", content)
                 .build();
 
         web.setWebViewClient(new WebViewClient() {
@@ -125,6 +189,12 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 hideSplash();
+                syncBackCallback();
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+                syncBackCallback();      // 站内翻篇走 pushState，不触发 onPageFinished，要靠这里
             }
         });
 
@@ -132,7 +202,7 @@ public class MainActivity extends Activity {
            不报错、不显示，代码看着执行了却什么也没发生。用默认实现即可让它们正常弹出。 */
         web.setWebChromeClient(new WebChromeClient());
 
-        bridge = new NativeBridge(this, web);
+        bridge = new NativeBridge(this, web, updater);
         web.addJavascriptInterface(bridge, NativeBridge.NAME);
     }
 
@@ -143,12 +213,30 @@ public class MainActivity extends Activity {
     private boolean handleExternal(Uri uri) {
         if (uri == null) return false;
         if (DOMAIN.equals(uri.getHost())) return false;     // 自家地址，照常在 WebView 里走
+        String inside = content == null ? null : insidePath(uri);
+        if (inside != null) {
+            web.loadUrl("https://" + DOMAIN + inside);
+            return true;
+        }
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (Exception ignored) {
             // 没有可处理的应用就什么都不做，总好过崩掉
         }
         return true;
+    }
+
+    /**
+     * 问文钞的「阅读原文」给的是官网网址。那一篇就在包里，跳去浏览器反而要联网，
+     * 故官网的篇目页一律改在本机打开；包里没有的（或不是篇目页的）照旧送去浏览器。
+     */
+    private String insidePath(Uri uri) {
+        if (!"wenchao.foyue.org".equals(uri.getHost())) return null;
+        List<String> seg = uri.getPathSegments();
+        if (seg.size() != 2 || !"a".equals(seg.get(0))) return null;
+        String id = seg.get(1);
+        if (!id.matches("[A-Za-z0-9-]+") || !content.has("data/articles/" + id + ".json")) return null;
+        return "/a/" + id + "/";
     }
 
     private void hideSplash() {
@@ -205,6 +293,38 @@ public class MainActivity extends Activity {
         return t;
     }
 
+    /**
+     * Android 16 起（targetSdk 36）系统不再调用 onBackPressed，返回手势要靠回调来接。
+     * 站内有上一页时挂上回调、退回上一页；到了首页就摘掉，交还系统去退出应用。
+     */
+    private void syncBackCallback() {
+        if (Build.VERSION.SDK_INT < 33 || web == null) return;
+        Api33.sync(this, web.canGoBack());
+    }
+
+    /** 新系统才有的类单独放一处，旧机器载入 MainActivity 时才不会去找它们。 */
+    @RequiresApi(33)
+    private static final class Api33 {
+        static void sync(final MainActivity a, boolean canGoBack) {
+            if (canGoBack == (a.backCallback != null)) return;
+            OnBackInvokedDispatcher d = a.getOnBackInvokedDispatcher();
+            if (canGoBack) {
+                OnBackInvokedCallback cb = new OnBackInvokedCallback() {
+                    @Override public void onBackInvoked() {
+                        if (a.web != null && a.web.canGoBack()) a.web.goBack();
+                    }
+                };
+                d.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb);
+                a.backCallback = cb;
+            } else {
+                d.unregisterOnBackInvokedCallback((OnBackInvokedCallback) a.backCallback);
+                a.backCallback = null;
+            }
+        }
+    }
+
+    /** Android 12 及以下仍走这里。 */
+    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack();

@@ -1,0 +1,36 @@
+
+/* ===== 以下由 scripts/build_app_assets.py 追加，仅存在于 APP 包内 =====
+   旧手机的系统 WebView 认不得一些较新的写法，整条样式会作废。这里补上替代，新机上一条都不生效。
+   （inset 由打包脚本直接换成 top/right/bottom/left，不在这里。） */
+@supports not (color: color-mix(in srgb, red, blue)) {          /* Chrome 111 之前 */
+  .topbar, .read-bar { background: var(--paper); }
+  .share-bar, .wc-update { background: var(--paper-2); border: 1px solid var(--cinnabar); }
+  .read-bar { border: 1px solid var(--line); }
+  .rb-more.on { background: var(--cinnabar-soft); }
+  .sb-sep { background: var(--line); }
+  .topic-row, .vi-link { border-bottom: 1px solid var(--line); }
+  .vol-tag { border: 1px solid var(--cinnabar); }
+}
+@supports not (width: min(1px, 2px)) {                          /* Chrome 79 之前 */
+  .drawer-left { width: 86vw; max-width: 340px; }
+  .sm-panel { max-width: 92vw; }
+  .pick-panel { width: 100%; max-width: 720px; }
+}
+@supports not (inset: 0) {                                      /* Chrome 87 之前，多半也没有 flex 的 gap（84） */
+  .home-hero .v-sub { margin-right: 22px; }
+  .home-hero .seal { margin-left: 22px; }
+  .drawer-head > * + * { margin-left: 12px; }
+  .nav-topics > * + * { margin-left: 14px; }
+  .drawer summary .tri { margin-right: 8px; }
+  .vol-card > * + *, .set-row > * + *, .set-line > * + * { margin-left: 10px; }
+  .rb-set > * + * { margin-left: 12px; }
+  .rb-chips > * { margin: 3px 6px 3px 0; }
+  .sm-acts > * { margin: 0 5px 6px; }
+  .sm-panel > * + * { margin-top: 12px; }
+  .sb-btn > * + *, .rb-row > * + * { margin-left: 5px; }
+  .mb-acts > * + * { margin-left: 10px; }
+  .ai-chips > *, .ai-fb > * { margin: 0 8px 8px 0; }
+  .ai-input > * + * { margin-left: 8px; }
+  .aa-panel > * + *, .mine-list > * + *, .nav-item > * + * { margin-top: 8px; }
+  .pick-card > * + * { margin-top: 12px; }
+}

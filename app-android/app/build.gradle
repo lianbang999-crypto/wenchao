@@ -15,16 +15,18 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "org.foyue.wenchao"
+        // 1.1.5 及之前是 org.foyue.wenchao，那把签名密钥已遗失，系统不许换密钥覆盖更新，
+        // 只能换包名当成新应用发，与旧应用并存。这个包名与新密钥从此不可再换。
+        applicationId "org.foyue.wenchao.reader"
         // 保持 21：不主动放弃老机器。内核太旧跑不动阅读器的情况，
         // 由 MainActivity 检出后给一页说明，而不是让人对着白屏猜。
         minSdk 21
         targetSdk 36
-        versionCode 11
-        versionName "1.1.5"
+        versionCode 20
+        versionName "2.0.0"
 
         resValue "string", "appName", "印光法师文钞"
-        resValue "string", "launcherName", "印祖文钞"
+        resValue "string", "launcherName", "印光文钞"
         resValue "color", "backgroundColor", "#FCFAF6"
     }
 
@@ -60,5 +62,8 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'   // WebViewAssetLoader / WebViewCompat
-    implementation 'androidx.core:core:1.13.1'       // FileProvider
+    implementation 'androidx.core:core:1.13.1'       // FileProvider / 状态栏与安全区
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'      // 电脑上跑单测用；手机上由系统提供
 }

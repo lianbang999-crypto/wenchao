@@ -92,6 +92,7 @@ jobs:
           - { what: long, api: 36 }     # 长文分享
           - { what: drag, api: 36 }     # 长文里一直往下拖选
           - { what: drag, api: 33 }
+          - { what: drag, api: 36, apk: site/app/wenchao-2.0.1.apk }     # 签好、要给读者的那一包
           - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
@@ -149,7 +150,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-old' }}
+          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-signed' }}
           path: |
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/emulator.log

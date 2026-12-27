@@ -381,7 +381,8 @@ if (what === 'drag' || what === 'web') {
     open(); await sleep(12000);
     adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
     const no = adb('shell', 'cat /sdcard/ui.xml || true').match(/text="No thanks"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-    if (no) { adb('shell', 'input', 'tap', (+no[1] + +no[3]) >> 1, (+no[2] + +no[4]) >> 1); await sleep(1500); open(); await sleep(6000); }
+    if (no) { adb('shell', 'input', 'tap', (+no[1] + +no[3]) >> 1, (+no[2] + +no[4]) >> 1); await sleep(1500); }
+    open(); await sleep(8000);                 // 刚装好的 Chrome 头一次常停在自己的首页，再开一次
     shot('W-打开'); await attach('chrome_devtools_remote');
     await until(() => has('.art-body p'), '正文', 60000); await sleep(1500);
     console.log('网站：', await js('location.href'), await js(`[...document.scripts].map((x)=>x.src).filter((x)=>/share/.test(x)).join()`));
@@ -398,7 +399,7 @@ if (what === 'drag' || what === 'web') {
   const state = async () => JSON.parse(await js(`(()=>{const s=getSelection(),b=document.querySelector('.share-bar'),on=!!b&&!b.hidden,q=on&&b.getBoundingClientRect(),n=s.focusNode,e=n&&(n.nodeType===1?n:n.parentElement);
     let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null;
       if(!c&&e&&e.closest('.art-body')&&!e.matches('.art-body')){const g=(n.childNodes[s.focusOffset]&&n.childNodes[s.focusOffset].getBoundingClientRect?n.childNodes[s.focusOffset]:e).getBoundingClientRect();end=[Math.round(g.left),Math.round(g.bottom)]}}
-    return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,from:(()=>{if(!s.rangeCount)return null;const c=document.createRange();c.setStart(s.anchorNode,s.anchorOffset);const q=c.getClientRects()[0];return q?Math.round(q.top):null})(),in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
+    return JSON.stringify({y:Math.round(scrollY),n:s.toString().length+(window.CSS&&CSS.highlights&&CSS.highlights.get('wc-keep')?[...CSS.highlights.get('wc-keep')].reduce((k,x)=>k+x.toString().length,0):0),bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,from:(()=>{if(!s.rangeCount)return null;const c=document.createRange();c.setStart(s.anchorNode,s.anchorOffset);const q=c.getClientRects()[0];return q?Math.round(q.top):null})(),in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
   const go = async (id) => { await js(`void (location.href='${SITE}/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
   async function longPress(dy = 0.25) {
     const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
@@ -448,7 +449,11 @@ if (what === 'drag' || what === 'web') {
     say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 2.5 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
     say(`${id}：松手再接着拖，前面选的不丢`, !lost(rows), `丢了 ${lost(rows)} 次`);
     say(`${id}：松手后操作条在，不压着把手`, !!z.bar && !clash(z), JSON.stringify(z));
-    if (z.bar) { await click('.sb-copy'); await sleep(300); say(`${id}：复制得到`, await js(`document.querySelector('.sb-copy span').textContent`) === '已复制', ''); }
+    if (z.bar) {      // 复制出来的字数要和选的对得上（选区里的换行、出处行不算在内，放宽到八成半）
+      await js(`(()=>{window.__got='';const c=navigator.clipboard;if(c)c.writeText=(t)=>{window.__got=t;return Promise.resolve()};const x=document.execCommand.bind(document);document.execCommand=(k,...a)=>{if(k==='copy')window.__got=document.activeElement.value||'';return x(k,...a)}})()`);
+      await click('.sb-copy'); await sleep(300);
+      const got = await js('__got.length'); say(`${id}：复制得到选的全部`, got > z.n * .85, `选了 ${z.n} 字，复制到 ${got} 字`);
+    }
   }
   // 短文一路拖过文末；系统的「全选」
   const short = 'sbu-191'; await go(short); a = await longPress();

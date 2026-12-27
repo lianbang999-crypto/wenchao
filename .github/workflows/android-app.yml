@@ -87,6 +87,9 @@ jobs:
         include:
           - { what: web, api: 36 }
           - { what: drag, api: 36 }
+          - { what: drag, api: 36, n: 2 }
+          - { what: drag, api: 33 }
+          - { what: web, api: 36, n: 2 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -144,7 +147,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-signed' }}
+          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-signed' }}${{ matrix.n }}
           path: |
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/emulator.log

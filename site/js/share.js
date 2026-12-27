@@ -263,8 +263,11 @@
     if (!up && a.top < h) return;                       // 另一头还在屏内，是读者自己另选了一处
     var lost = up ? caretRect(r.startContainer, r.startOffset) : caretRect(r.endContainer, r.endOffset);
     var held = up ? [r.endContainer, r.endOffset] : [r.startContainer, r.startOffset], q = caretRect(held[0], held[1]);
-    if (!lost || !q || Math.abs(q.top - f.top) > 150 || Math.abs(q.top - lost.top) < 150) return;
-    if (up ? lost.top > topEdge() + 120 : lost.bottom < h - 200) return;
+    if (!q || Math.abs(q.top - f.top) > 150) return;
+    if (!onBars(up ? r.startContainer : r.endContainer)) {      // 截在顶栏、操作条上的，不必再看位置
+      if (!lost || Math.abs(q.top - lost.top) < 150) return;
+      if (up ? lost.top > topEdge() + 120 : lost.bottom < h - 200) return;
+    }
     try { sel.setBaseAndExtent(good[0], good[1], held[0], held[1]); } catch (e) {}
   }
 

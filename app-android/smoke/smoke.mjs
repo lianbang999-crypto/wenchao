@@ -404,8 +404,10 @@ if (what === 'drag' || what === 'web') {
   const go = async (id) => { await js(`void (location.href='${SITE}/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
   async function longPress(dy = 0.25) {
     const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
-    adb('shell', 'input', 'swipe', x * K | 0, y * K + TOP | 0, x * K | 0, y * K + TOP | 0, 900); await sleep(1600);
-    return state();
+    for (let i = 0; ; i++) {      // 模拟器卡住的那一下，长按偶尔没被认出来，再按一次
+      adb('shell', 'input', 'swipe', x * K | 0, y * K + TOP | 0, x * K | 0, y * K + TOP | 0, 900 + i * 600); await sleep(1600);
+      const z = await state(); if (z.end || i > 2) return z;
+    }
   }
   // 按住下方把手，拖到 (tx, ty)，按着不放 hold 秒，途中每隔一会儿记一次
   async function drag(from, ty, hold) {

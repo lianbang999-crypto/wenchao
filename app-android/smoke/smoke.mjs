@@ -372,7 +372,8 @@ if (what === 'long') {
 if (what === 'drag' || what === 'web') {
   const rec = process.env.LONG_APK, say = (n, ok, d) => (rec ? console.log(`${ok ? '记录：好' : '记录：坏'}  ${n}：${d}`) : check(n, ok, d));
   if (what === 'web') {            // 手机浏览器（Chrome）打开线上的网站，同样拖一遍；只能在上线之后跑
-    PKG = 'com.android.chrome'; SITE = 'https://wenchao.foyue.org';
+    PKG = 'com.android.chrome'; SITE = process.env.WEB_SITE || 'https://wenchao.foyue.org';
+    if (/localhost/.test(SITE)) adb('reverse', 'tcp:8123', 'tcp:8123');       // 上线前先用这一份代码试
     adb('shell', `echo 'chrome --disable-fre --no-first-run --no-default-browser-check --remote-allow-origins=*' > /data/local/tmp/chrome-command-line`);
     adb('shell', 'am', 'set-debug-app', '--persistent', PKG);
     adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');       // 免得它先弹一张通知说明
@@ -426,7 +427,12 @@ if (what === 'drag' || what === 'web') {
   // 一路往下拖好几屏：先把把手拖到下缘，再按住它贴着下缘慢慢挪（手指按着总在动）
   for (const id of ['zg1-177', 'jy-024']) {
     await go(id); a = await longPress();
-    adb('shell', 'input', 'touchscreen', 'swipe', a.end[0] * K + 22 | 0, a.end[1] * K + TOP + 30 | 0, W * .7 | 0, bottom - 14 | 0, 3500); await sleep(1200);
+    if (process.env.TRACE) await js(`(()=>{const L=window.__L=[],t0=performance.now(),T=()=>Math.round(performance.now()-t0),o=window.scrollBy;window.scrollBy=function(x,y){L.push('滚'+Math.round(y)+'@'+T());return o.call(window,x,y)};
+      document.addEventListener('selectionchange',()=>{const s=getSelection(),r=document.createRange();if(!s.focusNode)return L.push('清@'+T());r.setStart(s.focusNode,s.focusOffset);const q=r.getClientRects()[0];L.push('选'+(q?Math.round(q.bottom):'?')+'@'+T())});
+      for(const k of ['touchstart','touchend','touchcancel','pointerdown','pointercancel','resize'])addEventListener(k,(e)=>L.push(k+(e.pointerType||'')+'@'+T()),true);
+      let n=0;const f=()=>{n++;requestAnimationFrame(f)};f();setInterval(()=>{L.push('帧'+n);n=0},1000)})()`);
+    const trace = async (w) => { if (process.env.TRACE) console.log('  过程', w, await js('innerHeight+" "+visualViewport.height+" | "+__L.splice(0).join(" ")')); };
+    adb('shell', 'input', 'touchscreen', 'swipe', a.end[0] * K + 22 | 0, a.end[1] * K + TOP + 30 | 0, W * .7 | 0, bottom - 14 | 0, 3500); await sleep(1200); await trace('先拖到下缘');
     const rows = [await state()], z0 = rows[0];
     for (let i = 0; i < 3; i++) {
       const s = await state(); if (!s.end || s.end[1] * K > VH || s.end[1] < 0) break;
@@ -434,6 +440,7 @@ if (what === 'drag' || what === 'web') {
       const p = spawn('adb', ['shell', 'input', 'touchscreen', 'swipe', x0 | 0, y0 | 0, (x0 > W / 2 ? x0 - 330 : x0 + 330) | 0, (bottom - 14) | 0, 9000].map(String));
       const done = new Promise((ok) => p.on('exit', ok)); let on = true; done.then(() => { on = false; });
       while (on) { await sleep(700); rows.push(await state()); if (rows.length === 8) shot(`D-${id}-拖着`); }
+      await trace('贴着下缘');
       const y1 = (await state()).y; await sleep(1600); const y2 = (await state()).y;
       say(`${id}：松手后很快停住`, Math.abs(y2 - y1) < 400, `又滚了 ${y2 - y1}`);
     }

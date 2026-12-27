@@ -171,19 +171,38 @@
     });
     if (up > 0 && b.top - up > 60) bar.style.marginBottom = (window.innerHeight - b.bottom + up) + 'px';
   }
-  // 文字中某一点在屏幕上的位置；不在段落里（全选、截到正文头尾时）就没有
+  // 正文中某一点在屏幕上的位置
   function caretRect(node, offset) {
     if (node && node.nodeType === 1 && node.closest('.art-body p')) {      // 落在两个字之间的标签处，取前面那个字的末尾
       var before = offset > 0, c = node.childNodes[before ? offset - 1 : 0];
       while (c && c.nodeType === 1) c = before ? c.lastChild : c.firstChild;
-      node = c; offset = before && c ? c.length : 0;
+      if (c) { node = c; offset = before ? c.length : 0; }
     }
-    if (!node || node.nodeType !== 3) return null;
-    try {
-      var r = document.createRange();
-      r.setStart(node, offset); r.collapse(true);
-      return r.getClientRects()[0] || null;
-    } catch (e) { return null; }
+    if (!node) return null;
+    var q = null;
+    if (node.nodeType === 3) {
+      try {
+        var r = document.createRange();
+        r.setStart(node, offset); r.collapse(true);
+        q = r.getClientRects()[0] || null;
+      } catch (e) {}
+    }
+    return q || edgeRect(node, offset);
+  }
+  // 落在两段之间（那里没有字，量不到）：取上一段的下边，没有上一段就取下一段的上边
+  function edgeRect(node, offset) {
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || !el.closest('.art-body')) return null;
+    var i = node.nodeType === 1 ? offset : [].indexOf.call(el.childNodes, node), k, b;
+    for (k = i - 1; k >= 0; k--) {
+      b = el.childNodes[k].nodeType === 1 && el.childNodes[k].getBoundingClientRect();
+      if (b && b.height) return { left: b.left, top: b.bottom - 20, bottom: b.bottom };
+    }
+    for (k = i; k < el.childNodes.length; k++) {
+      b = el.childNodes[k].nodeType === 1 && el.childNodes[k].getBoundingClientRect();
+      if (b && b.height) return { left: b.left, top: b.top, bottom: b.top + 20 };
+    }
+    return null;
   }
   // 操作条或分享图开着时，底部的安装横幅先避开（样式见 app.css）
   function syncPicking() {

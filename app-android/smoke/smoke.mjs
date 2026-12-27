@@ -345,7 +345,8 @@ if (what === 'drag') {
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`), '屏', W, H, '页面从', TOP, '高', VH, 'dpr', K);
   const motion = (a, x, y) => adb('shell', 'input', 'touchscreen', 'motionevent', a, Math.round(x), Math.round(y));
   const state = async () => JSON.parse(await js(`(()=>{const s=getSelection(),b=document.querySelector('.share-bar'),on=!!b&&!b.hidden,q=on&&b.getBoundingClientRect(),n=s.focusNode,e=n&&(n.nodeType===1?n:n.parentElement);
-    let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null}
+    let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null;
+      if(!c&&e&&e.closest('.art-body')&&!e.matches('.art-body')){const g=(n.childNodes[s.focusOffset]&&n.childNodes[s.focusOffset].getBoundingClientRect?n.childNodes[s.focusOffset]:e).getBoundingClientRect();end=[Math.round(g.left),Math.round(g.bottom)]}}
     return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
   const go = async (id) => { await js(`void (location.href='/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
   async function longPress(dy = 0.25) {

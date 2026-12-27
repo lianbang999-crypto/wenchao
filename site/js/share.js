@@ -269,7 +269,7 @@
       if (!k || onBars(k.now[0])) { CSS.highlights.delete('wc-keep'); return; }
       if (!document.getElementById('wc-keep-css')) {
         var st = document.createElement('style'); st.id = 'wc-keep-css';
-        st.textContent = '::highlight(wc-keep){background-color:Highlight}';
+        st.textContent = '::highlight(wc-keep){background-color:rgba(70,160,220,.38)}';
         document.head.appendChild(st);
       }
       CSS.highlights.set('wc-keep', new Highlight(between(k.at, k.now)));

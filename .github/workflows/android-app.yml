@@ -85,11 +85,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { what: web, api: 36 }
-          - { what: drag, api: 36 }
-          - { what: drag, api: 36, n: 2 }
+          - { what: debug, api: 36 }
+          - { what: release, api: 36 }
+          - { what: beside, api: 36 }     # 与线上旧版并存
+          - { what: beside, api: 28 }
+          - { what: long, api: 36 }     # 长文分享
+          - { what: drag, api: 36 }     # 长文里一直往下拖选
           - { what: drag, api: 33 }
-          - { what: web, api: 36, n: 2 }
+          - { what: web, api: 36 }     # 手机浏览器打开网站，同样拖一遍
+          - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -127,7 +131,7 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$(ls -d "$ANDROID_HOME"/build-tools/36.* | tail -1):$PATH"
           export KIT="$RUNNER_TEMP/kit" LONG_APK="${{ matrix.apk }}"
-          export TRACE=1 WEB_SITE=http://localhost:8123; (cd site && python3 -m http.server 8123 > /dev/null 2>&1 &)
+          export WEB_SITE=http://localhost:8123; (cd site && python3 -m http.server 8123 > /dev/null 2>&1 &)
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"
 
       # 截图缩小后印进日志：有的环境只看得到日志，下载不了 Artifacts
@@ -147,7 +151,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-signed' }}${{ matrix.n }}
+          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-signed' }}
           path: |
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/emulator.log

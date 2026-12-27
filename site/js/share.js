@@ -164,12 +164,15 @@
   /* 选区把手（或正按着把手的手指）就在操作条的位置时，把条放到它上方去。
      条要是压在手指底下，再拖时选到的就是条上的字而不是正文，选区会乱跳。 */
   function keepClear() {
-    var b = bar.getBoundingClientRect(), up = 0, r = picked && picked.range;
+    var b = bar.getBoundingClientRect(), top = b.top, r = picked && picked.range;
     if (!r) return;
-    [caretRect(r.startContainer, r.startOffset), caretRect(r.endContainer, r.endOffset)].forEach(function (q) {
-      if (q && q.bottom + 130 > b.top && q.top < b.bottom + 24) up = Math.max(up, b.bottom - (q.top - 100));
-    });
-    if (up > 0 && b.top - up > 60) bar.style.marginBottom = (window.innerHeight - b.bottom + up) + 'px';
+    var spots = [caretRect(r.startContainer, r.startOffset), caretRect(r.endContainer, r.endOffset), hand];
+    for (var i = 0; i < 4; i++) {          // 让开一处可能又碰上另一处，多看几遍
+      spots.forEach(function (q) {
+        if (q && q.bottom + 130 > top && q.top < top + b.height + 24) top = q.top - 100 - b.height;
+      });
+    }
+    if (top < b.top && top > 60) bar.style.marginBottom = (window.innerHeight - top - b.height) + 'px';
   }
   // 正文中某一点在屏幕上的位置
   function caretRect(node, offset) {
@@ -247,38 +250,70 @@
       var body = $('.art-body', reader());
       if (body && body.contains(e[0])) {
         document.documentElement.dataset.picking = '';     // 选字期间，底部的安装横幅也让开
-        if (body.contains(e[2])) good = e;
+        if (body.contains(e[2])) good = anchorOf(sel).concat(e[2], e[3]);
       }
-    } else { ends = good = null; dir = 0; }
+    } else { ends = good = null; dir = 0; setKeep(null); }
+    clearTimeout(backTimer);
     scheduleSelectionEval(320);
   }
 
   /* 安卓：选过好几屏、松手后再按住把手接着拖，那一刻系统会按屏幕坐标重定另一头；另一头早已滚出屏外，
-     就被截到屏幕边上，前面选好的几屏凭空丢了。认出这一下，把那一头放回原处——之后系统只动手里这一头。 */
+     就被截到屏幕边上，前面选好的几屏凭空丢了。认出这一下，记住原来那一头（keep），取文字时从那里算起，
+     丢的那段另外上色。不去改浏览器的选区：一改，把手就收掉，手指再拖也没有反应了。 */
+  var keep = null, backTimer;      // { at: [原来那一头], now: [系统改成的那一头] }
+  function setKeep(k) {
+    if (!k && !keep) return;
+    keep = k;
+    try {
+      if (!window.CSS || !CSS.highlights) return;       // 旧 WebView 没有这个接口：只是不上色，取的文字一样
+      if (!k || onBars(k.now[0])) { CSS.highlights.delete('wc-keep'); return; }
+      if (!document.getElementById('wc-keep-css')) {
+        var st = document.createElement('style'); st.id = 'wc-keep-css';
+        st.textContent = '::highlight(wc-keep){background-color:rgba(70,160,220,.38)}';
+        document.head.appendChild(st);
+      }
+      CSS.highlights.set('wc-keep', new Highlight(between(k.at, k.now)));
+    } catch (e) {}
+  }
+  function between(a, b) {
+    var r = document.createRange(), q = document.createRange();
+    r.setStart(a[0], a[1]); q.setStart(b[0], b[1]);
+    var fwd = r.compareBoundaryPoints(Range.START_TO_START, q) <= 0, x = fwd ? a : b, y = fwd ? b : a;
+    r.setStart(x[0], x[1]); r.setEnd(y[0], y[1]);
+    return r;
+  }
+  function isAt(p, node, offset) { return p[0] === node && p[1] === offset; }
+  function anchorOf(sel) {
+    return keep && isAt(keep.now, sel.anchorNode, sel.anchorOffset) ? keep.at : [sel.anchorNode, sel.anchorOffset];
+  }
   function regrab(sel) {
-    if (!ANDROID || pressing || !good || (sel.anchorNode === good[0] && sel.anchorOffset === good[1])) return;
+    if (keep && isAt(keep.now, sel.anchorNode, sel.anchorOffset)) return;
+    setKeep(null);
+    if (!ANDROID || pressing || !good || isAt(good, sel.anchorNode, sel.anchorOffset)) return;
     var a = caretRect(good[0], good[1]), f = caretRect(good[2], good[3]);
     if (!a || !f) return;
     var h = window.innerHeight, up = a.bottom < 0, r = sel.getRangeAt(0);
     if (!up && a.top < h) return;                       // 另一头还在屏内，是读者自己另选了一处
-    var lost = up ? caretRect(r.startContainer, r.startOffset) : caretRect(r.endContainer, r.endOffset);
-    var held = up ? [r.endContainer, r.endOffset] : [r.startContainer, r.startOffset], q = caretRect(held[0], held[1]);
+    if (up !== isAt([r.startContainer, r.startOffset], sel.anchorNode, sel.anchorOffset)) return;      // 拖的是另一只把手
+    var lost = caretRect(sel.anchorNode, sel.anchorOffset), q = caretRect(sel.focusNode, sel.focusOffset);
     if (!q || Math.abs(q.top - f.top) > 150) return;
-    if (!onBars(up ? r.startContainer : r.endContainer)) {      // 截在顶栏、操作条上的，不必再看位置
+    if (!onBars(sel.anchorNode)) {      // 截在顶栏、操作条上的，不必再看位置
       if (!lost || Math.abs(q.top - lost.top) < 150) return;
       if (up ? lost.top > topEdge() + 120 : lost.bottom < h - 200) return;
     }
-    try { sel.setBaseAndExtent(good[0], good[1], held[0], held[1]); } catch (e) {}
+    setKeep({ at: [good[0], good[1]], now: [sel.anchorNode, sel.anchorOffset] });
   }
 
   /* 安卓：把手拖到屏幕上下缘时，页面自己接着滚，长文才能一口气选下去。
      系统的 WebView 拖到边上只会停住。手指按着总有些微移动，选区就跟着变；
      一会儿没变便当作已松手，停下不滚。电脑和 iPhone 本来就会滚，不用插手。 */
-  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0;
+  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0, slow = 0,
+    hand = null;      // 手指大约按在哪里：页面自己滚过以后，选区那一行已经往上走了，手指还在原处
   function follow(sel, dragging) {
     if (!ANDROID || pressing) return;
     var now = Date.now(), q = caretRect(sel.focusNode, sel.focusOffset);
     lastMove = now;
+    hand = dragging ? q || hand : null;
     moves = dragging ? moves.filter(function (t) { return now - t < 4000; }).concat(now) : [];
     var was = dir;
     dir = 0;
@@ -289,7 +324,7 @@
     var all = body.getBoundingClientRect();
     if (q.bottom > window.innerHeight - 90 && all.bottom > window.innerHeight - 40) dir = 1;
     else if (q.top < topEdge() + 45 && all.top < topEdge()) dir = -1;
-    if (dir && !raf) { lastTick = 0; raf = requestAnimationFrame(glide); }
+    if (dir && !raf) { lastTick = performance.now(); raf = requestAnimationFrame(glide); }
   }
   // 正文上方悬着的顶栏、原文/对照/白话切换条占到哪里
   function topEdge() {
@@ -307,21 +342,23 @@
   function glide(t) {
     raf = 0;
     if (!dir) return;
-    var still = Date.now() - lastMove;
-    if (still > 350) {
+    // 手机吃力时一秒只画得出几帧，选区也变得慢：按实际的快慢放宽「没再变」的时限，每帧也多滚一些
+    var still = Date.now() - lastMove, gap = Math.max(0, t - lastTick);
+    slow = Math.max(gap, slow * .6);
+    if (still > 350 + Math.min(1500, slow * 2.5)) {
       // 手指正停在两节之间的空白或小标题上，那里选不到字：再滚一点，等下一段上来
       var at = still < 1500 && document.elementFromPoint(window.innerWidth / 2, dir > 0 ? window.innerHeight - 40 : 90);
       if (!at || !at.closest('.art-body') || at.closest('.art-body p')) { dir = 0; return; }
     }
-    if (lastTick) window.scrollBy(0, dir * Math.min(24, (t - lastTick) * .42));   // 每秒约十二行
+    if (gap) window.scrollBy(0, dir * Math.min(90, gap * .42));   // 每秒约十二行
     lastTick = t;
     raf = requestAnimationFrame(glide);
   }
   /* 选区里属于正文的那一段。全选、或拖过了文末／从篇名拖起，头尾会落在正文外，
      截到正文为止即可；整段都不在正文里才算没选。 */
-  function rangeInBody(sel, body) {
-    if (!sel || sel.isCollapsed || !sel.rangeCount || !body) return null;
-    var r = sel.getRangeAt(0).cloneRange(), all = document.createRange();
+  function rangeInBody(range, body) {
+    if (!range || range.collapsed || !body) return null;
+    var r = range.cloneRange(), all = document.createRange();
     all.selectNodeContents(body);
     if (r.compareBoundaryPoints(Range.END_TO_START, all) >= 0 || r.compareBoundaryPoints(Range.START_TO_END, all) <= 0) return null;
     if (r.compareBoundaryPoints(Range.START_TO_START, all) < 0) r.setStart(all.startContainer, all.startOffset);
@@ -334,12 +371,24 @@
     if (pressing) return;             // 鼠标还按着：松开时 pointerup 会再来一次
     if (dir) { scheduleSelectionEval(200); return; }   // 还在边拖边滚
     var sel = window.getSelection();
-    /* 手指扫过操作条、顶栏，选区的一头会落到条上，等于从这里一直选到全文最后（或最前）。起点没变就是拖出来的，
-       退回刚才那一处；系统的「全选」起点也会变，不受影响。 */
-    if (good && sel && onBars(sel.focusNode) && sel.anchorNode === good[0] && sel.anchorOffset === good[1]) {
-      try { sel.setBaseAndExtent(good[0], good[1], good[2], good[3]); } catch (e) {}
+    var range = null;
+    if (sel && !sel.isCollapsed && sel.rangeCount) {
+      var from = anchorOf(sel);
+      range = sel.getRangeAt(0);
+      /* 手指扫过操作条、顶栏，选区的一头会落到条上，等于从这里一直选到全文最后（或最前）。起点没变就是拖出来的，
+         退回刚才那一处；系统的「全选」起点也会变，不受影响。 */
+      if (good && onBars(sel.focusNode) && isAt(good, from[0], from[1])) {
+        range = between(good, [good[2], good[3]]);
+        // 画面上的选区也改回来，但安卓上要等手指像是真的松开了：一改，把手就收掉
+        clearTimeout(backTimer);
+        backTimer = setTimeout(function () {
+          if (!good) return;
+          var g = good; setKeep(null); ends = g.slice();
+          try { sel.setBaseAndExtent(g[0], g[1], g[2], g[3]); } catch (e) {}
+        }, ANDROID ? 1500 : 0);
+      } else if (keep && from === keep.at) range = between(from, [sel.focusNode, sel.focusOffset]);
     }
-    var range = rangeInBody(sel, $('.art-body', reader()));   // 供「划线」用：点按钮时活动选区可能已收起
+    range = rangeInBody(range, $('.art-body', reader()));   // 供「划线」用：点按钮时活动选区可能已收起
     if (!range) { hideBar(); return; }
     var parts = partsOf(range);
     if (!parts.length) { hideBar(); return; }     // 只选到标签、出处行，没有正文

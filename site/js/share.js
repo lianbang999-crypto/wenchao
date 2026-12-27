@@ -274,7 +274,7 @@
   /* 安卓：把手拖到屏幕上下缘时，页面自己接着滚，长文才能一口气选下去。
      系统的 WebView 拖到边上只会停住。手指按着总有些微移动，选区就跟着变；
      一会儿没变便当作已松手，停下不滚。电脑和 iPhone 本来就会滚，不用插手。 */
-  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0;
+  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0, slow = 0;
   function follow(sel, dragging) {
     if (!ANDROID || pressing) return;
     var now = Date.now(), q = caretRect(sel.focusNode, sel.focusOffset);
@@ -307,13 +307,15 @@
   function glide(t) {
     raf = 0;
     if (!dir) return;
-    var still = Date.now() - lastMove;
-    if (still > 350) {
+    // 手机吃力时一秒只画得出几帧，选区也变得慢：按实际的快慢放宽「没再变」的时限，每帧也多滚一些
+    var still = Date.now() - lastMove, gap = lastTick ? t - lastTick : 0;
+    slow = Math.max(gap, slow * .6);
+    if (still > 350 + Math.min(1500, slow * 2.5)) {
       // 手指正停在两节之间的空白或小标题上，那里选不到字：再滚一点，等下一段上来
       var at = still < 1500 && document.elementFromPoint(window.innerWidth / 2, dir > 0 ? window.innerHeight - 40 : 90);
       if (!at || !at.closest('.art-body') || at.closest('.art-body p')) { dir = 0; return; }
     }
-    if (lastTick) window.scrollBy(0, dir * Math.min(24, (t - lastTick) * .42));   // 每秒约十二行
+    if (gap) window.scrollBy(0, dir * Math.min(90, gap * .42));   // 每秒约十二行
     lastTick = t;
     raf = requestAnimationFrame(glide);
   }

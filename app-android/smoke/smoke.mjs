@@ -257,7 +257,8 @@ if (what === 'beside') {
   adb('install', newApk);
   check('新旧两个应用同时在', [OLD, NEW].every((p) => adb('shell', 'pm', 'list', 'packages', p).split('\n').some((l) => l.trim() === 'package:' + p)));
   await launch(NEW); shot('b1-新版首次打开');
-  check('新版是 2.0.0', (await js('__wcNative.appVersion()')) === '2.0.0', await js('__wcNative.appVersion()'));
+  const ver = readFileSync(path.join(APKS, '../../../build.gradle'), 'utf8').match(/versionName "([^"]+)/)[1];
+  check('新版是 ' + ver, (await js('__wcNative.appVersion()')) === ver, await js('__wcNative.appVersion()'));
   check('新版从空的开始，不碰旧版的东西', same(await kept(), {}));
   await skipPick(); await sleep(3500);
   check('画面上不提旧版，也不叫人搬家', !/旧版|搬/.test(await js(`document.body.innerText`)));
@@ -373,7 +374,7 @@ if (what === 'drag') {
   // 一路往下拖好几屏：先把把手拖到下缘，再按住它贴着下缘慢慢挪（手指按着总在动）
   for (const id of ['zg1-177', 'jy-024']) {
     await go(id); a = await longPress();
-    d = await drag(a, bottom - 30 * K, 1); motion('UP', d.x, d.y); await sleep(900);
+    adb('shell', 'input', 'touchscreen', 'swipe', a.end[0] * K + 22 | 0, a.end[1] * K + TOP + 30 | 0, W * .7 | 0, bottom - 14 | 0, 3500); await sleep(1200);
     const rows = [await state()], z0 = rows[0];
     for (let i = 0; i < 3; i++) {
       const s = await state(); if (!s.end || s.end[1] * K > VH || s.end[1] < 0) break;

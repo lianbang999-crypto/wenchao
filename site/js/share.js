@@ -167,7 +167,7 @@
     var b = bar.getBoundingClientRect(), up = 0, r = picked && picked.range;
     if (!r) return;
     [caretRect(r.startContainer, r.startOffset), caretRect(r.endContainer, r.endOffset)].forEach(function (q) {
-      if (q && q.bottom + 56 > b.top && q.top < b.bottom + 24) up = Math.max(up, b.bottom - (q.top - 76));
+      if (q && q.bottom + 130 > b.top && q.top < b.bottom + 24) up = Math.max(up, b.bottom - (q.top - 100));
     });
     if (up > 0 && b.top - up > 60) bar.style.marginBottom = (window.innerHeight - b.bottom + up) + 'px';
   }
@@ -213,7 +213,7 @@
   }
   /* 还在拖的时候先把操作条收起，停下来再出现。安卓拖选区把手时网页收不到手指的按下和抬起，
      只看得到选区在变，所以以「选区停了一会儿没再变」当作选好了。 */
-  var pressing = false, ends = null;
+  var pressing = false, ends = null, good = null;     // good：最近一次两头都在正文里的选区
   function onSelChange() {
     var sel = window.getSelection();
     if (sel && !sel.isCollapsed && sel.rangeCount) {
@@ -224,35 +224,60 @@
         follow(sel, !!ends && e[0] === ends[0] && e[1] === ends[1]);
       }
       ends = e;
+      var body = $('.art-body', reader());
+      if (body && body.contains(e[0])) {
+        document.documentElement.dataset.picking = '';     // 选字期间，底部的安装横幅也让开
+        if (body.contains(e[2])) good = e;
+      }
     } else { ends = null; dir = 0; }
     scheduleSelectionEval(320);
   }
 
   /* 安卓：把手拖到屏幕上下缘时，页面自己接着滚，长文才能一口气选下去。
      系统的 WebView 拖到边上只会停住。手指按着总有些微移动，选区就跟着变；
-     半秒没变便当作已松手，停下不滚。电脑和 iPhone 本来就会滚，不用插手。 */
-  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0;
+     一会儿没变便当作已松手，停下不滚。电脑和 iPhone 本来就会滚，不用插手。 */
+  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0;
   function follow(sel, dragging) {
     if (!ANDROID || pressing) return;
     var now = Date.now(), q = caretRect(sel.focusNode, sel.focusOffset);
     lastMove = now;
-    moves = dragging ? moves.filter(function (t) { return now - t < 1000; }).concat(now) : [];
+    moves = dragging ? moves.filter(function (t) { return now - t < 4000; }).concat(now) : [];
     var was = dir;
     dir = 0;
-    if (!q || moves.length < 3) return;           // 长按选词也会变一两次，连着变才是在拖
+    if (moves.length < 2) return;                 // 长按选词也会变一次，连着变才是在拖
     var body = $('.art-body', reader());
-    if (!body || !body.contains(sel.focusNode)) return;
-    var all = body.getBoundingClientRect(), top = document.getElementById('topbar');
+    if (!body || !body.contains(sel.focusNode)) { if (onBars(sel.focusNode)) dir = was; return; }
+    if (!q) { dir = was; return; }                // 正好在两段之间，量不到位置：照旧
+    var all = body.getBoundingClientRect();
     if (q.bottom > window.innerHeight - 90 && all.bottom > window.innerHeight - 40) dir = 1;
-    else if (q.top < (top ? top.offsetHeight : 52) + 40 && all.top < 60) dir = -1;
-    if (dir && !was) { lastTick = 0; requestAnimationFrame(glide); }
+    else if (q.top < topEdge() + 45 && all.top < topEdge()) dir = -1;
+    if (dir && !raf) { lastTick = 0; raf = requestAnimationFrame(glide); }
+  }
+  // 正文上方悬着的顶栏、原文/对照/白话切换条占到哪里
+  function topEdge() {
+    var y = 0;
+    [document.getElementById('topbar'), $('.mode-bar', reader())].forEach(function (el) {
+      var q = el && el.getBoundingClientRect();
+      if (q && q.height && q.top < 80) y = Math.max(y, q.bottom);
+    });
+    return y;
+  }
+  function onBars(node) {
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    return !!(el && el.closest('.share-bar, .mode-bar, #topbar'));
   }
   function glide(t) {
+    raf = 0;
     if (!dir) return;
-    if (Date.now() - lastMove > 500) { dir = 0; return; }
+    var still = Date.now() - lastMove;
+    if (still > 350) {
+      // 手指正停在两节之间的空白或小标题上，那里选不到字：再滚一点，等下一段上来
+      var at = still < 1500 && document.elementFromPoint(window.innerWidth / 2, dir > 0 ? window.innerHeight - 40 : 90);
+      if (!at || !at.closest('.art-body') || at.closest('.art-body p')) { dir = 0; return; }
+    }
     if (lastTick) window.scrollBy(0, dir * Math.min(24, (t - lastTick) * .42));   // 每秒约十二行
     lastTick = t;
-    requestAnimationFrame(glide);
+    raf = requestAnimationFrame(glide);
   }
   /* 选区里属于正文的那一段。全选、或拖过了文末／从篇名拖起，头尾会落在正文外，
      截到正文为止即可；整段都不在正文里才算没选。 */
@@ -270,7 +295,13 @@
     if (!id) { hideBar(); return; }   // 仅在阅读页
     if (pressing) return;             // 鼠标还按着：松开时 pointerup 会再来一次
     if (dir) { scheduleSelectionEval(200); return; }   // 还在边拖边滚
-    var range = rangeInBody(window.getSelection(), $('.art-body', reader()));   // 供「划线」用：点按钮时活动选区可能已收起
+    var sel = window.getSelection();
+    /* 手指扫过操作条、顶栏，选区的一头会落到条上，等于从这里一直选到全文最后（或最前）。起点没变就是拖出来的，
+       退回刚才那一处；系统的「全选」起点也会变，不受影响。 */
+    if (good && sel && onBars(sel.focusNode) && sel.anchorNode === good[0] && sel.anchorOffset === good[1]) {
+      try { sel.setBaseAndExtent(good[0], good[1], good[2], good[3]); } catch (e) {}
+    }
+    var range = rangeInBody(sel, $('.art-body', reader()));   // 供「划线」用：点按钮时活动选区可能已收起
     if (!range) { hideBar(); return; }
     var parts = partsOf(range);
     if (!parts.length) { hideBar(); return; }     // 只选到标签、出处行，没有正文

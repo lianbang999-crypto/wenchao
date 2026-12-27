@@ -144,7 +144,11 @@
         hideBar();
       }, 1200);
     });
-    $('.sb-x', bar).addEventListener('click', hideBar);
+    // 取消：连选区一起清掉，否则选区还在，条会再弹出来
+    $('.sb-x', bar).addEventListener('click', function () {
+      try { window.getSelection().removeAllRanges(); } catch (e) {}
+      clearTimeout(timer); hideBar();
+    });
   }
   function showBar() {
     ensureBar();

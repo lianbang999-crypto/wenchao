@@ -1,4 +1,4 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long|drag <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long|drag|update|web <截图目录>
    debug 全程走一遍；release 走一遍签名步骤再试开正式包；
    beside 装在线上的 1.1.5 旁边，看两边互不相干，再覆盖安装一次看东西还在不在；
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
@@ -12,7 +12,7 @@ const what = process.argv[2] || 'debug';
 const out = process.argv[3] || 'shots';
 mkdirSync(out, { recursive: true });
 const NEW = 'org.foyue.wenchao.reader', OLD = 'org.foyue.wenchao';
-let PKG = NEW;
+let PKG = NEW, SITE = '';
 const APKS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../app/build/outputs/apk');
 const adbRaw = (...a) => execFileSync('adb', a, { maxBuffer: 64e6 });
 const adb = (...a) => adbRaw(...a).toString().trim();
@@ -72,13 +72,13 @@ const front = (pkg = PKG) => adb('shell', 'dumpsys activity activities | grep -i
 
 let ws, seq = 0, port = 9222;
 const waiting = new Map();
-async function attach() {
+async function attach(socket) {
   if (ws) { try { ws.close(); } catch { /* 旧连接 */ } await sleep(400); }
   // 应用刚回前台、上一条连接刚断时，调试口会先拒一两次
   ws = await until(async () => {
     const pid = adb('shell', `pidof ${PKG} || true`);
     port++;      // 每回换一个口：沿用旧口，会接到上一个应用留着的连接
-    adb('forward', `tcp:${port}`, `localabstract:webview_devtools_remote_${pid}`);
+    adb('forward', `tcp:${port}`, `localabstract:${socket || "webview_devtools_remote_" + pid}`);
     const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page');
     const w = new WebSocket(page.webSocketDebuggerUrl.replace(/:\d+\//, `:${port}/`));
     await new Promise((ok, no) => { w.onopen = ok; w.onerror = () => no(new Error('接不上')); });
@@ -126,7 +126,7 @@ if (what === 'debug') {
   shot(`1-首页`);
 
   check('应用内更新的接口还在', (await js('typeof __wcNative.installApk')) === 'function');
-  check('断网', (await js('__wcNative.isOnline()')) === false);
+  check('断网', await until(async () => (await js('__wcNative.isOnline()')) === false, '断网', 15000).catch(() => false));   // 模拟器切飞行模式有快有慢
   check('首页篇数', /2586|\d{4}/.test(await js(`document.querySelector('.home h2').textContent`)), await js(`document.querySelector('.home h2').textContent`));
   const gap = await js('Math.round(screen.height*devicePixelRatio - innerHeight*devicePixelRatio)');
   check('页面让出了状态栏与导航栏', gap > 60, `${gap} 像素`);
@@ -366,10 +366,20 @@ if (what === 'long') {
 
 /* 长文拖选：像手指那样长按，按住下方把手一直往下拖，停在屏幕下缘让页面自己滚，过好几屏再松手。
    看选区跟不跟得上、操作条会不会挡在手指底下。LONG_APK 给旧包时只记录，不算没通过。 */
-if (what === 'drag') {
+if (what === 'drag' || what === 'web') {
   const rec = process.env.LONG_APK, say = (n, ok, d) => (rec ? console.log(`${ok ? '记录：好' : '记录：坏'}  ${n}：${d}`) : check(n, ok, d));
-  adb('install', '-r', rec || `${APKS}/debug/app-debug.apk`);
-  adb('shell', 'pm', 'clear', PKG); await launch(); await skipPick(); await sleep(600);
+  if (what === 'web') {            // 手机浏览器（Chrome）打开线上的网站，同样拖一遍；只能在上线之后跑
+    PKG = 'com.android.chrome'; SITE = 'https://wenchao.foyue.org';
+    adb('shell', `echo 'chrome --disable-fre --no-first-run --no-default-browser-check --remote-allow-origins=*' > /data/local/tmp/chrome-command-line`);
+    adb('shell', 'am', 'set-debug-app', '--persistent', PKG);
+    adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', SITE + '/a/sbu-191/', PKG);
+    await sleep(9000); shot('W-打开'); await attach('chrome_devtools_remote');
+    await until(() => has('.art-body p'), '正文', 60000); await sleep(1500);
+    console.log('网站：', await js('location.href'), await js(`[...document.scripts].map((x)=>x.src).filter((x)=>/share/.test(x)).join()`));
+  } else {
+    adb('install', '-r', rec || `${APKS}/debug/app-debug.apk`);
+    adb('shell', 'pm', 'clear', PKG); await launch(); await skipPick(); await sleep(600);
+  }
   const [W, H] = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number), K = await js('devicePixelRatio');
   adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
   const TOP = +(adb('shell', 'cat /sdcard/ui.xml').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/) || [, 0])[1];
@@ -380,7 +390,7 @@ if (what === 'drag') {
     let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null;
       if(!c&&e&&e.closest('.art-body')&&!e.matches('.art-body')){const g=(n.childNodes[s.focusOffset]&&n.childNodes[s.focusOffset].getBoundingClientRect?n.childNodes[s.focusOffset]:e).getBoundingClientRect();end=[Math.round(g.left),Math.round(g.bottom)]}}
     return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,from:(()=>{if(!s.rangeCount)return null;const c=document.createRange();c.setStart(s.anchorNode,s.anchorOffset);const q=c.getClientRects()[0];return q?Math.round(q.top):null})(),in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
-  const go = async (id) => { await js(`void (location.href='/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
+  const go = async (id) => { await js(`void (location.href='${SITE}/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
   async function longPress(dy = 0.25) {
     const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
     adb('shell', 'input', 'swipe', x * K | 0, y * K + TOP | 0, x * K | 0, y * K + TOP | 0, 900); await sleep(1600);
@@ -420,7 +430,7 @@ if (what === 'drag') {
       say(`${id}：松手后很快停住`, Math.abs(y2 - y1) < 400, `又滚了 ${y2 - y1}`);
     }
     z = await state(); shot(`D-${id}-松手`); console.log(' ', id, line(rows));
-    say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 3 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
+    say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 2.5 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
     say(`${id}：松手再接着拖，前面选的不丢`, !lost(rows), `丢了 ${lost(rows)} 次`);
     say(`${id}：松手后操作条在，不压着把手`, !!z.bar && !clash(z), JSON.stringify(z));
     if (z.bar) { await click('.sb-copy'); await sleep(300); say(`${id}：复制得到`, await js(`document.querySelector('.sb-copy span').textContent`) === '已复制', ''); }

@@ -274,6 +274,38 @@ if (what === 'beside') {
   execFileSync('rm', ['-f', newApk, newApk + '.idsig', ks]);
 }
 
+/* 线上更新：装官网上一版（UPDATE_FROM），像读者那样用过，再到「我的」页检查更新，
+   从线上下载、在系统界面里装上，看版本换了没有、东西还在不在。只能在新版上线之后跑。 */
+if (what === 'update') {
+  const from = process.env.UPDATE_FROM;
+  adb('install', '-r', from); adb('logcat', '-c');
+  await launch(); await skipPick(); await sleep(600);
+  const v0 = await js('__wcNative.appVersion()'); console.log('装的是', v0);
+  const mine = await useIt();
+  adb('shell', 'appops', 'set', PKG, 'REQUEST_INSTALL_PACKAGES', 'allow');             // 「允许安装未知应用」那一页读者自己点
+  await launch(); await click('#btn-mine'); await until(() => has('#chk-update'), '检查更新按钮'); await sleep(900);
+  await click('#chk-update');
+  await until(() => has('#up-shell'), '应用新版本', 60000); await sleep(800); shot('u1-发现更新');
+  console.log('提示：', await js(`document.querySelector('#sheet-body').innerText.replace(/\\s+/g,' ')`));
+  await click('#up-shell');
+  const tap = async (re, name) => {
+    const m = await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+      return adb('shell', 'cat /sdcard/ui.xml || true').match(re); }, name, 120000);
+    adb('shell', 'input', 'tap', (+m[1] + +m[3]) >> 1, (+m[2] + +m[4]) >> 1);
+  };
+  await tap(/text="(?:Update|Install|更新|安装)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i, '系统安装界面'); 
+  await sleep(1500); shot('u2-系统安装');
+  const ver = () => (adb('shell', 'dumpsys', 'package', PKG).match(/versionName=(\S+)/) || [])[1];
+  await until(() => ver() !== v0, '装上新版', 90000).catch((e) => console.log(e.message));
+  check('从线上更新装上了新版', ver() !== v0, `${v0} → ${ver()}`);
+  await launch();
+  check('收藏、划线、进度、字号、底色都还在', same(await kept(), mine)); shot('u3-更新后');
+  await click('#btn-mine'); await until(() => has('#chk-update'), '检查更新按钮'); await sleep(900);
+  await click('#chk-update'); await sleep(6000); shot('u4-再查一次');
+  check('再查一次，不再提示新版本', !(await has('#up-shell')));
+  check('没有崩溃', !adb('logcat', '-d').split('\n').some((l) => /AndroidRuntime/.test(l) && l.includes('Process: ' + PKG)));
+}
+
 if (what === 'old') {
   adb('install', '-r', `${APKS}/debug/app-debug.apk`);
   await launch();
@@ -347,7 +379,7 @@ if (what === 'drag') {
   const state = async () => JSON.parse(await js(`(()=>{const s=getSelection(),b=document.querySelector('.share-bar'),on=!!b&&!b.hidden,q=on&&b.getBoundingClientRect(),n=s.focusNode,e=n&&(n.nodeType===1?n:n.parentElement);
     let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null;
       if(!c&&e&&e.closest('.art-body')&&!e.matches('.art-body')){const g=(n.childNodes[s.focusOffset]&&n.childNodes[s.focusOffset].getBoundingClientRect?n.childNodes[s.focusOffset]:e).getBoundingClientRect();end=[Math.round(g.left),Math.round(g.bottom)]}}
-    return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
+    return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,from:(()=>{if(!s.rangeCount)return null;const c=document.createRange();c.setStart(s.anchorNode,s.anchorOffset);const q=c.getClientRects()[0];return q?Math.round(q.top):null})(),in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
   const go = async (id) => { await js(`void (location.href='/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
   async function longPress(dy = 0.25) {
     const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
@@ -363,8 +395,9 @@ if (what === 'drag') {
     while (Date.now() - t < hold * 1000) { rows.push(await state()); motion('MOVE', tx + (k++ % 2 ? 6 : -6), ty + (k % 3)); await sleep(350); }
     return { rows, x: tx, y: ty };
   }
-  const line = (r) => r.map((s) => `${s.n}字/滚${s.y}/${s.bar ? '条' + s.bar : '无条'}/${s.in}`).join('  ');
+  const line = (r) => r.map((s) => `${s.n}字/滚${s.y}/${s.bar ? '条' + s.bar : '无条'}/${s.in}/头${s.from}`).join('  ');
   const bottom = TOP + VH, clash = (z) => !!(z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1]);
+  const lost = (rows) => rows.filter((r, i) => i && r.n < rows[i - 1].n * .8).length;      // 拖着拖着忽然少了一大截
   const jumps = (rows) => rows.filter((r) => r.in !== '正文').length;
   // 先停在操作条的位置来回一阵子
   await go('zg1-177'); let a = await longPress();
@@ -388,6 +421,7 @@ if (what === 'drag') {
     }
     z = await state(); shot(`D-${id}-松手`); console.log(' ', id, line(rows));
     say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 3 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
+    say(`${id}：松手再接着拖，前面选的不丢`, !lost(rows), `丢了 ${lost(rows)} 次`);
     say(`${id}：松手后操作条在，不压着把手`, !!z.bar && !clash(z), JSON.stringify(z));
     if (z.bar) { await click('.sb-copy'); await sleep(300); say(`${id}：复制得到`, await js(`document.querySelector('.sb-copy span').textContent`) === '已复制', ''); }
   }

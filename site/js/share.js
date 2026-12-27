@@ -236,6 +236,7 @@
   function onSelChange() {
     var sel = window.getSelection();
     if (sel && !sel.isCollapsed && sel.rangeCount) {
+      regrab(sel);
       var e = [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset];
       if (!ends || e.some(function (x, i) { return x !== ends[i]; })) {
         // 选区清掉（多半是点了条上的按钮）不在此列：那时马上收条，按钮就点空了
@@ -248,8 +249,23 @@
         document.documentElement.dataset.picking = '';     // 选字期间，底部的安装横幅也让开
         if (body.contains(e[2])) good = e;
       }
-    } else { ends = null; dir = 0; }
+    } else { ends = good = null; dir = 0; }
     scheduleSelectionEval(320);
+  }
+
+  /* 安卓：选过好几屏、松手后再按住把手接着拖，那一刻系统会按屏幕坐标重定另一头；另一头早已滚出屏外，
+     就被截到屏幕边上，前面选好的几屏凭空丢了。认出这一下，把那一头放回原处——之后系统只动手里这一头。 */
+  function regrab(sel) {
+    if (!ANDROID || pressing || !good || (sel.anchorNode === good[0] && sel.anchorOffset === good[1])) return;
+    var a = caretRect(good[0], good[1]), f = caretRect(good[2], good[3]);
+    if (!a || !f) return;
+    var h = window.innerHeight, up = a.bottom < 0, r = sel.getRangeAt(0);
+    if (!up && a.top < h) return;                       // 另一头还在屏内，是读者自己另选了一处
+    var lost = up ? caretRect(r.startContainer, r.startOffset) : caretRect(r.endContainer, r.endOffset);
+    var held = up ? [r.endContainer, r.endOffset] : [r.startContainer, r.startOffset], q = caretRect(held[0], held[1]);
+    if (!lost || !q || Math.abs(q.top - f.top) > 150 || Math.abs(q.top - lost.top) < 150) return;
+    if (up ? lost.top > topEdge() + 120 : lost.bottom < h - 200) return;
+    try { sel.setBaseAndExtent(good[0], good[1], held[0], held[1]); } catch (e) {}
   }
 
   /* 安卓：把手拖到屏幕上下缘时，页面自己接着滚，长文才能一口气选下去。

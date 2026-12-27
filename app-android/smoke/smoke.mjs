@@ -3,7 +3,7 @@
    beside 装在线上的 1.1.5 旁边，看两边互不相干，再覆盖安装一次看东西还在不在；
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -362,30 +362,38 @@ if (what === 'drag') {
     return { rows, x: tx, y: ty };
   }
   const line = (r) => r.map((s) => `${s.n}字/滚${s.y}/${s.bar ? '条' + s.bar : '无条'}/${s.in}`).join('  ');
-  const bottom = TOP + VH;
-  for (const [id, name, ty] of [['zg1-177', '停在操作条的位置', bottom - 50 * K], ['jy-024', '停在屏幕最下缘', bottom - 8]]) {
-    await go(id); const a = await longPress();
-    if (!a.end) { say(`${name}：长按能选字`, false, JSON.stringify(a)); shot(`D-${id}-长按`); continue; }
-    const d = await drag(a, ty, 9); shot(`D-${id}-拖着`);
-    console.log(' ', name, line(d.rows));
-    const last = d.rows[d.rows.length - 1];
-    say(`${name}：选区一直跟着手指往下走`, last.end && last.in === '正文' && (last.y > VH / K * 1.5 || last.end[1] * K + TOP > ty - 60 * K), `长按 ${a.n} 字 → ${last.n} 字，页面滚了 ${last.y}`);
-    motion('UP', d.x, d.y); await sleep(1300);
-    const z = await state(); shot(`D-${id}-松手`);
-    const clash = z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1];
-    say(`${name}：松手后操作条在，也不压着把手`, !!z.bar && !clash, JSON.stringify(z));
-    // 松手后再按住把手接着拖
-    if (z.end && z.end[1] * K < VH) {
-      const e = await drag(z, bottom - 8, 5); motion('UP', e.x, e.y); await sleep(1300); const w = await state();
-      console.log('  接着拖', line(e.rows)); say(`${name}：接着再拖还能往下选`, w.n > z.n, `${z.n} → ${w.n} 字，${JSON.stringify(w)}`);
-      shot(`D-${id}-再拖`);
+  const bottom = TOP + VH, clash = (z) => !!(z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1]);
+  const jumps = (rows) => rows.filter((r) => r.in !== '正文').length;
+  // 先停在操作条的位置来回一阵子
+  await go('zg1-177'); let a = await longPress();
+  let d = await drag(a, bottom - 50 * K, 6); shot('D-停在条上'); console.log('  停在操作条的位置', line(d.rows));
+  motion('UP', d.x, d.y); await sleep(1300); let z = await state();
+  say('手指停在操作条的位置：选区不乱跳', !jumps(d.rows), `${d.rows.length} 次里乱跳 ${jumps(d.rows)} 次`);
+  say('松手后操作条在，不压着把手', !!z.bar && !clash(z), JSON.stringify(z)); shot('D-松手');
+  // 一路往下拖好几屏：先把把手拖到下缘，再按住它贴着下缘慢慢挪（手指按着总在动）
+  for (const id of ['zg1-177', 'jy-024']) {
+    await go(id); a = await longPress();
+    d = await drag(a, bottom - 30 * K, 1); motion('UP', d.x, d.y); await sleep(900);
+    const rows = [await state()], z0 = rows[0];
+    for (let i = 0; i < 3; i++) {
+      const s = await state(); if (!s.end || s.end[1] * K > VH || s.end[1] < 0) break;
+      const x0 = Math.min(W - 60, s.end[0] * K + 22), y0 = Math.min(TOP + VH - 12, s.end[1] * K + TOP + 30);
+      const p = spawn('adb', ['shell', 'input', 'touchscreen', 'swipe', x0 | 0, y0 | 0, (x0 > W / 2 ? x0 - 330 : x0 + 330) | 0, (bottom - 14) | 0, 9000].map(String));
+      const done = new Promise((ok) => p.on('exit', ok)); let on = true; done.then(() => { on = false; });
+      while (on) { await sleep(700); rows.push(await state()); if (rows.length === 8) shot(`D-${id}-拖着`); }
+      const y1 = (await state()).y; await sleep(1600); const y2 = (await state()).y;
+      say(`${id}：松手后很快停住`, Math.abs(y2 - y1) < 400, `又滚了 ${y2 - y1}`);
     }
+    z = await state(); shot(`D-${id}-松手`); console.log(' ', id, line(rows));
+    say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 3 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
+    say(`${id}：松手后操作条在，不压着把手`, !!z.bar && !clash(z), JSON.stringify(z));
+    if (z.bar) { await click('.sb-copy'); await sleep(300); say(`${id}：复制得到`, await js(`document.querySelector('.sb-copy span').textContent`) === '已复制', ''); }
   }
   // 短文一路拖过文末；系统的「全选」
-  const short = 'sbu-191'; await go(short); let a = await longPress();
+  const short = 'sbu-191'; await go(short); a = await longPress();
   await js(`document.querySelector('.art-body').lastElementChild.scrollIntoView({block:'center'})`); await sleep(600);
   await js(`(()=>{const s=getSelection(),n=document.querySelector('.art-source')||document.querySelector('.art-nav');const r=s.getRangeAt(0).cloneRange();r.setEnd(n,n.childNodes.length);s.removeAllRanges();s.addRange(r)})()`); await sleep(1200);
-  let z = await state(); say('拖过文末：操作条还在', !!z.bar, JSON.stringify(z)); shot('D-过文末');
+  z = await state(); say('拖过文末：操作条还在', !!z.bar, JSON.stringify(z)); shot('D-过文末');
   await go('zg1-177'); a = await longPress();
   const ui = () => { adb('shell', 'uiautomator dump --windows /sdcard/ui.xml >/dev/null 2>&1 || uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true'); return adb('shell', 'cat /sdcard/ui.xml || true'); };
   const m = ui().match(/text="(?:全选|Select all)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);

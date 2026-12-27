@@ -79,7 +79,7 @@ async function attach(socket) {
     const pid = adb('shell', `pidof ${PKG} || true`);
     port++;      // 每回换一个口：沿用旧口，会接到上一个应用留着的连接
     adb('forward', `tcp:${port}`, `localabstract:${socket || "webview_devtools_remote_" + pid}`);
-    const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page');
+    const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page' && (!SITE || p.url.startsWith(SITE)));
     const w = new WebSocket(page.webSocketDebuggerUrl.replace(/:\d+\//, `:${port}/`));
     await new Promise((ok, no) => { w.onopen = ok; w.onerror = () => no(new Error('接不上')); });
     return w;
@@ -87,7 +87,7 @@ async function attach(socket) {
   ws.onmessage = (m) => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d); waiting.delete(d.id); };
 }
 // userGesture：没有真人点按的跳转，WebView 会当成网页自作主张，按返回时直接略过那一页
-function js(expression) {
+function js(expression, ms = 45000) {      // 模拟器刚开机时很慢，给足时间
   return new Promise((ok, no) => {
     const id = ++seq;
     waiting.set(id, (d) => {
@@ -96,7 +96,7 @@ function js(expression) {
       else ok(r.result.value);
     });
     ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
-    setTimeout(() => { if (waiting.delete(id)) no(new Error('页面没有回应')); }, 15000);
+    setTimeout(() => { if (waiting.delete(id)) no(new Error('页面没有回应')); }, ms);
   });
 }
 const has = (sel) => js(`!!document.querySelector(${JSON.stringify(sel)})`);
@@ -106,8 +106,11 @@ async function launch(pkg = PKG) {
   PKG = pkg;
   adb('shell', 'am', 'force-stop', PKG);
   adb('shell', 'am', 'start', '-W', '-n', `${PKG}/org.foyue.wenchao.MainActivity`);
-  await attach();
-  await until(() => has('button.vol-card'), '首页目录', 60000);
+  // 刚启动就接上的调试口，偶尔接到的是还没换成首页的空页面，之后一直没有回应；换一条连接再问
+  for (let i = 0; ; i++) {
+    await attach();
+    try { await until(() => js(`!!document.querySelector('button.vol-card')`, 12000), '首页目录', 25000); break; } catch (e) { if (i > 2) { shot('启动没有回应'); throw e; } }
+  }
   await sleep(1200);
 }
 async function offline(on) {
@@ -372,8 +375,13 @@ if (what === 'drag' || what === 'web') {
     PKG = 'com.android.chrome'; SITE = 'https://wenchao.foyue.org';
     adb('shell', `echo 'chrome --disable-fre --no-first-run --no-default-browser-check --remote-allow-origins=*' > /data/local/tmp/chrome-command-line`);
     adb('shell', 'am', 'set-debug-app', '--persistent', PKG);
-    adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', SITE + '/a/sbu-191/', PKG);
-    await sleep(9000); shot('W-打开'); await attach('chrome_devtools_remote');
+    adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');       // 免得它先弹一张通知说明
+    const open = () => adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', SITE + '/a/sbu-191/', PKG);
+    open(); await sleep(12000);
+    adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+    const no = adb('shell', 'cat /sdcard/ui.xml || true').match(/text="No thanks"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+    if (no) { adb('shell', 'input', 'tap', (+no[1] + +no[3]) >> 1, (+no[2] + +no[4]) >> 1); await sleep(1500); open(); await sleep(6000); }
+    shot('W-打开'); await attach('chrome_devtools_remote');
     await until(() => has('.art-body p'), '正文', 60000); await sleep(1500);
     console.log('网站：', await js('location.href'), await js(`[...document.scripts].map((x)=>x.src).filter((x)=>/share/.test(x)).join()`));
   } else {

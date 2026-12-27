@@ -93,15 +93,10 @@
     return parts.map(function (x) { return (two ? T(x.kind === 'trans' ? '【白话今译】' : '【原文】') + '\n' : '') + x.text; }).join('\n\n') +
       (src ? '\n——' + src : '');
   }
-  // 选区起点所在段落在 .art-body 内的序号（深链定位用，与 app.js scrollToPara 同口径）
-  function paraIndexOf(node) {
-    var body = $('.art-body', reader());
-    if (!body || !node) return null;
-    var el = node.nodeType === 1 ? node : node.parentElement;
-    var p = el && el.closest ? el.closest('p.p-orig, p.p-trans') : null;
-    if (!p) return null;
-    var ps = body.querySelectorAll('p.p-orig, p.p-trans');
-    for (var i = 0; i < ps.length; i++) if (ps[i] === p) return i;
+  // 选区里第一段在 .art-body 内的序号（深链定位用，与 app.js scrollToPara 同口径）
+  function firstPara(range) {
+    var ps = $('.art-body', reader()).querySelectorAll('p.p-orig, p.p-trans');
+    for (var i = 0; i < ps.length; i++) if (range.intersectsNode(ps[i]) && ps[i].getClientRects().length) return i;
     return null;
   }
 
@@ -158,7 +153,33 @@
     bar.style.marginBottom = (rb && !rb.hidden)
       ? (window.innerHeight - rb.getBoundingClientRect().top + 10) + 'px'
       : '';
-    bar.hidden = false; syncPicking();
+    bar.hidden = false; keepClear(); syncPicking();
+  }
+  /* 选区把手（或正按着把手的手指）就在操作条的位置时，把条往上挪开。
+     条要是压在手指底下，再往下拖时选到的是条而不是正文，选区就卡住不动了。 */
+  function keepClear() {
+    var rs = picked ? edgeRects(picked.range) : [];
+    var b = bar.getBoundingClientRect(), up = 0;
+    rs.forEach(function (q) {
+      if (q.bottom + 56 > b.top && q.top < b.bottom + 24) up = Math.max(up, b.bottom - (q.top - 76));
+    });
+    if (up > 0 && b.top - up > 60) bar.style.marginBottom = (window.innerHeight - b.bottom + up) + 'px';
+  }
+  // 选区头尾两个字在屏幕上的位置
+  function edgeRects(range) {
+    var out = [];
+    [true, false].forEach(function (start) {
+      try {
+        var r = range.cloneRange(); r.collapse(start);
+        var q = r.getClientRects()[0];
+        if (!q) {
+          var all = range.getClientRects();
+          q = all[start ? 0 : all.length - 1];
+        }
+        if (q && q.bottom > 0 && q.top < window.innerHeight) out.push(q);
+      } catch (e) {}
+    });
+    return out;
   }
   // 操作条或分享图开着时，底部的安装横幅先避开（样式见 app.css）
   function syncPicking() {
@@ -186,22 +207,42 @@
     clearTimeout(timer);
     timer = setTimeout(evalSelection, delay || 220);
   }
-  function onSelChange() { scheduleSelectionEval(220); }
+  /* 还在拖的时候先把操作条收起，停下来再出现。安卓拖选区把手时网页收不到手指的按下和抬起，
+     只看得到选区在变，所以以「选区停了一会儿没再变」当作选好了。 */
+  var pressing = false, lastEnds = null;
+  function onSelChange() {
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed && sel.rangeCount) {
+      var e = [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset];
+      var moved = !lastEnds || e.some(function (x, i) { return x !== lastEnds[i]; });
+      lastEnds = e;
+      // 选区清掉（多半是点了条上的按钮）不在此列：那时马上收条，按钮就点空了
+      if (moved && bar && !bar.hidden) { bar.hidden = true; lastSelKey = ''; }
+    } else lastEnds = null;
+    scheduleSelectionEval(320);
+  }
+  /* 选区里属于正文的那一段。全选、或拖过了文末／从篇名拖起，头尾会落在正文外，
+     截到正文为止即可；整段都不在正文里才算没选。 */
+  function rangeInBody(sel, body) {
+    if (!sel || sel.isCollapsed || !sel.rangeCount || !body) return null;
+    var r = sel.getRangeAt(0).cloneRange(), all = document.createRange();
+    all.selectNodeContents(body);
+    if (r.compareBoundaryPoints(Range.END_TO_START, all) >= 0 || r.compareBoundaryPoints(Range.START_TO_END, all) <= 0) return null;
+    if (r.compareBoundaryPoints(Range.START_TO_START, all) < 0) r.setStart(all.startContainer, all.startOffset);
+    if (r.compareBoundaryPoints(Range.END_TO_END, all) > 0) r.setEnd(all.endContainer, all.endOffset);
+    return r;
+  }
   function evalSelection() {
     var id = curId();
     if (!id) { hideBar(); return; }   // 仅在阅读页
-    var sel = window.getSelection();
-    if (!sel || sel.isCollapsed || !sel.rangeCount) { hideBar(); return; }
-    var text = sel.toString();
-    if (!text || !clen(text)) { hideBar(); return; }
-    var body = $('.art-body', reader());
-    if (!body || !body.contains(sel.anchorNode) || !body.contains(sel.focusNode)) { hideBar(); return; }
-    var range = sel.getRangeAt(0).cloneRange();   // 供「划线」用：点按钮时活动选区可能已收起
+    if (pressing) return;             // 鼠标还按着：松开时 pointerup 会再来一次
+    var range = rangeInBody(window.getSelection(), $('.art-body', reader()));   // 供「划线」用：点按钮时活动选区可能已收起
+    if (!range) { hideBar(); return; }
     var parts = partsOf(range);
     if (!parts.length) { hideBar(); return; }     // 只选到标签、出处行，没有正文
     var n = partsLen(parts);
-    var pIndex = paraIndexOf(sel.anchorNode);
-    var key = selectionKey(id, pIndex, text);
+    var pIndex = firstPara(range);
+    var key = selectionKey(id, pIndex, parts.map(function (x) { return x.text; }).join('\n'));
     if (key === lastSelKey && bar && !bar.hidden) return;
     lastSelKey = key;
     var meta = window.__wcShare || {};
@@ -313,6 +354,7 @@
       modalImg.src = draw(P, skin).toDataURL('image/png');
       tip.textContent = tipText();
     } catch (e) {
+      try { console.error('做图失败', e); } catch (x) {}
       if (my === making) tip.textContent = '图没有做成，请联网后再试；也可以先复制文字';
     }
   }
@@ -460,7 +502,9 @@
   /* ---------- 初始化 ---------- */
   window.__wcSelBarHide = hideBar;   // 供 app.js 在注释卡等弹层打开时收起选段条
   document.addEventListener('selectionchange', onSelChange);
-  document.addEventListener('pointerup', function () { scheduleSelectionEval(90); });
+  document.addEventListener('pointerdown', function (e) { pressing = e.pointerType === 'mouse' && !(bar && bar.contains(e.target)); });
+  document.addEventListener('pointercancel', function () { pressing = false; });
+  document.addEventListener('pointerup', function () { pressing = false; scheduleSelectionEval(90); });
   document.addEventListener('touchend', function () { scheduleSelectionEval(140); }, { passive: true });
   window.addEventListener('popstate', function () { hideBar(); closeModal(); });
   window.addEventListener('hashchange', function () { hideBar(); closeModal(); });

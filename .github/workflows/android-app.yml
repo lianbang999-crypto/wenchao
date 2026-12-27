@@ -89,8 +89,11 @@ jobs:
           - { what: release, api: 36 }
           - { what: beside, api: 36 }     # 与线上旧版并存
           - { what: beside, api: 28 }
-          - { what: long, api: 36, apk: site/app/wenchao-2.0.0.apk }   # 长文分享
-          - { what: long, api: 28, apk: site/app/wenchao-2.0.0.apk }
+          - { what: long, api: 36 }     # 长文分享
+          - { what: drag, api: 36 }     # 长文里一直往下拖选
+          - { what: drag, api: 33 }
+          - { what: drag, api: 36, apk: site/app/wenchao-2.0.0.apk }
+          - { what: drag, api: 33, apk: site/app/wenchao-2.0.0.apk }
           - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
@@ -148,7 +151,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}
+          name: wenchao-smoke-${{ matrix.what }}-${{ matrix.api }}${{ matrix.apk && '-old' }}
           path: |
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/emulator.log

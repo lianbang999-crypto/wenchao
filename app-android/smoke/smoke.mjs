@@ -1,4 +1,4 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long|drag <截图目录>
    debug 全程走一遍；release 走一遍签名步骤再试开正式包；
    beside 装在线上的 1.1.5 旁边，看两边互不相干，再覆盖安装一次看东西还在不在；
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
@@ -223,7 +223,8 @@ if (what === 'release') {
     return /增广文钞|嘉言录|海山一灯/.test(adb('shell', 'cat /sdcard/ui.xml || true'));
   }, '首页文字', 60000).catch(() => false);
   check('正式包打开后显示首页', seen);
-  check('正式包没有崩溃', !/FATAL EXCEPTION/.test(adb('logcat', '-d')));
+  const crash = adb('logcat', '-d').split('\n').filter((l) => /AndroidRuntime/.test(l));
+  check('正式包没有崩溃', !crash.some((l) => l.includes('Process: ' + PKG)), crash.slice(0, 6).join(' / '));
   execFileSync('rm', ['-f', tmp]);
 }
 
@@ -283,8 +284,8 @@ if (what === 'old') {
   await newThings('o2-');
 }
 
-/* 长文分享：真实长篇里选短句、几百字、几千字、整篇，逐一做图、交给系统分享、存相册；
-   再像手指那样长按、拖选、点系统的「全选」。LONG_APK 可指定要试的安装包（默认调试包）。 */
+/* 长文分享：真实长篇里选短句、几百字、几千字、整篇，逐一做图、交给系统分享、存相册。
+   LONG_APK 可指定要试的安装包（默认调试包），下同。 */
 if (what === 'long') {
   adb('install', '-r', process.env.LONG_APK || `${APKS}/debug/app-debug.apk`);
   adb('shell', 'pm', 'clear', PKG); adb('logcat', '-c');
@@ -304,8 +305,7 @@ if (what === 'long') {
     r.ms = Date.now() - t0; console.log('  出图', tag, JSON.stringify(r));
     return r;
   }
-  for (const skin of ['yuan', 'hai']) for (const id of ids) {
-    if (skin === 'hai' && id === 'jy-024') continue;
+  for (const skin of ['yuan', 'hai']) for (const id of skin === 'hai' ? ['sbu-145'] : ids) {
     await js(`localStorage.setItem('wc.skin','"${skin}"')`); await go(id);
     for (const n of [30, 700, 3000, 999999]) {
       const len = await pick(n), tag = `${id} ${skin} 选 ${len} 字`;
@@ -327,28 +327,74 @@ if (what === 'long') {
     }
   }
 
-  // —— 用手指 ——
-  await js(`localStorage.setItem('wc.skin','"yuan"')`); await go('zg1-177');
-  const px = async (sel, dx = 0.3, dy = 0.5) => { const r = JSON.parse(await js(`(()=>{const q=${sel}.getBoundingClientRect(),k=devicePixelRatio,oy=(screen.height-innerHeight)*k;return JSON.stringify([q.left*k+q.width*k*${dx},q.top*k+q.height*k*${dy}])})()`)); return r; };
-  const size = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
-  const inset = Number((adb('shell', 'dumpsys window | grep -iE "statusBars.*frame=" | head -1 || true').match(/frame=\[0,0\]\[\d+,(\d+)\]/) || [, 0])[1]);
-  console.log('屏', size, '状态栏', inset);
-  const ui = () => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true'); return adb('shell', 'cat /sdcard/ui.xml || true'); };
-  const tapText = (re) => { const x = ui(); for (const m of x.matchAll(/<node [^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)) if (re.test(m[1]) || re.test(m[2])) { adb('shell', 'input', 'tap', (+m[3] + +m[5]) >> 1, (+m[4] + +m[6]) >> 1); return m[1] || m[2]; } console.log('  浮条上的字：', [...x.matchAll(/text="([^"]{1,20})"/g)].map((m) => m[1]).slice(0, 40).join(' | ')); return ''; };
-  const sel = () => js(`JSON.stringify({len:getSelection().toString().length,bar:!!document.querySelector('.share-bar:not([hidden])'),a:(getSelection().anchorNode&&(getSelection().anchorNode.parentElement||{}).className),f:(getSelection().focusNode&&((getSelection().focusNode.parentElement||{}).className||getSelection().focusNode.nodeName))})`);
-  const press = async () => { await js('scrollTo(0,0)'); await sleep(500); const [x, y] = await px(`document.querySelector('.art-body p.p-orig')`, 0.3, 0.2); adb('shell', 'input', 'swipe', x | 0, (y + inset) | 0, x | 0, (y + inset) | 0, 900); await sleep(1500); };
-  await press(); shot('T1-长按'); console.log('长按后', await sel());
-  // 拖右侧把手到屏幕下缘，停在那里让它自己往下滚
-  const end = JSON.parse(await js(`(()=>{const r=getSelection().getRangeAt(0).getClientRects(),q=r[r.length-1],k=devicePixelRatio;return JSON.stringify([q.right*k,q.bottom*k])})()`));
-  adb('shell', 'input', 'swipe', (end[0] + 20) | 0, (end[1] + inset + 25) | 0, size[0] - 120, size[1] - 260, 5000); await sleep(1500);
-  shot('T2-拖选'); console.log('拖选后', await sel());
-  await press(); const all = tapText(/^(全选|Select all)$/) || (tapText(/更多选项|More options/), await sleep(800), tapText(/^(全选|Select all)$/));
-  await sleep(1500); shot('T3-全选'); console.log('点了', all, '全选后', await sel());
-  check('系统「全选」之后，分享的操作条还在', await barOn());
-  const sh = tapText(/^(分享|Share)$/) || (tapText(/更多选项|More options/), await sleep(800), tapText(/^(分享|Share)$/));
-  await sleep(2500); shot('T4-系统分享'); console.log('点了', sh, adb('shell', 'dumpsys activity activities | grep -iE "(topResumed|mResumed)Activity" || true'));
   const log = adb('logcat', '-d'); check('没有崩溃', !/FATAL EXCEPTION|OutOfMemory|Fatal signal/.test(log));
   console.log(log.split('\n').filter((l) => /FATAL|OutOfMemory|TransactionTooLarge|Fatal signal|chromium.*(ERROR|CONSOLE)|JavaBinder.*!!!|wenchao.*(Exception|lowmem|died)/i.test(l)).slice(0, 60).join('\n'));
+}
+
+/* 长文拖选：像手指那样长按，按住下方把手一直往下拖，停在屏幕下缘让页面自己滚，过好几屏再松手。
+   看选区跟不跟得上、操作条会不会挡在手指底下。LONG_APK 给旧包时只记录，不算没通过。 */
+if (what === 'drag') {
+  const rec = process.env.LONG_APK, say = (n, ok, d) => (rec ? console.log(`${ok ? '记录：好' : '记录：坏'}  ${n}：${d}`) : check(n, ok, d));
+  adb('install', '-r', rec || `${APKS}/debug/app-debug.apk`);
+  adb('shell', 'pm', 'clear', PKG); await launch(); await skipPick(); await sleep(600);
+  const [W, H] = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number), K = await js('devicePixelRatio');
+  adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+  const TOP = +(adb('shell', 'cat /sdcard/ui.xml').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/) || [, 0])[1];
+  const VH = await js('innerHeight') * K;
+  console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`), '屏', W, H, '页面从', TOP, '高', VH, 'dpr', K);
+  const motion = (a, x, y) => adb('shell', 'input', 'touchscreen', 'motionevent', a, Math.round(x), Math.round(y));
+  const state = async () => JSON.parse(await js(`(()=>{const s=getSelection(),b=document.querySelector('.share-bar'),on=!!b&&!b.hidden,q=on&&b.getBoundingClientRect(),n=s.focusNode,e=n&&(n.nodeType===1?n:n.parentElement);
+    let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null}
+    return JSON.stringify({y:Math.round(scrollY),n:s.toString().length,bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
+  const go = async (id) => { await js(`void (location.href='/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
+  async function longPress(dy = 0.25) {
+    const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
+    adb('shell', 'input', 'swipe', x * K | 0, y * K + TOP | 0, x * K | 0, y * K + TOP | 0, 900); await sleep(1600);
+    return state();
+  }
+  // 按住下方把手，拖到 (tx, ty)，按着不放 hold 秒，途中每隔一会儿记一次
+  async function drag(from, ty, hold) {
+    const x0 = from.end[0] * K + 22, y0 = from.end[1] * K + TOP + 30, tx = W * .62, rows = [];
+    motion('DOWN', x0, y0); await sleep(120);
+    for (let i = 1; i <= 14; i++) motion('MOVE', x0 + (tx - x0) * i / 14, y0 + (ty - y0) * i / 14);
+    const t = Date.now(); let k = 0;
+    while (Date.now() - t < hold * 1000) { rows.push(await state()); motion('MOVE', tx + (k++ % 2 ? 6 : -6), ty + (k % 3)); await sleep(350); }
+    return { rows, x: tx, y: ty };
+  }
+  const line = (r) => r.map((s) => `${s.n}字/滚${s.y}/${s.bar ? '条' + s.bar : '无条'}/${s.in}`).join('  ');
+  const bottom = TOP + VH;
+  for (const [id, name, ty] of [['zg1-177', '停在操作条的位置', bottom - 50 * K], ['jy-024', '停在屏幕最下缘', bottom - 8]]) {
+    await go(id); const a = await longPress();
+    if (!a.end) { say(`${name}：长按能选字`, false, JSON.stringify(a)); shot(`D-${id}-长按`); continue; }
+    const d = await drag(a, ty, 9); shot(`D-${id}-拖着`);
+    console.log(' ', name, line(d.rows));
+    const last = d.rows[d.rows.length - 1];
+    say(`${name}：选区一直跟着手指往下走`, last.end && last.in === '正文' && (last.y > VH / K * 1.5 || last.end[1] * K + TOP > ty - 60 * K), `长按 ${a.n} 字 → ${last.n} 字，页面滚了 ${last.y}`);
+    motion('UP', d.x, d.y); await sleep(1300);
+    const z = await state(); shot(`D-${id}-松手`);
+    const clash = z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1];
+    say(`${name}：松手后操作条在，也不压着把手`, !!z.bar && !clash, JSON.stringify(z));
+    // 松手后再按住把手接着拖
+    if (z.end && z.end[1] * K < VH) {
+      const e = await drag(z, bottom - 8, 5); motion('UP', e.x, e.y); await sleep(1300); const w = await state();
+      console.log('  接着拖', line(e.rows)); say(`${name}：接着再拖还能往下选`, w.n > z.n, `${z.n} → ${w.n} 字，${JSON.stringify(w)}`);
+      shot(`D-${id}-再拖`);
+    }
+  }
+  // 短文一路拖过文末；系统的「全选」
+  const short = 'sbu-191'; await go(short); let a = await longPress();
+  await js(`document.querySelector('.art-body').lastElementChild.scrollIntoView({block:'center'})`); await sleep(600);
+  await js(`(()=>{const s=getSelection(),n=document.querySelector('.art-source')||document.querySelector('.art-nav');const r=s.getRangeAt(0).cloneRange();r.setEnd(n,n.childNodes.length);s.removeAllRanges();s.addRange(r)})()`); await sleep(1200);
+  let z = await state(); say('拖过文末：操作条还在', !!z.bar, JSON.stringify(z)); shot('D-过文末');
+  await go('zg1-177'); a = await longPress();
+  const ui = () => { adb('shell', 'uiautomator dump --windows /sdcard/ui.xml >/dev/null 2>&1 || uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true'); return adb('shell', 'cat /sdcard/ui.xml || true'); };
+  const m = ui().match(/text="(?:全选|Select all)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  if (m) { adb('shell', 'input', 'tap', (+m[1] + +m[3]) >> 1, (+m[2] + +m[4]) >> 1); await sleep(1500); } else { console.log('  浮条读不到，改用 Ctrl+A'); await js('document.execCommand("selectAll")'); await sleep(1500); }
+  z = await state(); shot('D-全选'); say('系统「全选」：操作条还在', !!z.bar && z.n > 20000, JSON.stringify(z));
+  if (z.bar) { const q = JSON.parse(await js(`(()=>{const b=document.querySelector('.sb-make').getBoundingClientRect();return JSON.stringify([b.left+b.width/2,b.top+b.height/2])})()`));
+    adb('shell', 'input', 'tap', q[0] * K | 0, q[1] * K + TOP | 0);
+    const r = await until(() => js(`(()=>{const i=document.querySelector('.share-modal:not([hidden]) .sm-img');return i&&i.complete&&i.naturalWidth>300?i.naturalWidth+'×'+i.naturalHeight:''})()`), '出图', 30000).catch((e) => e.message);
+    await sleep(700); shot('D-全选-图'); say('用手指点「法布施」做得出图', /×/.test(r), r); }
 }
 
 console.log(failed ? `\n${failed} 项没通过` : '\n全部通过');

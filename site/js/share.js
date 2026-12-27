@@ -189,7 +189,7 @@
     }
     return q || edgeRect(node, offset);
   }
-  // 落在两段之间（那里没有字，量不到）：取上一段的下边，没有上一段就取下一段的上边
+  // 落在两段之间、出处行上（那里量不到字）：取上一段的下边，没有上一段就取下一段的上边
   function edgeRect(node, offset) {
     var el = node.nodeType === 1 ? node : node.parentElement;
     if (!el || !el.closest('.art-body')) return null;
@@ -202,7 +202,7 @@
       b = el.childNodes[k].nodeType === 1 && el.childNodes[k].getBoundingClientRect();
       if (b && b.height) return { left: b.left, top: b.top, bottom: b.top + 20 };
     }
-    return null;
+    return el.matches('.art-body') ? null : el.getBoundingClientRect();     // 出处行（按钮）里面
   }
   // 操作条或分享图开着时，底部的安装横幅先避开（样式见 app.css）
   function syncPicking() {

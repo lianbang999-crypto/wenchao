@@ -85,8 +85,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { what: update, api: 36 }
           - { what: update, api: 33 }
+          - { what: update, api: 28 }
           - { what: web, api: 36 }
     steps:
       - uses: actions/checkout@v4

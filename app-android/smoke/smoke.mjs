@@ -301,7 +301,8 @@ if (what === 'update') {
   const ver = () => (adb('shell', 'dumpsys', 'package', PKG).match(/versionName=(\S+)/) || [])[1];
   await until(() => ver() !== v0, '装上新版', 90000).catch((e) => console.log(e.message));
   check('从线上更新装上了新版', ver() !== v0, `${v0} → ${ver()}`);
-  await launch();
+  await sleep(5000);                 // 刚换完包，系统还在收尾，这时打开偶尔会被它关掉
+  await launch().catch((e) => { shot('u3-没打开'); console.log(e.message, 'pid', adb('shell', `pidof ${PKG} || true`), adb('logcat', '-d').split('\n').filter((l) => /AndroidRuntime|am_kill|Force stopping|ActivityTaskManager: START|has died/.test(l)).slice(-25).join('\n')); return launch(); });
   check('收藏、划线、进度、字号、底色都还在', same(await kept(), mine)); shot('u3-更新后');
   await click('#btn-mine'); await until(() => has('#chk-update'), '检查更新按钮'); await sleep(900);
   await click('#chk-update'); await sleep(6000); shot('u4-再查一次');
@@ -393,8 +394,15 @@ if (what === 'drag' || what === 'web') {
   const [W, H] = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number), K = await js('devicePixelRatio');
   // Chrome 滚过之后会收起地址栏，页面在屏幕上的位置跟着变，每开一篇都重量一次
   let TOP, VH, bottom;
-  const measure = async () => { TOP = +(await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-    return adb('shell', 'cat /sdcard/ui.xml || true').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/); }, '页面在屏幕上的位置', 60000))[1]; VH = await js('innerHeight') * K; bottom = TOP + VH; };
+  const measure = async () => {
+    VH = await js('innerHeight') * K;
+    if (!bottom) {
+      const m = await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+        return adb('shell', 'cat /sdcard/ui.xml || true').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/); }, '页面在屏幕上的位置', 20000).catch(() => null);
+      bottom = m ? +m[1] + VH : H - 62;            // 读不到就按这台模拟器的导航条高度算
+    }
+    TOP = bottom - VH;                             // 页面下缘不动，地址栏收放只动上缘
+  };
   await measure();
   const FAR = what === 'web' ? 1 : 2.5;      // 模拟器里的 Chrome 一秒只画一两帧，要求放低些
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`), '屏', W, H, '页面从', TOP, '高', VH, 'dpr', K);

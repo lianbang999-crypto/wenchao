@@ -89,6 +89,8 @@ jobs:
           - { what: release, api: 36 }
           - { what: beside, api: 36 }     # 与线上旧版并存
           - { what: beside, api: 28 }
+          - { what: long, api: 36, apk: site/app/wenchao-2.0.0.apk }   # 长文分享
+          - { what: long, api: 28, apk: site/app/wenchao-2.0.0.apk }
           - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4
@@ -126,7 +128,7 @@ jobs:
         timeout-minutes: 10
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$(ls -d "$ANDROID_HOME"/build-tools/36.* | tail -1):$PATH"
-          export KIT="$RUNNER_TEMP/kit"
+          export KIT="$RUNNER_TEMP/kit" LONG_APK="${{ matrix.apk }}"
           node app-android/smoke/smoke.mjs ${{ matrix.what }} "$RUNNER_TEMP/shots"
 
       # 截图缩小后印进日志：有的环境只看得到日志，下载不了 Artifacts

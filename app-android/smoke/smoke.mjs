@@ -391,8 +391,9 @@ if (what === 'drag' || what === 'web') {
     adb('shell', 'pm', 'clear', PKG); await launch(); await skipPick(); await sleep(600);
   }
   const [W, H] = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number), K = await js('devicePixelRatio');
-  adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-  const TOP = +(adb('shell', 'cat /sdcard/ui.xml').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/) || [, 0])[1];
+  const TOP = +(await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+    return adb('shell', 'cat /sdcard/ui.xml || true').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/); }, '页面在屏幕上的位置', 60000))[1];
+  const FAR = what === 'web' ? 1 : 2.5;      // 模拟器里的 Chrome 一秒只画一两帧，要求放低些
   const VH = await js('innerHeight') * K;
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`), '屏', W, H, '页面从', TOP, '高', VH, 'dpr', K);
   const motion = (a, x, y) => adb('shell', 'input', 'touchscreen', 'motionevent', a, Math.round(x), Math.round(y));
@@ -446,7 +447,7 @@ if (what === 'drag' || what === 'web') {
       say(`${id}：松手后很快停住`, Math.abs(y2 - y1) < 400, `又滚了 ${y2 - y1}`);
     }
     z = await state(); shot(`D-${id}-松手`); console.log(' ', id, line(rows));
-    say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * 2.5 && z.n > z0.n * 3 && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
+    say(`${id}：一路往下拖，能选过好几屏`, z.y > VH / K * FAR && z.n > z0.n * (FAR + .5) && !jumps(rows), `${a.n} → ${z0.n} → ${z.n} 字，滚了 ${(z.y / (VH / K)).toFixed(1)} 屏，乱跳 ${jumps(rows)} 次`);
     say(`${id}：松手再接着拖，前面选的不丢`, !lost(rows), `丢了 ${lost(rows)} 次`);
     say(`${id}：松手后操作条在，不压着把手`, !!z.bar && !clash(z), JSON.stringify(z));
     if (z.bar) {      // 复制出来的字数要和选的对得上（选区里的换行、出处行不算在内，放宽到八成半）

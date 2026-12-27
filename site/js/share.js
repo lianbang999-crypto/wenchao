@@ -164,12 +164,15 @@
   /* 选区把手（或正按着把手的手指）就在操作条的位置时，把条放到它上方去。
      条要是压在手指底下，再拖时选到的就是条上的字而不是正文，选区会乱跳。 */
   function keepClear() {
-    var b = bar.getBoundingClientRect(), up = 0, r = picked && picked.range;
+    var b = bar.getBoundingClientRect(), top = b.top, r = picked && picked.range;
     if (!r) return;
-    [caretRect(r.startContainer, r.startOffset), caretRect(r.endContainer, r.endOffset)].forEach(function (q) {
-      if (q && q.bottom + 130 > b.top && q.top < b.bottom + 24) up = Math.max(up, b.bottom - (q.top - 100));
-    });
-    if (up > 0 && b.top - up > 60) bar.style.marginBottom = (window.innerHeight - b.bottom + up) + 'px';
+    var spots = [caretRect(r.startContainer, r.startOffset), caretRect(r.endContainer, r.endOffset), hand];
+    for (var i = 0; i < 4; i++) {          // 让开一处可能又碰上另一处，多看几遍
+      spots.forEach(function (q) {
+        if (q && q.bottom + 130 > top && q.top < top + b.height + 24) top = q.top - 100 - b.height;
+      });
+    }
+    if (top < b.top && top > 60) bar.style.marginBottom = (window.innerHeight - top - b.height) + 'px';
   }
   // 正文中某一点在屏幕上的位置
   function caretRect(node, offset) {
@@ -304,11 +307,13 @@
   /* 安卓：把手拖到屏幕上下缘时，页面自己接着滚，长文才能一口气选下去。
      系统的 WebView 拖到边上只会停住。手指按着总有些微移动，选区就跟着变；
      一会儿没变便当作已松手，停下不滚。电脑和 iPhone 本来就会滚，不用插手。 */
-  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0, slow = 0;
+  var ANDROID = /android/i.test(navigator.userAgent), dir = 0, moves = [], lastMove = 0, lastTick = 0, raf = 0, slow = 0,
+    hand = null;      // 手指大约按在哪里：页面自己滚过以后，选区那一行已经往上走了，手指还在原处
   function follow(sel, dragging) {
     if (!ANDROID || pressing) return;
     var now = Date.now(), q = caretRect(sel.focusNode, sel.focusOffset);
     lastMove = now;
+    hand = dragging ? q || hand : null;
     moves = dragging ? moves.filter(function (t) { return now - t < 4000; }).concat(now) : [];
     var was = dir;
     dir = 0;
@@ -319,7 +324,7 @@
     var all = body.getBoundingClientRect();
     if (q.bottom > window.innerHeight - 90 && all.bottom > window.innerHeight - 40) dir = 1;
     else if (q.top < topEdge() + 45 && all.top < topEdge()) dir = -1;
-    if (dir && !raf) { lastTick = 0; raf = requestAnimationFrame(glide); }
+    if (dir && !raf) { lastTick = performance.now(); raf = requestAnimationFrame(glide); }
   }
   // 正文上方悬着的顶栏、原文/对照/白话切换条占到哪里
   function topEdge() {
@@ -338,7 +343,7 @@
     raf = 0;
     if (!dir) return;
     // 手机吃力时一秒只画得出几帧，选区也变得慢：按实际的快慢放宽「没再变」的时限，每帧也多滚一些
-    var still = Date.now() - lastMove, gap = lastTick ? t - lastTick : 0;
+    var still = Date.now() - lastMove, gap = Math.max(0, t - lastTick);
     slow = Math.max(gap, slow * .6);
     if (still > 350 + Math.min(1500, slow * 2.5)) {
       // 手指正停在两节之间的空白或小标题上，那里选不到字：再滚一点，等下一段上来

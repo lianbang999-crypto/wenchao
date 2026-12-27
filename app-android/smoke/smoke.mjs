@@ -87,7 +87,7 @@ async function attach(socket) {
   ws.onmessage = (m) => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d); waiting.delete(d.id); };
 }
 // userGesture：没有真人点按的跳转，WebView 会当成网页自作主张，按返回时直接略过那一页
-function js(expression, ms = 45000) {      // 模拟器刚开机时很慢，给足时间
+function js(expression, ms = 25000) {      // 模拟器刚开机时很慢，给足时间
   return new Promise((ok, no) => {
     const id = ++seq;
     waiting.set(id, (d) => {
@@ -391,17 +391,19 @@ if (what === 'drag' || what === 'web') {
     adb('shell', 'pm', 'clear', PKG); await launch(); await skipPick(); await sleep(600);
   }
   const [W, H] = adb('shell', 'wm size').match(/(\d+)x(\d+)/).slice(1).map(Number), K = await js('devicePixelRatio');
-  const TOP = +(await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-    return adb('shell', 'cat /sdcard/ui.xml || true').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/); }, '页面在屏幕上的位置', 60000))[1];
+  // Chrome 滚过之后会收起地址栏，页面在屏幕上的位置跟着变，每开一篇都重量一次
+  let TOP, VH, bottom;
+  const measure = async () => { TOP = +(await until(() => { adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+    return adb('shell', 'cat /sdcard/ui.xml || true').match(/class="android.webkit.WebView"[^>]*?bounds="\[\d+,(\d+)\]/); }, '页面在屏幕上的位置', 60000))[1]; VH = await js('innerHeight') * K; bottom = TOP + VH; };
+  await measure();
   const FAR = what === 'web' ? 1 : 2.5;      // 模拟器里的 Chrome 一秒只画一两帧，要求放低些
-  const VH = await js('innerHeight') * K;
   console.log('WebView：', await js(`(navigator.userAgent.match(/Chrome\\/[\\d.]+/)||[])[0]`), '屏', W, H, '页面从', TOP, '高', VH, 'dpr', K);
   const motion = (a, x, y) => adb('shell', 'input', 'touchscreen', 'motionevent', a, Math.round(x), Math.round(y));
   const state = async () => JSON.parse(await js(`(()=>{const s=getSelection(),b=document.querySelector('.share-bar'),on=!!b&&!b.hidden,q=on&&b.getBoundingClientRect(),n=s.focusNode,e=n&&(n.nodeType===1?n:n.parentElement);
     let end=null;if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const c=r.getClientRects()[0];end=c?[Math.round(c.right),Math.round(c.bottom)]:null;
       if(!c&&e&&e.closest('.art-body')&&!e.matches('.art-body')){const g=(n.childNodes[s.focusOffset]&&n.childNodes[s.focusOffset].getBoundingClientRect?n.childNodes[s.focusOffset]:e).getBoundingClientRect();end=[Math.round(g.left),Math.round(g.bottom)]}}
     return JSON.stringify({y:Math.round(scrollY),n:s.toString().length+(window.CSS&&CSS.highlights&&CSS.highlights.get('wc-keep')?[...CSS.highlights.get('wc-keep')].reduce((k,x)=>k+x.toString().length,0):0),bar:on?[Math.round(q.top),Math.round(q.bottom)]:0,end,from:(()=>{if(!s.rangeCount)return null;const c=document.createRange();c.setStart(s.anchorNode,s.anchorOffset);const q=c.getClientRects()[0];return q?Math.round(q.top):null})(),in:e?(e.closest('.art-body')?'正文':e.closest('.share-bar')?'操作条':(e.className||e.nodeName)):''})})()`));
-  const go = async (id) => { await js(`void (location.href='${SITE}/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`), id); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); };
+  const go = async (id) => { await js(`void (location.href='${SITE}/a/${id}/')`); await sleep(800); await until(() => js(`location.pathname==='/a/${id}/' && !!document.querySelector('.art-body p')`, 9000), id, 60000); await sleep(1500); await js('getSelection().removeAllRanges();scrollTo(0,0)'); await sleep(700); if (what === 'web') await measure(); };
   async function longPress(dy = 0.25) {
     const [x, y] = JSON.parse(await js(`(()=>{const q=document.querySelector('.art-body p.p-orig').getBoundingClientRect();return JSON.stringify([q.left+q.width*.4,q.top+q.height*${dy}])})()`));
     for (let i = 0; ; i++) {      // 模拟器卡住的那一下，长按偶尔没被认出来，再按一次
@@ -419,7 +421,7 @@ if (what === 'drag' || what === 'web') {
     return { rows, x: tx, y: ty };
   }
   const line = (r) => r.map((s) => `${s.n}字/滚${s.y}/${s.bar ? '条' + s.bar : '无条'}/${s.in}/头${s.from}`).join('  ');
-  const bottom = TOP + VH, clash = (z) => !!(z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1]);
+  const clash = (z) => !!(z.bar && z.end && z.end[1] + 40 > z.bar[0] && z.end[1] - 30 < z.bar[1]);
   const lost = (rows) => rows.filter((r, i) => i && r.n < rows[i - 1].n * .8).length;      // 拖着拖着忽然少了一大截
   const jumps = (rows) => rows.filter((r) => r.in !== '正文').length;
   // 先停在操作条的位置来回一阵子

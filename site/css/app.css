@@ -275,8 +275,8 @@ body.nav-hidden .read-progress { top: 0; }
   box-shadow: 0 12px 44px rgba(0, 0, 0, .45);
 }
 .sm-img { display: block; width: 100%; height: auto; }
-/* 换海报款式：图下一行三个字牌，选中的描金边 */
-.sm-styles { display: flex; gap: 8px; justify-content: center; }
+/* 换海报款式：图下一行三个字牌，选中的描金边；垫一层深底，免得后面的正文透上来看不清 */
+.sm-styles { display: flex; align-self: center; border-radius: 999px; background: rgba(20, 16, 10, .72); }
 .sm-styles button {
   min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px;
   background: none; color: #ece3d0; font-size: 15px; cursor: pointer;

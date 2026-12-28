@@ -20,7 +20,8 @@
   var picked = null;     // { parts, id, title, book, pIndex }
   var lastUrl = '', lastText = '';
 
-  /* 海报款式：先出朱砂，读者在图下点一下可换，选过就记住。与网站主题各管各的。 */
+  /* 海报款式：先出朱砂，读者在图下点一下可换，选过就记住。与网站主题各管各的。
+     「朱砂」两字繁简同形，不过繁体转换，免得变成「硃砂」。 */
   var STYLES = [['zhu', '朱砂'], ['yuan', '原版'], ['hai', '海山一灯']], STYLE_KEY = 'wc.poster';
   function getStyle() {
     var v = null;
@@ -445,7 +446,7 @@
       '  <div class="sm-tip">' + tipText() + '</div>' +
       '  <div class="sm-imgwrap"><img class="sm-img" alt="法布施卡"></div>' +
       '  <div class="sm-styles" role="group" aria-label="海报款式">' +
-      STYLES.map(function (x) { return '<button type="button" data-style="' + x[0] + '">' + T(x[1]) + '</button>'; }).join('') +
+      STYLES.map(function (x) { return '<button type="button" data-style="' + x[0] + '"' + (x[0] === 'zhu' ? ' data-notrad>朱砂' : '>' + T(x[1])) + '</button>'; }).join('') +
       '</div>' +
       '  <div class="sm-acts">' +
       (app ? '    <button class="sm-share sm-primary" type="button">分享</button>' +
@@ -464,7 +465,7 @@
       if (!b || !lastDraw || b.dataset.style === style) return;
       style = b.dataset.style;
       try { localStorage.setItem(STYLE_KEY, JSON.stringify(style)); } catch (err) {}
-      render();
+      render(true);
     });
     $('.sm-save', modal).addEventListener('click', function () { saveImg(this); });
     var sh = $('.sm-share', modal);
@@ -515,10 +516,10 @@
     modal.hidden = false; syncPicking();
     await render();
   }
-  async function render() {
+  async function render(swap) {            // swap：换款式时旧图先留着，新图好了再换，不闪
     var my = ++making, tip = $('.sm-tip', modal), text = lastText, draw = lastDraw, skin = style;
     [].forEach.call(modal.querySelectorAll('[data-style]'), function (b) { b.setAttribute('aria-pressed', b.dataset.style === skin); });
-    modalImg.removeAttribute('src');
+    if (!swap) modalImg.removeAttribute('src');
     tip.textContent = '正在做图…';
     try {
       await Promise.all([script('WenchaoPoster', '/js/poster.js?v=' + V), script('qrcode', '/js/qrcode.js')]);

@@ -511,7 +511,7 @@ if (what === 'poster') {
   await js(`localStorage.removeItem('wc.poster')`);
   await go('/a/zg1-014/'); await mode('orig');
   await make('朱砂 短句', 11, 11, 'p-orig', '有一分恭敬，则消一分罪业，增一分福慧。');
-  for (const k of ['yuan', 'hai']) { check('换成 ' + k, await swap(k)); await keep('P-' + k + ' 短句'); shot('S-' + k + ' 短句'); }
+  for (const k of ['yuan', 'hai']) { check('换成 ' + k, await swap(k)); await keep('P-' + k + ' 短句'); await sleep(1200); shot('S-' + k + ' 短句'); }
   await js('void location.reload()'); await sleep(3000); await until(() => has('.art-body p'), '正文'); await sleep(1200);
   await pick(11, 11, 'p-orig', '有一分恭敬'); await until(() => has('.sb-make'), '操作条'); await sleep(900); await click('.sb-make'); await ready();
   check('记得上次选的款式', await js(`document.querySelector('[data-style="hai"]').getAttribute('aria-pressed')`) === 'true');

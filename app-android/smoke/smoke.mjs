@@ -524,7 +524,7 @@ if (what === 'poster') {
   await mode('orig'); await make('朱砂 繁体短句', 11, 11, 'p-orig', '有一分恭敬，則消一分罪業，增一分福慧。'); await click('.sm-close');
   await make('朱砂 繁体长文', 1, 5, 'p-orig'); await click('.sm-close'); await js(`localStorage.setItem('wc.trad','false')`);
   // 问文钞的回答要连线上的服务，这里用一段示例，走页面自己的做图入口
-  await go('/ask/'); await js(`WenchaoShare.aiCard('妄想来时怎么办？','妄想生起的时候，只一个不理会，便不会妄上生妄。[1]\\n\\n1. 只要置之不见不闻，他就无机可乘，只得退却而去。[1]\\n2. 念佛知道有妄念，这是念佛的好处。[2]',location.origin+'/ask/',[{title:'复温光熹居士书一'},{title:'复又真师觉三居士书'}],null)`);
+  await go('/ask/'); await js(`WenchaoShare.aiCard('妄想来时怎么办？','妄想生起的时候，只一个不理会，便不会妄上生妄。[1]\\n\\n1. 只要置之不见不闻，他就无机可乘，只得退却而去。[1]\\n2. 念佛知道有妄念，这是念佛的好处。[2]','https://wenchao.foyue.org/ask/',[{title:'复温光熹居士书一'},{title:'复又真师觉三居士书'}],null)`);
   await ready(); await sleep(400); await keep('P-朱砂 问文钞（示例内容）'); shot('S-朱砂 问文钞'); check('问文钞的图', true);
 }
 

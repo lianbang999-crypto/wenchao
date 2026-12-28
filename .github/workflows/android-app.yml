@@ -94,6 +94,7 @@ jobs:
           - { what: drag, api: 33 }
           - { what: drag, api: 36, apk: site/app/wenchao-2.0.1.apk }     # 签好、要给读者的那一包
           - { what: web, api: 36 }     # 手机浏览器打开网站，同样拖一遍
+          - { what: poster, api: 36 }     # 手机浏览器里把三款分享图各做一遍
           - { what: old, api: 28 }      # WebView 69，看旧手机上行不行
     steps:
       - uses: actions/checkout@v4

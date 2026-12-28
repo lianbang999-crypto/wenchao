@@ -275,6 +275,13 @@ body.nav-hidden .read-progress { top: 0; }
   box-shadow: 0 12px 44px rgba(0, 0, 0, .45);
 }
 .sm-img { display: block; width: 100%; height: auto; }
+/* 换海报款式：图下一行三个字牌，选中的描金边 */
+.sm-styles { display: flex; gap: 8px; justify-content: center; }
+.sm-styles button {
+  min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px;
+  background: none; color: #ece3d0; font-size: 15px; cursor: pointer;
+}
+.sm-styles [aria-pressed="true"] { border-color: #e6c98d; color: #fff; }
 .sm-acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .sm-acts button {
   border: 0; border-radius: 999px; padding: 9px 16px; font-size: 14px; cursor: pointer;

@@ -1,6 +1,7 @@
-/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long|drag|update|web <截图目录>
+/* 在模拟器上把应用从头走一遍。用法：node smoke.mjs debug|release|beside|old|long|drag|update|web|poster <截图目录>
    debug 全程走一遍；release 走一遍签名步骤再试开正式包；
    beside 装在线上的 1.1.5 旁边，看两边互不相干，再覆盖安装一次看东西还在不在；
+   poster 在手机浏览器里选真的经文，把三款分享图各做一遍，原图存进截图目录；
    old 在 Android 9（WebView 69）上看新主题、繁体、海报认不认得。
    靠调试包的 WebView 调试口（CDP）读页面、点页面，返回键与断网则走 adb。 */
 import { execFileSync, spawn } from 'node:child_process';
@@ -61,12 +62,21 @@ async function newThings(prefix) {
   await sleep(800); shot(prefix + '海报');
   check('海报做得出来', len > 0, await js(`(()=>{const i=document.querySelector('.sm-img');return i.naturalWidth+'×'+i.naturalHeight})()`));
   check('应用里有「分享」键', await has('.sm-share'));
+  check('先出朱砂', await js(`document.querySelector('[data-style="zhu"]').getAttribute('aria-pressed')`) === 'true');
+  for (const k of ['yuan', 'hai', 'zhu']) check('换款式：' + k, await swap(k));
+  await sleep(500); shot(prefix + '海报-换回朱砂');
   await click('.sm-close');
   await openMine(); await setting('trad', '1');
   await until(() => js(`/閱讀|設置|設定/.test(document.body.innerText)`), '转成繁体', 20000);
   await js(`void (location.href='/a/zg1-056/')`); await until(() => has('.art-body p'), '正文'); await sleep(2500); shot(prefix + '繁体');
   check('正文转成繁体', await js(`/[眾生淨佛無為與這還説說]/.test(document.querySelector('.art-body').textContent) && document.documentElement.lang !== ''`));
   await openMine(); await setting('trad', '0'); await setting('skin', 'yuan'); await sleep(1000);
+}
+// 图下换一款，等新图出来；图真的换了才算数
+async function swap(k) {
+  const was = await js(`document.querySelector('.sm-img').src.length+document.querySelector('.sm-img').src.slice(-400)`);
+  await click(`[data-style="${k}"]`);
+  return !!await until(() => js(`(()=>{const i=document.querySelector('.sm-img');return i.src&&i.complete&&i.naturalWidth>300&&i.src.length+i.src.slice(-400)!==${JSON.stringify(was)}&&document.querySelector('[data-style="${k}"]').getAttribute('aria-pressed')==='true'})()`), '换成 ' + k, 40000).catch(() => false);
 }
 const front = (pkg = PKG) => adb('shell', 'dumpsys activity activities | grep -iE "(topResumed|mResumed)Activity" || true').includes(pkg + '/');
 
@@ -112,6 +122,20 @@ async function launch(pkg = PKG) {
     try { await until(() => js(`!!document.querySelector('button.vol-card')`, 12000), '首页目录', 25000); break; } catch (e) { if (i > 2) { shot('启动没有回应'); throw e; } }
   }
   await sleep(1200);
+}
+// 手机浏览器（Chrome）打开网站
+async function openWeb() {
+  PKG = 'com.android.chrome'; SITE = process.env.WEB_SITE || 'https://wenchao.foyue.org';
+  if (/localhost/.test(SITE)) adb('reverse', 'tcp:8123', 'tcp:8123');       // 上线前先用这一份代码试
+  adb('shell', `echo 'chrome --disable-fre --no-first-run --no-default-browser-check --remote-allow-origins=*' > /data/local/tmp/chrome-command-line`);
+  adb('shell', 'am', 'set-debug-app', '--persistent', PKG);
+  adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');       // 免得它先弹一张通知说明
+  const open = () => adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', SITE + '/a/sbu-191/', PKG);
+  open(); await sleep(12000);
+  adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
+  const no = adb('shell', 'cat /sdcard/ui.xml || true').match(/text="No thanks"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  if (no) { adb('shell', 'input', 'tap', (+no[1] + +no[3]) >> 1, (+no[2] + +no[4]) >> 1); await sleep(1500); }
+  open(); await sleep(8000);                 // 刚装好的 Chrome 头一次常停在自己的首页，再开一次
 }
 async function offline(on) {
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', on ? 'enable' : 'disable');
@@ -341,8 +365,8 @@ if (what === 'long') {
     r.ms = Date.now() - t0; console.log('  出图', tag, JSON.stringify(r));
     return r;
   }
-  for (const skin of ['yuan', 'hai']) for (const id of skin === 'hai' ? ['sbu-145'] : ids) {
-    await js(`localStorage.setItem('wc.skin','"${skin}"')`); await go(id);
+  for (const skin of ['zhu', 'yuan', 'hai']) for (const id of skin === 'zhu' ? ids : ['sbu-145']) {      // 海报款式
+    await js(`localStorage.setItem('wc.poster','"${skin}"')`); await go(id);
     for (const n of [30, 700, 3000, 999999]) {
       const len = await pick(n), tag = `${id} ${skin} 选 ${len} 字`;
       try {
@@ -372,17 +396,7 @@ if (what === 'long') {
 if (what === 'drag' || what === 'web') {
   const rec = process.env.LONG_APK, say = (n, ok, d) => (rec ? console.log(`${ok ? '记录：好' : '记录：坏'}  ${n}：${d}`) : check(n, ok, d));
   if (what === 'web') {            // 手机浏览器（Chrome）打开线上的网站，同样拖一遍；只能在上线之后跑
-    PKG = 'com.android.chrome'; SITE = process.env.WEB_SITE || 'https://wenchao.foyue.org';
-    if (/localhost/.test(SITE)) adb('reverse', 'tcp:8123', 'tcp:8123');       // 上线前先用这一份代码试
-    adb('shell', `echo 'chrome --disable-fre --no-first-run --no-default-browser-check --remote-allow-origins=*' > /data/local/tmp/chrome-command-line`);
-    adb('shell', 'am', 'set-debug-app', '--persistent', PKG);
-    adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');       // 免得它先弹一张通知说明
-    const open = () => adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', SITE + '/a/sbu-191/', PKG);
-    open(); await sleep(12000);
-    adb('shell', 'uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true');
-    const no = adb('shell', 'cat /sdcard/ui.xml || true').match(/text="No thanks"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-    if (no) { adb('shell', 'input', 'tap', (+no[1] + +no[3]) >> 1, (+no[2] + +no[4]) >> 1); await sleep(1500); }
-    open(); await sleep(8000);                 // 刚装好的 Chrome 头一次常停在自己的首页，再开一次
+    await openWeb();
     shot('W-打开'); await attach('chrome_devtools_remote');
     await until(() => has('.art-body p'), '正文', 60000); await sleep(1500);
     console.log('网站：', await js('location.href'), await js(`[...document.scripts].map((x)=>x.src).filter((x)=>/share/.test(x)).join()`));
@@ -472,6 +486,46 @@ if (what === 'drag' || what === 'web') {
     adb('shell', 'input', 'tap', q[0] * K | 0, q[1] * K + TOP | 0);
     const r = await until(() => js(`(()=>{const i=document.querySelector('.share-modal:not([hidden]) .sm-img');return i&&i.complete&&i.naturalWidth>300?i.naturalWidth+'×'+i.naturalHeight:''})()`), '出图', 30000).catch((e) => e.message);
     await sleep(700); shot('D-全选-图'); say('用手指点「法布施」做得出图', /×/.test(r), r); }
+}
+
+/* 分享图：在手机浏览器里打开真的篇目、选真的字、点「法布施」，三款各做一遍；做出的原图存成 P-*.png。 */
+if (what === 'poster') {
+  await openWeb(); await attach('chrome_devtools_remote');
+  await until(() => has('.art-body p'), '正文', 60000);
+  const go = async (u) => { await js(`void (location.href='${SITE}${u}')`); await sleep(1500); await until(() => js(`location.pathname==='${u}'&&document.readyState==='complete'`), u); await sleep(1500); };
+  const ready = () => until(() => js(`(()=>{const i=document.querySelector('.share-modal:not([hidden]) .sm-img');return !!i&&!!i.src&&i.complete&&i.naturalWidth>300})()`), '出图', 60000);
+  const keep = async (name) => { const d = await js(`document.querySelector('.sm-img').src`); writeFileSync(path.join(out, name + '.png'), Buffer.from(d.split(',')[1], 'base64')); };
+  // 选第 a 到第 b 段；layer 是 p-orig、p-trans 或两层都选；word 只选这一句
+  const pick = (a, b, layer, word) => js(`(()=>{const ps=[...document.querySelectorAll('.art-body .p-orig')],r=document.createRange(),w=${JSON.stringify(word || '')};
+    const L=${JSON.stringify(layer)},one=[...document.querySelectorAll('.art-body .p-trans')],from=L==='p-trans'?one:ps,to=L==='p-orig'?ps:one;
+    if(w){const p=ps[${a}],k=p.textContent.indexOf(w);if(k<0)return '找不到';const t=document.createTreeWalker(p,4);let n=0,x;while(x=t.nextNode()){const m=x.length;if(k>=n&&k<n+m)r.setStart(x,k-n);if(k+w.length>n&&k+w.length<=n+m){r.setEnd(x,k+w.length-n);break}n+=m}}
+    else{r.setStart(from[${a}],0);r.setEnd(to[${b}],to[${b}].childNodes.length)}
+    const s=getSelection();s.removeAllRanges();s.addRange(r);return s.toString()})()`);
+  const mode = async (m) => { await js(`(()=>{const b=document.querySelector('.mode-bar [data-m="${m}"]');if(b)b.click()})()`); await sleep(900); };
+  const make = async (name, a, b, layer, word) => {
+    const t = await pick(a, b, layer, word); await until(() => js(`(()=>{const b=document.querySelector('.share-bar');return !!b&&!b.hidden})()`), '操作条', 20000);
+    await click('.sb-make'); await ready(); await sleep(400);
+    check(name, await js(`document.querySelector('[data-style="zhu"]').getAttribute('aria-pressed')`) === 'true', `${t.length} 字，` + await js(`document.querySelector('.sm-img').naturalWidth+'×'+document.querySelector('.sm-img').naturalHeight`));
+    await keep('P-' + name); shot('S-' + name);
+  };
+  await js(`localStorage.removeItem('wc.poster')`);
+  await go('/a/zg1-014/'); await mode('orig');
+  await make('朱砂 短句', 11, 11, 'p-orig', '有一分恭敬，则消一分罪业，增一分福慧。');
+  for (const k of ['yuan', 'hai']) { check('换成 ' + k, await swap(k)); await keep('P-' + k + ' 短句'); shot('S-' + k + ' 短句'); }
+  await js('void location.reload()'); await sleep(3000); await until(() => has('.art-body p'), '正文'); await sleep(1200);
+  await pick(11, 11, 'p-orig', '有一分恭敬'); await until(() => has('.sb-make'), '操作条'); await sleep(900); await click('.sb-make'); await ready();
+  check('记得上次选的款式', await js(`document.querySelector('[data-style="hai"]').getAttribute('aria-pressed')`) === 'true');
+  check('换回朱砂', await swap('zhu')); await click('.sm-close');
+  await make('朱砂 长文', 1, 5, 'p-orig'); await click('.sm-close');
+  await mode('both'); await make('朱砂 长文加白话', 1, 3, 'both'); await click('.sm-close');
+  await go('/a/sb1-443/'); await mode('both'); await make('朱砂 原文加白话', 9, 9, 'both'); await click('.sm-close');
+  await mode('trans'); await make('朱砂 只选白话', 9, 9, 'p-trans'); await click('.sm-close'); await mode('both');
+  await js(`localStorage.setItem('wc.trad','true')`); await go('/a/zg1-014/'); await until(() => js(`/[與為淨]/.test(document.querySelector('.art-body').textContent)`), '转成繁体', 30000); await sleep(800);
+  await mode('orig'); await make('朱砂 繁体短句', 11, 11, 'p-orig', '有一分恭敬，則消一分罪業，增一分福慧。'); await click('.sm-close');
+  await make('朱砂 繁体长文', 1, 5, 'p-orig'); await click('.sm-close'); await js(`localStorage.setItem('wc.trad','false')`);
+  // 问文钞的回答要连线上的服务，这里用一段示例，走页面自己的做图入口
+  await go('/ask/'); await js(`WenchaoShare.aiCard('妄想来时怎么办？','妄想生起的时候，只一个不理会，便不会妄上生妄。[1]\\n\\n1. 只要置之不见不闻，他就无机可乘，只得退却而去。[1]\\n2. 念佛知道有妄念，这是念佛的好处。[2]',location.origin+'/ask/',[{title:'复温光熹居士书一'},{title:'复又真师觉三居士书'}],null)`);
+  await ready(); await sleep(400); await keep('P-朱砂 问文钞（示例内容）'); shot('S-朱砂 问文钞'); check('问文钞的图', true);
 }
 
 console.log(failed ? `\n${failed} 项没通过` : '\n全部通过');

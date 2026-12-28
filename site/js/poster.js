@@ -1,5 +1,5 @@
 /* 法布施图（分享海报）的画法。只在读者真要做图时才由 share.js 载入。
-   两款主题各一款，骨架相同：
+   三款：朱砂（见文末）、原版、海山一灯。后两款骨架相同：
    · 所选原文是主角，字号随长短走——一两句直排大字，像书封上的题字；一段以上横排；
    · 白话今译另起一区，标明「白话今译」，用楷体、字小一号，不与原文相混；
    · 书名篇名写全，不省略；所选太长没有全放上时，图上写明「节录」；
@@ -19,6 +19,7 @@
   var SKINS = {
     yuan: { paper: '#f6f1e6', ink: '#2f281d', ink2: '#5f523d', line: '#cbbd9d', rule: '#d6b592', main: '#b03a26' },
     hai: { paper: '#f6f1e4', ink: '#22302f', ink2: '#465754', line: '#b9c4b2', rule: '#cfd6c4', main: '#1f5f63', sun: '#d5603a', art: true },
+    zhu: { paper: '#fdf7e9', ink: '#33201a', ink2: '#5e463b', line: '#d9c3a2', main: '#b22d1c', zhu: true },
   };
   var _img = {};
   function img(src) {                    // 取图：弱网最多等 4 秒，没取到就不画，照样出图
@@ -31,7 +32,7 @@
       im.src = src;
     });
   }
-  var ART = '/img/skin/hai-card.webp', TIZI = '/img/skin/tizi.svg';
+  var ART = '/img/skin/hai-card.webp', TIZI = '/img/skin/tizi.svg', HUA = '/img/skin/zhu-lotus.svg';
   /* 网络字体按字切片、用到才取：页面上没出现过的字，画布直接写会落到系统字体，
      同一张图上忽宋忽黑。故先按这张图要用的字把切片取齐；弱网最多等 4 秒。 */
   function fonts(text) {
@@ -43,6 +44,7 @@
   function prepare(text, skin) {
     var jobs = [fonts(text)];
     if (SKINS[skin] && SKINS[skin].art) jobs.push(img(ART), img(TIZI));
+    if (SKINS[skin] && SKINS[skin].zhu) jobs.push(img(HUA), img(TIZI));
     return Promise.all(jobs);
   }
 
@@ -84,8 +86,9 @@
     ctx.textAlign = 'left';
   }
   // 传印长老手书「印光法師文鈔」：原件是竖写的一条，按字切开横着排
-  var TZ = [0, 690, 1409, 1964, 2651, 3243, 3952];
-  function tizi(ctx, x, y, h) {
+  var TZ0 = [0, 690, 1409, 1964, 2651, 3243, 3952];
+  function tizi(ctx, x, y, h, cut) {
+    var TZ = cut || TZ0;
     var im = _img[TIZI]; if (!im) return 0;
     var k = h / 700, w = 860 * k * .86, r = im.naturalHeight / 3952;
     for (var i = 0; i < 6; i++) {
@@ -165,11 +168,12 @@
     return y;
   }
   /* 短句直排：尽量一个句读一行，字取能放下的最大号。放不下、或夹着西文数字的，返回 null 改横排。 */
-  function planV(text, availW, availH) {
+  function planV(text, availW, availH, big) {      // big：朱砂款用的大字尺寸 { max, min, pitch, sp }
+    big = big || { max: 104, min: 58, pitch: 1.72, sp: 1.14 };
     if (/\n|[A-Za-z0-9]/.test(text) || clen(text) > 48) return null;
     var cl = text.match(/[^，。；！？、：]+[，。；！？、：]*[”’」』）》]*|[，。；！？、：”’」』）》]+/g) || [text];
-    for (var fs = 104; fs >= 58; fs -= 2) {
-      var pitch = fs * 1.72, sp = 1.14, maxC = Math.floor((availW + pitch - fs) / pitch), maxR = availH / (fs * sp);
+    for (var fs = big.max; fs >= big.min; fs -= 2) {
+      var pitch = fs * big.pitch, sp = big.sp, maxC = Math.floor((availW + pitch - fs) / pitch), maxR = availH / (fs * sp);
       for (var R = 4; R <= Math.min(12.7, maxR); R += .5) {
         var cols = [], cur = '';
         for (var i = 0; i < cl.length; i++) {
@@ -220,6 +224,7 @@
      o：{ parts:[{kind:'orig'|'trans', text}], title 篇名, book 《书名》, url, skin, note 节录说明, T 简繁 } */
   function card(o) {
     var sk = SKINS[o.skin] || SKINS.yuan, T = o.T || function (s) { return s; };
+    if (sk.zhu) return zhuCard(o, sk, T);
     var probe = document.createElement('canvas').getContext('2d');
     var only = o.parts.length === 1, cap = '扫码恭读全篇';
     var plan = only && o.parts[0].kind === 'orig' && !o.note ? planV(o.parts[0].text, 700, 790) : null;
@@ -337,6 +342,7 @@
      问是读者的话，答是 AI 整理，都标在明处，与大师原文的图一眼可分。 */
   function ai(o) {
     var sk = SKINS[o.skin] || SKINS.yuan, T = o.T || function (s) { return s; };
+    if (sk.zhu) return zhuAi(o, sk, T);
     var ah = sk.art ? artH() : 0, probe = document.createElement('canvas').getContext('2d');
     var fs = TW / 20, lh = Math.round(fs * 1.78), top = sk.art ? 128 : 142;
     probe.font = f(700, 58);
@@ -390,6 +396,209 @@
     ctx.font = f(500, 29);
     nl.forEach(function (l, i) { ctx.fillStyle = l.w ? '#b03a26' : sk.ink2; ctx.fillText(l.t, M, noteY + i * 46); });
     foot(ctx, pg.S, fy, o.url, sk, T, '扫码进入问文钞');
+    return pg.c;
+  }
+
+  /* ========== 朱砂 ==========
+     朱地大字：一两句直排，字取三款里最大，聊天里不点开也认得出；书名是传印长老手书，做成一条书签贴在左上。
+     长些的，朱地上只放题目或原文，正文、白话落在纸上，久读不累眼。二维码一律深色印在浅色底上。 */
+  var ZM = 84, ZW = W - ZM * 2, ZQ = 226;
+  var ZR = { cream: '#fff6e2', soft: '#ffdcc0', foot: '#fbf3e0', edge: '#8f1d10' };
+  function ground(ctx, h, cx, cy, k) {     // 朱地，加一朵同色线描莲作暗纹
+    var g = ctx.createLinearGradient(0, 0, 0, h), im = _img[HUA];
+    g.addColorStop(0, '#bb3120'); g.addColorStop(1, '#a92415');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, h);
+    if (im) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, h); ctx.clip(); ctx.globalAlpha = .6;
+      ctx.drawImage(im, cx - 440 * k, cy - 410 * k, 880 * k, 520 * k); ctx.restore();
+    }
+    ctx.fillStyle = ZR.edge; ctx.fillRect(0, h, W, 8);
+  }
+  // 书签：手书是竖写的一条，原样贴上；没取到手书就用宋体直排
+  function slip(ctx, x, y, w, h, T) {
+    var im = _img[TIZI];
+    ctx.fillStyle = 'rgba(90,14,6,.35)'; ctx.fillRect(x + 8, y + 10, w, h);
+    ctx.fillStyle = '#fbf3e0'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#33201a'; ctx.lineWidth = 5; ctx.strokeRect(x + 11, y + 11, w - 22, h - 22);
+    ctx.lineWidth = 1.6; ctx.strokeRect(x + 19, y + 19, w - 38, h - 38);
+    if (im) { var k = (h - 76) / 3952; ctx.drawImage(im, x + w / 2 - 430 * k, y + 38, 860 * k, 3952 * k); }
+    else {
+      var fs = (h - 80) / 6 / 1.1;
+      ctx.fillStyle = '#33201a'; ctx.font = f(700, fs); vtext(ctx, T('印光法师文钞'), x + w / 2, y + 40, fs, 1.1);
+    }
+  }
+  function zfoot(ctx, S, y, url, sk, T, cap, named) {   // named：图上别处已有书名，这里只写「扫码恭读全篇」
+    ctx.fillStyle = '#fffaf0'; ctx.fillRect(W - ZM - ZQ, y - 8, ZQ, ZQ);
+    drawQR(ctx, S, url, W - ZM - ZQ + 17, y + 9, ZQ - 34, { ink: '#3a1712' });
+    ctx.fillStyle = sk.ink;
+    if (named) {
+      ctx.font = f(700, 56); spaced(ctx, T(cap), ZM, y + 88, 4);
+      ctx.fillStyle = sk.main; ctx.font = f(600, 42); ctx.fillText(SITE, ZM, y + 166);
+    } else {
+      if (!tizi(ctx, ZM, y + 2, 84, [0, 667, 1386, 1941, 2627, 3220, 3952])) { ctx.font = f(700, 58); ctx.fillText(T('印光法师文钞'), ZM, y + 64); }
+      ctx.fillStyle = sk.ink; ctx.font = f(600, 36); spaced(ctx, T(cap), ZM, y + 146, 2);
+      ctx.fillStyle = sk.main; ctx.font = f(600, 37); ctx.fillText(SITE, ZM, y + 202);
+    }
+  }
+  // 题目：能一行放下就一行，放不下再折
+  function zhead(probe, t, w, max, min) {
+    for (var z = max; z >= min; z -= 2) { probe.font = f(900, z); if (probe.measureText(t).width <= w) return { z: z, L: [t] }; }
+    z = Math.round((max + min) / 2); probe.font = f(900, z);
+    return { z: z, L: layout(probe, t, w, z, false).map(function (l) { return l.t; }) };
+  }
+  // 一段文字量好行：返回 { font, fs, lh, pg, lines, h }
+  function zblock(probe, text, fs, tr, w) {
+    var b = { fs: fs, lh: fs * (tr ? 1.66 : 1.76), pg: fs * .5, font: f(tr ? 400 : 500, fs, tr ? KAI : SERIF) };
+    probe.font = b.font; b.lines = layout(probe, text, w, fs, text.indexOf('\n') > 0);
+    b.h = b.lines.length * b.lh + b.lines.filter(function (l) { return l.newPara; }).length * b.pg;
+    return b;
+  }
+  function zpaint(ctx, b, x, y, col) {
+    ctx.fillStyle = col; ctx.font = b.font; y += b.fs * 1.06;
+    b.lines.forEach(function (l) { if (l.newPara) y += b.pg; ctx.fillText(l.t, x + (l.first ? b.fs * 2 : 0), y); y += b.lh; });
+  }
+  function ztag(ctx, label, x, y, bg, fg) {      // 「白话今译」「问文钞」的小牌；返回宽
+    ctx.font = f(700, 36); var w = spacedW(ctx, label, 6) + 44;
+    ctx.fillStyle = bg; ctx.fillRect(x, y, w, 60); ctx.fillStyle = fg; spaced(ctx, label, x + 22, y + 43, 6);
+    return w;
+  }
+  // 落款：书名一行、篇名写全可折行
+  function zsrc(probe, title) { probe.font = f(700, 46); return layout(probe, title, ZW, 46, false).map(function (l) { return l.t; }); }
+  function zsrcPaint(ctx, book, tl, y, c1, c2, left) {
+    ctx.textAlign = left ? 'left' : 'right';
+    var x = left ? ZM : W - ZM;
+    if (book) { ctx.fillStyle = c2; ctx.font = f(500, 38); ctx.fillText(book, x + (left ? -16 : /》$/.test(book) ? 16 : 0), y + 38); y += 60; }
+    ctx.fillStyle = c1; ctx.font = f(700, 46);
+    tl.forEach(function (t) { ctx.fillText(t, x, y + 46); y += 64; });
+    ctx.textAlign = 'left';
+  }
+
+  function zhuCard(o, sk, T) {
+    var probe = document.createElement('canvas').getContext('2d'), p0 = o.parts[0], two = o.parts.length > 1, cap = '扫码恭读全篇';
+    var title = titleOf(o), book = o.book || '', n1 = clen(p0.text), n = o.parts.reduce(function (a, x) { return a + clen(x.text); }, 0);
+    var plan = !two && p0.kind === 'orig' && !o.note ? planV(p0.text, 720, 960, { max: 176, min: 78, pitch: 1.44, sp: 1.12 }) : null;
+    if (plan) return zhuV(o, sk, T, probe, plan, title, book, cap);
+    if (p0.kind === 'orig' && !o.note && n1 <= 150 && n <= 320) return zhuPara(o, sk, T, probe, title, book, cap, n1);
+    return zhuLong(o, sk, T, probe, title, book, cap, n1);
+  }
+  function zhuV(o, sk, T, probe, p, title, book, cap) {
+    var rows = 11, sfs = 38, cols = [];
+    [book, title].forEach(function (s, k) { while (s) { cols.push({ t: s.slice(0, rows), b: k }); s = s.slice(rows); } });
+    // 书签下面只容得两小行；篇名太长就横着写到纸上去
+    var side = cols.length <= 2, tl = side ? [] : zsrc(probe, title), ext = side ? 0 : tl.length * 64 + (book ? 60 : 0) + 44;
+    var RH = 1140, H = RH + 300 + ext, pg = sheet(H, sk), ctx = pg.ctx;
+    ctx.fillStyle = ZR.foot; ctx.fillRect(0, RH, W, H - RH);
+    ground(ctx, RH, 300, RH + 20, 1.5);
+    slip(ctx, 72, 72, 150, 560, T);
+    var R = W - 72, right = R - Math.max(0, (R - 240 - p.w) / 2) * .55, top = 72 + Math.max(0, (RH - 150 - p.h) / 2) * .35;
+    ctx.fillStyle = ZR.cream; ctx.font = f(900, p.fs);
+    p.cols.forEach(function (s, i) { vtext(ctx, s, right - p.fs / 2 - i * p.pitch, top, p.fs, p.sp); });
+    if (side) cols.forEach(function (x, i) {
+      ctx.fillStyle = x.b ? '#fff1da' : '#ffd9bd'; ctx.font = f(x.b ? 700 : 500, sfs);
+      vtext(ctx, x.t, 190 - i * sfs * 1.5, 680, sfs, 1.1);
+    });
+    else { zsrcPaint(ctx, book, tl, RH + 40, sk.ink, sk.ink2, true); hline(ctx, ZM, W - ZM, RH + ext + 14, sk.line); }
+    zfoot(ctx, pg.S, H - 262, o.url, sk, T, cap, true);
+    return pg.c;
+  }
+  // 一段：原文与出处在朱地上，白话在纸上，两不相混
+  function zhuPara(o, sk, T, probe, title, book, cap, n1) {
+    var a = zblock(probe, o.parts[0].text, ZW / (n1 <= 40 ? 11 : n1 <= 75 ? 12.5 : 15), false, ZW);
+    var b = o.parts[1] ? zblock(probe, o.parts[1].text, Math.max(46, ZW / 17), true, ZW) : null;
+    var tl = zsrc(probe, title), sh = (book ? 60 : 0) + tl.length * 64;
+    var RH = 110 + a.h + 40 + sh + 70, under = b ? 40 + 96 + b.h + 60 : 0, H = Math.max(1440, RH + under + 300), ex = H - (RH + under + 300);
+    RH += ex;
+    var pg = sheet(H, sk), ctx = pg.ctx, top = 110 + ex * .35;
+    ctx.fillStyle = ZR.foot; ctx.fillRect(0, 0, W, H);
+    ground(ctx, RH, 820, RH + 30, 1.35);
+    zpaint(ctx, a, ZM, top, ZR.cream);
+    zsrcPaint(ctx, book, tl, top + a.h + 40, '#fff1da', '#ffd9bd');
+    if (b) {
+      ztag(ctx, T('白话今译'), ZM, RH + 48, sk.main, ZR.foot);
+      zpaint(ctx, b, ZM, RH + 40 + 96, sk.ink2);
+      hline(ctx, ZM, W - ZM, H - 296, sk.line, 2);
+    }
+    zfoot(ctx, pg.S, H - 262, o.url, sk, T, cap);
+    return pg.c;
+  }
+  function zhuLong(o, sk, T, probe, title, book, cap, n1) {
+    var hd = zhead(probe, title, W - ZM - 300, 92, 68), HH = Math.max(500, 180 + hd.L.length * 112 + 110), y = HH + 70, only = o.parts.length === 1;
+    probe.font = f(600, 42);
+    var bl = book ? layout(probe, book, W - ZM - 330, 42, false).map(function (l) { return l.t; }) : [];
+    HH += Math.max(0, bl.length - 1) * 58; y = HH + 70;
+    var items = o.parts.map(function (p) {
+      var tr = p.kind === 'trans', pad = tr && !only ? 36 : 0, it = { tr: tr, pad: pad };
+      if (tr) { it.band = y; y += 96; }
+      it.b = zblock(probe, p.text, tr ? Math.max(48, (ZW - pad * 2) / 17) : ZW / (n1 > 420 ? 17 : 16), tr, ZW - pad * 2);
+      it.y = y; y += it.b.h + (tr && !only ? 34 : 0) + 56;
+      return it;
+    });
+    if (o.note) y += 50;
+    var H = Math.max(1440, y + 4 + 300), pg = sheet(H, sk), ctx = pg.ctx;
+    ground(ctx, HH, 360, HH + 60, 1.3);
+    slip(ctx, W - 200, 56, 128, Math.min(478, HH - 90), T);
+    ctx.fillStyle = ZR.cream; ctx.font = f(900, hd.z);
+    hd.L.forEach(function (t, i) { ctx.fillText(t, ZM, 190 + i * 112); });
+    ctx.fillStyle = ZR.soft; ctx.font = f(600, 42);
+    bl.forEach(function (t, i) { ctx.fillText(t, ZM - (i ? 0 : 18), 178 + hd.L.length * 112 + i * 58); });
+    items.forEach(function (it) {
+      if (it.tr) {
+        if (!only) { ctx.fillStyle = '#f1e3cb'; ctx.fillRect(ZM, it.band, ZW, it.y + it.b.h + 34 - it.band); }
+        ztag(ctx, T('白话今译'), ZM + it.pad, it.band, sk.main, ZR.foot);
+      }
+      zpaint(ctx, it.b, ZM + it.pad, it.y, it.tr && !only ? sk.ink2 : sk.ink);
+    });
+    if (o.note) { ctx.textAlign = 'right'; ctx.fillStyle = sk.main; ctx.font = f(500, 34); ctx.fillText(T(o.note), W - ZM + 12, y - 44); ctx.textAlign = 'left'; }
+    ctx.fillStyle = '#f3e4c9'; ctx.fillRect(0, H - 300, W, 300); ctx.fillStyle = sk.main; ctx.fillRect(0, H - 300, W, 6);
+    zfoot(ctx, pg.S, H - 262, o.url, sk, T, cap, true);
+    return pg.c;
+  }
+  // 问文钞：问在朱地上，答在纸上。不贴长老题字的书签，免得把 AI 的整理看成大师的话
+  function zhuAi(o, sk, T) {
+    var probe = document.createElement('canvas').getContext('2d'), fs = ZW / 18.5, lh = Math.round(fs * 1.74);
+    probe.font = f(900, 72);
+    var ql = layout(probe, o.question, ZW, 72, false), RH = 210 + ql.length * 100 + 50, y = RH + 62;
+    var items = o.blocks.map(function (b, i) {
+      var h = b.t === 'h', ind = b.t === 'num' ? fs * 1.5 : b.t === 'li' ? fs : 0;
+      probe.font = f(h ? 700 : 500, fs);
+      var it = { b: b, ind: ind, y: y + (i ? (h ? 34 : 16) : 0), lines: layout(probe, b.s, ZW - ind, fs, false) };
+      y = it.y + it.lines.length * lh;
+      return it;
+    });
+    if (o.cut) y += 56;
+    var refs = []; probe.font = f(500, 36);
+    (o.refs || []).forEach(function (r) {
+      layout(probe, '〔' + r.n + '〕《' + r.t + '》', ZW - 80, 36, false).forEach(function (l, i) { refs.push({ t: l.t, x: i ? 80 : 0 }); });
+    });
+    var rTop = y + 60; if (refs.length) y = rTop + 74 + refs.length * 56;
+    probe.font = f(500, 34);
+    var nl = layout(probe, o.note, ZW, 34, false).map(function (l) { return { t: l.t }; });
+    if (o.warn) nl.push({ t: o.warn, w: 1 });
+    var nTop = y + 74, H = Math.max(1440, nTop + (nl.length - 1) * 50 + 60 + 300), pg = sheet(H, sk), ctx = pg.ctx;
+    ground(ctx, RH, 820, RH + 40, 1.2);
+    var tw = ztag(ctx, T('问文钞'), ZM, 84, ZR.foot, sk.main);
+    ctx.fillStyle = ZR.soft; ctx.font = f(500, 34); ctx.fillText(T('由 AI 检索《印光法师文钞》整理'), ZM + tw + 24, 126);
+    ctx.fillStyle = ZR.cream; ctx.font = f(900, 72);
+    ql.forEach(function (l, i) { ctx.fillText(l.t, ZM, 250 + i * 100); });
+    items.forEach(function (it) {
+      var ly = it.y + fs, b = it.b;
+      ctx.fillStyle = sk.main;
+      if (b.t === 'num') { ctx.font = f(700, fs); ctx.fillText(b.n + '.', ZM, ly); }
+      if (b.t === 'li') { ctx.beginPath(); ctx.arc(ZM + fs * .4, ly - fs * .36, 6, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = sk.ink; ctx.font = f(b.t === 'h' ? 700 : 500, fs);
+      it.lines.forEach(function (l) { ctx.fillText(l.t, ZM + it.ind, ly); ly += lh; });
+    });
+    if (o.cut) { ctx.textAlign = 'right'; ctx.fillStyle = sk.main; ctx.font = f(500, 34); ctx.fillText(o.cut, W - ZM + 12, rTop - 66); ctx.textAlign = 'left'; }
+    if (refs.length) {
+      hline(ctx, ZM, W - ZM, rTop, sk.line, 2);
+      ctx.fillStyle = sk.main; ctx.font = f(700, 38); spaced(ctx, T('出处'), ZM, rTop + 58, 8);
+      ctx.fillStyle = sk.ink2; ctx.font = f(500, 36);
+      refs.forEach(function (r, i) { ctx.fillText(r.t, ZM - 10 + r.x, rTop + 122 + i * 56); });
+    }
+    ctx.font = f(500, 34);
+    nl.forEach(function (l, i) { ctx.fillStyle = l.w ? sk.main : sk.ink2; ctx.fillText(l.t, ZM, nTop + i * 50); });
+    ctx.fillStyle = '#f3e4c9'; ctx.fillRect(0, H - 300, W, 300); ctx.fillStyle = sk.main; ctx.fillRect(0, H - 300, W, 6);
+    zfoot(ctx, pg.S, H - 262, o.url, sk, T, '扫码进入问文钞');
     return pg.c;
   }
 

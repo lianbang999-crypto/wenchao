@@ -1,4 +1,4 @@
-/* 分享：选段 → 底部操作条 → 生成「法布施图」(画法见 poster.js，随主题两款) + 二维码 → 长按转发/保存。
+/* 分享：选段 → 底部操作条 → 生成「法布施图」(画法见 poster.js，三款，读者在图下可换) + 二维码 → 长按转发/保存。
    设计要点（专治上次手机/微信里复制·分享全失灵）：
    - 选段用 selectionchange（触屏安全），选中文字即时存档，防点按钮时选区被清空；
    - 操作入口是屏幕底部固定条，不做浮在选区上的小气泡（手机定位易飘出屏外）；
@@ -9,7 +9,7 @@
   'use strict';
   var CFG = window.WENCHAO_CONFIG || {};
   var MAX = CFG.shareMaxChars || 800;
-  var V = '20261225-2';     // poster.js 的版本：按不可变缓存发出，改了内容就要改这里和 sw.js
+  var V = '20261228-zhu';     // poster.js 的版本：按不可变缓存发出，改了内容就要改这里和 sw.js
 
   // 卡上由程序补写的字（篇名、书名、标签）随读者当下的简繁；所选正文取自页面，本就是当下所见
   function T(s) {
@@ -19,6 +19,15 @@
 
   var picked = null;     // { parts, id, title, book, pIndex }
   var lastUrl = '', lastText = '';
+
+  /* 海报款式：先出朱砂，读者在图下点一下可换，选过就记住。与网站主题各管各的。 */
+  var STYLES = [['zhu', '朱砂'], ['yuan', '原版'], ['hai', '海山一灯']], STYLE_KEY = 'wc.poster';
+  function getStyle() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(STYLE_KEY)); } catch (e) {}
+    return STYLES.some(function (x) { return x[0] === v; }) ? v : STYLES[0][0];
+  }
+  var style = getStyle();
 
   function $(s, r) { return (r || document).querySelector(s); }
   function reader() { return document.getElementById('reader'); }
@@ -435,6 +444,9 @@
       '    <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>' +
       '  <div class="sm-tip">' + tipText() + '</div>' +
       '  <div class="sm-imgwrap"><img class="sm-img" alt="法布施卡"></div>' +
+      '  <div class="sm-styles" role="group" aria-label="海报款式">' +
+      STYLES.map(function (x) { return '<button type="button" data-style="' + x[0] + '">' + T(x[1]) + '</button>'; }).join('') +
+      '</div>' +
       '  <div class="sm-acts">' +
       (app ? '    <button class="sm-share sm-primary" type="button">分享</button>' +
              '    <button class="sm-save" type="button">保存图片</button>'
@@ -447,6 +459,13 @@
     modalImg = $('.sm-img', modal);
     $('.sm-mask', modal).addEventListener('click', closeModal);
     $('.sm-close', modal).addEventListener('click', closeModal);
+    $('.sm-styles', modal).addEventListener('click', function (e) {
+      var b = e.target.closest('[data-style]');
+      if (!b || !lastDraw || b.dataset.style === style) return;
+      style = b.dataset.style;
+      try { localStorage.setItem(STYLE_KEY, JSON.stringify(style)); } catch (err) {}
+      render();
+    });
     $('.sm-save', modal).addEventListener('click', function () { saveImg(this); });
     var sh = $('.sm-share', modal);
     if (sh) sh.addEventListener('click', function () { shareImgNative(this); });
@@ -487,16 +506,20 @@
     });
   }
   // 出图的共同步骤：先开弹层，再把画法、字体、二维码、插画取齐
-  var making = 0;
+  var making = 0, lastDraw = null;
   async function make(text, url, draw) {
     ensureModal();
-    var my = ++making, tip = $('.sm-tip', modal);
     lastText = text;
     lastUrl = url || (CFG.shareBase || location.origin);
+    lastDraw = draw;
     modal.hidden = false; syncPicking();
+    await render();
+  }
+  async function render() {
+    var my = ++making, tip = $('.sm-tip', modal), text = lastText, draw = lastDraw, skin = style;
+    [].forEach.call(modal.querySelectorAll('[data-style]'), function (b) { b.setAttribute('aria-pressed', b.dataset.style === skin); });
     modalImg.removeAttribute('src');
     tip.textContent = '正在做图…';
-    var skin = document.documentElement.dataset.skin === 'hai' ? 'hai' : 'yuan';
     try {
       await Promise.all([script('WenchaoPoster', '/js/poster.js?v=' + V), script('qrcode', '/js/qrcode.js')]);
       var P = window.WenchaoPoster;

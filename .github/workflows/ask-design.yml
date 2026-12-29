@@ -1,0 +1,20 @@
+name: 问文钞样稿截图
+# 只把 design/ask 里的样稿打开、拍图，不部署、不用密钥
+on:
+  push:
+    branches: [claude/ask-design]
+    paths: ['design/ask/**', '.github/workflows/ask-design.yml']
+permissions:
+  contents: read
+concurrency: { group: ask-design, cancel-in-progress: true }
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { part: ['1/3', '2/3', '3/3'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "$RUNNER_TEMP/s" && cp design/ask/shots.mjs "$RUNNER_TEMP/s/" && (cd "$RUNNER_TEMP/s" && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright-core@1.55.0 >/dev/null)
+          (python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 1
+          cd "$RUNNER_TEMP/s" && PART=${{ matrix.part }} node shots.mjs

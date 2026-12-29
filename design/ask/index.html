@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-look="zhu" data-skin="yuan" data-theme="" data-fs="0">
+<head>
+<meta charset="utf-8">
+<title>问文钞聊天新設計</title>
+<meta name="claude:search" content="问文钞 (Q&A over a Buddhist text collection) redesign prototype. A clickable chat page: ask a question, watch passages being found, read original quotations set apart from AI summary, open sources, history and share posters. Cinnabar red panels with a painted lotus on cream paper; a strip on top switches looks and states.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ask.css">
+</head>
+<body>
+<div id="strip"><b>樣稿</b>
+  <select id="s-look" aria-label="款式"><option value="zhu">甲 朱笺</option><option value="su">乙 素笺</option></select>
+  <select id="s-view" aria-label="看哪個畫面"><option value="home">首頁</option><option value="wait">等待：翻檢中</option><option value="found">等待：先看到原文</option><option value="answer">讀回答</option><option value="source">看出處</option><option value="follow">追問</option><option value="old">舊問</option><option value="share">分享</option><option value="offline">沒有網路</option><option value="broken">寫到一半斷了</option><option value="none">文鈔裡沒找到</option></select>
+  <select id="s-skin" aria-label="站上主題"><option value="yuan">原版</option><option value="hai">海山一灯</option></select>
+  <select id="s-theme" aria-label="日夜"><option value="">日間</option><option value="night">墨夜</option></select>
+  <select id="s-tr" aria-label="簡繁"><option value="">简体</option><option value="1">繁體</option></select>
+</div>
+<div id="app" data-state="home">
+  <aside id="old" class="pan" hidden aria-label="旧问"></aside>
+  <main>
+    <header>
+      <a class="hb" id="back" href="https://wenchao.foyue.org/" aria-label="回到文钞"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>文钞</a>
+      <h1 id="title">问文钞</h1>
+      <button class="hb" id="new">新问</button>
+      <button class="hb" id="size" aria-haspopup="true">字号</button>
+      <button class="hb side" id="b-old">旧问</button>
+    </header>
+    <section class="scroll" id="home">
+      <div class="hero"><div class="t"><h2>问文钞</h2><p>依《印光法师文钞》原文作答</p></div></div>
+      <div class="under"><div id="slot"></div>
+        <button class="last" id="last"><span><small>上次问到</small><b></b></span><i>接着看</i></button>
+        <div class="try"><h3>不知从哪里问起</h3><button class="link" id="swap">换几个</button></div>
+        <ul class="qs" id="qs"></ul>
+        <p class="trust">回答由 AI 从《文钞》里检索、整理，不是大师亲答。每一段原文都可以点开，回到出处核对。</p>
+      </div>
+    </section>
+    <section class="scroll" id="log" aria-live="polite"></section>
+    <button class="pill" id="pill" hidden>还在写，往下看 ↓</button>
+    <form id="ask"><textarea id="text" rows="1" placeholder="把想问的写在这里" aria-label="把想问的写在这里"></textarea><button id="send">发送</button></form>
+  </main>
+  <aside id="src" class="pan" hidden aria-label="出处"></aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

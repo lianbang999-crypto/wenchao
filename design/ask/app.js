@@ -34,7 +34,7 @@ $('#last b').textContent = D[0].q; $('#last').onclick = () => show('answer');
 /* ---------- 问答 ---------- */
 const head = (q) => '<div class="q"><small>所问</small><h2>' + esc(q) + '</h2></div>';
 const lq = (d, i, k) => { const q = d.quotes[i], s = d.src[q.n - 1], c = CHK(q.s, s.o); return '<div class="lq"><p>' + esc(q.s) + '</p><button class="src go" data-k="' + k + '" data-n="' + q.n + '"><span class="no">' + q.n + '</span><span>' + esc(s.title) + '<em class="' + c + '">' + ({ ok: '与原文逐字相符', cut: '中间有省略，请看整段', bad: '与原文对不上，请核对' })[c] + '</em></span></button></div>'; };
-const say = (d, k) => d.ai.split(/(?<=\[\d\]。)/).map((p) => '<p>' + esc(p).replace(/\[(\d)\]([。，；])/g, '$2<button class="c" data-k="' + k + '" data-n="$1" aria-label="看第 $1 处出处">$1</button>') + '</p>').join('');
+const say = (d, k) => d.ai.split(/(?<=\[\d\]。)/).map((p) => '<p>' + esc(p).replace(/(.)\[(\d)\]([。，；])/g, '<span class="nb">$1$3<button class="c" data-k="' + k + '" data-n="$2" aria-label="看第 $2 处出处">$2</button></span>') + '</p>').join('');
 const secA = (d) => '<div class="sec"><b class="tag">大师原文</b><span>共 ' + d.quotes.length + ' 段</span><button class="link" data-j="1">先看大意 ↓</button></div>';
 const secB = '<div class="sec ais"><b class="tag ai">AI 整理</b><span>不是大师亲答</span></div>';
 function tail(d, k) {

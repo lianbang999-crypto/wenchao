@@ -34,14 +34,15 @@ $('#last b').textContent = D[0].q; $('#last').onclick = () => show('answer');
 /* ---------- 问答 ---------- */
 const head = (q) => '<div class="q"><small>所问</small><h2>' + esc(q) + '</h2></div>';
 const lq = (d, i, k) => { const q = d.quotes[i], s = d.src[q.n - 1], c = CHK(q.s, s.o); return '<div class="lq"><p>' + esc(q.s) + '</p><button class="src go" data-k="' + k + '" data-n="' + q.n + '"><span class="no">' + q.n + '</span><span>' + esc(s.title) + '<em class="' + c + '">' + ({ ok: '与原文逐字相符', cut: '中间有省略，请看整段', bad: '与原文对不上，请核对' })[c] + '</em></span></button></div>'; };
-const say = (d, k) => d.ai.split(/(?<=\[\d\]。)/).map((p) => '<p>' + esc(p).replace(/\[(\d)\]/g, '<button class="c" data-k="' + k + '" data-n="$1" aria-label="看第 $1 处出处">$1</button>') + '</p>').join('');
-const secA = (d) => '<div class="sec"><b class="tag">大师原文</b><span>共 ' + d.quotes.length + ' 段，点篇名看出处</span></div>';
-const secB = '<div class="sec"><b class="tag ai">AI 整理</b><span>不是大师亲答</span></div>';
+const say = (d, k) => d.ai.split(/(?<=\[\d\]。)/).map((p) => '<p>' + esc(p).replace(/\[(\d)\]([。，；])/g, '$2<button class="c" data-k="' + k + '" data-n="$1" aria-label="看第 $1 处出处">$1</button>') + '</p>').join('');
+const secA = (d) => '<div class="sec"><b class="tag">大师原文</b><span>共 ' + d.quotes.length + ' 段</span><button class="link" data-j="1">先看大意 ↓</button></div>';
+const secB = '<div class="sec ais"><b class="tag ai">AI 整理</b><span>不是大师亲答</span></div>';
 function tail(d, k) {
   return '<div class="acts"><button data-a="speak">' + IC.speak + '朗读</button><button data-a="copy">' + IC.copy + '复制</button><button data-a="share">' + IC.share + '分享</button><button data-a="good">' + IC.good + '有帮助</button><button data-a="bad">' + IC.bad + '有误</button></div>' +
     '<div class="more"><h3>接着问</h3><ul class="qs">' + d.more.map((m) => '<li><button data-q="' + m + '">' + m + '</button></li>').join('') + '</ul></div>';
 }
 function wire(el, k) {
+  const j = $('[data-j]', el); if (j) j.onclick = () => log.scrollTo({ top: log.scrollTop + $('.ais', el).getBoundingClientRect().top - log.getBoundingClientRect().top - 8, behavior: 'smooth' });
   el.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => source(k, +b.dataset.n); });
   el.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => ask(b.dataset.q); });
   el.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => act(b, k, el); });
@@ -64,7 +65,7 @@ function ask(q, stopAt) {
   const el = document.createElement('article'); el.className = 'qa'; el.innerHTML = head(q) + '<div class="body"></div>'; log.appendChild(el);
   el.style.minHeight = log.clientHeight + 'px'; top(el);
   const b = $('.body', el); if (cur) cur.style.minHeight = ''; cur = el;
-  if (stopAt === 'offline') { b.innerHTML = '<div class="card"><h3>现在没有网络</h3><p>这一题先替你留着，连上网再问一次就好。文钞正文存在本机，断网也能读。</p><div class="btns"><button class="btn p" data-q="' + esc(q) + '">再问一次</button><a class="btn" href="https://wenchao.foyue.org/">先去读文钞</a></div></div>'; wire(el, k); return; }
+  if (stopAt === 'offline') { b.innerHTML = '<div class="card"><h3>现在没有网络</h3><p>这一题先替你留着，连上网再问一次就好。装了文钞应用的话，断网也能读正文。</p><div class="btns"><button class="btn p" data-q="' + esc(q) + '">再问一次</button><a class="btn" href="https://wenchao.foyue.org/">先去读文钞</a></div></div>'; wire(el, k); return; }
   if (stopAt === 'none') { b.innerHTML = '<div class="card"><h3>《文钞》里没找到相关的开示</h3><p>没有依据，就不替大师回答。可以换个说法，或者问得具体些，比如念佛、信愿、因果、临终这些方面。</p><div class="btns"><button class="btn p" id="again">改一改再问</button><a class="btn" href="https://wenchao.foyue.org/">自己搜文钞</a></div></div>'; $('#again', b).onclick = () => { $('#text').value = q; $('#text').focus(); }; return; }
   busy(true);
   b.innerHTML = '<div class="wait"><div class="leaf"><h3>正在翻检《文钞》</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>';

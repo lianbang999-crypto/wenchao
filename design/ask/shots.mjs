@@ -20,4 +20,16 @@ for (const [name, v, d, o = {}] of L.filter((_, k) => k % n === i - 1)) {
     const t = (await p.screenshot()).toString('base64'); for (let k = 0; k * 60000 < t.length; k++) console.log('SHOT', name + '#' + k, t.slice(k * 60000, k * 60000 + 60000));
   } catch (e) { console.log('FAIL', name, e.message.split('\n')[0]); } await c.close();
 }
+if (i === 1) {                                   // 真的点一遍：边写边看、停下、旧问删了再恢复、字号、复制、从出处回来
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await c.newPage(), say = (k, v) => console.log('TEST', k, JSON.stringify(v));
+  p.on('pageerror', (e) => console.log('ERR live', e.message)); await p.goto(U);
+  await p.fill('#text', '念佛时妄念纷飞，应如何对治？'); await p.tap('#send'); await p.waitForTimeout(7300); say('streaming', await p.evaluate(() => ({ top: document.querySelector('#log').scrollTop, pill: !document.querySelector('#pill').hidden, q: document.querySelectorAll('.lq').length })));
+  const t = (await p.screenshot()).toString('base64'); for (let k = 0; k * 60000 < t.length; k++) console.log('SHOT', 'live#' + k, t.slice(k * 60000, k * 60000 + 60000));
+  await p.waitForSelector('.acts'); await p.tap('[data-j]'); await p.waitForTimeout(900); say('jump', await p.evaluate(() => [Math.round(document.querySelector('.ais').getBoundingClientRect().top), document.querySelector('#title').textContent]));
+  await p.tap('.c'); say('source', await p.textContent('#src h4')); await p.tap('#nx'); say('next', await p.textContent('#src h4')); await p.tap('#cx');
+  await p.tap('[data-a=bad]'); await p.tap('.why button'); say('toast', await p.textContent('.toast')); await p.tap('[data-a=copy]'); say('copy', await p.textContent('.toast'));
+  await p.tap('#b-old'); const n = await p.locator('.or').count(); await p.tap('[data-x="1"]'); const m = await p.locator('.or').count(); await p.tap('.toast button'); say('old', [n, m, await p.locator('.or').count()]); await p.tap('.bo');
+  await p.tap('#size'); await p.tap('.pop button:nth-child(3)'); say('fs', await p.evaluate(() => getComputedStyle(document.querySelector('.say p')).fontSize));
+  await p.tap('[data-q="出声念好，还是默念好？"]'); await p.waitForTimeout(300); await p.tap('#send'); say('stop', await p.textContent('.qa:last-child .card h3')); await p.tap('#new'); say('new', await p.getAttribute('#app', 'data-state'));
+}
 await b.close();
